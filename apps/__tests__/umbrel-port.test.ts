@@ -436,9 +436,14 @@ describe("Umbrel -> Runtipi Port Integrity & Security Suite", () => {
         if (id === "endurain") {
           expect(configJson.form_fields.some((f: any) => f.env_variable === "APP_PASSWORD")).toBe(false);
           expect(configJson.form_fields.some((f: any) => f.env_variable === "APP_SECRET_KEY")).toBe(true);
-          expect(descMd).toContain("- **Password**: `admin`");
           expect(descMd).not.toContain("Generated automatically via the `APP_PASSWORD` field");
           expect(composeYmlRaw).toContain("SECRET_KEY=${APP_SECRET_KEY:-${APP_PASSWORD}}");
+          if (String(configJson.version || "").startsWith("0.20.")) {
+            expect(descMd).toContain("- **Password**: `admin`");
+          } else {
+            expect(descMd).toContain("setup_token");
+            expect(descMd).toContain("APP_SECRET_KEY");
+          }
         }
 
         if (id === "bffless") {

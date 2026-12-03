@@ -206,6 +206,14 @@ export function buildRuntipiConfigAndDescription(params: {
       "- **RTSP Stream Password**: Configured via the `APP_RTSP_PASSWORD` field in your Runtipi app configuration.",
     ];
     mdSections.push(credLines.join("\n"));
+  } else if (umbrelManifest.id === "endurain" && !defaultPass) {
+    const credLines: string[] = [
+      "## Default Credentials",
+      "- **Initial Setup**: On fresh installs (v0.21+), Endurain prints a one-time `setup_token` in the container console/logs on first launch (`docker logs endurain` or check the Runtipi logs viewer) to complete onboarding and create your administrator account (recommended username: `admin`).",
+      "- **Existing Installations**: Accounts and passwords from earlier versions remain unchanged.",
+      "- **Session Secret Key**: Configured automatically via the `APP_SECRET_KEY` field in your Runtipi app configuration.",
+    ];
+    mdSections.push(credLines.join("\n"));
   } else if (defaultUser || defaultPass || (detPass && hasGeneratedAppPassword) || adminEmailField) {
     const credLines: string[] = ["## Default Credentials"];
     if (adminEmailField) {

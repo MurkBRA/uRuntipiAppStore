@@ -1298,4 +1298,269 @@ export AFTER_IF="top_level_keyword if then fi"
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it("strips @sha256 digests from IMAGE env variables and inline commands (appwrite)", () => {
+    const res = transpileCompose({
+      appId: "appwrite",
+      appName: "Appwrite",
+      manifestPort: 8197,
+      allocatedPort: 8197,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "appwrite_web_1", APP_PORT: 80 } },
+          web: { image: "nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3" },
+          "openruntimes-executor": {
+            image: "docker:29.10.1-cli@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25",
+            environment: {
+              IMAGE:
+                "openruntimes/executor:1.3.7@sha256:510073849d19c783a83c64b57799c52ae0c2dfc4a348249c917628b48d4e16fd",
+              UNTAGGED_IMAGE: "alpine@sha256:4bcff63911fcb4448bd4fdacec207030997caf25e9bea4045fa6c8c44de311d1",
+              EXTRA_IMAGES:
+                "ghcr.io/a/b:1.0@sha256:1111111111111111111111111111111111111111111111111111111111111111,ghcr.io/a/c:2.0",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+
+    const execSvc = res.composeJson.services.find((s: any) => s.name === "appwrite-openruntimes-executor");
+    expect(execSvc?.environment.find((e: any) => e.key === "IMAGE")?.value).toBe("openruntimes/executor:1.3.7");
+    expect(execSvc?.environment.find((e: any) => e.key === "UNTAGGED_IMAGE")?.value).toBe("alpine:latest");
+    expect(execSvc?.environment.find((e: any) => e.key === "EXTRA_IMAGES")?.value).toBe(
+      "ghcr.io/a/b:1.0,ghcr.io/a/c:2.0",
+    );
+    expect(JSON.stringify(res.composeJson)).not.toContain("@sha256:");
+    expect(JSON.stringify(res.composeYamlObj)).not.toContain("@sha256:");
+  });
+
+  it("resolves Bitcoin Cash Node, Fulcrum (BCH), and Namecoin external contracts without default placeholders", () => {
+    const bchRes = transpileCompose({
+      appId: "bch-explorer",
+      appName: "BCH Explorer",
+      manifestPort: 3019,
+      allocatedPort: 3019,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "bch-explorer_web_1", APP_PORT: 8080 } },
+          web: { image: "ghcr.io/danhaus93-ops/bch-explorer-frontend:1.0.0" },
+          api: {
+            image: "ghcr.io/danhaus93-ops/bch-explorer-backend:1.0.0",
+            environment: {
+              CORE_RPC_HOST: "${APP_BITCOIN_CASH_NODE_NODE_IP}",
+              CORE_RPC_PORT: "${APP_BITCOIN_CASH_NODE_RPC_PORT}",
+              CORE_RPC_USERNAME: "${APP_BITCOIN_CASH_NODE_RPC_USER}",
+              CORE_RPC_PASSWORD: "${APP_BITCOIN_CASH_NODE_RPC_PASS}",
+              ELECTRUM_HOST: "${APP_FULCRUM_BCH_NODE_IP}",
+              ELECTRUM_PORT: "${APP_FULCRUM_BCH_NODE_PORT}",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: true,
+    });
+
+    expect(bchRes.formFields.some((f) => f.default === "default")).toBe(false);
+    expect(bchRes.formFields.find((f) => f.env_variable === "APP_BITCOIN_CASH_NODE_NODE_IP")?.default).toBe(
+      "bitcoin-cash-node-bitcoind",
+    );
+    expect(bchRes.formFields.find((f) => f.env_variable === "APP_BITCOIN_CASH_NODE_RPC_PORT")?.default).toBe(8332);
+    expect(bchRes.formFields.find((f) => f.env_variable === "APP_FULCRUM_BCH_NODE_IP")?.default).toBe(
+      "fulcrum-bch-fulcrum",
+    );
+    expect(bchRes.formFields.find((f) => f.env_variable === "APP_FULCRUM_BCH_NODE_PORT")?.default).toBe(50021);
+
+    const nmcRes = transpileCompose({
+      appId: "namecoin-electrumx",
+      appName: "Namecoin ElectrumX",
+      manifestPort: 18084,
+      allocatedPort: 18084,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "namecoin-electrumx_web_1", APP_PORT: 18081 } },
+          web: { image: "ghcr.io/mstrofnone/namecoin-electrumx-umbrel-web:1.16.0" },
+          electrumx: {
+            image: "ghcr.io/mstrofnone/namecoin-electrumx:1.16.0",
+            environment: {
+              DAEMON_URL:
+                "http://${APP_NAMECOIN_RPC_USER}:${APP_NAMECOIN_RPC_PASS}@${APP_NAMECOIN_NODE_IP}:${APP_NAMECOIN_RPC_PORT}/",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+
+    expect(nmcRes.formFields.some((f) => f.default === "default")).toBe(false);
+    expect(nmcRes.formFields.find((f) => f.env_variable === "APP_NAMECOIN_NODE_IP")?.default).toBe(
+      "namecoin-namecoind",
+    );
+    expect(nmcRes.formFields.find((f) => f.env_variable === "APP_NAMECOIN_RPC_PORT")?.default).toBe(8336);
+    expect(nmcRes.formFields.find((f) => f.env_variable === "APP_NAMECOIN_RPC_USER")?.default).toBe("umbrel");
+    expect(nmcRes.formFields.find((f) => f.env_variable === "APP_NAMECOIN_RPC_PASS")?.type).toBe("password");
+    expect(nmcRes.composeJson.services.find((s: any) => s.isMain)?.addToMainNetwork).toBe(true);
+  });
+
+  it("populates Dojo conditional export fields via override defaults without 'default' placeholders", () => {
+    const res = transpileCompose({
+      appId: "dojo",
+      appName: "Dojo",
+      manifestPort: 3027,
+      allocatedPort: 3027,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "dojo_nginx_1", APP_PORT: 8081 } },
+          node: {
+            image: "ghcr.io/dojo-open-source-project/dojo-nodejs:1.29.3-umbrel19",
+            environment: {
+              COMMON_BTC_NETWORK: "${APP_DOJO_BTC_NETWORK}",
+              INDEXER_BATCH_SUPPORT: "${APP_DOJO_INDEXER_BATCH_SUPPORT}",
+            },
+          },
+          nginx: {
+            image: "ghcr.io/dojo-open-source-project/dojo-nginx:1.29.3-umbrel19",
+            environment: {
+              COMMON_BTC_NETWORK: "${APP_DOJO_BTC_NETWORK}",
+              DOJO_CHAIN: "${APP_DOJO_CHAIN}",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: true,
+    });
+
+    expect(res.formFields.some((f) => f.default === "default")).toBe(false);
+    expect(res.formFields.find((f) => f.env_variable === "APP_DOJO_BTC_NETWORK")?.default).toBe("mainnet");
+    expect(res.formFields.find((f) => f.env_variable === "APP_DOJO_CHAIN")?.default).toBe("mainnet");
+    expect(res.formFields.find((f) => f.env_variable === "APP_DOJO_INDEXER_BATCH_SUPPORT")?.default).toBe("inactive");
+  });
+
+  it("documents Endurain v0.21+ setup_token onboarding when defaultPassword is removed", () => {
+    const { descriptionMd } = buildRuntipiConfigAndDescription({
+      appId: "endurain",
+      umbrelManifest: {
+        id: "endurain",
+        name: "Endurain",
+        version: "0.21.2",
+        category: "social",
+        port: 8865,
+        developer: "João Vitória Silva",
+        defaultUsername: "admin",
+        deterministicPassword: true,
+      },
+      allocatedPort: 8865,
+      mainImageTag: "v0.21.2",
+      formFields: [
+        {
+          type: "random",
+          label: "Endurain secret key",
+          min: 32,
+          env_variable: "APP_SECRET_KEY",
+        },
+      ],
+      tipiVersion: 4,
+      createdAt: 1700000000000,
+      updatedAt: 1700000005000,
+    });
+
+    expect(descriptionMd).toContain("setup_token");
+    expect(descriptionMd).toContain("APP_SECRET_KEY");
+    expect(descriptionMd).not.toContain("Generated automatically via the `APP_PASSWORD` field");
+  });
+
+  it("handles :? required-variable modifiers in exports and volumes without splitting inside ${...}", () => {
+    const parsed = parseUmbrelExports(
+      'export BOLT12_PAY_LND_MOUNT="${EXPORTS_APP_DIR:?}/data/lnd-unavailable"\n',
+      "BOLT12 Pay",
+    );
+    expect(parsed.staticExports.BOLT12_PAY_LND_MOUNT).toBe("${APP_DATA_DIR}/data/data/lnd-unavailable");
+
+    const res = transpileCompose({
+      appId: "bolt12-pay",
+      appName: "BOLT12 Pay",
+      manifestPort: 8367,
+      allocatedPort: 8367,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "bolt12-pay_web_1", APP_PORT: 8081 } },
+          web: {
+            image: "alex71btc/bolt12-pay:0.4.2",
+            environment: {
+              BOLT12_PAY_INITIAL_PASSWORD: "${APP_PASSWORD:?Umbrel APP_PASSWORD is required}",
+            },
+            volumes: ["${BOLT12_PAY_LND_MOUNT:?Missing exports.sh}:/lnd:ro"],
+          },
+        },
+      },
+      staticExports: parsed.staticExports,
+      initialFormFields: parsed.formFields,
+      hasDependencies: true,
+    });
+
+    const svc = res.composeJson.services.find((s: any) => s.name === "bolt12-pay");
+    expect(svc?.volumes).toEqual([
+      {
+        hostPath: "${APP_DATA_DIR}/data/data/lnd-unavailable",
+        containerPath: "/lnd",
+        readOnly: true,
+      },
+    ]);
+    expect(res.formFields.some((f) => f.env_variable === "APP_PASSWORD")).toBe(true);
+    expect(svc?.environment.find((e: any) => e.key === "BOLT12_PAY_INITIAL_PASSWORD")?.value).toBe("${APP_PASSWORD}");
+  });
+
+  it("converts local entropy variables with bash substring slices into random fields without leaking slice syntax (wazuh)", () => {
+    const parsed = parseUmbrelExports(
+      [
+        'wazuh_api_secret="$(derive_entropy "${app_entropy_identifier}-api-password")"',
+        'export APP_WAZUH_API_PASSWORD="Umbrel.${wazuh_api_secret:0:32}"',
+      ].join("\n"),
+      "Wazuh",
+    );
+
+    expect(parsed.staticExports.APP_WAZUH_API_PASSWORD).toBeUndefined();
+    expect(parsed.formFields).toEqual([
+      {
+        type: "random",
+        label: "Wazuh api password",
+        min: 32,
+        encoding: "hex",
+        env_variable: "APP_WAZUH_API_PASSWORD",
+      },
+    ]);
+
+    const res = transpileCompose({
+      appId: "wazuh",
+      appName: "Wazuh",
+      manifestPort: 5601,
+      allocatedPort: 5601,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "wazuh_wazuh.dashboard_1", APP_PORT: 5601 } },
+          "wazuh.dashboard": {
+            image: "wazuh/wazuh-dashboard:4.14.11",
+            environment: {
+              API_PASSWORD: "${APP_WAZUH_API_PASSWORD}",
+            },
+          },
+        },
+      },
+      staticExports: parsed.staticExports,
+      initialFormFields: parsed.formFields,
+      hasDependencies: false,
+    });
+
+    const dashSvc = res.composeJson.services.find((s: any) => s.name === "wazuh");
+    expect(dashSvc?.environment.find((e: any) => e.key === "API_PASSWORD")?.value).toBe(
+      "Tipi.${APP_WAZUH_API_PASSWORD}",
+    );
+  });
 });

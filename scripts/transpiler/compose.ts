@@ -186,9 +186,10 @@ function replaceEnvExpressions(input: string, resolveVar: (varName: string, fall
 
       if (depth === 0) {
         const inner = input.slice(i + 2, j - 1);
-        const match = inner.match(/^([A-Za-z_][A-Za-z0-9_]*)(?::-([\s\S]*))?$/);
+        const match = inner.match(/^([A-Za-z_][A-Za-z0-9_]*)(?::([?-])([\s\S]*))?$/);
         if (match) {
-          result += resolveVar(match[1], match[2]);
+          const fallback = match[2] === "-" ? match[3] : undefined;
+          result += resolveVar(match[1], fallback);
           i = j;
           continue;
         }
@@ -210,6 +211,35 @@ function replaceEnvExpressions(input: string, resolveVar: (varName: string, fall
   }
 
   return result;
+}
+
+function splitVolumeSpec(vol: string): string[] {
+  const parts: string[] = [];
+  let current = "";
+  let braceDepth = 0;
+
+  for (let i = 0; i < vol.length; i++) {
+    const ch = vol[i];
+    if (ch === "$" && vol[i + 1] === "{") {
+      braceDepth++;
+      current += "${";
+      i++;
+      continue;
+    }
+    if (ch === "}" && braceDepth > 0) {
+      braceDepth--;
+      current += "}";
+      continue;
+    }
+    if (ch === ":" && braceDepth === 0) {
+      parts.push(current);
+      current = "";
+      continue;
+    }
+    current += ch;
+  }
+  parts.push(current);
+  return parts;
 }
 
 export function transpileCompose(params: {
@@ -438,7 +468,7 @@ export function transpileCompose(params: {
     while (prevOut !== out && passes < 5) {
       prevOut = out;
       passes++;
-      out = out.replace(/\$\{([A-Za-z0-9_]+)\}|\$([A-Za-z0-9_]+)/g, (full, brk, plain, offset, str) => {
+      out = out.replace(/\$\{([A-Za-z0-9_]+)(?::\?[^}]*)?\}|\$([A-Za-z0-9_]+)/g, (full, brk, plain, offset, str) => {
         // Do not touch escaped $$VAR
         if (offset > 0 && str[offset - 1] === "$") return full;
         const varName = brk || plain;
@@ -448,6 +478,9 @@ export function transpileCompose(params: {
         return full;
       });
     }
+
+    // 1b. Strip pinned @sha256 image digests from tagged image references inside commands/env values
+    out = out.replace(/([a-z0-9._/-]+:[a-z0-9._-]+)@sha256:[a-f0-9]{64}\b/gi, "$1");
 
     // 2. Replace Umbrel container DNS names & internal service hosts -> renamed service
     for (const [origKey, finalKey] of Object.entries(serviceRenameMap)) {
@@ -560,6 +593,7 @@ export function transpileCompose(params: {
           varName.startsWith("APP_ELECTRS_") ||
           varName.startsWith("APP_FULCRUM_") ||
           varName.startsWith("APP_MEMPOOL_") ||
+          varName.startsWith("APP_NAMECOIN_") ||
           varName.startsWith("APP_NEXTCLOUD_")
         ) {
           usesExternalContract = true;
@@ -580,7 +614,7 @@ export function transpileCompose(params: {
             default: cleanFallback,
             env_variable: varName,
           });
-        } else if (/(PASSWORD|SECRET|KEY|TOKEN|SALT|HASH)/i.test(varName)) {
+        } else if (/(?:PASSWORD|_PASS$|^PASS_|SECRET|KEY|TOKEN|SALT|HASH)/i.test(varName)) {
           ensureFormField({
             type: "random",
             label: `${appName} ${varName.toLowerCase().replace(/_/g, " ")}`,
@@ -841,6 +875,14 @@ export function transpileCompose(params: {
           rawVal = containerNameMap[trimmed] || serviceRenameMap[trimmed];
         }
         let val = transformString(rawVal).trim();
+        if ((entry.key === "IMAGE" || entry.key.endsWith("_IMAGE")) && val.includes("@sha256:")) {
+          val = stripImageDigest(val);
+        } else if (entry.key.endsWith("_IMAGES") && val.includes("@sha256:")) {
+          val = val
+            .split(",")
+            .map((img) => (img.includes("@sha256:") ? stripImageDigest(img) : img.trim()))
+            .join(",");
+        }
         if (
           val.includes(",") &&
           /(?:ORIGIN|ORIGINS|ALLOWED_HOSTS|TRUSTED_HOSTS|TRUSTED_DOMAINS|LOCAL_URLS)/i.test(entry.key) &&
@@ -938,7 +980,7 @@ export function transpileCompose(params: {
       for (const vol of raw.volumes) {
         if (typeof vol !== "string") continue;
         const transformedVol = transformString(vol);
-        const parts = transformedVol.split(":");
+        const parts = splitVolumeSpec(transformedVol);
         if (parts.length < 2) continue;
 
         let hostPath = parts[0].trim();

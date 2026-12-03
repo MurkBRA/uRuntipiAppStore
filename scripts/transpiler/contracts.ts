@@ -180,6 +180,67 @@ export const UMBREL_EXTERNAL_CONTRACT_VARS: Record<string, ContractVariableSpec>
     default: 8080,
   },
 
+  // Bitcoin Cash Node contract
+  APP_BITCOIN_CASH_NODE_NODE_IP: {
+    type: "text",
+    label: "Bitcoin Cash Node Host / IP",
+    default: "bitcoin-cash-node-bitcoind",
+    hint: "Hostname or IP of your Bitcoin Cash Node RPC daemon on the Runtipi network",
+  },
+  APP_BITCOIN_CASH_NODE_RPC_PORT: {
+    type: "number",
+    label: "Bitcoin Cash Node RPC Port",
+    default: 8332,
+  },
+  APP_BITCOIN_CASH_NODE_RPC_USER: {
+    type: "text",
+    label: "Bitcoin Cash Node RPC Username",
+    default: "umbrel",
+  },
+  APP_BITCOIN_CASH_NODE_RPC_PASS: {
+    type: "password",
+    label: "Bitcoin Cash Node RPC Password",
+    default: "moneyprintergobrrr",
+    hint: "RPC password configured in your Bitcoin Cash Node app",
+  },
+
+  // Fulcrum (BCH) contract
+  APP_FULCRUM_BCH_NODE_IP: {
+    type: "text",
+    label: "Fulcrum (BCH) Server Host / IP",
+    default: "fulcrum-bch-fulcrum",
+    hint: "Hostname or IP of your Fulcrum (BCH) server on the Runtipi network",
+  },
+  APP_FULCRUM_BCH_NODE_PORT: {
+    type: "number",
+    label: "Fulcrum (BCH) Server Port",
+    default: 50021,
+  },
+
+  // Namecoin Core contract
+  APP_NAMECOIN_NODE_IP: {
+    type: "text",
+    label: "Namecoin Node Host / IP",
+    default: "namecoin-namecoind",
+    hint: "Hostname or IP of your Namecoin Core RPC node on the Runtipi network",
+  },
+  APP_NAMECOIN_RPC_PORT: {
+    type: "number",
+    label: "Namecoin RPC Port",
+    default: 8336,
+  },
+  APP_NAMECOIN_RPC_USER: {
+    type: "text",
+    label: "Namecoin RPC Username",
+    default: "umbrel",
+  },
+  APP_NAMECOIN_RPC_PASS: {
+    type: "password",
+    label: "Namecoin RPC Password",
+    default: "moneyprintergobrrr",
+    hint: "RPC password configured in your Namecoin Core app",
+  },
+
   // Optional Tor Proxy variables (for users with an external Tor SOCKS proxy)
   TOR_PROXY_IP: {
     type: "text",

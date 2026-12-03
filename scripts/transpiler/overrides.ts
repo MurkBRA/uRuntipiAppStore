@@ -218,4 +218,52 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
       }
     },
   },
+  dojo: {
+    modifyFormFields: (fields) => {
+      return fields.map((f) => {
+        if (f.env_variable === "APP_DOJO_BTC_NETWORK") {
+          return {
+            type: "text",
+            label: "Dojo Bitcoin Network",
+            hint: "Bitcoin network mode for Dojo (mainnet or testnet; use testnet for testnet3, testnet4, or signet).",
+            required: false,
+            default: "mainnet",
+            env_variable: "APP_DOJO_BTC_NETWORK",
+          };
+        }
+        if (f.env_variable === "APP_DOJO_CHAIN") {
+          return {
+            type: "text",
+            label: "Dojo Bitcoin Chain",
+            hint: "Exact Bitcoin chain for Dojo Connect page & explorer links (mainnet, testnet, testnet4, or signet).",
+            required: false,
+            default: "mainnet",
+            env_variable: "APP_DOJO_CHAIN",
+          };
+        }
+        if (f.env_variable === "APP_DOJO_INDEXER_BATCH_SUPPORT") {
+          return {
+            type: "text",
+            label: "Dojo Indexer Batch Support",
+            hint: "Set to 'active' when using Fulcrum, or 'inactive' when using Electrs.",
+            required: false,
+            default: "inactive",
+            env_variable: "APP_DOJO_INDEXER_BATCH_SUPPORT",
+          };
+        }
+        return f;
+      });
+    },
+  },
+  wazuh: {
+    modifyService: (_serviceName, service) => {
+      if (Array.isArray(service.environment)) {
+        for (const entry of service.environment) {
+          if (entry.key === "API_PASSWORD" && entry.value === "${APP_WAZUH_API_PASSWORD}") {
+            entry.value = "Tipi.${APP_WAZUH_API_PASSWORD}";
+          }
+        }
+      }
+    },
+  },
 };
