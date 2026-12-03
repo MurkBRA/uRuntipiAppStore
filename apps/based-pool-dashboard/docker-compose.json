@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "based-pool-dashboard",
+      "image": "basedminingco/pool-dashboard:1.2.1",
+      "isMain": true,
+      "internalPort": 8080,
+      "stopGracePeriod": "1m",
+      "environment": [
+        {
+          "key": "SCANNER_HOST",
+          "value": "${GATEWAY_IP}"
+        },
+        {
+          "key": "SCANNER_TOKEN",
+          "value": "${APP_SEED}"
+        }
+      ]
+    },
+    {
+      "name": "based-pool-dashboard-scanner",
+      "image": "basedminingco/pool-dashboard:1.2.1",
+      "networkMode": "host",
+      "command": [
+        "python3",
+        "/opt/scanner/scanner.py"
+      ],
+      "environment": [
+        {
+          "key": "SCANNER_PORT",
+          "value": "47800"
+        },
+        {
+          "key": "SCANNER_BIND_ADDRESS",
+          "value": "${GATEWAY_IP}"
+        },
+        {
+          "key": "SCANNER_TOKEN",
+          "value": "${APP_SEED}"
+        }
+      ]
+    }
+  ]
+}

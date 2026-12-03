@@ -1,0 +1,84 @@
+{
+  "name": "Namecoin ElectrumX",
+  "available": true,
+  "port": 18084,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "namecoin-electrumx",
+  "description": "Namecoin ElectrumX is a high-performance Electrum protocol server for the Namecoin blockchain. It connects to your Namecoin Core full node and indexes the blockchain into an efficient database, allowing Electrum-NMC wallet clients to connect and query transaction history, balances, and name data without running a full node themselves.",
+  "tipi_version": 1,
+  "version": "1.16.0",
+  "categories": [
+    "finance"
+  ],
+  "short_desc": "An Electrum server for Namecoin with name script indexing and Protocol v1.4.3 support",
+  "author": "Namecoin Developers",
+  "source": "https://github.com/namecoin/electrumx",
+  "website": "https://www.namecoin.org/",
+  "uid": 1000,
+  "gid": 1000,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Namecoin ElectrumX hidden service",
+      "required": false,
+      "default": "",
+      "env_variable": "APP_NAMECOIN_ELECTRUMX_HIDDEN_SERVICE"
+    },
+    {
+      "type": "text",
+      "label": "Namecoin ElectrumX wss hidden service",
+      "required": false,
+      "default": "",
+      "env_variable": "APP_NAMECOIN_ELECTRUMX_WSS_HIDDEN_SERVICE"
+    },
+    {
+      "type": "text",
+      "label": "Container User (UID:GID)",
+      "hint": "Process user and group ID (UID:GID). Keep 1000:1000 unless custom host permissions are required.",
+      "required": false,
+      "default": "1000:1000",
+      "regex": "^[0-9]+(:[0-9]+)?$",
+      "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
+      "env_variable": "APP_CONTAINER_USER"
+    },
+    {
+      "type": "text",
+      "label": "Namecoin Core Namecoin Rpc User",
+      "required": false,
+      "default": "umbrel",
+      "env_variable": "APP_NAMECOIN_RPC_USER"
+    },
+    {
+      "type": "password",
+      "label": "Namecoin Core namecoin rpc pass",
+      "required": false,
+      "default": "changeme",
+      "hint": "Match the credential configured in your Namecoin Core app",
+      "env_variable": "APP_NAMECOIN_RPC_PASS"
+    },
+    {
+      "type": "text",
+      "label": "Namecoin Core Namecoin Node Ip",
+      "required": false,
+      "default": "namecoin-namecoind",
+      "hint": "Hostname or IP of Namecoin Core on the Runtipi network (service namecoin-namecoind)",
+      "env_variable": "APP_NAMECOIN_NODE_IP"
+    },
+    {
+      "type": "number",
+      "label": "Namecoin Core Namecoin Rpc Port",
+      "required": false,
+      "default": 8336,
+      "env_variable": "APP_NAMECOIN_RPC_PORT"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796300455748,
+  "updated_at": 1796300515748,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "TunnelSats",
+  "available": true,
+  "port": 9739,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "tunnelsats",
+  "description": "⚠️ TunnelSats is a paid service. You buy and renew a subscription with Lightning inside the app. After you activate it, the app shows the settings to add to your Lightning Node or Core Lightning config, and you restart that app yourself.",
+  "tipi_version": 1,
+  "version": "3.6.4",
+  "categories": [
+    "finance"
+  ],
+  "short_desc": "Run your Lightning node on clearnet without exposing your home IP",
+  "author": "TunnelSats Team",
+  "source": "https://github.com/Tunnelsats/ts-umbrel-app",
+  "website": "https://tunnelsats.com",
+  "uid": 1000,
+  "gid": 1000,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Container User (UID:GID)",
+      "hint": "Process user and group ID (UID:GID). Keep 1000:1000 unless custom host permissions are required.",
+      "required": false,
+      "default": "1000:1000",
+      "regex": "^[0-9]+(:[0-9]+)?$",
+      "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
+      "env_variable": "APP_CONTAINER_USER"
+    },
+    {
+      "type": "text",
+      "label": "TunnelSats rpc bypass ports",
+      "required": false,
+      "default": "",
+      "env_variable": "RPC_BYPASS_PORTS"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796300456484,
+  "updated_at": 1796300516484,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

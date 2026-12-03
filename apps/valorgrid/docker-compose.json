@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "valorgrid",
-      "image": "ghcr.io/aivm23/valorgrid:v3.36.3",
+      "image": "ghcr.io/aivm23/valorgrid:v3.36.4",
       "isMain": true,
       "internalPort": 1325,
       "environment": [

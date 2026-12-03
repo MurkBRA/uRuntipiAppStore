@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "omada-controller",
   "description": "⚠️ Omada Controller needs at least 2 GB of free memory.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "2.11.9-alpine",
   "categories": [
     "network"
@@ -35,7 +35,7 @@
     "amd64"
   ],
   "created_at": 1794674739636,
-  "updated_at": 1794674799636,
+  "updated_at": 1796300515924,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -1,0 +1,76 @@
+{
+  "name": "LoneStrike",
+  "available": true,
+  "port": 32226,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "lonestrike",
+  "description": "LoneStrike is a solo Bitcoin mining pool that runs on your Runtipi. It uses the ckpool-solo engine with your own Bitcoin node, so if one of your miners finds a block, the whole reward goes to your address. There are no pool fees and no middleman.",
+  "tipi_version": 1,
+  "version": "3.7.6",
+  "categories": [
+    "finance"
+  ],
+  "short_desc": "Zero-fee solo Bitcoin mining pool with a real-time dashboard",
+  "author": "danhaus93-ops",
+  "source": "https://github.com/danhaus93-ops/solostrike-umbrel",
+  "website": "https://github.com/danhaus93-ops/solostrike-umbrel",
+  "uid": 1000,
+  "gid": 1000,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Bitcoin Node Host / IP",
+      "required": false,
+      "default": "bitcoind",
+      "hint": "Hostname or IP of your Bitcoin RPC node on the Runtipi network",
+      "env_variable": "APP_BITCOIN_NODE_IP"
+    },
+    {
+      "type": "number",
+      "label": "Bitcoin RPC Port",
+      "required": false,
+      "default": 8332,
+      "env_variable": "APP_BITCOIN_RPC_PORT"
+    },
+    {
+      "type": "text",
+      "label": "Bitcoin RPC Username",
+      "required": false,
+      "default": "umbrel",
+      "env_variable": "APP_BITCOIN_RPC_USER"
+    },
+    {
+      "type": "password",
+      "label": "Bitcoin RPC Password",
+      "required": false,
+      "default": "moneyprintergobrrr",
+      "env_variable": "APP_BITCOIN_RPC_PASS"
+    },
+    {
+      "type": "number",
+      "label": "Bitcoin ZMQ Hashblock Port",
+      "required": false,
+      "default": 28334,
+      "env_variable": "APP_BITCOIN_ZMQ_HASHBLOCK_PORT"
+    },
+    {
+      "type": "text",
+      "label": "Container User (UID:GID)",
+      "hint": "Process user and group ID (UID:GID). Keep 1000:1000 unless custom host permissions are required.",
+      "required": false,
+      "default": "1000:1000",
+      "regex": "^[0-9]+(:[0-9]+)?$",
+      "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
+      "env_variable": "APP_CONTAINER_USER"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796300455351,
+  "updated_at": 1796300515351,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

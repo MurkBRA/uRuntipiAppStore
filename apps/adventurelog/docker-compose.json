@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "adventurelog",
-      "image": "ghcr.io/seanmorley15/adventurelog-frontend:v0.13.1",
+      "image": "ghcr.io/seanmorley15/adventurelog-frontend:v0.14.0",
       "isMain": true,
       "internalPort": 3000,
       "environment": [
@@ -65,7 +65,8 @@
     },
     {
       "name": "adventurelog-server",
-      "image": "ghcr.io/seanmorley15/adventurelog-backend:v0.13.1",
+      "image": "ghcr.io/seanmorley15/adventurelog-backend:v0.14.0",
+      "stopGracePeriod": "70s",
       "environment": [
         {
           "key": "PGHOST",
@@ -93,7 +94,7 @@
         },
         {
           "key": "DJANGO_ADMIN_PASSWORD",
-          "value": "admin"
+          "value": "${APP_PASSWORD}"
         },
         {
           "key": "DJANGO_ADMIN_EMAIL",

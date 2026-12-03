@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "fulcrum-bch",
+      "image": "ghcr.io/danhaus93-ops/fulcrum-info:56c54ace144de796cbd095f857ed9f051ea4d18b",
+      "isMain": true,
+      "internalPort": 80,
+      "addToMainNetwork": true,
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/fulcrum",
+          "containerPath": "/fdata",
+          "readOnly": true
+        }
+      ],
+      "dependsOn": [
+        "fulcrum-bch-fulcrum"
+      ]
+    },
+    {
+      "name": "fulcrum-bch-init",
+      "image": "alpine:3.22.1",
+      "addToMainNetwork": true,
+      "command": [
+        "sh",
+        "-c",
+        "cat > /data/fulcrum.conf <<CONF\ndatadir = /data\nbitcoind = ${APP_BITCOIN_CASH_NODE_NODE_IP}:${APP_BITCOIN_CASH_NODE_RPC_PORT}\nrpcuser = ${APP_BITCOIN_CASH_NODE_RPC_USER}\nrpcpassword = $${RPC_PASS}\ntcp = 0.0.0.0:50021\nssl = 0.0.0.0:50022\ncert = /data/fulcrum.crt\nkey  = /data/fulcrum.key\npeering  = false\nannounce = false\nstats = 0.0.0.0:8081\ndb_mem             = 1024\ndb_max_open_files  = 200\nbitcoind_timeout   = 600\nbitcoind_clients   = 1\nworker_threads     = 1\nCONF\n"
+      ],
+      "environment": [
+        {
+          "key": "RPC_PASS",
+          "value": "${APP_BITCOIN_CASH_NODE_RPC_PASS}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/fulcrum",
+          "containerPath": "/data"
+        }
+      ]
+    },
+    {
+      "name": "fulcrum-bch-fulcrum",
+      "image": "cculianu/fulcrum:v2.1.4",
+      "addToMainNetwork": true,
+      "stopGracePeriod": "1m",
+      "command": [
+        "sh",
+        "-c",
+        "mkfifo /tmp/logpipe 2>/dev/null || true\n( while IFS= read -r l; do\n    printf '%s\\n' \"$$l\"\n    case \"$$l\" in\n      *\"Processed height: \"*)\n        h=\"$${l#*Processed height: }\"\n        printf '%s' \"$${h%%,*}\" > /data/progress.txt\n        ;;\n      *\"Block height \"*\", up-to-date\"*)\n        h=\"$${l#*Block height }\"\n        printf '%s' \"$${h%%,*}\" > /data/progress.txt\n        ;;\n    esac\n  done < /tmp/logpipe ) &\ntrap 'kill -TERM \"$$FPID\" 2>/dev/null' TERM INT\nFulcrum /data/fulcrum.conf > /tmp/logpipe 2>&1 &\nFPID=$$!\nwait \"$$FPID\"\n"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/fulcrum",
+          "containerPath": "/data"
+        }
+      ],
+      "addPorts": [
+        {
+          "hostPort": 50021,
+          "containerPort": 50021,
+          "tcp": true
+        },
+        {
+          "hostPort": 50022,
+          "containerPort": 50022,
+          "tcp": true
+        }
+      ],
+      "dependsOn": {
+        "fulcrum-bch-init": {
+          "condition": "service_completed_successfully"
+        }
+      }
+    }
+  ]
+}

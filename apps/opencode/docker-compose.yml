@@ -1,6 +1,6 @@
 services:
   opencode:
-    image: ghcr.io/anomalyco/opencode:1.19.6
+    image: ghcr.io/anomalyco/opencode:2.4.4
     command:
       - serve
       - '--hostname'
@@ -12,6 +12,7 @@ services:
       - ${APP_DATA_DIR}/data/opencode:/home/opencode/
     environment:
       - HOME=/home/opencode
+      - OPENCODE_PASSWORD=${APP_PASSWORD}
     x-runtipi:
       internal_port: 4096
       is_main: true

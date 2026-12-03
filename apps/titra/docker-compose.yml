@@ -1,0 +1,21 @@
+services:
+  titra:
+    image: titraio/titra:v1.2.1
+    environment:
+      - ROOT_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
+      - MONGO_URL=mongodb://titra:${APP_SEED}@titra-titra-mongodb:27017/titra?authSource=admin&directConnection=true
+      - PORT=3000
+    depends_on:
+      - titra-titra-mongodb
+    x-runtipi:
+      internal_port: 3000
+      is_main: true
+  titra-titra-mongodb:
+    image: mongo:8.0.38
+    volumes:
+      - ${APP_DATA_DIR}/data/mongodb:/data/db
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=titra
+      - MONGO_INITDB_ROOT_PASSWORD=${APP_SEED}
+x-runtipi:
+  schema_version: 2

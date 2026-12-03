@@ -1,0 +1,26 @@
+{
+  "name": "Freeport",
+  "available": true,
+  "port": 1988,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "freeport",
+  "description": "Run all of Freeport, the decentralized peer-to-peer marketplace for rides, services, and goods built on Nostr — from your own Runtipi. One app, four jobs:",
+  "tipi_version": 1,
+  "version": "0.7.1",
+  "categories": [
+    "network"
+  ],
+  "short_desc": "Self-hosted Freeport — the P2P marketplace, on your own box",
+  "author": "Freeport",
+  "source": "https://github.com/ptrinh/freeport",
+  "website": "https://freeport.network",
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796300454666,
+  "updated_at": 1796300514666,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

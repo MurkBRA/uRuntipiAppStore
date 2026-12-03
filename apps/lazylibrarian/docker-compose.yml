@@ -1,0 +1,15 @@
+services:
+  lazylibrarian:
+    image: ghcr.io/linuxserver/lazylibrarian:c537b374-ls413
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+      - ${APP_DATA_DIR}/data/downloads:/downloads
+    environment:
+      - PUID=1000
+      - PGID=1000
+    stop_grace_period: 1m
+    x-runtipi:
+      internal_port: 5299
+      is_main: true
+x-runtipi:
+  schema_version: 2

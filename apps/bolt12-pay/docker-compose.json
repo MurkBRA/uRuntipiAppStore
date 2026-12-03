@@ -3,10 +3,9 @@
   "services": [
     {
       "name": "bolt12-pay",
-      "image": "alex71btc/bolt12-pay:0.3.30",
+      "image": "alex71btc/bolt12-pay:0.4.2",
       "isMain": true,
       "internalPort": 8081,
-      "addToMainNetwork": true,
       "environment": [
         {
           "key": "APP_DATA_DIR",
@@ -18,7 +17,7 @@
         },
         {
           "key": "BOLT12_PAY_INITIAL_PASSWORD",
-          "value": "${APP_PASSWORD:?Umbrel APP_PASSWORD is required}"
+          "value": "${APP_PASSWORD}"
         },
         {
           "key": "CONFIG_JSON_PATH",
@@ -37,6 +36,14 @@
           "value": "*"
         },
         {
+          "key": "BOLT12_PAY_MANAGE_LNDK",
+          "value": "true"
+        },
+        {
+          "key": "BOLT12_PAY_STATIC_LND_MOUNT",
+          "value": "${BOLT12_PAY_STATIC_LND_MOUNT}"
+        },
+        {
           "key": "LNDK_CLI",
           "value": "/usr/local/bin/lndk-cli"
         },
@@ -46,7 +53,7 @@
         },
         {
           "key": "LNDK_GRPC_HOST",
-          "value": "https://bolt12-pay-lndk"
+          "value": "https://127.0.0.1"
         },
         {
           "key": "LNDK_GRPC_PORT",
@@ -58,7 +65,7 @@
         },
         {
           "key": "LNDK_MACAROON_PATH",
-          "value": "/lnd/data/chain/bitcoin/${APP_BITCOIN_NETWORK}/admin.macaroon"
+          "value": "/lnd/data/chain/bitcoin/${BOLT12_PAY_BITCOIN_NETWORK}/admin.macaroon"
         },
         {
           "key": "LNDK_INVOICE_TIMEOUT_SECONDS",
@@ -74,7 +81,11 @@
         },
         {
           "key": "LND_REST_URL",
-          "value": "https://lightning_lnd_1:8080"
+          "value": "${BOLT12_PAY_LND_REST_URL}"
+        },
+        {
+          "key": "LND_GRPC_ADDRESS",
+          "value": "${BOLT12_PAY_LND_GRPC_ADDRESS}"
         },
         {
           "key": "LND_TLS_CERT_PATH",
@@ -82,7 +93,7 @@
         },
         {
           "key": "LND_MACAROON_PATH",
-          "value": "/lnd/data/chain/bitcoin/${APP_BITCOIN_NETWORK}/admin.macaroon"
+          "value": "/lnd/data/chain/bitcoin/${BOLT12_PAY_BITCOIN_NETWORK}/admin.macaroon"
         },
         {
           "key": "LND_REST_INSECURE",
@@ -119,33 +130,7 @@
           "containerPath": "/data"
         },
         {
-          "hostPath": "${APP_LIGHTNING_NODE_DATA_DIR}",
-          "containerPath": "/lnd",
-          "readOnly": true
-        }
-      ],
-      "dependsOn": [
-        "bolt12-pay-lndk"
-      ]
-    },
-    {
-      "name": "bolt12-pay-lndk",
-      "image": "alex71btc/lndk:bolt12-pay-0.3.16-multiarch",
-      "addToMainNetwork": true,
-      "command": [
-        "echo \"Waiting for LND TLS + macaroon...\"\nwhile [ ! -f /lnd/tls.cert ] || [ ! -f /lnd/data/chain/bitcoin/${APP_BITCOIN_NETWORK}/admin.macaroon ]; do\n  echo \"Waiting for cert/macaroon...\"\n  sleep 5\ndone\n\necho \"Starting LNDK with retry loop...\"\nwhile true; do\n  lndk --address=https://lightning_lnd_1:10009 --cert-path=/lnd/tls.cert --macaroon-path=/lnd/data/chain/bitcoin/${APP_BITCOIN_NETWORK}/admin.macaroon --data-dir=/data/lndk --grpc-host=0.0.0.0 --grpc-port=7000\n  echo \"LNDK exited or failed. Retrying in 10s...\"\n  sleep 10\ndone\n"
-      ],
-      "entrypoint": [
-        "/bin/sh",
-        "-c"
-      ],
-      "volumes": [
-        {
-          "hostPath": "${APP_DATA_DIR}/data",
-          "containerPath": "/data"
-        },
-        {
-          "hostPath": "${APP_LIGHTNING_NODE_DATA_DIR}",
+          "hostPath": "${APP_DATA_DIR}/data/data/lnd-unavailable",
           "containerPath": "/lnd",
           "readOnly": true
         }

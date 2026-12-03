@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "lively",
+      "image": "ghcr.io/ryanwaits/lively:0.2.0",
+      "isMain": true,
+      "internalPort": 8080,
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "stopGracePeriod": "30s",
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data",
+          "containerPath": "/data"
+        }
+      ]
+    }
+  ]
+}

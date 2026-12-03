@@ -1,0 +1,77 @@
+{
+  "name": "Appwrite",
+  "available": true,
+  "port": 8197,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "appwrite",
+  "description": "Appwrite is an open-source backend platform for developers who want to build modern web, mobile, and server applications without setting up every backend component from scratch.",
+  "tipi_version": 1,
+  "version": "1.30.8-alpine",
+  "categories": [
+    "development"
+  ],
+  "short_desc": "An all-in-one platform for app development",
+  "author": "Appwrite Ltd.",
+  "source": "https://github.com/appwrite/appwrite",
+  "website": "https://appwrite.io/",
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Appwrite openssl key",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_APPWRITE_OPENSSL_KEY"
+    },
+    {
+      "type": "random",
+      "label": "Appwrite tracking secret",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_APPWRITE_TRACKING_SECRET"
+    },
+    {
+      "type": "random",
+      "label": "Appwrite executor secret",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_APPWRITE_EXECUTOR_SECRET"
+    },
+    {
+      "type": "random",
+      "label": "Appwrite jobs secret",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_APPWRITE_JOBS_SECRET"
+    },
+    {
+      "type": "random",
+      "label": "Appwrite geo secret",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_APPWRITE_GEO_SECRET"
+    },
+    {
+      "type": "random",
+      "label": "Appwrite db password",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_APPWRITE_DB_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Appwrite clickhouse password",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_APPWRITE_CLICKHOUSE_PASSWORD"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796300453730,
+  "updated_at": 1796300513730,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

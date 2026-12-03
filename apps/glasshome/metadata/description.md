@@ -14,7 +14,7 @@ Highlights:
 GlassHome requires a reachable Home Assistant instance. If Home Assistant is installed on this Runtipi, enter the Runtipi's LAN address with port 8123, for example `http://192.168.1.50:8123`. For Home Assistant running elsewhere, enter its LAN or HTTPS address. The address must also open in the browser you use to complete setup. GlassHome will then guide you through Home Assistant authorization. A demo mode with simulated entities lets you explore before connecting.
 
 ## Links
-- **Upstream Version**: `1.4.5`
+- **Upstream Version**: `1.5.1`
 - **Website**: https://glasshome.app
 - **Source Repository**: https://github.com/glasshome/homeassistant-addon
 - **Support**: https://discord.gg/FJYdeDmrzv

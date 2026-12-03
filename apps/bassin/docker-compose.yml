@@ -1,59 +1,76 @@
 services:
   bassin:
-    image: halverneus/static-file-server:v1.8.11
+    image: ghcr.io/blockdyor/bassin-ui:0a40605
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
-      - ${APP_DATA_DIR}/data/www:/www:ro
+      - ${APP_DATA_DIR}/data/config:/config
+      - ${APP_DATA_DIR}/data/www:/www
     environment:
-      - FOLDER=/www
-      - PORT=80
+      - BASSIN_CONFIG_TOKEN=${APP_PASSWORD}
     depends_on:
-      - bassin-ui
+      bassin-init:
+        condition: service_completed_successfully
     x-runtipi:
-      internal_port: 80
+      internal_port: 8080
       add_to_main_network: true
       is_main: true
   bassin-init:
     image: alpine:3.22.1
-    entrypoint: |-
-      /bin/sh -c '
-        apk add --no-cache envsubst &&
-        if [ ! -f /config/ckpool.conf ]; then
-          envsubst < /config/ckpool.conf.template > /config/ckpool.conf &&
+    entrypoint:
+      - /bin/sh
+      - '-ec'
+      - |
+        mkdir -p /sv2
+        chmod 700 /sv2
+        chown 1000:1000 /config /sv2
+        if [ -f /config/ckpool.conf ]; then
           chown 1000:1000 /config/ckpool.conf
+          exit 0
         fi
-      '
+        apk add --no-cache envsubst
+        tmp=$$(mktemp /config/.ckpool.conf.XXXXXX)
+        trap 'rm -f "$$tmp"' EXIT
+        envsubst < /config/ckpool.conf.template > "$$tmp"
+        chown 1000:1000 "$$tmp"
+        chmod 600 "$$tmp"
+        ln -T "$$tmp" /config/ckpool.conf
     volumes:
       - ${APP_DATA_DIR}/data/config:/config
+      - ${APP_DATA_DIR}/data/sv2:/sv2
     environment:
       - APP_BITCOIN_NODE_IP=${APP_BITCOIN_NODE_IP}
       - APP_BITCOIN_RPC_PORT=${APP_BITCOIN_RPC_PORT}
       - APP_BITCOIN_RPC_USER=${APP_BITCOIN_RPC_USER}
       - APP_BITCOIN_RPC_PASS=${APP_BITCOIN_RPC_PASS}
       - APP_BITCOIN_ZMQ_HASHBLOCK_PORT=${APP_BITCOIN_ZMQ_HASHBLOCK_PORT}
+      - APP_BITCOIN_IPC_SOCKET_RELATIVE_PATH=${APP_BITCOIN_IPC_SOCKET_RELATIVE_PATH}
     x-runtipi:
       add_to_main_network: true
   bassin-ckpool:
-    image: ghcr.io/getumbrel/docker-ckpool-solo:v1.1.1
-    command: '-k -B -c /config/ckpool.conf'
+    image: ghcr.io/blockdyor/docker-ckpool-solo:v1.2.0-5
+    command:
+      - '-k'
+      - '-B'
+      - '-c'
+      - /config/ckpool.conf
     user: ${APP_CONTAINER_USER:-1000:1000}
     ports:
       - 3456:3333/tcp
+      - 3457:3336/tcp
+      - 3458:3337/tcp
     volumes:
+      - ${APP_BITCOIN_DATA_DIR}:/bitcoin:ro
       - ${APP_DATA_DIR}/data/config:/config:ro
+      - ${APP_DATA_DIR}/data/sv2:/sv2
       - ${APP_DATA_DIR}/data/www:/www
+    environment:
+      - MALLOC_ARENA_MAX=2
+      - APP_BITCOIN_IPC_ENABLED=${APP_BITCOIN_IPC_ENABLED}
+      - APP_BITCOIN_IPC_SOCKET_RELATIVE_PATH=${APP_BITCOIN_IPC_SOCKET_RELATIVE_PATH}
     depends_on:
       bassin-init:
         condition: service_completed_successfully
     stop_grace_period: 30s
-    x-runtipi:
-      add_to_main_network: true
-  bassin-ui:
-    image: ghcr.io/blockdyor/bassin-ui:0e779e6
-    entrypoint: /bin/sh -c "cp -r /ui/* /www/"
-    user: ${APP_CONTAINER_USER:-1000:1000}
-    volumes:
-      - ${APP_DATA_DIR}/data/www:/www
     x-runtipi:
       add_to_main_network: true
 x-runtipi:

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "titra",
+      "image": "titraio/titra:v1.2.1",
+      "isMain": true,
+      "internalPort": 3000,
+      "environment": [
+        {
+          "key": "ROOT_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "MONGO_URL",
+          "value": "mongodb://titra:${APP_SEED}@titra-titra-mongodb:27017/titra?authSource=admin&directConnection=true"
+        },
+        {
+          "key": "PORT",
+          "value": "3000"
+        }
+      ],
+      "dependsOn": [
+        "titra-titra-mongodb"
+      ]
+    },
+    {
+      "name": "titra-titra-mongodb",
+      "image": "mongo:8.0.38",
+      "environment": [
+        {
+          "key": "MONGO_INITDB_ROOT_USERNAME",
+          "value": "titra"
+        },
+        {
+          "key": "MONGO_INITDB_ROOT_PASSWORD",
+          "value": "${APP_SEED}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/mongodb",
+          "containerPath": "/data/db"
+        }
+      ]
+    }
+  ]
+}

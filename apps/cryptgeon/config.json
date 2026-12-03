@@ -1,0 +1,42 @@
+{
+  "name": "Cryptgeon",
+  "available": true,
+  "port": 8760,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "cryptgeon",
+  "description": "Cryptgeon is a secure, open source service for sharing notes and files that destroy themselves after being read.",
+  "tipi_version": 1,
+  "version": "2.9.3",
+  "categories": [
+    "utilities",
+    "data"
+  ],
+  "short_desc": "Share self-destructing encrypted notes and files",
+  "author": "cupcakearmy",
+  "source": "https://github.com/cupcakearmy/cryptgeon",
+  "website": "https://cryptgeon.org",
+  "https": true,
+  "uid": 1000,
+  "gid": 1000,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Container User (UID:GID)",
+      "hint": "Process user and group ID (UID:GID). Keep 1000:1000 unless custom host permissions are required.",
+      "required": false,
+      "default": "1000:1000",
+      "regex": "^[0-9]+(:[0-9]+)?$",
+      "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
+      "env_variable": "APP_CONTAINER_USER"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796300454190,
+  "updated_at": 1796300514190,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

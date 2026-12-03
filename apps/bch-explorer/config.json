@@ -1,0 +1,85 @@
+{
+  "name": "BCH Explorer",
+  "available": true,
+  "port": 3019,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "bch-explorer",
+  "description": "Explore the Bitcoin Cash blockchain privately with your own node. Browse blocks, transactions and address histories without sending your lookups to a third-party explorer.",
+  "tipi_version": 1,
+  "version": "a882733329df5bd80b5db9708b445c17de9925c5",
+  "categories": [
+    "finance"
+  ],
+  "short_desc": "Self-hosted Bitcoin Cash block explorer",
+  "author": "LoneStrike Labs",
+  "source": "https://github.com/danhaus93-ops/umbrel-bch-apps",
+  "website": "https://github.com/danhaus93-ops/umbrel-bch-apps",
+  "uid": 1000,
+  "gid": 1000,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Container User (UID:GID)",
+      "hint": "Process user and group ID (UID:GID). Keep 1000:1000 unless custom host permissions are required.",
+      "required": false,
+      "default": "1000:1000",
+      "regex": "^[0-9]+(:[0-9]+)?$",
+      "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
+      "env_variable": "APP_CONTAINER_USER"
+    },
+    {
+      "type": "text",
+      "label": "Bitcoin Cash Node Node Ip",
+      "required": false,
+      "default": "bitcoin-cash-node-bitcoind",
+      "hint": "Hostname or IP of Bitcoin Cash Node on the Runtipi network (service bitcoin-cash-node-bitcoind)",
+      "env_variable": "APP_BITCOIN_CASH_NODE_NODE_IP"
+    },
+    {
+      "type": "number",
+      "label": "Bitcoin Cash Node Rpc Port",
+      "required": false,
+      "default": 8332,
+      "env_variable": "APP_BITCOIN_CASH_NODE_RPC_PORT"
+    },
+    {
+      "type": "text",
+      "label": "Bitcoin Cash Node Rpc User",
+      "required": false,
+      "default": "umbrel",
+      "env_variable": "APP_BITCOIN_CASH_NODE_RPC_USER"
+    },
+    {
+      "type": "password",
+      "label": "Bitcoin Cash Node rpc pass",
+      "required": false,
+      "default": "changeme",
+      "hint": "Match the credential configured in your Bitcoin Cash Node app",
+      "env_variable": "APP_BITCOIN_CASH_NODE_RPC_PASS"
+    },
+    {
+      "type": "text",
+      "label": "Fulcrum (BCH) Fulcrum Bch Node Ip",
+      "required": false,
+      "default": "fulcrum-bch-fulcrum",
+      "hint": "Hostname or IP of Fulcrum (BCH) on the Runtipi network (service fulcrum-bch-fulcrum)",
+      "env_variable": "APP_FULCRUM_BCH_NODE_IP"
+    },
+    {
+      "type": "number",
+      "label": "Fulcrum (BCH) Fulcrum Bch Node Port",
+      "required": false,
+      "default": 50021,
+      "env_variable": "APP_FULCRUM_BCH_NODE_PORT"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796300453893,
+  "updated_at": 1796300513893,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

@@ -16,10 +16,31 @@
       "name": "bark-wallet-api",
       "image": "secondark/bark-web-api:0.12.0",
       "stopGracePeriod": "1m",
+      "command": "sh -c \"umask 077 && mkdir -p /tmp/auth && printf '%s' \\\"$$APP_PASSWORD\\\" > /tmp/auth/ui_password && printf '%s' \\\"$$SESSION_SECRET\\\" > /tmp/auth/ui_session_secret && unset APP_PASSWORD SESSION_SECRET && exec node dist/index.js\"",
       "environment": [
         {
           "key": "PORT",
           "value": 4001
+        },
+        {
+          "key": "UI_AUTH",
+          "value": "true"
+        },
+        {
+          "key": "UI_PASSWORD_FILE",
+          "value": "/tmp/auth/ui_password"
+        },
+        {
+          "key": "UI_SESSION_SECRET_FILE",
+          "value": "/tmp/auth/ui_session_secret"
+        },
+        {
+          "key": "APP_PASSWORD",
+          "value": "${APP_PASSWORD}"
+        },
+        {
+          "key": "SESSION_SECRET",
+          "value": "${APP_BARK_WALLET_SESSION_SECRET}"
         },
         {
           "key": "WALLET_DIR",

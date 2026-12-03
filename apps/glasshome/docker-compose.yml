@@ -1,6 +1,6 @@
 services:
   glasshome:
-    image: ghcr.io/glasshome/dash:1.4.5
+    image: ghcr.io/glasshome/dash:1.5.1
     volumes:
       - ${APP_DATA_DIR}/data:/data
     environment:

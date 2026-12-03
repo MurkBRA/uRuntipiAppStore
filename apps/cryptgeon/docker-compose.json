@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "cryptgeon",
+      "image": "cupcakearmy/cryptgeon:2.9.3",
+      "isMain": true,
+      "internalPort": 8000,
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "environment": [
+        {
+          "key": "REDIS",
+          "value": "redis://cryptgeon-redis/"
+        },
+        {
+          "key": "SIZE_LIMIT",
+          "value": "4 MiB"
+        }
+      ],
+      "dependsOn": [
+        "cryptgeon-redis"
+      ]
+    },
+    {
+      "name": "cryptgeon-redis",
+      "image": "redis:7.4.12-alpine",
+      "command": "redis-server --save \"\" --appendonly no --maxmemory 1gb --maxmemory-policy allkeys-lru"
+    }
+  ]
+}

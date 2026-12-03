@@ -24,9 +24,9 @@ Add Murmur to your phone's home screen and it feels like a native app. There's a
 
   - **Connect your apps** - Give an agent Notion, Linear, Todoist and more in a tap, or let it manage your Runtipi itself.
 
-  - **WhatsApp and Telegram** - Scan a code to text your agents from WhatsApp, or set up Telegram in a minute.
+  - **WhatsApp, Telegram and Matrix** - Scan a code to text your agents from WhatsApp, or set up Telegram or Matrix in a few steps.
 
-  - **Routines and memory** - Schedule a morning briefing, and see what each agent remembers.
+  - **Routines, memory and skills** - Schedule a morning briefing, see what each agent remembers, and teach it new skills.
 
   - **More than one Hermes** - Add a Hermes running on another computer, and every agent sits in one list, with nothing to switch.
 
@@ -34,7 +34,7 @@ Add Murmur to your phone's home screen and it feels like a native app. There's a
 Call your agents to talk out loud, with voices on your Runtipi, on your ChatGPT plan, or from OpenAI or ElevenLabs. Calls need a secure connection, so Murmur reopens itself over https when you start. Reading replies aloud works everywhere.
 
 ## Links
-- **Upstream Version**: `0.15.2`
+- **Upstream Version**: `0.16.0`
 - **Website**: https://umbrel.com
 - **Source Repository**: https://github.com/getumbrel/murmur
 - **Support**: https://github.com/getumbrel/murmur/issues

@@ -3,16 +3,21 @@
   "services": [
     {
       "name": "akaunting",
-      "image": "akaunting/akaunting:3.1.21",
+      "image": "akaunting/akaunting:3.3.1",
       "isMain": true,
       "internalPort": 80,
+      "entrypoint": [
+        "bash",
+        "/umbrel-bootstrap",
+        "--container"
+      ],
       "environment": [
         {
-          "key": "AKAUNTING_SETUP",
-          "value": "true"
+          "key": "LOCALE",
+          "value": "en-US"
         },
         {
-          "key": "LOCALE",
+          "key": "APP_LOCALE",
           "value": "en-US"
         },
         {
@@ -25,6 +30,10 @@
         },
         {
           "key": "DB_NAME",
+          "value": "akaunting"
+        },
+        {
+          "key": "DB_DATABASE",
           "value": "akaunting"
         },
         {
@@ -56,9 +65,22 @@
           "value": "${APP_PASSWORD}"
         }
       ],
-      "dependsOn": [
-        "akaunting-db"
-      ]
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/app",
+          "containerPath": "/var/www/html/storage/app"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/hooks/pre-start",
+          "containerPath": "/umbrel-bootstrap",
+          "readOnly": true
+        }
+      ],
+      "dependsOn": {
+        "akaunting-db": {
+          "condition": "service_healthy"
+        }
+      }
     },
     {
       "name": "akaunting-db",
@@ -86,7 +108,13 @@
           "hostPath": "${APP_DATA_DIR}/data/db",
           "containerPath": "/var/lib/mysql"
         }
-      ]
+      ],
+      "healthCheck": {
+        "test": "healthcheck.sh --connect --innodb_initialized",
+        "interval": "5s",
+        "timeout": "5s",
+        "retries": 30
+      }
     }
   ]
 }

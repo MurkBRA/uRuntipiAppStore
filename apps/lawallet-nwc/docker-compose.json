@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "lawallet-nwc",
+      "image": "masize/lawallet-nwc:2.11.0",
+      "isMain": true,
+      "internalPort": 2288,
+      "stopGracePeriod": "1m",
+      "environment": [
+        {
+          "key": "NODE_ENV",
+          "value": "production"
+        },
+        {
+          "key": "PORT",
+          "value": 2288
+        },
+        {
+          "key": "DATABASE_URL",
+          "value": "postgresql://lawallet:${APP_PASSWORD}@lawallet-nwc-postgres:5432/lawallet"
+        },
+        {
+          "key": "JWT_SECRET",
+          "value": "${APP_SEED}"
+        },
+        {
+          "key": "LISTENER_URL",
+          "value": "http://lawallet-nwc-listener:4100"
+        },
+        {
+          "key": "LISTENER_AUTH_SECRET",
+          "value": "${APP_SEED}-listener"
+        },
+        {
+          "key": "LISTENER_REQUEST_AUTH_SECRET",
+          "value": "${APP_SEED}-listener-request-v1"
+        },
+        {
+          "key": "NWC_VAULT_SECRET",
+          "value": "${APP_SEED}-nwc-vault-v1"
+        },
+        {
+          "key": "KEY_VAULT_SECRET",
+          "value": "${APP_SEED}-key-vault-v1"
+        },
+        {
+          "key": "NIP98_ALLOW_LAN_ORIGINS",
+          "value": "true"
+        }
+      ],
+      "healthCheck": {
+        "test": "curl -fsS \"http://$$(hostname -i):2288/api/health\" >/dev/null",
+        "interval": "30s",
+        "timeout": "10s",
+        "retries": 5,
+        "startPeriod": "90s"
+      },
+      "dependsOn": {
+        "lawallet-nwc-postgres": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "lawallet-nwc-listener",
+      "image": "masize/lawallet-nwc-listener:2.11.0",
+      "stopGracePeriod": "1m",
+      "environment": [
+        {
+          "key": "DATABASE_URL",
+          "value": "postgresql://lawallet:${APP_PASSWORD}@lawallet-nwc-postgres:5432/lawallet"
+        },
+        {
+          "key": "LISTENER_PORT",
+          "value": 4100
+        },
+        {
+          "key": "LISTENER_AUTH_SECRET",
+          "value": "${APP_SEED}-listener"
+        },
+        {
+          "key": "LISTENER_REQUEST_AUTH_SECRET",
+          "value": "${APP_SEED}-listener-request-v1"
+        },
+        {
+          "key": "NWC_VAULT_SECRET",
+          "value": "${APP_SEED}-nwc-vault-v1"
+        },
+        {
+          "key": "WEB_ORIGIN",
+          "value": "http://lawallet-nwc:2288"
+        },
+        {
+          "key": "NODE_ENV",
+          "value": "production"
+        }
+      ],
+      "healthCheck": {
+        "test": "curl -fsS http://localhost:4100/health >/dev/null",
+        "interval": "30s",
+        "timeout": "10s",
+        "retries": 5,
+        "startPeriod": "30s"
+      },
+      "dependsOn": {
+        "lawallet-nwc-postgres": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "lawallet-nwc-postgres",
+      "image": "postgres:15.20-alpine3.24",
+      "stopGracePeriod": "1m",
+      "environment": [
+        {
+          "key": "POSTGRES_USER",
+          "value": "lawallet"
+        },
+        {
+          "key": "POSTGRES_PASSWORD",
+          "value": "${APP_PASSWORD}"
+        },
+        {
+          "key": "POSTGRES_DB",
+          "value": "lawallet"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/postgres",
+          "containerPath": "/var/lib/postgresql/data"
+        }
+      ],
+      "healthCheck": {
+        "test": "pg_isready -U lawallet -d lawallet",
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 10
+      }
+    }
+  ]
+}

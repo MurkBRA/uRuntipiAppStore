@@ -1,0 +1,17 @@
+services:
+  cryptgeon:
+    image: cupcakearmy/cryptgeon:2.9.3
+    user: ${APP_CONTAINER_USER:-1000:1000}
+    environment:
+      - REDIS=redis://cryptgeon-redis/
+      - SIZE_LIMIT=4 MiB
+    depends_on:
+      - cryptgeon-redis
+    x-runtipi:
+      internal_port: 8000
+      is_main: true
+  cryptgeon-redis:
+    image: redis:7.4.12-alpine
+    command: redis-server --save "" --appendonly no --maxmemory 1gb --maxmemory-policy allkeys-lru
+x-runtipi:
+  schema_version: 2

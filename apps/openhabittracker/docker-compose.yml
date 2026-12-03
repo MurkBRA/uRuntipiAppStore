@@ -1,0 +1,22 @@
+services:
+  openhabittracker:
+    image: jinjinov/openhabittracker:1.2.6
+    volumes:
+      - ${APP_DATA_DIR}/data:/app/.OpenHabitTracker
+    environment:
+      - AppSettings__UserName=umbrel
+      - AppSettings__Email=umbrel@example.com
+      - AppSettings__Password=${APP_PASSWORD}
+      - AppSettings__JwtSecret=${APP_OPENHABITTRACKER_JWT_SECRET}
+    healthcheck:
+      test: bash -c cat < /dev/null > /dev/tcp/127.0.0.1/8080
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    stop_grace_period: 1m
+    x-runtipi:
+      internal_port: 8080
+      is_main: true
+x-runtipi:
+  schema_version: 2

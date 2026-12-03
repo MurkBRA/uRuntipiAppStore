@@ -1,0 +1,20 @@
+services:
+  auralog:
+    image: ghcr.io/nillawafa/auralog:1.1.3
+    depends_on:
+      - auralog-proxy
+    stop_grace_period: 1m
+    x-runtipi:
+      internal_port: 80
+      is_main: true
+  auralog-proxy:
+    image: ghcr.io/nillawafa/auralog-proxy:1.1.3
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    environment:
+      - PORT=3851
+      - NODE_ENV=production
+      - DATA_DIR=/data
+    stop_grace_period: 1m
+x-runtipi:
+  schema_version: 2

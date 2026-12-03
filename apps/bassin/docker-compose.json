@@ -3,37 +3,42 @@
   "services": [
     {
       "name": "bassin",
-      "image": "halverneus/static-file-server:v1.8.11",
+      "image": "ghcr.io/blockdyor/bassin-ui:0a40605",
       "isMain": true,
-      "internalPort": 80,
+      "internalPort": 8080,
       "addToMainNetwork": true,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "environment": [
         {
-          "key": "FOLDER",
-          "value": "/www"
-        },
-        {
-          "key": "PORT",
-          "value": "80"
+          "key": "BASSIN_CONFIG_TOKEN",
+          "value": "${APP_PASSWORD}"
         }
       ],
       "volumes": [
         {
+          "hostPath": "${APP_DATA_DIR}/data/config",
+          "containerPath": "/config"
+        },
+        {
           "hostPath": "${APP_DATA_DIR}/data/www",
-          "containerPath": "/www",
-          "readOnly": true
+          "containerPath": "/www"
         }
       ],
-      "dependsOn": [
-        "bassin-ui"
-      ]
+      "dependsOn": {
+        "bassin-init": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "bassin-init",
       "image": "alpine:3.22.1",
       "addToMainNetwork": true,
-      "entrypoint": "/bin/sh -c '\n  apk add --no-cache envsubst &&\n  if [ ! -f /config/ckpool.conf ]; then\n    envsubst < /config/ckpool.conf.template > /config/ckpool.conf &&\n    chown 1000:1000 /config/ckpool.conf\n  fi\n'",
+      "entrypoint": [
+        "/bin/sh",
+        "-ec",
+        "mkdir -p /sv2\nchmod 700 /sv2\nchown 1000:1000 /config /sv2\nif [ -f /config/ckpool.conf ]; then\n  chown 1000:1000 /config/ckpool.conf\n  exit 0\nfi\napk add --no-cache envsubst\ntmp=$$(mktemp /config/.ckpool.conf.XXXXXX)\ntrap 'rm -f \"$$tmp\"' EXIT\nenvsubst < /config/ckpool.conf.template > \"$$tmp\"\nchown 1000:1000 \"$$tmp\"\nchmod 600 \"$$tmp\"\nln -T \"$$tmp\" /config/ckpool.conf\n"
+      ],
       "environment": [
         {
           "key": "APP_BITCOIN_NODE_IP",
@@ -54,27 +59,63 @@
         {
           "key": "APP_BITCOIN_ZMQ_HASHBLOCK_PORT",
           "value": "${APP_BITCOIN_ZMQ_HASHBLOCK_PORT}"
+        },
+        {
+          "key": "APP_BITCOIN_IPC_SOCKET_RELATIVE_PATH",
+          "value": "${APP_BITCOIN_IPC_SOCKET_RELATIVE_PATH}"
         }
       ],
       "volumes": [
         {
           "hostPath": "${APP_DATA_DIR}/data/config",
           "containerPath": "/config"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/sv2",
+          "containerPath": "/sv2"
         }
       ]
     },
     {
       "name": "bassin-ckpool",
-      "image": "ghcr.io/getumbrel/docker-ckpool-solo:v1.1.1",
+      "image": "ghcr.io/blockdyor/docker-ckpool-solo:v1.2.0-5",
       "addToMainNetwork": true,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "stopGracePeriod": "30s",
-      "command": "-k -B -c /config/ckpool.conf",
+      "command": [
+        "-k",
+        "-B",
+        "-c",
+        "/config/ckpool.conf"
+      ],
+      "environment": [
+        {
+          "key": "MALLOC_ARENA_MAX",
+          "value": "2"
+        },
+        {
+          "key": "APP_BITCOIN_IPC_ENABLED",
+          "value": "${APP_BITCOIN_IPC_ENABLED}"
+        },
+        {
+          "key": "APP_BITCOIN_IPC_SOCKET_RELATIVE_PATH",
+          "value": "${APP_BITCOIN_IPC_SOCKET_RELATIVE_PATH}"
+        }
+      ],
       "volumes": [
+        {
+          "hostPath": "${APP_BITCOIN_DATA_DIR}",
+          "containerPath": "/bitcoin",
+          "readOnly": true
+        },
         {
           "hostPath": "${APP_DATA_DIR}/data/config",
           "containerPath": "/config",
           "readOnly": true
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/sv2",
+          "containerPath": "/sv2"
         },
         {
           "hostPath": "${APP_DATA_DIR}/data/www",
@@ -86,6 +127,16 @@
           "hostPort": 3456,
           "containerPort": 3333,
           "tcp": true
+        },
+        {
+          "hostPort": 3457,
+          "containerPort": 3336,
+          "tcp": true
+        },
+        {
+          "hostPort": 3458,
+          "containerPort": 3337,
+          "tcp": true
         }
       ],
       "dependsOn": {
@@ -93,19 +144,6 @@
           "condition": "service_completed_successfully"
         }
       }
-    },
-    {
-      "name": "bassin-ui",
-      "image": "ghcr.io/blockdyor/bassin-ui:0e779e6",
-      "addToMainNetwork": true,
-      "user": "${APP_CONTAINER_USER:-1000:1000}",
-      "entrypoint": "/bin/sh -c \"cp -r /ui/* /www/\"",
-      "volumes": [
-        {
-          "hostPath": "${APP_DATA_DIR}/data/www",
-          "containerPath": "/www"
-        }
-      ]
     }
   ]
 }

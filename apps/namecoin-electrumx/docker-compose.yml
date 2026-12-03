@@ -1,0 +1,50 @@
+services:
+  namecoin-electrumx:
+    image: ghcr.io/mstrofnone/namecoin-electrumx-umbrel-web:1.16.0-umbrel.ci.2
+    user: ${APP_CONTAINER_USER:-1000:1000}
+    environment:
+      - ELECTRUMX_RPC_HOST=namecoin-electrumx-electrumx
+      - ELECTRUMX_RPC_PORT=8010
+      - ELECTRUMX_TCP_PORT=50011
+      - ELECTRUMX_SSL_PORT=50012
+      - ELECTRUMX_WS_PORT=50013
+      - ELECTRUMX_WSS_PORT=50014
+      - ELECTRUM_HIDDEN_SERVICE=${APP_NAMECOIN_ELECTRUMX_HIDDEN_SERVICE}
+      - ELECTRUM_WSS_HIDDEN_SERVICE=${APP_NAMECOIN_ELECTRUMX_WSS_HIDDEN_SERVICE}
+      - ELECTRUM_LOCAL_SERVICE=${APP_DOMAIN}
+      - PORT=18081
+    depends_on:
+      - namecoin-electrumx-electrumx
+    x-runtipi:
+      internal_port: 18081
+      add_to_main_network: true
+      is_main: true
+  namecoin-electrumx-electrumx:
+    image: ghcr.io/mstrofnone/namecoin-electrumx:1.16.0-umbrel.ci.2
+    user: ${APP_CONTAINER_USER:-1000:1000}
+    ports:
+      - 50011:50011/tcp
+      - 50012:50012/tcp
+      - 50013:50013/tcp
+      - 50014:50014/tcp
+    volumes:
+      - ${APP_DATA_DIR}/data/electrumx-db:/data/electrumx-db
+      - ${APP_DATA_DIR}/data/ssl:/data/ssl
+    environment:
+      - COIN=Namecoin
+      - NET=mainnet
+      - DB_ENGINE=leveldb
+      - DB_DIRECTORY=/data/electrumx-db
+      - DAEMON_URL=http://${APP_NAMECOIN_RPC_USER}:${APP_NAMECOIN_RPC_PASS}@${APP_NAMECOIN_NODE_IP}:${APP_NAMECOIN_RPC_PORT}/
+      - SERVICES=tcp://0.0.0.0:50011,ssl://0.0.0.0:50012,ws://0.0.0.0:50013,wss://0.0.0.0:50014,rpc://0.0.0.0:8010
+      - SSL_CERTFILE=/data/ssl/electrumx.crt
+      - SSL_KEYFILE=/data/ssl/electrumx.key
+      - CACHE_MB=400
+      - MAX_SESSIONS=200
+      - REQUEST_TIMEOUT=30
+      - INITIAL_CONCURRENT=20
+    stop_grace_period: 5m
+    x-runtipi:
+      add_to_main_network: true
+x-runtipi:
+  schema_version: 2

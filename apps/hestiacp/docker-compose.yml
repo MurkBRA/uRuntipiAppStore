@@ -1,0 +1,32 @@
+services:
+  hestiacp:
+    image: alpine/socat:1.8.0.0
+    command:
+      - TCP-LISTEN:8081,fork,reuseaddr
+      - OPENSSL-CONNECT:hestiacp-hestia:8083,verify=0
+    x-runtipi:
+      internal_port: 8081
+      is_main: true
+  hestiacp-hestia:
+    image: ghcr.io/ptrinh/hestiacp:build-46609422088-web
+    ports:
+      - 9088:80/tcp
+      - 9448:443/tcp
+    volumes:
+      - ${APP_DATA_DIR}/data/home:/home
+      - ${APP_DATA_DIR}/data/mysql:/var/lib/mysql
+      - ${APP_DATA_DIR}/data/postgresql:/var/lib/postgresql
+      - ${APP_DATA_DIR}/data/hestia:/usr/local/hestia/data
+      - ${APP_DATA_DIR}/data/hestia-conf:/usr/local/hestia/conf
+      - ${APP_DATA_DIR}/data/backup:/backup
+    environment:
+      - APP_PASSWORD=${APP_PASSWORD}
+    healthcheck:
+      test: test -f /usr/local/hestia/data/.admin-password-set && curl -k -fs https://localhost:8083/login/ | grep -q 'name=.user.' && curl -fs -o /dev/null --max-time 5 http://$$(hostname -i | awk '{print $$1}'):80/ || exit 1
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 5m
+    stop_grace_period: 1m
+x-runtipi:
+  schema_version: 2

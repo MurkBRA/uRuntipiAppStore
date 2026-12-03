@@ -15,8 +15,11 @@ Powered by Bark, Second's implementation of the Ark protocol. Bitcoin is held in
 
 Proudly open source, built as a reference implementation for developers. Fork the code and ship your own.
 
+## Default Credentials
+- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+
 ## Links
-- **Upstream Version**: `0.12.0`
+- **Upstream Version**: `0.12.0-patch.1`
 - **Website**: https://second.tech
 - **Source Repository**: https://gitlab.com/ark-bitcoin/bark-web
 - **Support**: https://gitlab.com/ark-bitcoin/bark-web/-/issues

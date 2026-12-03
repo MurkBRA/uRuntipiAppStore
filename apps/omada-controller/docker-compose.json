@@ -10,7 +10,7 @@
       "command": [
         "sh",
         "-c",
-        "cat > /tmp/Caddyfile <<'CADDY'\n{\n  admin off\n}\n:8074 {\n  reverse_proxy https://host.docker.internal:8043 {\n    transport http {\n      tls_insecure_skip_verify\n    }\n    header_down Location ^https?://[^/]+:(8043|8072) \"\"\n  }\n}\nCADDY\nexec caddy run --config /tmp/Caddyfile --adapter caddyfile\n"
+        "cat > /tmp/Caddyfile <<'CADDY'\n{\n  admin off\n}\n(omada) {\n  reverse_proxy https://host.docker.internal:8043 {\n    transport http {\n      tls_insecure_skip_verify\n    }\n    header_down Location ^https?://[^/]+:(8043|8072) \"\"\n    {block}\n  }\n}\n:8074 {\n  # Omada marks its session cookie Secure, so browsers drop it on plain http and login loops.\n  # Strip Secure only when the app is opened over plain http; https keeps it.\n  @plain_http not header X-Forwarded-Proto https\n  handle @plain_http {\n    import omada {\n      header_down Set-Cookie \"(?i);\\s*secure\" \"\"\n    }\n  }\n  handle {\n    import omada\n  }\n}\nCADDY\nexec caddy run --config /tmp/Caddyfile --adapter caddyfile\n"
       ],
       "extraHosts": [
         "host.docker.internal:host-gateway"
@@ -18,7 +18,7 @@
     },
     {
       "name": "omada-controller-server",
-      "image": "mbentley/omada-controller:6.3.0.111",
+      "image": "mbentley/omada-controller:6.3.0.112",
       "networkMode": "host",
       "stopGracePeriod": "60s",
       "environment": [

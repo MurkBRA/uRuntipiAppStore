@@ -1,0 +1,63 @@
+services:
+  lawallet-nwc:
+    image: masize/lawallet-nwc:2.11.0
+    environment:
+      - NODE_ENV=production
+      - PORT=2288
+      - DATABASE_URL=postgresql://lawallet:${APP_PASSWORD}@lawallet-nwc-postgres:5432/lawallet
+      - JWT_SECRET=${APP_SEED}
+      - LISTENER_URL=http://lawallet-nwc-listener:4100
+      - LISTENER_AUTH_SECRET=${APP_SEED}-listener
+      - LISTENER_REQUEST_AUTH_SECRET=${APP_SEED}-listener-request-v1
+      - NWC_VAULT_SECRET=${APP_SEED}-nwc-vault-v1
+      - KEY_VAULT_SECRET=${APP_SEED}-key-vault-v1
+      - NIP98_ALLOW_LAN_ORIGINS=true
+    depends_on:
+      lawallet-nwc-postgres:
+        condition: service_healthy
+    healthcheck:
+      test: curl -fsS "http://$$(hostname -i):2288/api/health" >/dev/null
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+    stop_grace_period: 1m
+    x-runtipi:
+      internal_port: 2288
+      is_main: true
+  lawallet-nwc-listener:
+    image: masize/lawallet-nwc-listener:2.11.0
+    environment:
+      - DATABASE_URL=postgresql://lawallet:${APP_PASSWORD}@lawallet-nwc-postgres:5432/lawallet
+      - LISTENER_PORT=4100
+      - LISTENER_AUTH_SECRET=${APP_SEED}-listener
+      - LISTENER_REQUEST_AUTH_SECRET=${APP_SEED}-listener-request-v1
+      - NWC_VAULT_SECRET=${APP_SEED}-nwc-vault-v1
+      - WEB_ORIGIN=http://lawallet-nwc:2288
+      - NODE_ENV=production
+    depends_on:
+      lawallet-nwc-postgres:
+        condition: service_healthy
+    healthcheck:
+      test: curl -fsS http://localhost:4100/health >/dev/null
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    stop_grace_period: 1m
+  lawallet-nwc-postgres:
+    image: postgres:15.20-alpine3.24
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=lawallet
+      - POSTGRES_PASSWORD=${APP_PASSWORD}
+      - POSTGRES_DB=lawallet
+    healthcheck:
+      test: pg_isready -U lawallet -d lawallet
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    stop_grace_period: 1m
+x-runtipi:
+  schema_version: 2

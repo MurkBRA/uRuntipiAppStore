@@ -1,12 +1,20 @@
 services:
   akaunting:
-    image: akaunting/akaunting:3.1.21
+    image: akaunting/akaunting:3.3.1
+    entrypoint:
+      - bash
+      - /umbrel-bootstrap
+      - '--container'
+    volumes:
+      - ${APP_DATA_DIR}/data/app:/var/www/html/storage/app
+      - ${APP_DATA_DIR}/data/hooks/pre-start:/umbrel-bootstrap:ro
     environment:
-      - AKAUNTING_SETUP=true
       - LOCALE=en-US
+      - APP_LOCALE=en-US
       - DB_HOST=akaunting-db
       - DB_PORT=3306
       - DB_NAME=akaunting
+      - DB_DATABASE=akaunting
       - DB_USERNAME=admin
       - DB_PASSWORD=akaunting_password
       - DB_PREFIX=asd_
@@ -15,7 +23,8 @@ services:
       - ADMIN_EMAIL=${ADMIN_EMAIL}
       - ADMIN_PASSWORD=${APP_PASSWORD}
     depends_on:
-      - akaunting-db
+      akaunting-db:
+        condition: service_healthy
     x-runtipi:
       internal_port: 80
       is_main: true
@@ -28,5 +37,10 @@ services:
       - MYSQL_USER=admin
       - MYSQL_PASSWORD=akaunting_password
       - MYSQL_RANDOM_ROOT_PASSWORD=yes
+    healthcheck:
+      test: healthcheck.sh --connect --innodb_initialized
+      interval: 5s
+      timeout: 5s
+      retries: 30
 x-runtipi:
   schema_version: 2

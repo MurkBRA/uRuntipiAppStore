@@ -17,11 +17,12 @@ Features:
 - **Third-Party Integration** - Connect with your favorite fitness apps for a unified experience
 
 ## Default Credentials
-- **Username**: `admin`
-- **Password**: `admin`
+- **Initial Setup**: On fresh installs (v0.21+), Endurain prints a one-time `setup_token` in the container console/logs on first launch (`docker logs endurain` or check the Runtipi logs viewer) to complete onboarding and create your administrator account (recommended username: `admin`).
+- **Existing Installations**: Accounts and passwords from earlier versions remain unchanged.
+- **Session Secret Key**: Configured automatically via the `APP_SECRET_KEY` field in your Runtipi app configuration.
 
 ## Links
-- **Upstream Version**: `0.20.2`
+- **Upstream Version**: `0.21.2`
 - **Website**: https://docs.endurain.com/
 - **Source Repository**: https://github.com/endurain-project/endurain
 - **Support**: https://github.com/endurain-project/endurain/issues

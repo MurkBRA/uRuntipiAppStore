@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "bassin",
   "description": "A zero-fee Bitcoin solo mining pool for Runtipi. Run your own ckPool at home.",
-  "tipi_version": 3,
-  "version": "v1.8.11",
+  "tipi_version": 4,
+  "version": "0a40605",
   "categories": [
     "finance"
   ],
@@ -56,6 +56,13 @@
     },
     {
       "type": "text",
+      "label": "Bitcoin Node Bitcoin Ipc Socket Relative Path",
+      "required": false,
+      "default": "node.sock",
+      "env_variable": "APP_BITCOIN_IPC_SOCKET_RELATIVE_PATH"
+    },
+    {
+      "type": "text",
       "label": "Container User (UID:GID)",
       "hint": "Process user and group ID (UID:GID). Keep 1000:1000 unless custom host permissions are required.",
       "required": false,
@@ -63,6 +70,26 @@
       "regex": "^[0-9]+(:[0-9]+)?$",
       "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
       "env_variable": "APP_CONTAINER_USER"
+    },
+    {
+      "type": "text",
+      "label": "Bitcoin Node Bitcoin Ipc Enabled",
+      "required": false,
+      "default": "false",
+      "env_variable": "APP_BITCOIN_IPC_ENABLED"
+    },
+    {
+      "type": "text",
+      "label": "Bitcoin Data Directory Path",
+      "required": false,
+      "default": "/data/bitcoin",
+      "env_variable": "APP_BITCOIN_DATA_DIR"
+    },
+    {
+      "type": "random",
+      "label": "Bassin password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
     }
   ],
   "supported_architectures": [
@@ -70,7 +97,7 @@
     "amd64"
   ],
   "created_at": 1792501488971,
-  "updated_at": 1794674797407,
+  "updated_at": 1796300513867,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

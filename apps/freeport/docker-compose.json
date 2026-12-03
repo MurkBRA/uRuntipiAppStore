@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "freeport",
+      "image": "ghcr.io/ptrinh/freeport-self-hosted:0.7.1",
+      "isMain": true,
+      "internalPort": 1988,
+      "stopGracePeriod": "1m",
+      "environment": [
+        {
+          "key": "HOST",
+          "value": "0.0.0.0"
+        },
+        {
+          "key": "PORT",
+          "value": "1988"
+        },
+        {
+          "key": "RELAY_HOST",
+          "value": "0.0.0.0"
+        },
+        {
+          "key": "RATE_LIMIT_PER_MIN",
+          "value": "300"
+        },
+        {
+          "key": "RATE_LIMIT_BURST",
+          "value": "60"
+        },
+        {
+          "key": "RATE_LIMIT_GLOBAL_PER_MIN",
+          "value": "2500"
+        },
+        {
+          "key": "ENABLE_NOTIFY",
+          "value": "1"
+        },
+        {
+          "key": "DATA_DIR",
+          "value": "/data"
+        },
+        {
+          "key": "VAPID_SUBJECT",
+          "value": "mailto:admin@umbrel.local"
+        },
+        {
+          "key": "REQUIRE_SUBSCRIBE_AUTH",
+          "value": "1"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data",
+          "containerPath": "/data"
+        }
+      ],
+      "addPorts": [
+        {
+          "hostPort": 1989,
+          "containerPort": 1989,
+          "tcp": true
+        }
+      ]
+    }
+  ]
+}

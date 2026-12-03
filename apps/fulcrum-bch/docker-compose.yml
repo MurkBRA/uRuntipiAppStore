@@ -1,0 +1,78 @@
+services:
+  fulcrum-bch:
+    image: ghcr.io/danhaus93-ops/fulcrum-info:56c54ace144de796cbd095f857ed9f051ea4d18b
+    volumes:
+      - ${APP_DATA_DIR}/data/fulcrum:/fdata:ro
+    depends_on:
+      - fulcrum-bch-fulcrum
+    x-runtipi:
+      internal_port: 80
+      add_to_main_network: true
+      is_main: true
+  fulcrum-bch-init:
+    image: alpine:3.22.1
+    command:
+      - sh
+      - '-c'
+      - |
+        cat > /data/fulcrum.conf <<CONF
+        datadir = /data
+        bitcoind = ${APP_BITCOIN_CASH_NODE_NODE_IP}:${APP_BITCOIN_CASH_NODE_RPC_PORT}
+        rpcuser = ${APP_BITCOIN_CASH_NODE_RPC_USER}
+        rpcpassword = $${RPC_PASS}
+        tcp = 0.0.0.0:50021
+        ssl = 0.0.0.0:50022
+        cert = /data/fulcrum.crt
+        key  = /data/fulcrum.key
+        peering  = false
+        announce = false
+        stats = 0.0.0.0:8081
+        db_mem             = 1024
+        db_max_open_files  = 200
+        bitcoind_timeout   = 600
+        bitcoind_clients   = 1
+        worker_threads     = 1
+        CONF
+    volumes:
+      - ${APP_DATA_DIR}/data/fulcrum:/data
+    environment:
+      - RPC_PASS=${APP_BITCOIN_CASH_NODE_RPC_PASS}
+    x-runtipi:
+      add_to_main_network: true
+  fulcrum-bch-fulcrum:
+    image: cculianu/fulcrum:v2.1.4
+    command:
+      - sh
+      - '-c'
+      - |
+        mkfifo /tmp/logpipe 2>/dev/null || true
+        ( while IFS= read -r l; do
+            printf '%s\n' "$$l"
+            case "$$l" in
+              *"Processed height: "*)
+                h="$${l#*Processed height: }"
+                printf '%s' "$${h%%,*}" > /data/progress.txt
+                ;;
+              *"Block height "*", up-to-date"*)
+                h="$${l#*Block height }"
+                printf '%s' "$${h%%,*}" > /data/progress.txt
+                ;;
+            esac
+          done < /tmp/logpipe ) &
+        trap 'kill -TERM "$$FPID" 2>/dev/null' TERM INT
+        Fulcrum /data/fulcrum.conf > /tmp/logpipe 2>&1 &
+        FPID=$$!
+        wait "$$FPID"
+    ports:
+      - 50021:50021/tcp
+      - 50022:50022/tcp
+    volumes:
+      - ${APP_DATA_DIR}/data/fulcrum:/data
+    depends_on:
+      fulcrum-bch-init:
+        condition: service_completed_successfully
+    stop_grace_period: 1m
+    x-runtipi:
+      add_to_main_network: true
+x-runtipi:
+  schema_version: 2

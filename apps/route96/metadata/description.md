@@ -22,7 +22,7 @@ Key features:
 Route96 is built in Rust for high performance and low resource usage, and pairs naturally with any Nostr relay or client.
 
 ## Links
-- **Upstream Version**: `0.7.0`
+- **Upstream Version**: `0.8.1`
 - **Website**: https://github.com/v0l/route96
 - **Source Repository**: https://github.com/v0l/route96
 - **Support**: https://github.com/v0l/route96/issues
