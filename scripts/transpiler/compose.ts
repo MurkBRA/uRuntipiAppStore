@@ -260,6 +260,7 @@ export interface ServiceLayoutResult {
   mainOrigKey: string;
   serviceRenameMap: Record<string, string>;
   serviceIpExports: Record<string, string>;
+  ignoredTorIpExports: Record<string, string>;
 }
 
 function getServiceIpv4AddressVar(rawSvc: Record<string, any> | undefined): string | undefined {
@@ -387,6 +388,25 @@ export function resolveServiceLayout(params: {
     }
   }
 
+  const ignoredTorIpExports: Record<string, string> = {};
+  if (!keepTor) {
+    for (const key of Object.keys(rawServices)) {
+      if (keptServiceKeys.includes(key)) continue;
+      const rawSvc = rawServices[key];
+      if (!rawSvc || typeof rawSvc !== "object") continue;
+      const img = String(rawSvc.image || "").toLowerCase();
+      if (key === "tor" || img.includes("getumbrel/tor") || img.includes("tor:")) {
+        const svcIp = getServiceIpv4AddressVar(rawSvc);
+        if (svcIp?.startsWith("$")) {
+          const ipVarName = svcIp.replace(/^\$\{?|\}?$/g, "");
+          if (ipVarName) {
+            ignoredTorIpExports[ipVarName] = "${TOR_PROXY_IP}";
+          }
+        }
+      }
+    }
+  }
+
   return {
     rawAppHostOrig,
     rawAppHost,
@@ -396,6 +416,7 @@ export function resolveServiceLayout(params: {
     mainOrigKey,
     serviceRenameMap,
     serviceIpExports,
+    ignoredTorIpExports,
   };
 }
 
@@ -445,14 +466,22 @@ export function transpileCompose(params: {
   }
 
   // 1-3. Identify main service, internalPort, kept services, rename map, and IP exports
-  const { rawAppHost, internalPort, keepTor, keptServiceKeys, mainOrigKey, serviceRenameMap, serviceIpExports } =
-    resolveServiceLayout({
-      appId,
-      rawServices,
-      staticExports,
-      manifestPort,
-      allocatedPort,
-    });
+  const {
+    rawAppHost,
+    internalPort,
+    keepTor,
+    keptServiceKeys,
+    mainOrigKey,
+    serviceRenameMap,
+    serviceIpExports,
+    ignoredTorIpExports,
+  } = resolveServiceLayout({
+    appId,
+    rawServices,
+    staticExports,
+    manifestPort,
+    allocatedPort,
+  });
 
   if (keptServiceKeys.length === 0) {
     throw new Error(`App ${appId} has no valid runtime services after filtering.`);
@@ -462,6 +491,7 @@ export function transpileCompose(params: {
   const resolvedStaticExports: Record<string, string> = {
     ...staticExports,
     ...(APP_OVERRIDES[appId]?.staticEnvOverrides || {}),
+    ...ignoredTorIpExports,
     ...serviceIpExports,
   };
 
@@ -1053,10 +1083,11 @@ export function transpileCompose(params: {
 
         if (!hostPath || !containerPath) continue;
 
-        // Normalize ${APP_DATA_DIR}/<subpath> -> ${APP_DATA_DIR}/data/<subpath>
+        // Normalize ${APP_DATA_DIR}/<subpath> -> ${APP_DATA_DIR}/data/<subpath> (preserving sibling ../ paths)
         if (
           hostPath.startsWith("${APP_DATA_DIR}/") &&
           !hostPath.startsWith("${APP_DATA_DIR}/data/") &&
+          !hostPath.startsWith("${APP_DATA_DIR}/../") &&
           hostPath !== "${APP_DATA_DIR}/data"
         ) {
           const rest = hostPath.slice("${APP_DATA_DIR}/".length);
@@ -1365,6 +1396,101 @@ export function transpileCompose(params: {
     transpiledServices[0].addToMainNetwork = true;
   }
 
+  // Ensure non-root storage/database containers (e.g. pgsty/silo, timescale/timescaledb-ha) have 1000:1000 ownership on mounted directories
+  const NON_ROOT_STORAGE_IMAGE_RE = /(?:^|\/)(?:pgsty\/silo|timescale\/timescaledb-ha|block\/buzz)(?::|$)/i;
+  const EXTENSIONLESS_CONFIG_NAMES = new Set(["torrc", "Caddyfile", "Dockerfile", "Procfile"]);
+  const hasExistingInit = transpiledServices.some(
+    (s) =>
+      typeof s.name === "string" && (s.name.includes("init") || s.name.includes("certs-generator")) && s.user === "0:0",
+  );
+  if (!hasExistingInit) {
+    const initHostPaths: Array<{ hostPath: string; targetPath: string; uidExpr: string }> = [];
+    const hostPathIndex = new Map<string, number>();
+    const targetServicesForInit: Array<Record<string, any>> = [];
+
+    for (const svc of transpiledServices) {
+      if (!Array.isArray(svc.volumes) || svc.volumes.length === 0) continue;
+
+      const userStr = typeof svc.user === "string" ? svc.user.trim() : "";
+      const isAppContainerUser = userStr === "${APP_CONTAINER_USER:-1000:1000}";
+      const numericUserMatch = userStr.match(/^(\d+)(?::(\d+))?$/);
+      const isNonZeroNumericUser = numericUserMatch !== null && Number.parseInt(numericUserMatch[1], 10) > 0;
+      const isNonRootImage = NON_ROOT_STORAGE_IMAGE_RE.test(String(svc.image || ""));
+
+      if (!isAppContainerUser && !isNonRootImage && !isNonZeroNumericUser) continue;
+
+      const uidExpr = isAppContainerUser
+        ? "${APP_CONTAINER_USER:-1000:1000}"
+        : isNonZeroNumericUser
+          ? userStr
+          : "1000:1000";
+
+      let matchedDirForSvc = false;
+      for (const vol of svc.volumes) {
+        if (!vol || vol.readOnly) continue;
+        const hp = String(vol.hostPath || "").trim();
+        if (hp !== "${APP_DATA_DIR}/data" && !hp.startsWith("${APP_DATA_DIR}/data/")) continue;
+        const base = hp.split("/").pop() || "";
+        if (
+          !base ||
+          base.startsWith(".") ||
+          EXTENSIONLESS_CONFIG_NAMES.has(base) ||
+          /\.(conf|cfg|ya?ml|json|toml|sh|txt|key|crt|pem|env|ini|sql|xml|properties|db|sqlite|sqlite3|lock|sock|pid|log|js|ts|css|html|csv|tsv|dat|bin)$/i.test(
+            base,
+          )
+        ) {
+          continue;
+        }
+        matchedDirForSvc = true;
+        if (!hostPathIndex.has(hp)) {
+          hostPathIndex.set(hp, initHostPaths.length);
+          initHostPaths.push({ hostPath: hp, targetPath: `/target-${initHostPaths.length}`, uidExpr });
+        }
+      }
+      if (matchedDirForSvc) {
+        targetServicesForInit.push(svc);
+      }
+    }
+
+    if (initHostPaths.length > 0) {
+      const initName = `${appId}-init-permissions`;
+      const chownCmds = initHostPaths.map(
+        (m) =>
+          `mkdir -p ${m.targetPath} && ([ "$$(stat -c '%u' ${m.targetPath} 2>/dev/null)" = "$$(echo ${m.uidExpr} | cut -d: -f1)" ] || chown -R ${m.uidExpr} ${m.targetPath})`,
+      );
+      transpiledServices.push({
+        name: initName,
+        image: "busybox:1.37",
+        user: "0:0",
+        entrypoint: ["/bin/sh", "-c"],
+        command: [chownCmds.join(" && ")],
+        volumes: initHostPaths.map((m) => ({ hostPath: m.hostPath, containerPath: m.targetPath })),
+      });
+      for (const targetSvc of targetServicesForInit) {
+        if (Array.isArray(targetSvc.dependsOn)) {
+          const obj: Record<
+            string,
+            { condition: "service_healthy" | "service_started" | "service_completed_successfully" }
+          > = {};
+          for (const d of targetSvc.dependsOn) {
+            obj[String(d)] = { condition: "service_started" };
+          }
+          obj[initName] = { condition: "service_completed_successfully" };
+          targetSvc.dependsOn = obj;
+        } else if (targetSvc.dependsOn && typeof targetSvc.dependsOn === "object") {
+          targetSvc.dependsOn[initName] = { condition: "service_completed_successfully" };
+        } else {
+          targetSvc.dependsOn = { [initName]: { condition: "service_completed_successfully" } };
+        }
+      }
+    }
+  }
+
+  const appOverride = APP_OVERRIDES[appId];
+  if (appOverride?.modifyServicesList) {
+    appOverride.modifyServicesList(transpiledServices);
+  }
+
   const composeJson = {
     schemaVersion: 2,
     services: transpiledServices,
@@ -1378,7 +1504,6 @@ export function transpileCompose(params: {
     schema_version: 2,
   };
 
-  const appOverride = APP_OVERRIDES[appId];
   if (appOverride?.postProcessCompose) {
     appOverride.postProcessCompose(composeYamlObj);
   }

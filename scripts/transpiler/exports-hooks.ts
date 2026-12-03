@@ -16,6 +16,7 @@ export interface CopyDataFilesOptions {
   resolvedStaticExports?: Record<string, string>;
   keepTor?: boolean;
   referencedTemplates?: Set<string>;
+  knownExternalAppIds?: Set<string>;
 }
 
 const IGNORED_PACKAGE_ROOT_FILES = new Set([
@@ -759,6 +760,8 @@ export function copyAndPrepareAppDataFiles(
   const keepTor = Boolean(options?.keepTor);
   const referencedTemplates = options?.referencedTemplates;
 
+  const knownExternalApps = options?.knownExternalAppIds ?? new Set(["transmission", "qbittorrent", "sabnzbd"]);
+
   function transformFileContent(
     content: string,
     opts: { isHtml?: boolean; isTemplate?: boolean; targetRelInData: string },
@@ -769,6 +772,14 @@ export function copyAndPrepareAppDataFiles(
       const umbrelDns = `${appId}_${origService}_1`;
       out = out.replaceAll(umbrelDns, newService);
     }
+
+    // Rewrite cross-app Umbrel main service DNS references (<otherAppId>_web_1 / _server_1 -> <otherAppId>)
+    out = out.replace(/\b([a-z0-9][a-z0-9-]*)_(?:server|web|app|main)_1\b/g, (full, targetAppId) => {
+      if (targetAppId !== appId && knownExternalApps.has(targetAppId)) {
+        return targetAppId;
+      }
+      return full;
+    });
 
     // Interpolate resolved static export variables inside .template files while leaving nginx/PHP variables intact
     if (opts.isTemplate) {
@@ -803,6 +814,21 @@ export function copyAndPrepareAppDataFiles(
           "SocksPolicy accept 192.168.0.0/16",
         ].join("\n");
       });
+    }
+
+    if (appId === "wazuh") {
+      if (targetBase === "certs.yml") {
+        out = out.replace(/^([ \t]*ip:\s*)([A-Za-z0-9_.-]+)[ \t]*$/gm, (line, prefix, host) => {
+          const mapped = serviceRenameMap[host];
+          return mapped?.includes(".") ? `${prefix}${mapped}` : line;
+        });
+      } else if (targetBase === "opensearch_dashboards.yml" || targetBase === "ossec.conf") {
+        for (const [origService, newService] of Object.entries(serviceRenameMap)) {
+          if (origService !== newService) {
+            out = out.replaceAll(`://${origService}`, `://${newService}`);
+          }
+        }
+      }
     }
 
     if (appId === "pocketbase") {

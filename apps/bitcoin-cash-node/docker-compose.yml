@@ -7,14 +7,17 @@ services:
     environment:
       - PORT=3000
       - APP_VERSION=v29.1.37
-      - TOR_IP=10.21.22.50
+      - TOR_IP=${TOR_PROXY_IP}
       - RPC_HOST=bitcoin-cash-node-bitcoind
       - RPC_PORT=8332
       - RPC_USER=umbrel
       - RPC_PASS=${APP_BITCOIN_CASH_NODE_RPC_PASS}
       - PUBLIC_HOST=${APP_DOMAIN}
     depends_on:
-      - bitcoin-cash-node-bitcoind
+      bitcoin-cash-node-bitcoind:
+        condition: service_started
+      bitcoin-cash-node-init-permissions:
+        condition: service_completed_successfully
     x-runtipi:
       internal_port: 3000
       is_main: true
@@ -45,6 +48,19 @@ services:
       - 8335:8335/tcp
     volumes:
       - ${APP_DATA_DIR}/data/bitcoind:/data
+    depends_on:
+      bitcoin-cash-node-init-permissions:
+        condition: service_completed_successfully
     stop_grace_period: 1m
+  bitcoin-cash-node-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/bitcoind:/target-0
 x-runtipi:
   schema_version: 2

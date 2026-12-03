@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "namecoin",
   "description": "Namecoin is a decentralized, open source information registration and transfer system based on the Bitcoin cryptocurrency. It was the first fork of Bitcoin and the first to implement merged mining and a decentralized DNS.",
-  "tipi_version": 1,
+  "tipi_version": 4,
   "version": "32.1",
   "categories": [
     "finance"
@@ -48,6 +48,13 @@
       "regex": "^[0-9]+(:[0-9]+)?$",
       "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
       "env_variable": "APP_CONTAINER_USER"
+    },
+    {
+      "type": "text",
+      "label": "Tor SOCKS Proxy Host / IP (Optional)",
+      "required": false,
+      "default": "127.0.0.1",
+      "env_variable": "TOR_PROXY_IP"
     }
   ],
   "supported_architectures": [
@@ -55,7 +62,7 @@
     "amd64"
   ],
   "created_at": 1796300455728,
-  "updated_at": 1796300515728,
+  "updated_at": 1796305694291,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

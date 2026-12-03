@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "bitcoin-cash-node",
   "description": "Run your own Bitcoin Cash full node powered by Bitcoin Cash Node (BCHN). Independently validate every block and transaction without relying on a third party.",
-  "tipi_version": 3,
+  "tipi_version": 5,
   "version": "8bb17f3689d837dbd370ac0d35e4a158ea12b75a",
   "categories": [
     "finance"
@@ -34,6 +34,13 @@
       "regex": "^[0-9]+(:[0-9]+)?$",
       "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
       "env_variable": "APP_CONTAINER_USER"
+    },
+    {
+      "type": "text",
+      "label": "Tor SOCKS Proxy Host / IP (Optional)",
+      "required": false,
+      "default": "127.0.0.1",
+      "env_variable": "TOR_PROXY_IP"
     }
   ],
   "supported_architectures": [
@@ -41,7 +48,7 @@
     "amd64"
   ],
   "created_at": 1792501489860,
-  "updated_at": 1794674797477,
+  "updated_at": 1796305435972,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

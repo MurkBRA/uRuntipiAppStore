@@ -2047,4 +2047,351 @@ export AFTER_IF="top_level_keyword if then fi"
     expect(dindSvc?.networkMode).toBe("host");
     expect(dindSvc?.privileged).toBe(true);
   });
+
+  it("remaps stripped shared tor ipv4_address vars to TOR_PROXY_IP and sets based-pool-dashboard gateway default", () => {
+    const nmcRes = transpileCompose({
+      appId: "namecoin",
+      appName: "Namecoin",
+      manifestPort: 18082,
+      allocatedPort: 18082,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "namecoin_web_1", APP_PORT: 18080 } },
+          web: { image: "ghcr.io/mstrofnone/namecoin-core-umbrel-web:32.1" },
+          namecoind: {
+            image: "ghcr.io/mstrofnone/namecoin-core-umbrel:32.1",
+            environment: { NAMECOIND_IP: "${APP_NAMECOIN_NODE_IP}", TOR_HOST: "${APP_NAMECOIN_TOR_PROXY_IP}" },
+            networks: { default: { ipv4_address: "${APP_NAMECOIN_NODE_IP}" } },
+          },
+          tor: {
+            image: "ghcr.io/getumbrel/tor:0.4.9.11",
+            volumes: ["${APP_DATA_DIR}/torrc:/etc/tor/torrc:ro", "${TOR_DATA_DIR}:/data"],
+            networks: { default: { ipv4_address: "${APP_NAMECOIN_TOR_PROXY_IP}" } },
+          },
+        },
+      },
+      staticExports: { APP_NAMECOIN_NODE_IP: "10.21.22.29", APP_NAMECOIN_TOR_PROXY_IP: "10.21.22.30" },
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+
+    const nmcdService = nmcRes.composeJson.services.find((s: any) => s.name === "namecoin-namecoind");
+    const nmcdEnv = nmcdService?.environment.find((e: any) => e.key === "TOR_HOST");
+    const nmcdIpEnv = nmcdService?.environment.find((e: any) => e.key === "NAMECOIND_IP");
+    expect(nmcdEnv?.value).toBe("${TOR_PROXY_IP}");
+    expect(nmcdIpEnv?.value).toBe("0.0.0.0");
+    expect(nmcRes.formFields.find((f) => f.env_variable === "TOR_PROXY_IP")?.default).toBe("127.0.0.1");
+
+    const knotsRes = transpileCompose({
+      appId: "bitcoin-knots",
+      appName: "Bitcoin Knots",
+      manifestPort: 2105,
+      allocatedPort: 2105,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "bitcoin-knots_app_1", APP_PORT: 3000 } },
+          app: {
+            image: "ghcr.io/retropex/umbrel-bitcoin-knots:1.2.13",
+            environment: {
+              BITCOIND_EXTRA_ARGS: "-deprecatedrpc=create_bdb",
+              BITCOIND_IP: "${APP_BITCOIN_KNOTS_NODE_IP}",
+              TOR_HOST: "${APP_BITCOIN_KNOTS_TOR_PROXY_IP}",
+            },
+            networks: { default: { ipv4_address: "${APP_BITCOIN_KNOTS_NODE_IP}" } },
+          },
+          tor: {
+            image: "ghcr.io/getumbrel/tor:0.4.9.11",
+            volumes: ["${APP_DATA_DIR}/torrc:/etc/tor/torrc:ro", "${TOR_DATA_DIR}:/data"],
+            networks: { default: { ipv4_address: "${APP_BITCOIN_KNOTS_TOR_PROXY_IP}" } },
+          },
+        },
+      },
+      staticExports: { APP_BITCOIN_KNOTS_NODE_IP: "10.21.21.9", APP_BITCOIN_KNOTS_TOR_PROXY_IP: "10.21.22.12" },
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    const knotsMain = knotsRes.composeJson.services.find((s: any) => s.name === "bitcoin-knots");
+    expect(knotsMain?.environment.find((e: any) => e.key === "BITCOIND_IP")?.value).toBe("127.0.0.1");
+    expect(knotsMain?.environment.find((e: any) => e.key === "BITCOIND_EXTRA_ARGS")?.value).toBe(
+      "-deprecatedrpc=create_bdb,-rpcbind=0.0.0.0",
+    );
+    expect(knotsMain?.environment.find((e: any) => e.key === "TOR_HOST")?.value).toBe("${TOR_PROXY_IP}");
+
+    const poolRes = transpileCompose({
+      appId: "based-pool-dashboard",
+      appName: "BASED Pool Dashboard",
+      manifestPort: 6780,
+      allocatedPort: 6780,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "based-pool-dashboard_web_1", APP_PORT: 8080 } },
+          web: { image: "basedminingco/pool-dashboard:1.2.1", environment: { SCANNER_HOST: "${GATEWAY_IP}" } },
+          scanner: {
+            image: "basedminingco/pool-dashboard:1.2.1",
+            network_mode: "host",
+            environment: { SCANNER_BIND_ADDRESS: "${GATEWAY_IP}" },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(poolRes.formFields.find((f) => f.env_variable === "GATEWAY_IP")?.default).toBe("172.17.0.1");
+  });
+
+  it("preserves sibling ../ relative volume mounts (tunnelsats) and rewrites cross-app container DNS in data files (lazylibrarian)", () => {
+    const tunnelRes = transpileCompose({
+      appId: "tunnelsats",
+      appName: "TunnelSats",
+      manifestPort: 9739,
+      allocatedPort: 9739,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "tunnelsats_tunnelsats-web_1", APP_PORT: 9740 } },
+          "tunnelsats-web": {
+            image: "tunnelsats/ts-umbrel-app:3.6.4",
+            environment: { MANAGEMENT_TRUSTED_PROXY_HOST: "app_proxy" },
+            volumes: ["${APP_DATA_DIR}/data:/data", "${APP_DATA_DIR}/runtime:/run/tunnelsats"],
+          },
+          "tunnelsats-daemon": {
+            image: "tunnelsats/ts-umbrel-app:3.6.4",
+            network_mode: "host",
+            volumes: [
+              "${APP_DATA_DIR}/../lightning/data/lnd:/lightning-data/lnd:ro",
+              "${APP_DATA_DIR}/runtime:/run/tunnelsats",
+            ],
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+
+    const webSvc = tunnelRes.composeJson.services.find((s: any) => s.name === "tunnelsats");
+    expect(webSvc?.environment.find((e: any) => e.key === "MANAGEMENT_TRUSTED_PROXY_HOST")?.value).toBe(
+      "runtipi-reverse-proxy",
+    );
+    const daemonSvc = tunnelRes.composeJson.services.find((s: any) => s.name === "tunnelsats-tunnelsats-daemon");
+    expect(daemonSvc?.volumes).toEqual([
+      { hostPath: "${APP_DATA_DIR}/../lightning/data/lnd", containerPath: "/lightning-data/lnd", readOnly: true },
+      { hostPath: "${APP_DATA_DIR}/data/runtime", containerPath: "/run/tunnelsats" },
+    ]);
+
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-cross-dns-"));
+    try {
+      const srcDir = path.join(tmpDir, "src");
+      const destDir = path.join(tmpDir, "dest");
+      fs.mkdirSync(path.join(srcDir, "data", "config"), { recursive: true });
+      fs.writeFileSync(
+        path.join(srcDir, "data", "config", "config.ini"),
+        "transmission_host = transmission_server_1\nqbittorrent_host = qbittorrent_server_1\nsab_host = sabnzbd_web_1\n",
+      );
+      copyAndPrepareAppDataFiles(
+        srcDir,
+        destDir,
+        "lazylibrarian",
+        { server: "lazylibrarian" },
+        { knownExternalAppIds: new Set(["transmission", "qbittorrent", "sabnzbd"]) },
+      );
+      const renderedIni = fs.readFileSync(path.join(destDir, "data", "config", "config.ini"), "utf8");
+      expect(renderedIni).toContain("transmission_host = transmission");
+      expect(renderedIni).toContain("qbittorrent_host = qbittorrent");
+      expect(renderedIni).toContain("sab_host = sabnzbd");
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("injects init-permissions sidecar for non-root storage/DB images (buzz, ziit) and fixes wazuh certs/DNS", () => {
+    const buzzRes = transpileCompose({
+      appId: "buzz",
+      appName: "Buzz",
+      manifestPort: 8080,
+      allocatedPort: 8080,
+      umbrelCompose: {
+        services: {
+          gateway: { image: "caddy:2.10-alpine" },
+          silo: {
+            image: "pgsty/silo:RELEASE.2026-09-16T00-00-00Z",
+            user: "1000:1000",
+            volumes: ["${APP_DATA_DIR}/data/silo:/data"],
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    const buzzInit = buzzRes.composeJson.services.find((s: any) => s.name === "buzz-init-permissions");
+    expect(buzzInit?.image).toBe("busybox:1.37");
+    expect(buzzInit?.user).toBe("0:0");
+    expect(buzzInit?.command?.[0]).toContain("chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0");
+    const buzzSilo = buzzRes.composeJson.services.find((s: any) => s.name === "buzz-silo");
+    expect(buzzSilo?.dependsOn?.["buzz-init-permissions"]).toEqual({ condition: "service_completed_successfully" });
+
+    const ziitRes = transpileCompose({
+      appId: "ziit",
+      appName: "Ziit",
+      manifestPort: 3000,
+      allocatedPort: 3000,
+      umbrelCompose: {
+        services: {
+          app: {
+            image: "ghcr.io/0pandadev/ziit:v1.3.4",
+            depends_on: { postgres: { condition: "service_healthy" } },
+          },
+          postgres: {
+            image: "timescale/timescaledb-ha:pg17.11-ts2.32.0",
+            volumes: ["${APP_DATA_DIR}/data/postgres:/var/lib/postgresql/data"],
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    const ziitInit = ziitRes.composeJson.services.find((s: any) => s.name === "ziit-init-permissions");
+    expect(ziitInit?.user).toBe("0:0");
+    expect(ziitInit?.command?.[0]).toContain("chown -R 1000:1000 /target-0");
+    const ziitPg = ziitRes.composeJson.services.find((s: any) => s.name === "ziit-postgres");
+    expect(ziitPg?.dependsOn?.["ziit-init-permissions"]).toEqual({ condition: "service_completed_successfully" });
+
+    const wazuhRes = transpileCompose({
+      appId: "wazuh",
+      appName: "Wazuh",
+      manifestPort: 5601,
+      allocatedPort: 5601,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "wazuh_wazuh.dashboard_1", APP_PORT: 5601 } },
+          "wazuh.certs-generator": {
+            image: "wazuh/wazuh-certs-generator:0.0.5",
+            entrypoint: 'sh -c "[ -f /certificates/root-ca.pem ] || /entrypoint.sh"',
+            volumes: ["${APP_DATA_DIR}/data/certs:/certificates"],
+          },
+          "wazuh.indexer": {
+            image: "wazuh/wazuh-indexer:4.14.11",
+            depends_on: { "wazuh.certs-generator": { condition: "service_completed_successfully" } },
+            volumes: ["${APP_DATA_DIR}/data/indexer:/var/lib/wazuh-indexer"],
+          },
+          "wazuh.indexer-users": {
+            image: "wazuh/wazuh-indexer:4.14.11",
+            environment: {
+              ADMIN_PASSWORD: "${APP_PASSWORD}",
+              DASHBOARD_PASSWORD: "${APP_WAZUH_DASHBOARD_PASSWORD}",
+            },
+          },
+          "wazuh.manager": {
+            image: "wazuh/wazuh-manager:4.14.11",
+            environment: {
+              INDEXER_PASSWORD: "${APP_PASSWORD}",
+              API_PASSWORD: "${APP_WAZUH_API_PASSWORD}",
+            },
+          },
+          "wazuh.dashboard": {
+            image: "wazuh/wazuh-dashboard:4.14.11",
+            environment: {
+              DASHBOARD_PASSWORD: "${APP_WAZUH_DASHBOARD_PASSWORD}",
+              API_PASSWORD: "${APP_WAZUH_API_PASSWORD}",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    const certsSvc = wazuhRes.composeJson.services.find((s: any) => s.name === "wazuh-wazuh.certs-generator");
+    expect(certsSvc?.user).toBe("0:0");
+    expect(certsSvc?.entrypoint).toEqual(["/bin/sh", "-c"]);
+    expect(certsSvc?.command?.[0]).toContain(
+      "chown -R 1000:1000 /certificates /indexer-data /dashboard-data && chmod -R a+rX /certificates",
+    );
+    expect(certsSvc?.volumes?.some((v: any) => v.containerPath === "/indexer-data")).toBe(true);
+    expect(certsSvc?.volumes?.some((v: any) => v.containerPath === "/dashboard-data")).toBe(true);
+    expect(wazuhRes.composeJson.services.some((s: any) => s.name === "wazuh-init-permissions")).toBe(false);
+    const usersSvc = wazuhRes.composeJson.services.find((s: any) => s.name === "wazuh-wazuh.indexer-users");
+    expect(usersSvc?.environment?.find((e: any) => e.key === "ADMIN_PASSWORD")?.value).toBe("Tipi.${APP_PASSWORD}");
+    expect(usersSvc?.environment?.find((e: any) => e.key === "DASHBOARD_PASSWORD")?.value).toBe(
+      "Tipi.${APP_WAZUH_DASHBOARD_PASSWORD}",
+    );
+    expect(usersSvc?.entrypoint?.[2]).toContain("for i in 1 2 3");
+    const mgrSvc = wazuhRes.composeJson.services.find((s: any) => s.name === "wazuh-wazuh.manager");
+    expect(mgrSvc?.environment?.find((e: any) => e.key === "INDEXER_PASSWORD")?.value).toBe("Tipi.${APP_PASSWORD}");
+    expect(mgrSvc?.environment?.find((e: any) => e.key === "API_PASSWORD")?.value).toBe(
+      "Tipi.${APP_WAZUH_API_PASSWORD}",
+    );
+
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-wazuh-files-"));
+    try {
+      const srcDir = path.join(tmpDir, "src");
+      const destDir = path.join(tmpDir, "dest");
+      fs.mkdirSync(srcDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(srcDir, "certs.yml.template"),
+        "nodes:\n  indexer:\n    - name: wazuh.indexer\n      ip: wazuh.indexer\n  server:\n    - name: wazuh.manager\n      ip: wazuh.manager\n  dashboard:\n    - name: wazuh.dashboard\n      ip: wazuh.dashboard\n",
+      );
+      fs.writeFileSync(
+        path.join(srcDir, "opensearch_dashboards.yml.template"),
+        "opensearch.hosts: https://wazuh.indexer:9200\n",
+      );
+      fs.writeFileSync(
+        path.join(srcDir, "ossec.conf"),
+        "<indexer><hosts><host>https://wazuh.indexer:9200</host></hosts></indexer>\n",
+      );
+      copyAndPrepareAppDataFiles(srcDir, destDir, "wazuh", wazuhRes.serviceRenameMap);
+      const renderedCerts = fs.readFileSync(path.join(destDir, "data", "certs.yml"), "utf8");
+      expect(renderedCerts).toContain("name: wazuh.indexer");
+      expect(renderedCerts).toContain("ip: wazuh-wazuh.indexer");
+      expect(renderedCerts).toContain("ip: wazuh-wazuh.manager");
+      expect(renderedCerts).toContain("ip: wazuh.dashboard");
+      const renderedDash = fs.readFileSync(path.join(destDir, "data", "opensearch_dashboards.yml"), "utf8");
+      expect(renderedDash).toContain("https://wazuh-wazuh.indexer:9200");
+      const renderedOssec = fs.readFileSync(path.join(destDir, "data", "ossec.conf"), "utf8");
+      expect(renderedOssec).toContain("<host>https://wazuh-wazuh.indexer:9200</host>");
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("injects init-permissions for APP_CONTAINER_USER apps with writable data directories while skipping config files", () => {
+    const res = transpileCompose({
+      appId: "namecoin-electrumx",
+      appName: "Namecoin ElectrumX",
+      manifestPort: 18081,
+      allocatedPort: 18081,
+      umbrelCompose: {
+        services: {
+          web: { image: "ghcr.io/mstrofnone/namecoin-electrumx-umbrel-web:1.16.0", user: "1000:1000" },
+          electrumx: {
+            image: "ghcr.io/mstrofnone/namecoin-electrumx:1.16.0",
+            user: "1000:1000",
+            volumes: [
+              "${APP_DATA_DIR}/data/electrumx-db:/data/electrumx-db",
+              "${APP_DATA_DIR}/data/torrc:/etc/tor/torrc",
+              "${APP_DATA_DIR}/data/ssl:/data/ssl",
+            ],
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+
+    const initSvc = res.composeJson.services.find((s: any) => s.name === "namecoin-electrumx-init-permissions");
+    expect(initSvc).toBeDefined();
+    expect(initSvc?.volumes).toEqual([
+      { hostPath: "${APP_DATA_DIR}/data/electrumx-db", containerPath: "/target-0" },
+      { hostPath: "${APP_DATA_DIR}/data/ssl", containerPath: "/target-1" },
+    ]);
+    expect(initSvc?.command?.[0]).toContain("chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0");
+    expect(initSvc?.command?.[0]).toContain("chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1");
+    const electrumSvc = res.composeJson.services.find((s: any) => s.name === "namecoin-electrumx-electrumx");
+    expect(electrumSvc?.dependsOn?.["namecoin-electrumx-init-permissions"]).toEqual({
+      condition: "service_completed_successfully",
+    });
+  });
 });

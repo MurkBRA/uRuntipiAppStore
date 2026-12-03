@@ -396,6 +396,8 @@ export async function runSync(options: SyncRunOptions = {}) {
     .map((d) => d.name)
     .sort((a, b) => a.localeCompare(b));
 
+  const knownExternalAppIds = new Set<string>([...blacklistedIds, ...officialRuntipiIds, ...candidateDirs]);
+
   let createdCount = 0;
   let updatedCount = 0;
   let unchangedCount = 0;
@@ -417,6 +419,7 @@ export async function runSync(options: SyncRunOptions = {}) {
         const id = String(manifest?.id || dirName).trim();
         if (manifest?.disabled !== true && !blacklistedIds.has(id) && !officialRuntipiIds.has(id)) {
           upstreamAppIds.add(id);
+          knownExternalAppIds.add(id);
         }
       } catch {
         // ignore
@@ -552,6 +555,7 @@ export async function runSync(options: SyncRunOptions = {}) {
             resolvedStaticExports: transpiled.resolvedStaticExports,
             keepTor: transpiled.keepTor,
             referencedTemplates: transpiled.referencedTemplates,
+            knownExternalAppIds,
           });
 
           const hasExistingApp = !isNew && fs.existsSync(existingConfigPath) && fs.existsSync(existingLogoPath);

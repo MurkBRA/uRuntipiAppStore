@@ -11,7 +11,10 @@ services:
       - DASHBOARD_BIND_HOST=0.0.0.0
       - DASHBOARD_BIND_PORT=9740
       - MANAGEMENT_BROWSER_SECURITY_ENABLED=true
-      - MANAGEMENT_TRUSTED_PROXY_HOST=app_proxy
+      - MANAGEMENT_TRUSTED_PROXY_HOST=runtipi-reverse-proxy
+    depends_on:
+      tunnelsats-init-permissions:
+        condition: service_completed_successfully
     cap_drop:
       - ALL
     security_opt:
@@ -24,8 +27,8 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data:/data
       - ${APP_DATA_DIR}/data/runtime:/run/tunnelsats
-      - ${APP_DATA_DIR}/data/../lightning/data/lnd:/lightning-data/lnd:ro
-      - ${APP_DATA_DIR}/data/../core-lightning/data/lightningd:/lightning-data/cln:ro
+      - ${APP_DATA_DIR}/../lightning/data/lnd:/lightning-data/lnd:ro
+      - ${APP_DATA_DIR}/../core-lightning/data/lightningd:/lightning-data/cln:ro
     environment:
       - TUNNELSATS_ROLE=daemon
       - TUNNELSATS_DAEMON_SOCKET=/run/tunnelsats/daemon.sock
@@ -37,5 +40,16 @@ services:
     network_mode: host
     cap_add:
       - NET_ADMIN
+  tunnelsats-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data:/target-0
+      - ${APP_DATA_DIR}/data/runtime:/target-1
 x-runtipi:
   schema_version: 2

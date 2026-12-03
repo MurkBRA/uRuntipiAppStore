@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "namecoin-electrumx",
   "description": "Namecoin ElectrumX is a high-performance Electrum protocol server for the Namecoin blockchain. It connects to your Namecoin Core full node and indexes the blockchain into an efficient database, allowing Electrum-NMC wallet clients to connect and query transaction history, balances, and name data without running a full node themselves.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "1.16.0",
   "categories": [
     "finance"
@@ -78,7 +78,7 @@
     "amd64"
   ],
   "created_at": 1796300455748,
-  "updated_at": 1796300515748,
+  "updated_at": 1796305410799,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "buzz",
+      "image": "ghcr.io/beige-coffee/buzz-umbrel-setup:1.1.0",
+      "isMain": true,
+      "internalPort": 8080,
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "environment": [
+        {
+          "key": "APP_PASSWORD",
+          "value": "${APP_PASSWORD}"
+        },
+        {
+          "key": "SETUP_SESSION_SECRET",
+          "value": "${APP_BUZZ_SETUP_SECRET}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/settings",
+          "containerPath": "/settings"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/tailscale-control",
+          "containerPath": "/tailscale"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/cloudflare-control",
+          "containerPath": "/cloudflare"
+        }
+      ],
+      "dependsOn": {
+        "buzz-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
+    },
+    {
+      "name": "buzz-gateway",
+      "image": "caddy:2.10.2-alpine",
+      "entrypoint": [
+        "/bin/sh",
+        "-c",
+        "set -u\nsettings=/settings/relay.env\ncaddy=\ntrap '[ -n \"$$caddy\" ] && kill -TERM \"$$caddy\" 2> /dev/null; wait; exit 0' TERM INT\nwhile :; do\n  stamp=$$(cksum \"$$settings\" 2> /dev/null || echo none)\n  host=$$(sed -n 's/^BUZZ_DOMAIN=//p' \"$$settings\" 2> /dev/null | head -n 1)\n  case \"$$host\" in *[!a-z0-9.-]*) host= ;; esac\n  # A Tailscale address, or none yet: every request, as Tailscale passes it on\n  case \"$$host\" in \"\"|*.ts.net) site=\":80\" ;; *) site=\"http://$$host:80\" ;; esac\n  sed \"s|COMMUNITY_SITE|$$site|\" /etc/caddy/Caddyfile > /tmp/Caddyfile\n  [ \"$$site\" = \":80\" ] || printf '\\n:80 {\\n\\trespond 404\\n}\\n' >> /tmp/Caddyfile\n  caddy run --config /tmp/Caddyfile --adapter caddyfile &\n  caddy=$$!\n  while kill -0 \"$$caddy\" 2> /dev/null && [ \"$$(cksum \"$$settings\" 2> /dev/null || echo none)\" = \"$$stamp\" ]; do\n    sleep 3\n  done\n  kill -TERM \"$$caddy\" 2> /dev/null; wait \"$$caddy\" 2> /dev/null; caddy=\ndone\n"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/Caddyfile",
+          "containerPath": "/etc/caddy/Caddyfile",
+          "readOnly": true
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/settings",
+          "containerPath": "/settings",
+          "readOnly": true
+        }
+      ]
+    },
+    {
+      "name": "buzz-relay",
+      "image": "ghcr.io/block/buzz:0.3.0",
+      "entrypoint": [
+        "/bin/bash",
+        "-c",
+        "set -euo pipefail\nkey=/data/secrets/relay.env\nsettings=/data/settings/relay.env\nif [ ! -s \"$$key\" ]; then\n  umask 077\n  printf 'BUZZ_RELAY_PRIVATE_KEY=%s\\n' \"$$(od -An -tx1 -N32 /dev/urandom | tr -d ' \\n')\" > \"$$key.tmp\"\n  mv \"$$key.tmp\" \"$$key\"\nfi\nuntil [ -s \"$$settings\" ]; do\n  echo \"Waiting for setup: open Buzz from the Umbrel home screen.\"\n  sleep 5\ndone\n# The content, not the time: two saves within a second have the same modification time.\nstamp=$$(cksum \"$$settings\")\n# Plain KEY=value lines, never run as a script, and only the names this app writes, so nothing\n# in a settings file can run a command or turn off the relay's checks\nload() {\n  while IFS= read -r line || [ -n \"$$line\" ]; do\n    case \"$${line%%=*}\" in\n      BUZZ_RELAY_PRIVATE_KEY|RELAY_OWNER_PUBKEY|BUZZ_DOMAIN|RELAY_URL|BUZZ_MEDIA_BASE_URL|BUZZ_MEDIA_SERVER_DOMAIN|BUZZ_CORS_ORIGINS|BUZZ_PAIRING_RELAY_URL|BUZZ_PUSH_ENABLED|BUZZ_ADMIN_HOST)\n        export \"$$line\" ;;\n    esac\n  done < \"$$1\"\n}\n# Moderation, the relay's admin API, comes from the setup page's switch alone: signed (nip98, the\n# default), with the owner as the only built-in operator (the relay's owner fallback), and without\n# the browser dashboard the image turns on\nunset BUZZ_ADMIN_HOST BUZZ_ADMIN_AUTH BUZZ_ADMIN_TOKEN RELAY_OPERATOR_PUBKEYS BUZZ_ADMIN_WEB_DIR\nload \"$$key\"\nload \"$$settings\"\n# and only at the address the gateway serves, on port 8443: its first BUZZ_DOMAIN line, with its\n# own test, and the relay's own address too. So a Tailscale name, an old address or another host\n# never gets one\nsite=$$(sed -n 's/^BUZZ_DOMAIN=//p' \"$$settings\" | head -n 1) || site=\ncase \"$$site\" in\n  \"\"|*[!a-z0-9.-]*|*.ts.net) unset BUZZ_ADMIN_HOST ;;\n  *) [ \"$${BUZZ_ADMIN_HOST:-}\" = \"$$site:8443\" ] && [ \"$${BUZZ_DOMAIN:-}\" = \"$$site\" ] || unset BUZZ_ADMIN_HOST ;;\nesac\n/usr/local/bin/buzz-relay &\npid=$$!\ntrap 'kill -TERM \"$$pid\" 2>/dev/null || true; wait \"$$pid\" || true; exit 0' TERM INT\nwhile kill -0 \"$$pid\" 2>/dev/null; do\n  sleep 3\n  if [ \"$$(cksum \"$$settings\" 2> /dev/null || echo gone)\" != \"$$stamp\" ]; then\n    echo \"Settings changed: restarting the relay.\"\n    kill -TERM \"$$pid\" || true\n    wait \"$$pid\" || true\n    exit 1\n  fi\ndone\nwait \"$$pid\"\n"
+      ],
+      "environment": [
+        {
+          "key": "BUZZ_BIND_ADDR",
+          "value": "0.0.0.0:3000"
+        },
+        {
+          "key": "BUZZ_HEALTH_PORT",
+          "value": "8080"
+        },
+        {
+          "key": "BUZZ_METRICS_PORT",
+          "value": "9102"
+        },
+        {
+          "key": "DATABASE_URL",
+          "value": "postgres://buzz:${APP_BUZZ_POSTGRES_PASSWORD}@buzz-postgres:5432/buzz"
+        },
+        {
+          "key": "REDIS_URL",
+          "value": "redis://:${APP_BUZZ_REDIS_PASSWORD}@buzz-redis:6379"
+        },
+        {
+          "key": "BUZZ_S3_ENDPOINT",
+          "value": "http://buzz-silo:9000"
+        },
+        {
+          "key": "BUZZ_S3_ADDRESSING_STYLE",
+          "value": "path"
+        },
+        {
+          "key": "BUZZ_S3_ACCESS_KEY",
+          "value": "${APP_BUZZ_S3_ACCESS_KEY}"
+        },
+        {
+          "key": "BUZZ_S3_SECRET_KEY",
+          "value": "${APP_BUZZ_S3_SECRET_KEY}"
+        },
+        {
+          "key": "BUZZ_S3_BUCKET",
+          "value": "buzz-media"
+        },
+        {
+          "key": "BUZZ_GIT_REPO_PATH",
+          "value": "/data/git"
+        },
+        {
+          "key": "BUZZ_GIT_HOOK_HMAC_SECRET",
+          "value": "${APP_BUZZ_GIT_HOOK_HMAC_SECRET}"
+        },
+        {
+          "key": "BUZZ_AUTO_MIGRATE",
+          "value": "true"
+        },
+        {
+          "key": "BUZZ_GIT_CONFORMANCE_PROBE",
+          "value": "true"
+        },
+        {
+          "key": "BUZZ_REQUIRE_AUTH_TOKEN",
+          "value": "true"
+        },
+        {
+          "key": "BUZZ_REQUIRE_RELAY_MEMBERSHIP",
+          "value": "true"
+        },
+        {
+          "key": "BUZZ_ALLOW_NIP_OA_AUTH",
+          "value": "true"
+        },
+        {
+          "key": "BUZZ_PUSH_ENABLED",
+          "value": "true"
+        },
+        {
+          "key": "BUZZ_PUSH_GATEWAY_DELIVERY_URL",
+          "value": "https://push.buzz.xyz/v1/deliveries/apns"
+        },
+        {
+          "key": "BUZZ_MAX_FILE_BYTES",
+          "value": "100000000"
+        },
+        {
+          "key": "BUZZ_MAX_VIDEO_BYTES",
+          "value": "100000000"
+        },
+        {
+          "key": "RUST_LOG",
+          "value": "buzz_relay=info,buzz_relay::access=warn,buzz_db=info,buzz_auth=info,buzz_pubsub=info,tower_http=info"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/git",
+          "containerPath": "/data/git"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/secrets",
+          "containerPath": "/data/secrets"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/settings",
+          "containerPath": "/data/settings",
+          "readOnly": true
+        }
+      ],
+      "healthCheck": {
+        "test": "bash -c [ -s /data/settings/relay.env ] || exit 0; exec 3<>/dev/tcp/127.0.0.1/8080; printf 'GET /_readiness HTTP/1.1\\r\\nHost: 127.0.0.1\\r\\nConnection: close\\r\\n\\r\\n' >&3; head -n 1 <&3 | grep -q ' 200 '",
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 12,
+        "startPeriod": "60s"
+      },
+      "dependsOn": {
+        "buzz-postgres": {
+          "condition": "service_healthy"
+        },
+        "buzz-redis": {
+          "condition": "service_healthy"
+        },
+        "buzz-silo": {
+          "condition": "service_healthy"
+        },
+        "buzz-silo-init": {
+          "condition": "service_completed_successfully"
+        },
+        "buzz-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
+    },
+    {
+      "name": "buzz-tailscale",
+      "image": "tailscale/tailscale:v1.104.2",
+      "entrypoint": [
+        "/bin/sh",
+        "-c",
+        "set -u\nwant() { [ -f /settings/tailscale-enabled ] && tr -d ' \\n' < /settings/tailscale-enabled; }\nsock=/tmp/tailscaled.sock\nts() { tailscale --socket=\"$$sock\" \"$$@\"; }\ntrap '[ -n \"$${daemon:-}\" ] && kill -TERM \"$$daemon\" 2> /dev/null; wait; exit 0' TERM INT\n# Runs Tailscale while the owner has a Tailscale option chosen, and waits otherwise, so the\n# owner can switch back and forth from the setup page.\nwhile :; do\n  until [ -n \"$$(want)\" ]; do sleep 5; done\n  tailscaled --tun=userspace-networking --statedir=/var/lib/tailscale --socket=\"$$sock\" &\n  daemon=$$!\n  until [ -S \"$$sock\" ]; do sleep 1; done\n  # Waits for the sign-in with no time limit; the setup page shows the link from the status.\n  ts up --hostname=buzz --accept-dns=false > /dev/null 2>&1 &\n  pub= pubmode=\n  # Reports the machine's state to the setup page, and publishes the gateway the way the owner\n  # chose once signed in.\n  while kill -0 \"$$daemon\" 2> /dev/null; do\n    mode=$$(want)\n    if [ -z \"$$mode\" ]; then\n      [ -n \"$$pub\" ] && kill -TERM \"$$pub\" 2> /dev/null\n      ts serve reset > /dev/null 2>&1\n      kill -TERM \"$$daemon\"; wait \"$$daemon\"\n      rm -f /settings/tailscale-status.json /settings/tailscale-serve.txt /settings/tailscale-publish.log\n      break\n    fi\n    ts status --json > /settings/tailscale-status.json.tmp 2> /dev/null &&\n      mv -f /settings/tailscale-status.json.tmp /settings/tailscale-status.json\n    ts serve status > /settings/tailscale-serve.txt.tmp 2>&1 &&\n      mv -f /settings/tailscale-serve.txt.tmp /settings/tailscale-serve.txt\n    # A publish still waiting on Tailscale, for the owner to allow Funnel, is dropped when the owner\n    # picks the other option: allowing its old link can't turn Funnel on for a private network\n    if [ -n \"$$pub\" ] && kill -0 \"$$pub\" 2> /dev/null && [ \"$$pubmode\" != \"$$mode\" ]; then\n      kill -TERM \"$$pub\" 2> /dev/null; wait \"$$pub\" 2> /dev/null; pub=\n      : > /settings/tailscale-publish.log\n    fi\n    if grep -q '\"BackendState\": \"Running\"' /settings/tailscale-status.json 2> /dev/null &&\n      { [ -z \"$$pub\" ] || ! kill -0 \"$$pub\" 2> /dev/null; }; then\n      if [ \"$$mode\" = funnel ] && ! grep -q \"Funnel on\" /settings/tailscale-serve.txt; then\n        ts serve reset > /dev/null 2>&1\n        tailscale --socket=\"$$sock\" funnel --bg http://buzz-gateway:80 > /settings/tailscale-publish.log 2>&1 &\n        pub=$$! pubmode=funnel\n      elif [ \"$$mode\" = private ] && ! grep -q \"tailnet only\" /settings/tailscale-serve.txt; then\n        ts serve reset > /dev/null 2>&1\n        tailscale --socket=\"$$sock\" serve --bg http://buzz-gateway:80 > /settings/tailscale-publish.log 2>&1 &\n        pub=$$! pubmode=private\n      fi\n    fi\n    sleep 5\n  done\ndone\n"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/tailscale",
+          "containerPath": "/var/lib/tailscale"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/tailscale-control",
+          "containerPath": "/settings"
+        }
+      ]
+    },
+    {
+      "name": "buzz-cloudflared",
+      "image": "ghcr.io/radiokot/umbrel-cloudflared-connector:1.1.0-cf.2026.10.4",
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "entrypoint": [
+        "/sbin/tini",
+        "-g",
+        "--",
+        "/bin/sh",
+        "-c",
+        "set -u\ncf=/cloudflared\n# Its tunnel token, and the sign-in while it sets up a name, stay in its own folder, which no\n# other service mounts\nmkdir -p \"$$HOME\" && chmod 700 \"$$HOME\"\nwant() { [ -f /settings/cloudflare-enabled ] && tr -d ' \\n' < /settings/cloudflare-enabled; }\n# A sign-in the owner uploaded on the setup page, when Cloudflare's page saved it in the browser\n# instead of passing it to tunnel login (cloudflare/cloudflared#1252). It's kept only while a\n# sign-in is awaited: reporting any other state deletes it.\nup=/settings/cloudflare-upload.pem\nstate() { printf '%s\\n' \"$$1\" > /settings/cloudflare-state.tmp && mv -f /settings/cloudflare-state.tmp /settings/cloudflare-state; [ \"$$1\" = signin ] || rm -f \"$$up\"; }\n# Set up for this address: the tunnel has its token and this DNS name, all that running it needs\nready() { [ -s \"$$HOME/tunnel.token\" ] && [ \"$$(cat \"$$HOME/routed\" 2> /dev/null)\" = \"$$1\" ]; }\n# The sign-in (cert.pem) can create, route and delete tunnels in the owner's account, more than\n# running one needs, so it goes once the name is set up, with the credentials file that tunnel\n# create writes beside it. A new address asks for a new sign-in.\nsignout() { rm -rf \"$$HOME/.cloudflared\"; }\n# A sign-in file, checked as the setup page checks an upload before saving it (cloudflare_cert in\n# setup.py): both take exactly the same files, so change them together. At most 16 KB of plain\n# text with Unix line breaks, one ARGO TUNNEL TOKEN block alone, and in it padded base64 of a\n# flat JSON object of text values with a zoneID, an accountID and an apiToken, no name twice.\nsignin_file() (\n  export LC_ALL=C\n  [ -f \"$$1\" ] && [ ! -L \"$$1\" ] && [ -s \"$$1\" ] || exit 1\n  [ \"$$(head -c 16385 \"$$1\" | wc -c | tr -d ' ')\" -le 16384 ] || exit 1\n  [ \"$$(tr -d 'A-Za-z0-9+/= \\n\\055' < \"$$1\" | wc -c | tr -d ' ')\" = 0 ] || exit 1\n  [ \"$$(head -n 1 \"$$1\")\" = \"-----BEGIN ARGO TUNNEL TOKEN-----\" ] || exit 1\n  [ \"$$(tail -n 1 \"$$1\")\" = \"-----END ARGO TUNNEL TOKEN-----\" ] || exit 1\n  [ \"$$(sed '1d;$$d' \"$$1\" | grep -c -v -E '^[A-Za-z0-9+/=]+$$')\" = 0 ] || exit 1\n  b64=$$(sed '1d;$$d' \"$$1\" | tr -d '\\n')\n  printf '%s\\n' \"$$b64\" | grep -q -E '^([A-Za-z0-9+/]{4})*([A-Za-z0-9+/][AQgw]==|[A-Za-z0-9+/]{2}[AEIMQUYcgkosw048]=)?$$' || exit 1\n  # JSON's tabs and line breaks count as spaces; nothing else that isn't plain text\n  [ \"$$(printf '%s' \"$$b64\" | base64 -d | tr -d '\\t\\n\\r\\040-\\176' | wc -c | tr -d ' ')\" = 0 ] || exit 1\n  json=$$(printf '%s' \"$$b64\" | base64 -d | tr '\\t\\n\\r' '   ')\n  printf '%s\\n' \"$$json\" | grep -q -E '^ *[{] *\"[A-Za-z0-9_]+\" *: *\"[^\"\\\\]*\" *(, *\"[A-Za-z0-9_]+\" *: *\"[^\"\\\\]*\" *)*[}] *$$' || exit 1\n  for k in zoneID accountID apiToken; do\n    printf '%s\\n' \"$$json\" | grep -q -E '\"'\"$$k\"'\" *: *\"[^\" \\\\]+\"' || exit 1\n  done\n  [ -z \"$$(printf '%s\\n' \"$$json\" | grep -o -E '\"[A-Za-z0-9_]+\" *:' | tr -d ' :' | tr 'A-Z' 'a-z' | sort | uniq -d)\" ]\n)\n# True once there's a sign-in: one already here came first and stays. Otherwise an upload becomes\n# cert.pem, byte for byte. The copy is what's checked, so what's checked is what's used. Only a\n# plain file is read, at most 16 KB and a byte of it, and anything else is dropped. The folder is\n# shared, so a pipe or a link could take the file's place after that test: the read gets 5 seconds,\n# so a pipe can't hold this loop, and a link's target lands only in this service's own folder,\n# where the check drops it.\ntake() {\n  [ -s \"$$HOME/.cloudflared/cert.pem\" ] && return 0\n  [ -e \"$$up\" ] || [ -L \"$$up\" ] || return 1\n  new=$$HOME/.cloudflared/cert.pem.tmp\n  if [ -f \"$$up\" ] && [ ! -L \"$$up\" ] && mkdir -p \"$$HOME/.cloudflared\" && chmod 700 \"$$HOME/.cloudflared\" &&\n    (umask 077 && timeout 5 head -c 16385 \"$$up\" > \"$$new\") && signin_file \"$$new\" && mv -f \"$$new\" \"$$HOME/.cloudflared/cert.pem\"; then\n    return 0\n  fi\n  echo \"Dropped an uploaded file that isn't a Cloudflare sign-in.\"\n  rm -rf \"$$up\" \"$$new\"\n  return 1\n}\njob=\ntrap '[ -n \"$$job\" ] && kill -TERM \"$$job\" 2> /dev/null; wait; exit 0' TERM INT\nwhile :; do\n  host=$$(want)\n  if [ -z \"$$host\" ]; then\n    signout\n    rm -f /settings/cloudflare-state /settings/cloudflare-login.log \"$$up\"\n    until [ -n \"$$(want)\" ]; do sleep 5; done\n    continue\n  fi\n  # The page's \"Sign in again\", offered only after an error, while the sign-in is still here: a\n  # new sign-in, and a new tunnel in whichever account it's for\n  if [ -e /settings/cloudflare-reset ]; then\n    [ -s \"$$HOME/.cloudflared/cert.pem\" ] && [ -s \"$$HOME/tunnel-name\" ] &&\n      $$cf tunnel delete -f \"$$(cat \"$$HOME/tunnel-name\")\" > /dev/null 2>&1\n    signout\n    rm -f \"$$HOME/tunnel.token\" \"$$HOME/tunnel-name\" \"$$HOME/routed\" /settings/cloudflare-reset \"$$up\"\n  fi\n  # Tunnel names are unique within a Cloudflare account, so this one is made once\n  [ -s \"$$HOME/tunnel-name\" ] || echo \"buzz-relay-$$(od -An -tx1 -N3 /dev/urandom | tr -d ' \\n')\" > \"$$HOME/tunnel-name\"\n  name=$$(cat \"$$HOME/tunnel-name\")\n  # 1. Cloudflare's own sign-in, where the owner chooses the domain, unless the tunnel is set up for\n  # this address. Its link lasts about ten minutes; a new one then takes its place on the page. Or\n  # the file Cloudflare saved instead, uploaded on the page: looked for before each sign-in starts,\n  # since a file saved during an expired link still works, and every few seconds while one waits.\n  # A sign-in the login itself wrote is left for it to finish.\n  if ! ready \"$$host\" && [ ! -s \"$$HOME/.cloudflared/cert.pem\" ]; then\n    take && continue\n    state signin\n    $$cf tunnel login > /settings/cloudflare-login.log 2>&1 &\n    job=$$!\n    while kill -0 \"$$job\" 2> /dev/null && [ \"$$(want)\" = \"$$host\" ] && [ ! -e /settings/cloudflare-reset ] &&\n      { [ -s \"$$HOME/.cloudflared/cert.pem\" ] || ! take; }; do sleep 3; done\n    kill -TERM \"$$job\" 2> /dev/null; wait \"$$job\" 2> /dev/null; job=\n    continue\n  fi\n  rm -f /settings/cloudflare-login.log\n  # 2. The tunnel, once, and the token that runs it\n  if [ ! -s \"$$HOME/tunnel.token\" ]; then\n    state creating\n    if ! $$cf tunnel create \"$$name\" > /settings/cloudflare-setup.log 2>&1 &&\n      ! grep -q \"already exists\" /settings/cloudflare-setup.log; then\n      state error; sleep 30; continue\n    fi\n    if ! $$cf tunnel token \"$$name\" > \"$$HOME/tunnel.token.tmp\" 2>> /settings/cloudflare-setup.log; then\n      state error; sleep 30; continue\n    fi\n    mv -f \"$$HOME/tunnel.token.tmp\" \"$$HOME/tunnel.token\"\n  fi\n  # 3. The address: a DNS name for the tunnel, in the domain chosen at sign-in\n  if [ \"$$(cat \"$$HOME/routed\" 2> /dev/null)\" != \"$$host\" ]; then\n    state routing\n    if ! $$cf tunnel route dns \"$$name\" \"$$host\" > /settings/cloudflare-setup.log 2>&1; then\n      # A tunnel from an earlier sign-in that this account doesn't have (the owner signed in to\n      # another account for the new address, or deleted it there): a new tunnel in this one\n      if [ \"$$HOME/tunnel.token\" -ot \"$$HOME/.cloudflared/cert.pem\" ] &&\n        grep -q \"neither the ID nor the name\" /settings/cloudflare-setup.log; then\n        rm -f \"$$HOME/tunnel.token\" \"$$HOME/tunnel-name\"; continue\n      fi\n      if grep -q \"already exists\" /settings/cloudflare-setup.log; then state taken; else state error; fi\n      sleep 20; continue\n    fi\n    # Cloudflare names the record within the chosen domain, so a name from another domain comes out wrong\n    if ! grep -q -F -e \"CNAME $$host which\" -e \"$$host updated to route\" -e \"$$host is already configured\" /settings/cloudflare-setup.log; then\n      state wrong-domain\n      until [ \"$$(want)\" != \"$$host\" ] || [ -e /settings/cloudflare-reset ]; do sleep 5; done\n      continue\n    fi\n    echo \"$$host\" > \"$$HOME/routed\"\n  fi\n  # 4. The tunnel, to the gateway, until the owner chooses something else. Its token is enough.\n  signout\n  state running\n  $$cf --no-autoupdate tunnel run --token-file \"$$HOME/tunnel.token\" --url http://buzz-gateway:80 &\n  job=$$!\n  while kill -0 \"$$job\" 2> /dev/null && [ \"$$(want)\" = \"$$host\" ] && [ ! -e /settings/cloudflare-reset ]; do sleep 5; done\n  kill -TERM \"$$job\" 2> /dev/null; wait \"$$job\" 2> /dev/null; job=\n  # a tunnel that stopped by itself starts again after a pause\n  if [ \"$$(want)\" = \"$$host\" ]; then sleep 5; fi\ndone\n"
+      ],
+      "environment": [
+        {
+          "key": "HOME",
+          "value": "/cloudflare"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/cloudflare",
+          "containerPath": "/cloudflare"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/cloudflare-control",
+          "containerPath": "/settings"
+        }
+      ],
+      "dependsOn": {
+        "buzz-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
+    },
+    {
+      "name": "buzz-pair",
+      "image": "ghcr.io/block/buzz:0.3.0",
+      "entrypoint": [
+        "/usr/local/bin/buzz-pair-relay"
+      ],
+      "environment": [
+        {
+          "key": "BUZZ_PAIR_RELAY_BIND_ADDR",
+          "value": "0.0.0.0:5000"
+        }
+      ]
+    },
+    {
+      "name": "buzz-postgres",
+      "image": "postgres:17.10-alpine",
+      "environment": [
+        {
+          "key": "POSTGRES_DB",
+          "value": "buzz"
+        },
+        {
+          "key": "POSTGRES_USER",
+          "value": "buzz"
+        },
+        {
+          "key": "POSTGRES_PASSWORD",
+          "value": "${APP_BUZZ_POSTGRES_PASSWORD}"
+        },
+        {
+          "key": "PGDATA",
+          "value": "/var/lib/postgresql/data/pgdata"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/postgres",
+          "containerPath": "/var/lib/postgresql/data"
+        }
+      ],
+      "healthCheck": {
+        "test": "pg_isready -U buzz -d buzz",
+        "interval": "5s",
+        "timeout": "5s",
+        "retries": 12,
+        "startPeriod": "10s"
+      }
+    },
+    {
+      "name": "buzz-redis",
+      "image": "redis:7.4.9-alpine",
+      "command": [
+        "redis-server",
+        "--appendonly",
+        "yes",
+        "--requirepass",
+        "${APP_BUZZ_REDIS_PASSWORD}"
+      ],
+      "environment": [
+        {
+          "key": "REDISCLI_AUTH",
+          "value": "${APP_BUZZ_REDIS_PASSWORD}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/redis",
+          "containerPath": "/data"
+        }
+      ],
+      "healthCheck": {
+        "test": "redis-cli ping | grep -q PONG",
+        "interval": "5s",
+        "timeout": "3s",
+        "retries": 12,
+        "startPeriod": "5s"
+      }
+    },
+    {
+      "name": "buzz-silo",
+      "image": "pgsty/silo:RELEASE.2026-09-16T00-00-00Z",
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "command": [
+        "server",
+        "/data"
+      ],
+      "environment": [
+        {
+          "key": "MINIO_ROOT_USER",
+          "value": "${APP_BUZZ_S3_ACCESS_KEY}"
+        },
+        {
+          "key": "MINIO_ROOT_PASSWORD",
+          "value": "${APP_BUZZ_S3_SECRET_KEY}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/silo",
+          "containerPath": "/data"
+        }
+      ],
+      "healthCheck": {
+        "test": "curl -f http://127.0.0.1:9000/minio/health/live",
+        "interval": "5s",
+        "timeout": "5s",
+        "retries": 12,
+        "startPeriod": "10s"
+      },
+      "dependsOn": {
+        "buzz-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
+    },
+    {
+      "name": "buzz-silo-init",
+      "image": "pgsty/mc:RELEASE.2026-09-16T00-00-00Z",
+      "entrypoint": [
+        "/bin/sh",
+        "-euc",
+        "mc alias set local http://buzz-silo:9000 \"$$S3_ACCESS_KEY\" \"$$S3_SECRET_KEY\" > /dev/null\nmc mb --ignore-existing local/buzz-media\nmc anonymous set none local/buzz-media\n"
+      ],
+      "environment": [
+        {
+          "key": "S3_ACCESS_KEY",
+          "value": "${APP_BUZZ_S3_ACCESS_KEY}"
+        },
+        {
+          "key": "S3_SECRET_KEY",
+          "value": "${APP_BUZZ_S3_SECRET_KEY}"
+        }
+      ],
+      "dependsOn": {
+        "buzz-silo": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "buzz-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ \"$$(stat -c '%u' /target-2 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2) && mkdir -p /target-3 && ([ \"$$(stat -c '%u' /target-3 2>/dev/null)\" = \"$$(echo 1000:1000 | cut -d: -f1)\" ] || chown -R 1000:1000 /target-3) && mkdir -p /target-4 && ([ \"$$(stat -c '%u' /target-4 2>/dev/null)\" = \"$$(echo 1000:1000 | cut -d: -f1)\" ] || chown -R 1000:1000 /target-4) && mkdir -p /target-5 && ([ \"$$(stat -c '%u' /target-5 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-5) && mkdir -p /target-6 && ([ \"$$(stat -c '%u' /target-6 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-6)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/settings",
+          "containerPath": "/target-0"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/tailscale-control",
+          "containerPath": "/target-1"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/cloudflare-control",
+          "containerPath": "/target-2"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/git",
+          "containerPath": "/target-3"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/secrets",
+          "containerPath": "/target-4"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/cloudflare",
+          "containerPath": "/target-5"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/silo",
+          "containerPath": "/target-6"
+        }
+      ]
+    }
+  ]
+}

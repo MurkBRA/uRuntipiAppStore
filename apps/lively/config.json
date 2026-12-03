@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "lively",
   "description": "Lively is an open source realtime collaboration framework, a self-hosted alternative to Liveblocks. This app bundles four collaborative tools that run entirely on your Runtipi: a shared whiteboard, a Notion-style block editor, a live markdown editor, and a shared todo list.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "0.2.0",
   "categories": [
     "utilities",
@@ -36,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1796300455258,
-  "updated_at": 1796300515258,
+  "updated_at": 1796305413865,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

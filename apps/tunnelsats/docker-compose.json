@@ -30,7 +30,7 @@
         },
         {
           "key": "MANAGEMENT_TRUSTED_PROXY_HOST",
-          "value": "app_proxy"
+          "value": "runtipi-reverse-proxy"
         }
       ],
       "volumes": [
@@ -48,7 +48,12 @@
       ],
       "securityOpt": [
         "no-new-privileges:true"
-      ]
+      ],
+      "dependsOn": {
+        "tunnelsats-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "tunnelsats-tunnelsats-daemon",
@@ -94,18 +99,40 @@
           "containerPath": "/run/tunnelsats"
         },
         {
-          "hostPath": "${APP_DATA_DIR}/data/../lightning/data/lnd",
+          "hostPath": "${APP_DATA_DIR}/../lightning/data/lnd",
           "containerPath": "/lightning-data/lnd",
           "readOnly": true
         },
         {
-          "hostPath": "${APP_DATA_DIR}/data/../core-lightning/data/lightningd",
+          "hostPath": "${APP_DATA_DIR}/../core-lightning/data/lightningd",
           "containerPath": "/lightning-data/cln",
           "readOnly": true
         }
       ],
       "capAdd": [
         "NET_ADMIN"
+      ]
+    },
+    {
+      "name": "tunnelsats-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data",
+          "containerPath": "/target-0"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/runtime",
+          "containerPath": "/target-1"
+        }
       ]
     }
   ]

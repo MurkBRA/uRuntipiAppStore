@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "wazuh",
+      "image": "wazuh/wazuh-dashboard:4.14.11",
+      "isMain": true,
+      "internalPort": 5601,
+      "hostname": "wazuh.dashboard",
+      "environment": [
+        {
+          "key": "WAZUH_API_URL",
+          "value": "https://wazuh-wazuh.manager"
+        },
+        {
+          "key": "DASHBOARD_USERNAME",
+          "value": "kibanaserver"
+        },
+        {
+          "key": "DASHBOARD_PASSWORD",
+          "value": "Tipi.${APP_WAZUH_DASHBOARD_PASSWORD}"
+        },
+        {
+          "key": "API_USERNAME",
+          "value": "wazuh-wui"
+        },
+        {
+          "key": "API_PASSWORD",
+          "value": "Tipi.${APP_WAZUH_API_PASSWORD}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/dashboard/config",
+          "containerPath": "/usr/share/wazuh-dashboard/data/wazuh/config"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/dashboard/custom",
+          "containerPath": "/usr/share/wazuh-dashboard/plugins/wazuh/public/assets/custom"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/certs",
+          "containerPath": "/usr/share/wazuh-dashboard/certs",
+          "readOnly": true
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/opensearch_dashboards.yml",
+          "containerPath": "/usr/share/wazuh-dashboard/config/opensearch_dashboards.yml",
+          "readOnly": true
+        }
+      ],
+      "dependsOn": {
+        "wazuh-wazuh.indexer-users": {
+          "condition": "service_completed_successfully"
+        },
+        "wazuh-wazuh.manager": {
+          "condition": "service_started"
+        }
+      }
+    },
+    {
+      "name": "wazuh-wazuh.certs-generator",
+      "image": "wazuh/wazuh-certs-generator:0.0.5",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "environment": [
+        {
+          "key": "CERT_TOOL_VERSION",
+          "value": "4.14"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/certs",
+          "containerPath": "/certificates"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/certs.yml",
+          "containerPath": "/config/certs.yml",
+          "readOnly": true
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/indexer",
+          "containerPath": "/indexer-data"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/dashboard",
+          "containerPath": "/dashboard-data"
+        }
+      ],
+      "user": "0:0",
+      "command": [
+        "([ -f /certificates/root-ca.pem ] || /entrypoint.sh) && mkdir -p /dashboard-data/config /dashboard-data/custom && chown -R 1000:1000 /certificates /indexer-data /dashboard-data && chmod -R a+rX /certificates"
+      ]
+    },
+    {
+      "name": "wazuh-wazuh.indexer",
+      "image": "wazuh/wazuh-indexer:4.14.11",
+      "hostname": "wazuh.indexer",
+      "environment": [
+        {
+          "key": "OPENSEARCH_JAVA_OPTS",
+          "value": "-Xms1g -Xmx1g"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/indexer",
+          "containerPath": "/var/lib/wazuh-indexer"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/certs",
+          "containerPath": "/usr/share/wazuh-indexer/config/certs",
+          "readOnly": true
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/opensearch.yml",
+          "containerPath": "/usr/share/wazuh-indexer/config/opensearch.yml",
+          "readOnly": true
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/internal_users.yml",
+          "containerPath": "/usr/share/wazuh-indexer/config/opensearch-security/internal_users.yml",
+          "readOnly": true
+        }
+      ],
+      "healthCheck": {
+        "test": "curl -fks --cert config/certs/admin.pem --key config/certs/admin-key.pem https://localhost:9200/_cluster/health",
+        "interval": "20s",
+        "timeout": "10s",
+        "retries": 15,
+        "startPeriod": "60s"
+      },
+      "dependsOn": {
+        "wazuh-wazuh.certs-generator": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "ulimits": {
+        "memlock": {
+          "soft": -1,
+          "hard": -1
+        },
+        "nofile": {
+          "soft": 65536,
+          "hard": 65536
+        }
+      }
+    },
+    {
+      "name": "wazuh-wazuh.indexer-users",
+      "image": "wazuh/wazuh-indexer:4.14.11",
+      "entrypoint": [
+        "/bin/bash",
+        "-c",
+        "set -e\nput_user() {\n  local i\n  for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do\n    if curl -fsS --cacert /certs/root-ca.pem --cert /certs/admin.pem --key /certs/admin-key.pem -X PUT -H \"Content-Type: application/json\" -d \"$$2\" \"https://wazuh-wazuh.indexer:9200/_plugins/_security/api/internalusers/$$1\"; then\n      echo\n      return 0\n    fi\n    sleep 3\n  done\n  return 1\n}\nput_user admin \"{\\\"password\\\": \\\"$$ADMIN_PASSWORD\\\", \\\"backend_roles\\\": [\\\"admin\\\"]}\"\nput_user kibanaserver \"{\\\"password\\\": \\\"$$DASHBOARD_PASSWORD\\\"}\"\n"
+      ],
+      "environment": [
+        {
+          "key": "ADMIN_PASSWORD",
+          "value": "Tipi.${APP_PASSWORD}"
+        },
+        {
+          "key": "DASHBOARD_PASSWORD",
+          "value": "Tipi.${APP_WAZUH_DASHBOARD_PASSWORD}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/certs",
+          "containerPath": "/certs",
+          "readOnly": true
+        }
+      ],
+      "dependsOn": {
+        "wazuh-wazuh.indexer": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "wazuh-wazuh.manager",
+      "image": "wazuh/wazuh-manager:4.14.11",
+      "hostname": "wazuh.manager",
+      "entrypoint": [
+        "/bin/bash",
+        "-c",
+        "if [ -e /var/ossec/etc/ossec.conf ]; then\n  rm -rf /wazuh-config-mount\nelse\n  mkdir -p /wazuh-config-mount/etc && cp /wazuh-default/ossec.conf /wazuh-config-mount/etc/ossec.conf\nfi\nexec /init\n"
+      ],
+      "environment": [
+        {
+          "key": "INDEXER_URL",
+          "value": "https://wazuh-wazuh.indexer:9200"
+        },
+        {
+          "key": "INDEXER_USERNAME",
+          "value": "admin"
+        },
+        {
+          "key": "INDEXER_PASSWORD",
+          "value": "Tipi.${APP_PASSWORD}"
+        },
+        {
+          "key": "FILEBEAT_SSL_VERIFICATION_MODE",
+          "value": "full"
+        },
+        {
+          "key": "SSL_CERTIFICATE_AUTHORITIES",
+          "value": "/etc/wazuh-certs/root-ca-manager.pem"
+        },
+        {
+          "key": "SSL_CERTIFICATE",
+          "value": "/etc/wazuh-certs/wazuh.manager.pem"
+        },
+        {
+          "key": "SSL_KEY",
+          "value": "/etc/wazuh-certs/wazuh.manager-key.pem"
+        },
+        {
+          "key": "API_USERNAME",
+          "value": "wazuh-wui"
+        },
+        {
+          "key": "API_PASSWORD",
+          "value": "Tipi.${APP_WAZUH_API_PASSWORD}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/manager/api-configuration",
+          "containerPath": "/var/ossec/api/configuration"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/manager/etc",
+          "containerPath": "/var/ossec/etc"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/manager/logs",
+          "containerPath": "/var/ossec/logs"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/manager/queue",
+          "containerPath": "/var/ossec/queue"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/manager/multigroups",
+          "containerPath": "/var/ossec/var/multigroups"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/manager/integrations",
+          "containerPath": "/var/ossec/integrations"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/manager/active-response",
+          "containerPath": "/var/ossec/active-response/bin"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/manager/agentless",
+          "containerPath": "/var/ossec/agentless"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/manager/wodles",
+          "containerPath": "/var/ossec/wodles"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/filebeat/etc",
+          "containerPath": "/etc/filebeat"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/filebeat/var",
+          "containerPath": "/var/lib/filebeat"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/certs",
+          "containerPath": "/etc/wazuh-certs",
+          "readOnly": true
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/ossec.conf",
+          "containerPath": "/wazuh-default/ossec.conf",
+          "readOnly": true
+        }
+      ],
+      "addPorts": [
+        {
+          "hostPort": 1514,
+          "containerPort": 1514,
+          "tcp": true
+        },
+        {
+          "hostPort": 1515,
+          "containerPort": 1515,
+          "tcp": true
+        }
+      ],
+      "dependsOn": {
+        "wazuh-wazuh.indexer-users": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "ulimits": {
+        "memlock": {
+          "soft": -1,
+          "hard": -1
+        },
+        "nofile": {
+          "soft": 655360,
+          "hard": 655360
+        }
+      }
+    }
+  ]
+}

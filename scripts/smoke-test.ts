@@ -1,6 +1,7 @@
 import { type ChildProcess, execFileSync, spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import net from "node:net";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -387,7 +388,12 @@ export function applySharding(apps: string[], shardStr: string, rootDir = ROOT_D
 
 function makeScriptsExecutable(dir: string): void {
   if (!fs.existsSync(dir)) return;
-  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  let entries: fs.Dirent[];
+  try {
+    entries = fs.readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return;
+  }
   for (const entry of entries) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
@@ -803,6 +809,8 @@ export async function runSmokeTests() {
     await Promise.race([current.done, new Promise<null>((resolve) => setTimeout(() => resolve(null), 3000))]);
   }
 
+  const runDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "runtipi-smoke-data-"));
+
   try {
     for (let idx = 0; idx < targetApps.length; idx++) {
       const appId = targetApps[idx];
@@ -838,7 +846,7 @@ export async function runSmokeTests() {
           continue;
         }
 
-        env = buildAppEnv(appId);
+        env = buildAppEnv(appId, { dataBaseDir: runDataDir });
 
         // 1. Validate syntax and variables with docker compose config
         log("[1/3] Validating Docker Compose configuration...");
@@ -970,6 +978,20 @@ export async function runSmokeTests() {
           log(`❌ docker compose up failed for app "${appId}":`);
           const errOutput = upRes.stderr || upRes.stdout || upRes.error?.message || "";
           log(errOutput);
+          try {
+            const containerLogs = spawnSync(
+              "docker",
+              ["compose", "-p", projectName, "-f", composePath, "logs", "--tail=60", "--no-color"],
+              { env, encoding: "utf8", timeout: 15000 },
+            );
+            const captured = String(containerLogs.stdout || "").trim() || String(containerLogs.stderr || "").trim();
+            if (captured) {
+              log(`\n--- Container Logs (${appId}) ---`);
+              log(captured);
+            }
+          } catch {
+            // ignore log collection failure
+          }
           testSuccess = false;
           failureDetail = errOutput.slice(0, 200);
           results.push({
@@ -997,6 +1019,7 @@ export async function runSmokeTests() {
               "-f",
               composePath,
               "ps",
+              "-a",
               "--format",
               "{{.Service}}|{{.State}}|{{.ExitCode}}",
             ],
@@ -1034,7 +1057,7 @@ export async function runSmokeTests() {
 
         // Inspect container restart count and probe port if container is running
         if (testSuccess) {
-          const psIds = spawnSync("docker", ["compose", "-p", projectName, "-f", composePath, "ps", "-q"], {
+          const psIds = spawnSync("docker", ["compose", "-p", projectName, "-f", composePath, "ps", "-a", "-q"], {
             env,
             encoding: "utf8",
           });
@@ -1136,11 +1159,29 @@ export async function runSmokeTests() {
           pruneDockerDisk(log);
         }
 
-        const appDataDir = env?.APP_DATA_DIR || `/tmp/runtipi-smoke-data/${appId}`;
+        const appDataDir = env?.APP_DATA_DIR || path.join(runDataDir, appId);
         try {
           fs.rmSync(appDataDir, { recursive: true, force: true });
         } catch {
-          // ignore
+          try {
+            spawnSync(
+              "docker",
+              [
+                "run",
+                "--rm",
+                "-v",
+                `${appDataDir}:/cleanup`,
+                "busybox:1.37",
+                "sh",
+                "-c",
+                "rm -rf /cleanup/* /cleanup/.[!.]* /cleanup/..?* 2>/dev/null || true",
+              ],
+              { stdio: "ignore", timeout: 15000 },
+            );
+            fs.rmSync(appDataDir, { recursive: true, force: true });
+          } catch {
+            // ignore
+          }
         }
 
         saveLog(logFilePath, logLines);
@@ -1148,6 +1189,11 @@ export async function runSmokeTests() {
     }
   } finally {
     await awaitOrCancelPrefetch(null);
+    try {
+      fs.rmSync(runDataDir, { recursive: true, force: true });
+    } catch {
+      // ignore
+    }
   }
 
   writeReports(results, cli.reportJson, cli.reportMd, cli.jsonFailures);

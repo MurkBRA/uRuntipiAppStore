@@ -18,7 +18,7 @@
         },
         {
           "key": "TOR_IP",
-          "value": "10.21.22.50"
+          "value": "${TOR_PROXY_IP}"
         },
         {
           "key": "RPC_HOST",
@@ -47,9 +47,14 @@
           "containerPath": "/nodedata"
         }
       ],
-      "dependsOn": [
-        "bitcoin-cash-node-bitcoind"
-      ]
+      "dependsOn": {
+        "bitcoin-cash-node-bitcoind": {
+          "condition": "service_started"
+        },
+        "bitcoin-cash-node-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "bitcoin-cash-node-bitcoind",
@@ -89,6 +94,29 @@
           "hostPort": 8335,
           "containerPort": 8335,
           "tcp": true
+        }
+      ],
+      "dependsOn": {
+        "bitcoin-cash-node-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
+    },
+    {
+      "name": "bitcoin-cash-node-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/bitcoind",
+          "containerPath": "/target-0"
         }
       ]
     }
