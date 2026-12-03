@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "based-pool-dashboard",
   "description": "BASED Pool Dashboard connects your Runtipi and your miners to BASED Mining Pool, a solo Bitcoin pool with a 0% fee and a hybrid payout that rewards the block finder and every active miner.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "1.2.1",
   "categories": [
     "finance"
@@ -20,8 +20,9 @@
       "type": "text",
       "label": "Home Gateway IP",
       "required": false,
-      "default": "192.168.1.1",
-      "env_variable": "GATEWAY_IP"
+      "default": "172.17.0.1",
+      "env_variable": "GATEWAY_IP",
+      "hint": "Docker bridge gateway IP used between the web proxy and scanner (typically 172.17.0.1 on Linux/Runtipi)."
     },
     {
       "type": "random",
@@ -36,7 +37,7 @@
     "amd64"
   ],
   "created_at": 1796300453848,
-  "updated_at": 1796300513848,
+  "updated_at": 1796304632317,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

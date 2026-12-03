@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "ziit",
+      "image": "ghcr.io/0pandadev/ziit:v1.3.4",
+      "isMain": true,
+      "internalPort": 3000,
+      "environment": [
+        {
+          "key": "ZIIT_DATABASE_URL",
+          "value": "postgresql://postgres:${APP_ZIIT_POSTGRES_PASSWORD}@ziit-postgres:5432/ziit"
+        },
+        {
+          "key": "ZIIT_PASETO_KEY",
+          "value": "${APP_ZIIT_PASETO_KEY}"
+        },
+        {
+          "key": "ZIIT_TRUST_PROXY",
+          "value": 1
+        }
+      ],
+      "dependsOn": {
+        "ziit-postgres": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "ziit-postgres",
+      "image": "timescale/timescaledb-ha:pg17.11-ts2.32.0",
+      "environment": [
+        {
+          "key": "POSTGRES_USER",
+          "value": "postgres"
+        },
+        {
+          "key": "POSTGRES_PASSWORD",
+          "value": "${APP_ZIIT_POSTGRES_PASSWORD}"
+        },
+        {
+          "key": "POSTGRES_DB",
+          "value": "ziit"
+        },
+        {
+          "key": "PGDATA",
+          "value": "/var/lib/postgresql/data"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/postgres",
+          "containerPath": "/var/lib/postgresql/data"
+        }
+      ],
+      "healthCheck": {
+        "test": "pg_isready -U postgres -d ziit",
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 5,
+        "startPeriod": "10s"
+      },
+      "dependsOn": {
+        "ziit-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
+    },
+    {
+      "name": "ziit-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo 1000:1000 | cut -d: -f1)\" ] || chown -R 1000:1000 /target-0)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/postgres",
+          "containerPath": "/target-0"
+        }
+      ]
+    }
+  ]
+}

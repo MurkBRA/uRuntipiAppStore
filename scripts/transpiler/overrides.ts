@@ -5,6 +5,8 @@ export interface AppOverride {
   modifyFormFields?: (fields: FormFieldInput[]) => FormFieldInput[];
   /** Optional service modifications during transpilation */
   modifyService?: (serviceName: string, service: Record<string, any>, origKey: string) => void;
+  /** Optional full services list modifications before compose schema serialization */
+  modifyServicesList?: (services: Array<Record<string, any>>) => void;
   /** Optional compose-level modifications */
   postProcessCompose?: (compose: Record<string, any>) => void;
   /** Static environment defaults for variables */
@@ -112,6 +114,17 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
     },
   },
   "bitcoin-knots": {
+    modifyService: (serviceName, service) => {
+      if (serviceName === "bitcoin-knots" && Array.isArray(service.environment)) {
+        for (const entry of service.environment) {
+          if (entry.key === "BITCOIND_IP") {
+            entry.value = "127.0.0.1";
+          } else if (entry.key === "BITCOIND_EXTRA_ARGS" && !String(entry.value).includes("-rpcbind=")) {
+            entry.value = entry.value ? `${entry.value},-rpcbind=0.0.0.0` : "-rpcbind=0.0.0.0";
+          }
+        }
+      }
+    },
     modifyFormFields: (fields) => {
       return fields.map((f) => {
         if (f.env_variable === "APP_BITCOIN_KNOTS_RPC_USER") {
@@ -256,11 +269,98 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
     },
   },
   wazuh: {
-    modifyService: (_serviceName, service) => {
+    modifyService: (serviceName, service) => {
       if (Array.isArray(service.environment)) {
         for (const entry of service.environment) {
           if (entry.key === "API_PASSWORD" && entry.value === "${APP_WAZUH_API_PASSWORD}") {
             entry.value = "Tipi.${APP_WAZUH_API_PASSWORD}";
+          } else if (entry.key === "DASHBOARD_PASSWORD" && entry.value === "${APP_WAZUH_DASHBOARD_PASSWORD}") {
+            entry.value = "Tipi.${APP_WAZUH_DASHBOARD_PASSWORD}";
+          } else if (
+            (entry.key === "ADMIN_PASSWORD" || entry.key === "INDEXER_PASSWORD") &&
+            entry.value === "${APP_PASSWORD}"
+          ) {
+            entry.value = "Tipi.${APP_PASSWORD}";
+          }
+        }
+      }
+
+      if (serviceName === "wazuh-wazuh.certs-generator") {
+        const volumes = Array.isArray(service.volumes) ? [...service.volumes] : [];
+        if (!volumes.some((v: any) => v?.containerPath === "/indexer-data")) {
+          volumes.push({
+            hostPath: "${APP_DATA_DIR}/data/indexer",
+            containerPath: "/indexer-data",
+          });
+        }
+        if (!volumes.some((v: any) => v?.containerPath === "/dashboard-data")) {
+          volumes.push({
+            hostPath: "${APP_DATA_DIR}/data/dashboard",
+            containerPath: "/dashboard-data",
+          });
+        }
+        service.volumes = volumes;
+        service.user = "0:0";
+        service.entrypoint = ["/bin/sh", "-c"];
+        service.command = [
+          "([ -f /certificates/root-ca.pem ] || /entrypoint.sh) && mkdir -p /dashboard-data/config /dashboard-data/custom && chown -R 1000:1000 /certificates /indexer-data /dashboard-data && chmod -R a+rX /certificates",
+        ];
+      } else if (serviceName === "wazuh-wazuh.indexer-users") {
+        service.entrypoint = [
+          "/bin/bash",
+          "-c",
+          [
+            "set -e",
+            "put_user() {",
+            "  local i",
+            "  for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do",
+            '    if curl -fsS --cacert /certs/root-ca.pem --cert /certs/admin.pem --key /certs/admin-key.pem -X PUT -H "Content-Type: application/json" -d "$$2" "https://wazuh-wazuh.indexer:9200/_plugins/_security/api/internalusers/$$1"; then',
+            "      echo",
+            "      return 0",
+            "    fi",
+            "    sleep 3",
+            "  done",
+            "  return 1",
+            "}",
+            'put_user admin "{\\"password\\": \\"$$ADMIN_PASSWORD\\", \\"backend_roles\\": [\\"admin\\"]}"',
+            'put_user kibanaserver "{\\"password\\": \\"$$DASHBOARD_PASSWORD\\"}"',
+            "",
+          ].join("\n"),
+        ];
+      }
+    },
+  },
+  "based-pool-dashboard": {
+    modifyFormFields: (fields) => {
+      return fields.map((f) => {
+        if (f.env_variable === "GATEWAY_IP") {
+          return {
+            ...f,
+            default: "172.17.0.1",
+            hint: "Docker bridge gateway IP used between the web proxy and scanner (typically 172.17.0.1 on Linux/Runtipi).",
+          };
+        }
+        return f;
+      });
+    },
+  },
+  tunnelsats: {
+    modifyService: (_serviceName, service) => {
+      if (Array.isArray(service.environment)) {
+        for (const entry of service.environment) {
+          if (entry.key === "MANAGEMENT_TRUSTED_PROXY_HOST" && entry.value === "app_proxy") {
+            entry.value = "runtipi-reverse-proxy";
+          }
+        }
+      }
+    },
+  },
+  namecoin: {
+    modifyService: (serviceName, service) => {
+      if (serviceName === "namecoin-namecoind" && Array.isArray(service.environment)) {
+        for (const entry of service.environment) {
+          if (entry.key === "NAMECOIND_IP") {
+            entry.value = "0.0.0.0";
           }
         }
       }

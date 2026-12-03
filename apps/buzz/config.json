@@ -1,0 +1,88 @@
+{
+  "name": "Buzz Relay",
+  "available": true,
+  "port": 3025,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "buzz",
+  "description": "Buzz is Block's open-source team workspace for people and AI agents, where each community lives on its own Nostr relay. This app runs the relay on your Runtipi: messages, files, and the member list stay on it. Members use the Buzz app on their computers and phones.",
+  "tipi_version": 2,
+  "version": "1.1.0",
+  "categories": [
+    "social"
+  ],
+  "short_desc": "Host a Buzz community on your Runtipi",
+  "author": "Block",
+  "source": "https://github.com/block/buzz",
+  "website": "https://buzz.xyz",
+  "uid": 1000,
+  "gid": 1000,
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Buzz Relay buzz postgres password",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_BUZZ_POSTGRES_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Buzz Relay buzz redis password",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_BUZZ_REDIS_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Buzz Relay buzz s3 access key",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_BUZZ_S3_ACCESS_KEY"
+    },
+    {
+      "type": "random",
+      "label": "Buzz Relay buzz s3 secret key",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_BUZZ_S3_SECRET_KEY"
+    },
+    {
+      "type": "random",
+      "label": "Buzz Relay buzz git hook hmac secret",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_BUZZ_GIT_HOOK_HMAC_SECRET"
+    },
+    {
+      "type": "random",
+      "label": "Buzz Relay buzz setup secret",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_BUZZ_SETUP_SECRET"
+    },
+    {
+      "type": "text",
+      "label": "Container User (UID:GID)",
+      "hint": "Process user and group ID (UID:GID). Keep 1000:1000 unless custom host permissions are required.",
+      "required": false,
+      "default": "1000:1000",
+      "regex": "^[0-9]+(:[0-9]+)?$",
+      "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
+      "env_variable": "APP_CONTAINER_USER"
+    },
+    {
+      "type": "random",
+      "label": "Buzz Relay password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796304572674,
+  "updated_at": 1796305398598,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

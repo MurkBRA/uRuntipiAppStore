@@ -11,7 +11,7 @@
       "environment": [
         {
           "key": "BITCOIND_EXTRA_ARGS",
-          "value": "-deprecatedrpc=create_bdb"
+          "value": "-deprecatedrpc=create_bdb,-rpcbind=0.0.0.0"
         },
         {
           "key": "APPS_SUBNET",
@@ -55,7 +55,7 @@
         },
         {
           "key": "TOR_HOST",
-          "value": "10.21.22.12"
+          "value": "${TOR_PROXY_IP}"
         },
         {
           "key": "TOR_SOCKS_PORT",
@@ -79,7 +79,7 @@
         },
         {
           "key": "BITCOIND_IP",
-          "value": "bitcoin-knots"
+          "value": "127.0.0.1"
         },
         {
           "key": "RPC_USER",
@@ -119,7 +119,12 @@
           "containerPort": 9332,
           "tcp": true
         }
-      ]
+      ],
+      "dependsOn": {
+        "bitcoin-knots-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "bitcoin-knots-i2pd_daemon",
@@ -130,6 +135,24 @@
         {
           "hostPath": "${APP_DATA_DIR}/data/i2pd",
           "containerPath": "/home/i2pd/data"
+        }
+      ]
+    },
+    {
+      "name": "bitcoin-knots-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data",
+          "containerPath": "/target-0"
         }
       ]
     }

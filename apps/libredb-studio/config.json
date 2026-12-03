@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "libredb-studio",
   "description": "LibreDB Studio is a database IDE that runs on your Runtipi and opens in your browser. There's nothing to install on your computer, and your databases never need to be reachable from the internet.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "1.3.0",
   "categories": [
     "development"
@@ -47,7 +47,7 @@
     "amd64"
   ],
   "created_at": 1796300455230,
-  "updated_at": 1796300515230,
+  "updated_at": 1796305416866,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

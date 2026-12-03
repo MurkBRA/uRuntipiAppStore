@@ -131,9 +131,14 @@
           "containerPath": "/backend/cache"
         }
       ],
-      "dependsOn": [
-        "bch-explorer-db"
-      ],
+      "dependsOn": {
+        "bch-explorer-db": {
+          "condition": "service_started"
+        },
+        "bch-explorer-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      },
       "ulimits": {
         "nofile": {
           "soft": 165535,
@@ -180,6 +185,24 @@
           "hard": 500000
         }
       }
+    },
+    {
+      "name": "bch-explorer-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/cache",
+          "containerPath": "/target-0"
+        }
+      ]
     }
   ]
 }

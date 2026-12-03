@@ -1,0 +1,49 @@
+{
+  "name": "Wazuh",
+  "available": true,
+  "port": 8402,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "wazuh",
+  "description": "Wazuh is a free and open source security platform that unifies XDR and SIEM protection for endpoints and cloud workloads.",
+  "tipi_version": 4,
+  "version": "4.14.11",
+  "categories": [
+    "network",
+    "security"
+  ],
+  "short_desc": "Unified XDR and SIEM protection for endpoints and cloud workloads",
+  "author": "Wazuh",
+  "source": "https://github.com/wazuh/wazuh",
+  "website": "https://wazuh.com",
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Wazuh dashboard password",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_WAZUH_DASHBOARD_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Wazuh api password",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_WAZUH_API_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Wazuh password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796304574464,
+  "updated_at": 1796306380489,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}
