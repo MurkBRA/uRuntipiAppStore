@@ -13,12 +13,15 @@ export interface ContractVariableSpec {
   encoding?: "hex" | "base64";
 }
 
+export type ContractCatalog = Record<string, ContractVariableSpec>;
+
 /**
- * Dictionary of external Umbrel contract/platform variables that may be referenced
- * by apps in docker-compose.yml or templates without being defined in the app's own exports.sh.
- * Each entry becomes a form_field in config.json (or is resolved directly).
+ * Dictionary of core platform / Runtipi-official external contract variables
+ * (such as Bitcoin, Lightning, Electrs, Fulcrum, Mempool, Nextcloud, Tor).
+ * App-to-app contracts between ported Umbrel apps are inferred dynamically from
+ * upstream exports.sh + docker-compose.yml during sync.
  */
-export const UMBREL_EXTERNAL_CONTRACT_VARS: Record<string, ContractVariableSpec> = {
+export const UMBREL_EXTERNAL_CONTRACT_VARS: ContractCatalog = {
   // Bitcoin Core / Node contract
   APP_BITCOIN_NETWORK: {
     type: "text",
@@ -180,67 +183,6 @@ export const UMBREL_EXTERNAL_CONTRACT_VARS: Record<string, ContractVariableSpec>
     default: 8080,
   },
 
-  // Bitcoin Cash Node contract
-  APP_BITCOIN_CASH_NODE_NODE_IP: {
-    type: "text",
-    label: "Bitcoin Cash Node Host / IP",
-    default: "bitcoin-cash-node-bitcoind",
-    hint: "Hostname or IP of your Bitcoin Cash Node RPC daemon on the Runtipi network",
-  },
-  APP_BITCOIN_CASH_NODE_RPC_PORT: {
-    type: "number",
-    label: "Bitcoin Cash Node RPC Port",
-    default: 8332,
-  },
-  APP_BITCOIN_CASH_NODE_RPC_USER: {
-    type: "text",
-    label: "Bitcoin Cash Node RPC Username",
-    default: "umbrel",
-  },
-  APP_BITCOIN_CASH_NODE_RPC_PASS: {
-    type: "password",
-    label: "Bitcoin Cash Node RPC Password",
-    default: "moneyprintergobrrr",
-    hint: "RPC password configured in your Bitcoin Cash Node app",
-  },
-
-  // Fulcrum (BCH) contract
-  APP_FULCRUM_BCH_NODE_IP: {
-    type: "text",
-    label: "Fulcrum (BCH) Server Host / IP",
-    default: "fulcrum-bch-fulcrum",
-    hint: "Hostname or IP of your Fulcrum (BCH) server on the Runtipi network",
-  },
-  APP_FULCRUM_BCH_NODE_PORT: {
-    type: "number",
-    label: "Fulcrum (BCH) Server Port",
-    default: 50021,
-  },
-
-  // Namecoin Core contract
-  APP_NAMECOIN_NODE_IP: {
-    type: "text",
-    label: "Namecoin Node Host / IP",
-    default: "namecoin-namecoind",
-    hint: "Hostname or IP of your Namecoin Core RPC node on the Runtipi network",
-  },
-  APP_NAMECOIN_RPC_PORT: {
-    type: "number",
-    label: "Namecoin RPC Port",
-    default: 8336,
-  },
-  APP_NAMECOIN_RPC_USER: {
-    type: "text",
-    label: "Namecoin RPC Username",
-    default: "umbrel",
-  },
-  APP_NAMECOIN_RPC_PASS: {
-    type: "password",
-    label: "Namecoin RPC Password",
-    default: "moneyprintergobrrr",
-    hint: "RPC password configured in your Namecoin Core app",
-  },
-
   // Optional Tor Proxy variables (for users with an external Tor SOCKS proxy)
   TOR_PROXY_IP: {
     type: "text",
@@ -351,10 +293,7 @@ export const UMBREL_EXTERNAL_CONTRACT_VARS: Record<string, ContractVariableSpec>
   },
 };
 
-export function createFormFieldFromContract(envVar: string): FormFieldInput | null {
-  const spec = UMBREL_EXTERNAL_CONTRACT_VARS[envVar];
-  if (!spec) return null;
-
+export function createFormFieldFromSpec(envVar: string, spec: ContractVariableSpec): FormFieldInput {
   if (spec.type === "random") {
     return {
       type: "random",
@@ -373,4 +312,13 @@ export function createFormFieldFromContract(envVar: string): FormFieldInput | nu
     ...(spec.hint ? { hint: spec.hint } : {}),
     env_variable: envVar,
   };
+}
+
+export function createFormFieldFromContract(
+  envVar: string,
+  dependencyContracts?: ContractCatalog,
+): FormFieldInput | null {
+  const spec = UMBREL_EXTERNAL_CONTRACT_VARS[envVar] ?? dependencyContracts?.[envVar];
+  if (!spec) return null;
+  return createFormFieldFromSpec(envVar, spec);
 }

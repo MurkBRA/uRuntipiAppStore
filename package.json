@@ -9,6 +9,7 @@
     "update:blacklist": "node --experimental-strip-types scripts/update-blacklist.ts",
     "watchdog": "node --experimental-strip-types scripts/watchdog-runs.ts",
     "validate:json": "node scripts/validate-json.js",
+    "validate:compose": "node --experimental-strip-types scripts/validate-compose.ts",
     "typecheck": "tsc --noEmit",
     "test:unit": "vitest run scripts/__tests__",
     "test:apps": "vitest run apps/__tests__/apps.test.ts apps/__tests__/umbrel-port.test.ts",
