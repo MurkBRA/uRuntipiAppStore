@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { quarantineFailures } from "../quarantine-failures.ts";
+import { formatQuarantineIssueContent, quarantineFailures } from "../quarantine-failures.ts";
 import {
   applySharding,
   buildAppEnv,
@@ -13,7 +13,9 @@ import {
   hasRuntimeRelevantConfigChange,
   parseCliArgs,
 } from "../smoke-test.ts";
-import { generateReadme } from "../sync-umbrel.ts";
+import { generateReadme, runSync } from "../sync-umbrel.ts";
+import { parseComposeValidationArgs, validateSingleAppCompose } from "../validate-compose.ts";
+import { classifyExternalReportFailures, classifyVitestAppsReport } from "../verify-sync.ts";
 
 describe("Automation Scripts Unit & Regression Tests", () => {
   it("parseCliArgs parses flags including --help, --prune, --changed, and --shard", () => {
@@ -389,5 +391,189 @@ describe("Automation Scripts Unit & Regression Tests", () => {
     expect(readmeText).toContain("## License & Third-Party Notices");
     expect(readmeText).toContain("[`LICENSE`](./LICENSE)");
     expect(readmeText).toContain("[`NOTICE`](./NOTICE)");
+  });
+
+  it("verify-sync classifies changed per-app test/schema failures as quarantinable and global/untouched failures as fatal", () => {
+    const changedApps = new Set(["changed-bad-app"]);
+
+    const vitestClassified = classifyVitestAppsReport(
+      {
+        success: false,
+        testResults: [
+          {
+            name: "apps/__tests__/umbrel-port.test.ts",
+            status: "failed",
+            assertionResults: [
+              {
+                ancestorTitles: [
+                  "Umbrel -> Runtipi Port Integrity & Security Suite",
+                  "Per-app zero-leak, digest removal, DNS rewrite, and JPEG magic header validation",
+                ],
+                fullName: "Per-app > changed-bad-app",
+                status: "failed",
+                title: "changed-bad-app",
+                failureMessages: ["Leaked $DEVICE_HOSTNAME"],
+              },
+              {
+                ancestorTitles: ["Umbrel -> Runtipi Port Integrity & Security Suite"],
+                fullName: "state/sync-state.json is strictly synchronized with apps/",
+                status: "failed",
+                title: "state/sync-state.json is strictly synchronized with apps/",
+                failureMessages: ["State mismatch"],
+              },
+            ],
+          },
+        ],
+      },
+      changedApps,
+    );
+
+    expect(vitestClassified.perAppQuarantine).toEqual([
+      {
+        appId: "changed-bad-app",
+        status: "TEST_APPS_FAILED",
+        stage: "prepare",
+        details: "Leaked $DEVICE_HOSTNAME",
+      },
+    ]);
+    expect(vitestClassified.globalFailures).toHaveLength(1);
+    expect(vitestClassified.globalFailures[0]).toContain("state/sync-state.json");
+
+    // Untouched app failure must never be silently quarantined
+    const external = classifyExternalReportFailures(
+      {
+        failures: [
+          { appId: "changed-bad-app", status: "schema-invalid", details: "bad config" },
+          { appId: "untouched-app", status: "schema-invalid", details: "regression" },
+        ],
+      },
+      changedApps,
+      "SCHEMA_INVALID",
+    );
+    expect(external.perAppQuarantine.map((f) => f.appId)).toEqual(["changed-bad-app"]);
+    expect(external.globalFailures).toHaveLength(1);
+    expect(external.globalFailures[0]).toContain("untouched-app");
+  });
+
+  it("parseComposeValidationArgs parses flags and validateSingleAppCompose catches broken compose files when Docker is present", async () => {
+    const cli = parseComposeValidationArgs([
+      "--changed",
+      "--base=origin/main",
+      "--app=alpha,beta",
+      "--report-json=/tmp/out.json",
+      "--require-docker",
+    ]);
+    expect(cli.mode).toBe("apps");
+    expect(cli.baseRef).toBe("origin/main");
+    expect(cli.appIds).toEqual(["alpha", "beta"]);
+    expect(cli.reportJsonPath).toBe("/tmp/out.json");
+    expect(cli.requireDocker).toBe(true);
+
+    let hasDocker = true;
+    try {
+      execFileSync("docker", ["compose", "version"], { stdio: "ignore" });
+    } catch {
+      hasDocker = false;
+    }
+    if (!hasDocker) return;
+
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-compose-val-"));
+    try {
+      const okDir = path.join(tmpRoot, "apps", "valid-app");
+      fs.mkdirSync(okDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(okDir, "config.json"),
+        JSON.stringify({ id: "valid-app", port: 8099, form_fields: [] }),
+      );
+      fs.writeFileSync(
+        path.join(okDir, "docker-compose.yml"),
+        "services:\n  valid-app:\n    image: alpine:latest\n    environment:\n      - PORT=${APP_PORT}\n",
+      );
+      expect(await validateSingleAppCompose("valid-app", { rootDir: tmpRoot })).toBeNull();
+
+      const badDir = path.join(tmpRoot, "apps", "broken-app");
+      fs.mkdirSync(badDir, { recursive: true });
+      fs.writeFileSync(path.join(badDir, "config.json"), JSON.stringify({ id: "broken-app", port: 8100 }));
+      fs.writeFileSync(
+        path.join(badDir, "docker-compose.yml"),
+        "services:\n  broken-app:\n    image: alpine:latest\n    depends_on:\n      - nonexistent-service\n",
+      );
+      const failure = await validateSingleAppCompose("broken-app", { rootDir: tmpRoot });
+      expect(failure?.appId).toBe("broken-app");
+      expect(failure?.status).toBe("compose-invalid");
+    } finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("formatQuarantineIssueContent differentiates prepare vs smoke issue titles and runSync isolates per-app errors", async () => {
+    const prepIssue = formatQuarantineIssueContent({
+      appId: "broken-upstream",
+      status: "SYNC_TRANSPILE_FAILED",
+      stage: "prepare",
+      details: "No valid runtime services",
+    });
+    expect(prepIssue.title).toContain("Falha no Prepare/Validação: broken-upstream");
+
+    const smokeIssue = formatQuarantineIssueContent({
+      appId: "crashing-upstream",
+      status: "CRASHED",
+      stage: "smoke",
+      details: "Exit code 1",
+    });
+    expect(smokeIssue.title).toContain("Falha no Smoke Test: crashing-upstream");
+
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-sync-isolate-"));
+    try {
+      fs.mkdirSync(path.join(tmpRoot, "apps"), { recursive: true });
+      fs.mkdirSync(path.join(tmpRoot, "state"), { recursive: true });
+      fs.writeFileSync(
+        path.join(tmpRoot, "blacklist.json"),
+        JSON.stringify({ blacklisted_umbrel_ids: [], runtipi_official_apps: [], reserved_runtipi_ports: [] }),
+      );
+
+      const umbrelDir = path.join(tmpRoot, "umbrel-apps");
+      const galleryDir = path.join(tmpRoot, "gallery");
+      fs.mkdirSync(galleryDir, { recursive: true });
+
+      // Broken app (app_proxy only -> throws "no valid runtime services")
+      fs.mkdirSync(path.join(umbrelDir, "broken-app"), { recursive: true });
+      fs.writeFileSync(
+        path.join(umbrelDir, "broken-app", "umbrel-app.yml"),
+        "id: broken-app\nname: Broken App\nversion: '1.0.0'\ntagline: Broken\ndescription: Broken\ncategory: utilities\ndeveloper: Dev\nwebsite: https://example.com\nrepo: https://example.com\nsupport: https://example.com\nport: 8111\n",
+      );
+      fs.writeFileSync(
+        path.join(umbrelDir, "broken-app", "docker-compose.yml"),
+        "services:\n  app_proxy:\n    environment:\n      APP_HOST: broken_web_1\n      APP_PORT: 80\n",
+      );
+
+      // Healthy app
+      fs.mkdirSync(path.join(umbrelDir, "healthy-app"), { recursive: true });
+      fs.writeFileSync(
+        path.join(umbrelDir, "healthy-app", "umbrel-app.yml"),
+        "id: healthy-app\nname: Healthy App\nversion: '1.2.3'\ntagline: Healthy\ndescription: Healthy app description\ncategory: utilities\ndeveloper: Dev\nwebsite: https://example.com\nrepo: https://example.com\nsupport: https://example.com\nport: 8112\n",
+      );
+      fs.writeFileSync(
+        path.join(umbrelDir, "healthy-app", "docker-compose.yml"),
+        "services:\n  web:\n    image: nginx:1.2.3\n",
+      );
+
+      const failuresJsonPath = path.join(tmpRoot, "sync-failures.json");
+      await runSync({
+        rootDir: tmpRoot,
+        umbrelDir,
+        galleryDir,
+        failuresJsonPath,
+      });
+
+      const recorded = JSON.parse(fs.readFileSync(failuresJsonPath, "utf8"));
+      expect(recorded).toHaveLength(1);
+      expect(recorded[0].appId).toBe("broken-app");
+      expect(recorded[0].status).toBe("SYNC_TRANSPILE_FAILED");
+      expect(fs.existsSync(path.join(tmpRoot, "apps", "broken-app"))).toBe(false);
+      expect(fs.existsSync(path.join(tmpRoot, "apps", "healthy-app", "config.json"))).toBe(true);
+    } finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
   });
 });

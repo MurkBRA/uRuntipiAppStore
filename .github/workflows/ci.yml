@@ -50,6 +50,14 @@ jobs:
       - name: Run Unit & App Store Tests (Layers 1, 2 & 3)
         run: npm test
 
+      - name: Validate Docker Compose syntax (changed apps on PR)
+        if: github.event_name == 'pull_request'
+        run: npm run validate:compose -- --changed --base="origin/${{ github.base_ref }}" --require-docker
+
+      - name: Validate Docker Compose syntax (full store on push)
+        if: github.event_name != 'pull_request'
+        run: npm run validate:compose -- --all --require-docker
+
       - name: Compute PR smoke test shard plan
         id: plan
         if: github.event_name == 'pull_request'

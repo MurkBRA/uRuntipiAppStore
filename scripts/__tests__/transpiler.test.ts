@@ -4,6 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { areRenderedAppsSemanticallyEqual, generateReadme, normalizeConfigForDiff } from "../sync-umbrel.ts";
 import { isDatabaseImage, shouldKeepTorSidecar, transpileCompose } from "../transpiler/compose.ts";
+import { buildUpstreamContractCatalog, resolveContractsForApp } from "../transpiler/contract-catalog.ts";
 import { createFormFieldFromContract } from "../transpiler/contracts.ts";
 import { copyAndPrepareAppDataFiles, parseUmbrelExports, splitShellStatements } from "../transpiler/exports-hooks.ts";
 import {
@@ -1336,75 +1337,200 @@ export AFTER_IF="top_level_keyword if then fi"
     expect(JSON.stringify(res.composeYamlObj)).not.toContain("@sha256:");
   });
 
-  it("resolves Bitcoin Cash Node, Fulcrum (BCH), and Namecoin external contracts without default placeholders", () => {
-    const bchRes = transpileCompose({
-      appId: "bch-explorer",
-      appName: "BCH Explorer",
-      manifestPort: 3019,
-      allocatedPort: 3019,
-      umbrelCompose: {
-        services: {
-          app_proxy: { environment: { APP_HOST: "bch-explorer_web_1", APP_PORT: 8080 } },
-          web: { image: "ghcr.io/danhaus93-ops/bch-explorer-frontend:1.0.0" },
-          api: {
-            image: "ghcr.io/danhaus93-ops/bch-explorer-backend:1.0.0",
-            environment: {
-              CORE_RPC_HOST: "${APP_BITCOIN_CASH_NODE_NODE_IP}",
-              CORE_RPC_PORT: "${APP_BITCOIN_CASH_NODE_RPC_PORT}",
-              CORE_RPC_USERNAME: "${APP_BITCOIN_CASH_NODE_RPC_USER}",
-              CORE_RPC_PASSWORD: "${APP_BITCOIN_CASH_NODE_RPC_PASS}",
-              ELECTRUM_HOST: "${APP_FULCRUM_BCH_NODE_IP}",
-              ELECTRUM_PORT: "${APP_FULCRUM_BCH_NODE_PORT}",
+  it("infers Bitcoin Cash Node, Fulcrum (BCH), and Namecoin external contracts from upstream exports and compose", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-contracts-"));
+    try {
+      // Provider 1: bitcoin-cash-node
+      fs.mkdirSync(path.join(tmpDir, "bitcoin-cash-node"), { recursive: true });
+      fs.writeFileSync(
+        path.join(tmpDir, "bitcoin-cash-node", "umbrel-app.yml"),
+        "id: bitcoin-cash-node\nname: Bitcoin Cash Node\nport: 8332\n",
+      );
+      fs.writeFileSync(
+        path.join(tmpDir, "bitcoin-cash-node", "exports.sh"),
+        [
+          'export APP_BITCOIN_CASH_NODE_NODE_IP="10.21.22.2"',
+          'export APP_BITCOIN_CASH_NODE_RPC_PORT="8332"',
+          'export APP_BITCOIN_CASH_NODE_RPC_USER="umbrel"',
+          'BCH_PASS="$(derive_entropy "${app_entropy_identifier}-rpc-pass")"',
+          'export APP_BITCOIN_CASH_NODE_RPC_PASS="${BCH_PASS}"',
+        ].join("\n"),
+      );
+      fs.writeFileSync(
+        path.join(tmpDir, "bitcoin-cash-node", "docker-compose.yml"),
+        [
+          "services:",
+          "  app_proxy:",
+          "    environment:",
+          "      APP_HOST: bitcoin-cash-node_web_1",
+          "      APP_PORT: 8332",
+          "  web:",
+          "    image: getumbrel/bch-ui:1.0",
+          "  bitcoind:",
+          "    image: zquestz/bitcoin-cash-node:28.0.1",
+          "    networks:",
+          "      default:",
+          '        ipv4_address: "${APP_BITCOIN_CASH_NODE_NODE_IP}"',
+        ].join("\n"),
+      );
+
+      // Provider 2: fulcrum-bch
+      fs.mkdirSync(path.join(tmpDir, "fulcrum-bch"), { recursive: true });
+      fs.writeFileSync(
+        path.join(tmpDir, "fulcrum-bch", "umbrel-app.yml"),
+        "id: fulcrum-bch\nname: Fulcrum (BCH)\nport: 50021\n",
+      );
+      fs.writeFileSync(
+        path.join(tmpDir, "fulcrum-bch", "exports.sh"),
+        ['export APP_FULCRUM_BCH_NODE_IP="10.21.22.5"', 'export APP_FULCRUM_BCH_NODE_PORT="50021"'].join("\n"),
+      );
+      fs.writeFileSync(
+        path.join(tmpDir, "fulcrum-bch", "docker-compose.yml"),
+        [
+          "services:",
+          "  app_proxy:",
+          "    environment:",
+          "      APP_HOST: fulcrum-bch_web_1",
+          "      APP_PORT: 50021",
+          "  web:",
+          "    image: getumbrel/fulcrum-ui:1.0",
+          "  fulcrum:",
+          "    image: cculianu/fulcrum:1.11.0",
+          "    networks:",
+          "      default:",
+          "        ipv4_address: $APP_FULCRUM_BCH_NODE_IP",
+        ].join("\n"),
+      );
+
+      // Provider 3: namecoin
+      fs.mkdirSync(path.join(tmpDir, "namecoin"), { recursive: true });
+      fs.writeFileSync(path.join(tmpDir, "namecoin", "umbrel-app.yml"), "id: namecoin\nname: Namecoin\nport: 8336\n");
+      fs.writeFileSync(
+        path.join(tmpDir, "namecoin", "exports.sh"),
+        [
+          'export APP_NAMECOIN_NODE_IP="10.21.21.9"',
+          'export APP_NAMECOIN_RPC_PORT="8336"',
+          'export APP_NAMECOIN_RPC_USER="umbrel"',
+          'NMC_PASS="$(derive_entropy "${app_entropy_identifier}-rpc-pass")"',
+          'export APP_NAMECOIN_RPC_PASS="${NMC_PASS}"',
+        ].join("\n"),
+      );
+      fs.writeFileSync(
+        path.join(tmpDir, "namecoin", "docker-compose.yml"),
+        [
+          "services:",
+          "  namecoind:",
+          "    image: mstrofnone/namecoin:27.0",
+          "    networks:",
+          "      default:",
+          "        ipv4_address: $APP_NAMECOIN_NODE_IP",
+        ].join("\n"),
+      );
+
+      const catalog = buildUpstreamContractCatalog(tmpDir);
+
+      // Consumer 1: bch-explorer with explicit dependencies
+      const bchRes = transpileCompose({
+        appId: "bch-explorer",
+        appName: "BCH Explorer",
+        manifestPort: 3019,
+        allocatedPort: 3019,
+        umbrelCompose: {
+          services: {
+            app_proxy: { environment: { APP_HOST: "bch-explorer_web_1", APP_PORT: 8080 } },
+            web: { image: "ghcr.io/danhaus93-ops/bch-explorer-frontend:1.0.0" },
+            api: {
+              image: "ghcr.io/danhaus93-ops/bch-explorer-backend:1.0.0",
+              environment: {
+                CORE_RPC_HOST: "${APP_BITCOIN_CASH_NODE_NODE_IP}",
+                CORE_RPC_PORT: "${APP_BITCOIN_CASH_NODE_RPC_PORT}",
+                CORE_RPC_USERNAME: "${APP_BITCOIN_CASH_NODE_RPC_USER}",
+                CORE_RPC_PASSWORD: "${APP_BITCOIN_CASH_NODE_RPC_PASS}",
+                ELECTRUM_HOST: "${APP_FULCRUM_BCH_NODE_IP}",
+                ELECTRUM_PORT: "${APP_FULCRUM_BCH_NODE_PORT}",
+              },
             },
           },
         },
-      },
-      staticExports: {},
-      initialFormFields: [],
-      hasDependencies: true,
-    });
+        staticExports: {},
+        initialFormFields: [],
+        hasDependencies: true,
+        dependencyContracts: resolveContractsForApp(catalog, "bch-explorer", ["bitcoin-cash-node", "fulcrum-bch"]),
+      });
 
-    expect(bchRes.formFields.some((f) => f.default === "default")).toBe(false);
-    expect(bchRes.formFields.find((f) => f.env_variable === "APP_BITCOIN_CASH_NODE_NODE_IP")?.default).toBe(
-      "bitcoin-cash-node-bitcoind",
-    );
-    expect(bchRes.formFields.find((f) => f.env_variable === "APP_BITCOIN_CASH_NODE_RPC_PORT")?.default).toBe(8332);
-    expect(bchRes.formFields.find((f) => f.env_variable === "APP_FULCRUM_BCH_NODE_IP")?.default).toBe(
-      "fulcrum-bch-fulcrum",
-    );
-    expect(bchRes.formFields.find((f) => f.env_variable === "APP_FULCRUM_BCH_NODE_PORT")?.default).toBe(50021);
+      expect(bchRes.formFields.some((f) => f.default === "default")).toBe(false);
+      expect(bchRes.formFields.find((f) => f.env_variable === "APP_BITCOIN_CASH_NODE_NODE_IP")?.default).toBe(
+        "bitcoin-cash-node-bitcoind",
+      );
+      expect(bchRes.formFields.find((f) => f.env_variable === "APP_BITCOIN_CASH_NODE_RPC_PORT")?.default).toBe(8332);
+      expect(bchRes.formFields.find((f) => f.env_variable === "APP_FULCRUM_BCH_NODE_IP")?.default).toBe(
+        "fulcrum-bch-fulcrum",
+      );
+      expect(bchRes.formFields.find((f) => f.env_variable === "APP_FULCRUM_BCH_NODE_PORT")?.default).toBe(50021);
+      expect(bchRes.composeJson.services.find((s: any) => s.isMain)?.addToMainNetwork).toBe(true);
 
-    const nmcRes = transpileCompose({
-      appId: "namecoin-electrumx",
-      appName: "Namecoin ElectrumX",
-      manifestPort: 18084,
-      allocatedPort: 18084,
-      umbrelCompose: {
-        services: {
-          app_proxy: { environment: { APP_HOST: "namecoin-electrumx_web_1", APP_PORT: 18081 } },
-          web: { image: "ghcr.io/mstrofnone/namecoin-electrumx-umbrel-web:1.16.0" },
-          electrumx: {
-            image: "ghcr.io/mstrofnone/namecoin-electrumx:1.16.0",
-            environment: {
-              DAEMON_URL:
-                "http://${APP_NAMECOIN_RPC_USER}:${APP_NAMECOIN_RPC_PASS}@${APP_NAMECOIN_NODE_IP}:${APP_NAMECOIN_RPC_PORT}/",
+      // Consumer 2: namecoin-electrumx even if dependencies list is empty (uses global APP_* contract fallback)
+      const nmcRes = transpileCompose({
+        appId: "namecoin-electrumx",
+        appName: "Namecoin ElectrumX",
+        manifestPort: 18084,
+        allocatedPort: 18084,
+        umbrelCompose: {
+          services: {
+            app_proxy: { environment: { APP_HOST: "namecoin-electrumx_web_1", APP_PORT: 18081 } },
+            web: { image: "ghcr.io/mstrofnone/namecoin-electrumx-umbrel-web:1.16.0" },
+            electrumx: {
+              image: "ghcr.io/mstrofnone/namecoin-electrumx:1.16.0",
+              environment: {
+                DAEMON_URL:
+                  "http://${APP_NAMECOIN_RPC_USER}:${APP_NAMECOIN_RPC_PASS}@${APP_NAMECOIN_NODE_IP}:${APP_NAMECOIN_RPC_PORT}/",
+              },
             },
           },
         },
-      },
-      staticExports: {},
-      initialFormFields: [],
-      hasDependencies: false,
-    });
+        staticExports: {},
+        initialFormFields: [],
+        hasDependencies: false,
+        dependencyContracts: resolveContractsForApp(catalog, "namecoin-electrumx"),
+      });
 
-    expect(nmcRes.formFields.some((f) => f.default === "default")).toBe(false);
-    expect(nmcRes.formFields.find((f) => f.env_variable === "APP_NAMECOIN_NODE_IP")?.default).toBe(
-      "namecoin-namecoind",
-    );
-    expect(nmcRes.formFields.find((f) => f.env_variable === "APP_NAMECOIN_RPC_PORT")?.default).toBe(8336);
-    expect(nmcRes.formFields.find((f) => f.env_variable === "APP_NAMECOIN_RPC_USER")?.default).toBe("umbrel");
-    expect(nmcRes.formFields.find((f) => f.env_variable === "APP_NAMECOIN_RPC_PASS")?.type).toBe("password");
-    expect(nmcRes.composeJson.services.find((s: any) => s.isMain)?.addToMainNetwork).toBe(true);
+      expect(nmcRes.formFields.some((f) => f.default === "default")).toBe(false);
+      expect(nmcRes.formFields.find((f) => f.env_variable === "APP_NAMECOIN_NODE_IP")?.default).toBe("namecoin");
+      expect(nmcRes.formFields.find((f) => f.env_variable === "APP_NAMECOIN_RPC_PORT")?.default).toBe(8336);
+      expect(nmcRes.formFields.find((f) => f.env_variable === "APP_NAMECOIN_RPC_USER")?.default).toBe("umbrel");
+      expect(nmcRes.formFields.find((f) => f.env_variable === "APP_NAMECOIN_RPC_PASS")?.type).toBe("password");
+      expect(nmcRes.composeJson.services.find((s: any) => s.isMain)?.addToMainNetwork).toBe(true);
+
+      // Provider itself (namecoin) must keep its own `random` RPC password field & NOT mark addToMainNetwork
+      const nmcExports = parseUmbrelExports(
+        fs.readFileSync(path.join(tmpDir, "namecoin", "exports.sh"), "utf8"),
+        "Namecoin",
+      );
+      const nmcProviderRes = transpileCompose({
+        appId: "namecoin",
+        appName: "Namecoin",
+        manifestPort: 8336,
+        allocatedPort: 8336,
+        umbrelCompose: {
+          services: {
+            app_proxy: { environment: { APP_HOST: "namecoin_web_1", APP_PORT: 8336 } },
+            web: { image: "mstrofnone/namecoin-ui:1.0" },
+            namecoind: {
+              image: "mstrofnone/namecoin:27.0",
+              environment: { RPC_PASSWORD: "${APP_NAMECOIN_RPC_PASS}" },
+            },
+          },
+        },
+        staticExports: nmcExports.staticExports,
+        initialFormFields: nmcExports.formFields,
+        hasDependencies: false,
+        dependencyContracts: resolveContractsForApp(catalog, "namecoin"),
+      });
+      expect(nmcProviderRes.formFields.find((f) => f.env_variable === "APP_NAMECOIN_RPC_PASS")?.type).toBe("random");
+      expect(nmcProviderRes.composeJson.services.find((s: any) => s.isMain)?.addToMainNetwork).toBeUndefined();
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 
   it("populates Dojo conditional export fields via override defaults without 'default' placeholders", () => {
@@ -1562,5 +1688,363 @@ export AFTER_IF="top_level_keyword if then fi"
     expect(dashSvc?.environment.find((e: any) => e.key === "API_PASSWORD")?.value).toBe(
       "Tipi.${APP_WAZUH_API_PASSWORD}",
     );
+  });
+
+  it("handles preserved service env (bffless), frigate runtime flags/ports, and gitlab PUID/PGID stripping", () => {
+    const bfflessRes = transpileCompose({
+      appId: "bffless",
+      appName: "BFFless",
+      manifestPort: 5537,
+      allocatedPort: 5537,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "bffless_nginx_1", APP_PORT: 80 } },
+          nginx: { image: "ghcr.io/bffless/ce-nginx:umbrel", depends_on: ["backend"] },
+          backend: { image: "ghcr.io/bffless/ce-backend:umbrel", environment: { BACKEND_HOST: "backend" } },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    const backendSvc = bfflessRes.composeJson.services.find((s: any) => s.name === "backend");
+    expect(backendSvc?.environment.find((e: any) => e.key === "BACKEND_HOST")?.value).toBe("backend");
+
+    const frigateRes = transpileCompose({
+      appId: "frigate",
+      appName: "Frigate",
+      manifestPort: 8971,
+      allocatedPort: 8971,
+      umbrelCompose: {
+        services: {
+          app_proxy: {
+            environment: { APP_HOST: "frigate_frigate_1", APP_PORT: 8971 },
+          },
+          frigate: {
+            image: "ghcr.io/blakeblackshear/frigate:0.18.2",
+            privileged: true,
+            ports: ["8555:8555/tcp", "8555:8555/udp"],
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    const frigateSvc = frigateRes.composeJson.services.find((s: any) => s.name === "frigate");
+    expect(frigateSvc?.shmSize).toBe("256mb");
+    expect(frigateSvc?.privileged).toBe(true);
+    expect(frigateSvc?.addPorts?.some((p: any) => p.hostPort === 8555 && p.tcp)).toBe(true);
+    expect(frigateSvc?.addPorts?.some((p: any) => p.hostPort === 8555 && p.udp)).toBe(true);
+
+    const gitlabRes = transpileCompose({
+      appId: "gitlab",
+      appName: "GitLab",
+      manifestPort: 8929,
+      allocatedPort: 8929,
+      umbrelCompose: {
+        services: {
+          web: {
+            image: "gitlab/gitlab-ce:19.5.1-ce.0",
+            environment: {
+              PUID: "1000",
+              PGID: "1000",
+              GITLAB_OMNIBUS_CONFIG: "external_url 'http://${DEVICE_DOMAIN_NAME}:8929'",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    const gitlabEnv = gitlabRes.composeJson.services.find((s: any) => s.name === "gitlab")?.environment || [];
+    expect(gitlabEnv.some((e: any) => e.key === "PUID" || e.key === "PGID")).toBe(false);
+  });
+
+  it("maps paperclip and solidtime host-checking env vars without leaking local_ips", () => {
+    const paperclipRes = transpileCompose({
+      appId: "paperclip",
+      appName: "Paperclip",
+      manifestPort: 3100,
+      allocatedPort: 3100,
+      umbrelCompose: {
+        services: {
+          web: {
+            image: "ghcr.io/paperclipai/paperclip:1.0.0",
+            environment: {
+              PAPERCLIP_ALLOWED_HOSTNAMES: "${DEVICE_DOMAIN_NAME},${DEVICE_HOSTNAME},${APP_PAPERCLIP_LOCAL_IPS}",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(paperclipRes.formFields.some((f) => f.env_variable === "local_ips")).toBe(false);
+    const paperclipField = paperclipRes.formFields.find((f) => f.env_variable === "APP_ALLOWED_HOSTNAMES");
+    expect(paperclipField?.hint).toBe("Allowed hosts. Enter * to allow all.");
+    expect(paperclipField?.default).toContain("${APP_DOMAIN}");
+    const paperclipEnv = paperclipRes.composeJson.services[0].environment.find(
+      (e: any) => e.key === "PAPERCLIP_ALLOWED_HOSTNAMES",
+    );
+    expect(paperclipEnv?.value).toContain("${APP_ALLOWED_HOSTNAMES:-");
+
+    const solidtimeRes = transpileCompose({
+      appId: "solidtime",
+      appName: "Solidtime",
+      manifestPort: 8000,
+      allocatedPort: 8000,
+      umbrelCompose: {
+        services: {
+          web: {
+            image: "solidtime/solidtime:1.0.0",
+            environment: {
+              TRUSTED_HOSTS: "${DEVICE_DOMAIN_NAME},${DEVICE_HOSTNAME}",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    const solidtimeField = solidtimeRes.formFields.find((f) => f.env_variable === "APP_TRUSTED_HOSTS");
+    expect(solidtimeField?.hint).toBe("Allowed hosts. Enter * to allow all.");
+    expect(solidtimeField?.default).toContain("${APP_DOMAIN}");
+    const solidtimeEnv = solidtimeRes.composeJson.services[0].environment.find((e: any) => e.key === "TRUSTED_HOSTS");
+    expect(solidtimeEnv?.value).toContain("${APP_TRUSTED_HOSTS:-");
+  });
+
+  it("applies wger multi-service overrides, CSRF origins, celery env/volume normalization, and strips ips_with_port", () => {
+    const res = transpileCompose({
+      appId: "wger",
+      appName: "wger",
+      manifestPort: 8080,
+      allocatedPort: 8080,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "wger_nginx_1", APP_PORT: 80 } },
+          nginx: {
+            image: "nginx:1.27-alpine",
+            depends_on: ["web", "powersync"],
+          },
+          web: {
+            image: "wger/server:2.4",
+            environment: {
+              CSRF_TRUSTED_ORIGINS: "http://${DEVICE_DOMAIN_NAME}:8080",
+              EXTRA_HOSTS: "${ips_with_port}",
+            },
+          },
+          powersync: { image: "journeyapps/powersync-service:latest" },
+          db: { image: "postgres:16-alpine" },
+          cache: { image: "redis:7-alpine" },
+          celery_worker: {
+            image: "wger/server:2.4",
+            healthcheck: { test: ["CMD", "curl", "-f", "http://localhost"] },
+          },
+          celery_beat: {
+            image: "wger/server:2.4",
+            depends_on: { celery_worker: { condition: "service_healthy" } },
+            volumes: ["${APP_DATA_DIR}/beat:/beat/"],
+            healthcheck: { test: ["CMD", "curl", "-f", "http://localhost"] },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [{ type: "text", label: "IPs", required: false, env_variable: "ips_with_port" }],
+      hasDependencies: false,
+    });
+
+    expect(res.formFields.some((f) => f.env_variable === "ips_with_port")).toBe(false);
+    const wgerSvc = res.composeJson.services.find((s: any) => s.name === "wger");
+    expect(wgerSvc?.image).toContain("nginx");
+    expect(wgerSvc?.dependsOn).toContain("wger-web");
+    expect(wgerSvc?.dependsOn).toContain("wger-powersync");
+
+    const webSvc = res.composeJson.services.find((s: any) => s.name === "wger-web");
+    const csrfEnv = webSvc?.environment?.find((e: any) => e.key === "CSRF_TRUSTED_ORIGINS");
+    expect(csrfEnv?.value).toContain("${APP_PROTOCOL:-http}://${APP_DOMAIN}");
+
+    const beatSvc = res.composeJson.services.find((s: any) => s.name === "wger-celery_beat");
+    expect(beatSvc?.healthCheck).toBeUndefined();
+    expect(beatSvc?.dependsOn?.["wger-celery_worker"]).toEqual({ condition: "service_started" });
+    expect(beatSvc?.volumes?.[0]?.containerPath).toBe("/beat");
+    expect(beatSvc?.environment?.some((e: any) => e.key === "DJANGO_DB_HOST" && e.value === "wger-db")).toBe(true);
+    expect(
+      beatSvc?.environment?.some((e: any) => e.key === "CELERY_BROKER" && e.value === "redis://wger-cache:6379/2"),
+    ).toBe(true);
+  });
+
+  it("rewrites manifest port with LOCAL_DOMAIN and resolves openreader nginx template cleanly", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-openreader-test-"));
+    try {
+      const srcDir = path.join(tmpDir, "src");
+      const destDir = path.join(tmpDir, "dest");
+      fs.mkdirSync(srcDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(srcDir, "nginx.conf.template"),
+        "location / { proxy_pass http://openreader_web_1:3003; proxy_set_header Host ${APP_OPENREADER_NGINX_DOLLAR}http_host; }\n",
+        "utf8",
+      );
+
+      const res = transpileCompose({
+        appId: "openreader",
+        appName: "OpenReader",
+        manifestPort: 3391,
+        allocatedPort: 8391,
+        umbrelCompose: {
+          services: {
+            app_proxy: { environment: { APP_HOST: "openreader_nginx_1", APP_PORT: 80 } },
+            nginx: { image: "nginx:alpine", depends_on: ["web"] },
+            web: {
+              image: "ghcr.io/openreader/web:1.0",
+              environment: {
+                PUBLIC_URL: "http://${DEVICE_HOSTNAME}:3391",
+              },
+            },
+          },
+        },
+        staticExports: { APP_OPENREADER_NGINX_DOLLAR: "$" },
+        initialFormFields: [],
+        hasDependencies: false,
+      });
+
+      const webSvc = res.composeJson.services.find((s: any) => s.name === "openreader-web");
+      const publicUrl = webSvc?.environment?.find((e: any) => e.key === "PUBLIC_URL")?.value;
+      expect(publicUrl).toBe("http://${LOCAL_DOMAIN}:${APP_PORT}");
+      expect(publicUrl).not.toContain(":3391");
+
+      copyAndPrepareAppDataFiles(srcDir, destDir, "openreader", res.serviceRenameMap, {
+        resolvedStaticExports: { APP_OPENREADER_NGINX_DOLLAR: "$" },
+        referencedTemplates: res.referencedTemplates,
+      });
+
+      const nginxConfPath = path.join(destDir, "data", "nginx.conf");
+      expect(fs.existsSync(nginxConfPath)).toBe(true);
+      expect(fs.existsSync(path.join(destDir, "data", "nginx.conf.template"))).toBe(false);
+      const nginxConf = fs.readFileSync(nginxConfPath, "utf8");
+      expect(nginxConf).toContain("proxy_pass http://openreader-web:3003;");
+      expect(nginxConf).toContain("Host $http_host;");
+      expect(nginxConf).not.toContain("APP_OPENREADER_NGINX_DOLLAR");
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("applies albyhub, lightning, and lndg overrides and preserves portainer-business host dind sidecar & +x files", () => {
+    const albyRes = transpileCompose({
+      appId: "albyhub",
+      appName: "Alby Hub",
+      manifestPort: 8080,
+      allocatedPort: 8080,
+      umbrelCompose: {
+        services: {
+          web: {
+            image: "ghcr.io/getalby/hub:1.0",
+            environment: {
+              LND_ADDRESS: "${APP_ALBYHUB_LND_ADDRESS}",
+              LND_CERT_FILE: "${APP_ALBYHUB_LND_CERT_FILE}",
+              LND_MACAROON_FILE: "${APP_ALBYHUB_LND_MACAROON_FILE}",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [
+        { type: "text", label: "LND address", required: false, env_variable: "APP_ALBYHUB_LND_ADDRESS" },
+        { type: "text", label: "LND cert", required: false, env_variable: "APP_ALBYHUB_LND_CERT_FILE" },
+        { type: "text", label: "LND macaroon", required: false, env_variable: "APP_ALBYHUB_LND_MACAROON_FILE" },
+      ],
+      hasDependencies: false,
+    });
+    expect(albyRes.formFields.find((f) => f.env_variable === "APP_ALBYHUB_LND_ADDRESS")?.default).toBe(
+      "lightning:10009",
+    );
+    expect(albyRes.formFields.find((f) => f.env_variable === "APP_ALBYHUB_LND_CERT_FILE")?.default).toBe(
+      "/lnd/tls.cert",
+    );
+
+    const lightningRes = transpileCompose({
+      appId: "lightning",
+      appName: "Lightning Node",
+      manifestPort: 3004,
+      allocatedPort: 3004,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "lightning_web_1", APP_PORT: 3004 } },
+          web: { image: "getumbrel/umbrel-lightning:1.0" },
+          lnd: {
+            image: "lightninglabs/lnd:v0.18.0-beta",
+            command: "${APP_LIGHTNING_COMMAND}",
+            environment: { LND_INITIALIZE_WITH_TOR_ONLY: "${LND_INITIALIZE_WITH_TOR_ONLY}" },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [
+        { type: "text", label: "Cmd", required: false, env_variable: "APP_LIGHTNING_COMMAND" },
+        { type: "text", label: "Tor init", required: false, env_variable: "LND_INITIALIZE_WITH_TOR_ONLY" },
+      ],
+      hasDependencies: true,
+    });
+    expect(lightningRes.formFields.some((f) => f.env_variable === "APP_LIGHTNING_COMMAND")).toBe(false);
+    expect(lightningRes.formFields.find((f) => f.env_variable === "LND_INITIALIZE_WITH_TOR_ONLY")?.type).toBe("text");
+    const lndSvc = lightningRes.composeJson.services.find((s: any) => s.name === "lightning-lnd");
+    expect(String(lndSvc?.command || "")).toContain("--configfile=/data/.lnd/umbrel-lnd.conf");
+
+    const lndgRes = transpileCompose({
+      appId: "lndg",
+      appName: "LNDg",
+      manifestPort: 8889,
+      allocatedPort: 8889,
+      umbrelCompose: {
+        services: {
+          web: {
+            image: "cryptosharks131/lndg:latest",
+            environment: {
+              LNDG_CSRF_TRUSTED_ORIGINS: "${APP_LNDG_CSRF_TRUSTED_ORIGINS}",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [
+        { type: "text", label: "LNDg CSRF", required: false, env_variable: "APP_LNDG_CSRF_TRUSTED_ORIGINS" },
+      ],
+      hasDependencies: false,
+    });
+    const lndgField = lndgRes.formFields.find((f) => f.env_variable === "APP_LNDG_CSRF_TRUSTED_ORIGINS");
+    expect(lndgField?.type).toBe("text");
+    expect(lndgField?.default).toBe("");
+    const lndgCsrfEnv = lndgRes.composeJson.services[0].environment.find(
+      (e: any) => e.key === "LNDG_CSRF_TRUSTED_ORIGINS",
+    );
+    expect(lndgCsrfEnv?.value).toContain("${APP_LNDG_CSRF_TRUSTED_ORIGINS:-");
+
+    const portainerRes = transpileCompose({
+      appId: "portainer-business",
+      appName: "Portainer Business",
+      manifestPort: 9000,
+      allocatedPort: 9000,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "portainer-business_web_1", APP_PORT: 9000 } },
+          web: { image: "portainer/portainer-ee:latest" },
+          docker: {
+            image: "docker:dind",
+            network_mode: "host",
+            privileged: true,
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    const dindSvc = portainerRes.composeJson.services.find((s: any) => s.name === "portainer-business-docker");
+    expect(dindSvc?.networkMode).toBe("host");
+    expect(dindSvc?.privileged).toBe(true);
   });
 });

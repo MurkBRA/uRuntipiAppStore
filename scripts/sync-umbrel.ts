@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import jsyaml from "js-yaml";
 import YAML from "yaml";
 import { transpileCompose } from "./transpiler/compose.ts";
+import { buildUpstreamContractCatalog, resolveContractsForApp } from "./transpiler/contract-catalog.ts";
 import { copyAndPrepareAppDataFiles, parseUmbrelExports } from "./transpiler/exports-hooks.ts";
 import { generateAppLogo } from "./transpiler/icon.ts";
 import { buildRuntipiConfigAndDescription } from "./transpiler/manifest.ts";
@@ -122,12 +123,31 @@ export function areRenderedAppsSemanticallyEqual(existingAppDir: string, stagedA
   }
 }
 
+export interface SyncFailureRecord {
+  appId: string;
+  status: string;
+  stage: "prepare";
+  details: string;
+}
+
+export interface SyncRunOptions {
+  rootDir?: string;
+  umbrelDir?: string;
+  galleryDir?: string;
+  force?: boolean;
+  only?: string;
+  readmeOnly?: boolean;
+  failuresJsonPath?: string;
+  argv?: string[];
+}
+
 function parseCliArgs(argv: string[]) {
   let umbrelDir = "";
   let galleryDir = "";
   let force = false;
   let only = "";
   let readmeOnly = false;
+  let failuresJsonPath = "";
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -147,10 +167,14 @@ function parseCliArgs(argv: string[]) {
       only = arg.slice("--only=".length).trim();
     } else if (arg === "--only" && argv[i + 1]) {
       only = argv[++i].trim();
+    } else if (arg.startsWith("--failures-json=")) {
+      failuresJsonPath = path.resolve(arg.slice("--failures-json=".length).trim());
+    } else if (arg === "--failures-json" && argv[i + 1]) {
+      failuresJsonPath = path.resolve(argv[++i]);
     }
   }
 
-  return { umbrelDir, galleryDir, force, only, readmeOnly };
+  return { umbrelDir, galleryDir, force, only, readmeOnly, failuresJsonPath };
 }
 
 function resolveSkippedBlacklistCount(rootDir: string): number {
@@ -257,8 +281,8 @@ ${readmeRows}
 
 export const rebuildStoreReadme = generateReadme;
 
-function ensureUpstreamRepos(options: { umbrelDir: string; galleryDir: string }) {
-  const tmpDir = path.join(ROOT_DIR, ".tmp");
+function ensureUpstreamRepos(options: { rootDir: string; umbrelDir: string; galleryDir: string }) {
+  const tmpDir = path.join(options.rootDir, ".tmp");
   const umbrelDir = options.umbrelDir || path.join(tmpDir, "umbrel-apps");
   const galleryDir = options.galleryDir || path.join(tmpDir, "umbrel-apps-gallery");
   const gitTimeoutMs = 5 * 60 * 1000;
@@ -272,7 +296,7 @@ function ensureUpstreamRepos(options: { umbrelDir: string; galleryDir: string })
       timeout: gitTimeoutMs,
       env: gitEnv,
     });
-  } else {
+  } else if (fs.existsSync(path.join(umbrelDir, ".git"))) {
     try {
       console.log(`Pulling latest changes in ${umbrelDir}...`);
       execFileSync("git", ["pull", "--ff-only"], {
@@ -294,7 +318,7 @@ function ensureUpstreamRepos(options: { umbrelDir: string; galleryDir: string })
       timeout: gitTimeoutMs,
       env: gitEnv,
     });
-  } else {
+  } else if (fs.existsSync(path.join(galleryDir, ".git"))) {
     try {
       console.log(`Pulling latest changes in ${galleryDir}...`);
       execFileSync("git", ["pull", "--ff-only"], {
@@ -311,22 +335,32 @@ function ensureUpstreamRepos(options: { umbrelDir: string; galleryDir: string })
   return { umbrelDir, galleryDir };
 }
 
-export async function runSync() {
-  const cli = parseCliArgs(process.argv.slice(2));
-  if (cli.readmeOnly) {
-    generateReadme({ rootDir: ROOT_DIR });
+export async function runSync(options: SyncRunOptions = {}) {
+  const cli = parseCliArgs(options.argv ?? (Object.keys(options).length > 0 ? [] : process.argv.slice(2)));
+  const rootDir = options.rootDir ?? ROOT_DIR;
+  const readmeOnly = options.readmeOnly ?? cli.readmeOnly;
+  const force = options.force ?? cli.force;
+  const only = options.only ?? cli.only;
+  const failuresJsonPath = options.failuresJsonPath ?? cli.failuresJsonPath;
+
+  if (readmeOnly) {
+    generateReadme({ rootDir });
     console.log("Regenerated README.md from apps/ directory.");
     return;
   }
 
-  const { umbrelDir, galleryDir } = ensureUpstreamRepos(cli);
+  const { umbrelDir, galleryDir } = ensureUpstreamRepos({
+    rootDir,
+    umbrelDir: options.umbrelDir ?? cli.umbrelDir,
+    galleryDir: options.galleryDir ?? cli.galleryDir,
+  });
 
-  const blacklistPath = path.join(ROOT_DIR, "blacklist.json");
+  const blacklistPath = path.join(rootDir, "blacklist.json");
   const blacklist = JSON.parse(fs.readFileSync(blacklistPath, "utf8"));
   const blacklistedIds = new Set<string>(blacklist.blacklisted_umbrel_ids || []);
   const officialRuntipiIds = new Set<string>((blacklist.runtipi_official_apps || []).map((a: any) => a.id));
 
-  const statePath = path.join(ROOT_DIR, "state", "sync-state.json");
+  const statePath = path.join(rootDir, "state", "sync-state.json");
   let syncState: SyncStateFile = {
     last_synced_at: new Date(Date.now() - 5000).toISOString(),
     apps: {},
@@ -345,8 +379,10 @@ export async function runSync() {
   }
 
   const portAllocator = new PortAllocator(blacklist.reserved_runtipi_ports || [], existingPortMap);
-  const appsOutputDir = path.join(ROOT_DIR, "apps");
+  const appsOutputDir = path.join(rootDir, "apps");
   fs.mkdirSync(appsOutputDir, { recursive: true });
+
+  const upstreamContractCatalog = buildUpstreamContractCatalog(umbrelDir);
 
   const candidateDirs = fs
     .readdirSync(umbrelDir, { withFileTypes: true })
@@ -368,9 +404,10 @@ export async function runSync() {
   let stateChanged = false;
 
   const portedSummary: ReadmeAppEntry[] = [];
+  const syncFailures: SyncFailureRecord[] = [];
 
   // In full sync mode, discover all valid upstream app IDs to detect and remove zombie apps
-  if (!cli.only) {
+  if (!only) {
     const upstreamAppIds = new Set<string>();
     for (const dirName of candidateDirs) {
       const srcAppDir = path.join(umbrelDir, dirName);
@@ -409,187 +446,235 @@ export async function runSync() {
 
   for (const dirName of candidateDirs) {
     const srcAppDir = path.join(umbrelDir, dirName);
-    const manifestRaw = fs.readFileSync(path.join(srcAppDir, "umbrel-app.yml"), "utf8");
-    const manifest = YAML.parse(manifestRaw) as Record<string, any>;
-    const appId = String(manifest.id || dirName).trim();
+    let resolvedAppId = dirName;
 
-    if (cli.only && appId !== cli.only && dirName !== cli.only) {
-      continue;
-    }
+    try {
+      const manifestRaw = fs.readFileSync(path.join(srcAppDir, "umbrel-app.yml"), "utf8");
+      const manifest = (YAML.parse(manifestRaw) as Record<string, any>) || {};
+      const appId = String(manifest.id || dirName).trim();
+      resolvedAppId = appId;
 
-    if (manifest.disabled === true || blacklistedIds.has(appId) || officialRuntipiIds.has(appId)) {
-      skippedBlacklistCount++;
-      // If a previously ported app became disabled or blacklisted, remove it from apps/ and state
-      const staleDir = path.join(appsOutputDir, appId);
-      if (fs.existsSync(staleDir)) {
-        fs.rmSync(staleDir, { recursive: true, force: true });
-        updatedCount++;
+      if (only && appId !== only && dirName !== only) {
+        continue;
       }
-      if (syncState.apps[appId]) {
-        delete syncState.apps[appId];
-        stateChanged = true;
+
+      if (manifest.disabled === true || blacklistedIds.has(appId) || officialRuntipiIds.has(appId)) {
+        skippedBlacklistCount++;
+        // If a previously ported app became disabled or blacklisted, remove it from apps/ and state
+        const staleDir = path.join(appsOutputDir, appId);
+        if (fs.existsSync(staleDir)) {
+          fs.rmSync(staleDir, { recursive: true, force: true });
+          updatedCount++;
+        }
+        if (syncState.apps[appId]) {
+          delete syncState.apps[appId];
+          stateChanged = true;
+        }
+        continue;
       }
-      continue;
-    }
 
-    const upstreamHash = computeAppSourceHash(srcAppDir);
-    const prev = syncState.apps[appId];
-    const nowSafe = Date.now() - 10000;
+      const upstreamHash = computeAppSourceHash(srcAppDir);
+      const prev = syncState.apps[appId];
+      const nowSafe = Date.now() - 10000;
 
-    const allocatedPort = portAllocator.allocatePort(appId, Number(manifest.port));
-    const destAppDir = path.join(appsOutputDir, appId);
-    const existingConfigPath = path.join(destAppDir, "config.json");
-    const existingLogoPath = path.join(destAppDir, "metadata", "logo.jpg");
+      const allocatedPort = portAllocator.allocatePort(appId, Number(manifest.port));
+      const destAppDir = path.join(appsOutputDir, appId);
+      const existingConfigPath = path.join(destAppDir, "config.json");
+      const existingLogoPath = path.join(destAppDir, "metadata", "logo.jpg");
 
-    const isNew = !prev || !fs.existsSync(existingConfigPath);
-    const isUpstreamHashChanged = isNew || prev.upstream_hash !== upstreamHash;
+      const isNew = !prev || !fs.existsSync(existingConfigPath);
+      const isUpstreamHashChanged = isNew || prev.upstream_hash !== upstreamHash;
 
-    if (isUpstreamHashChanged || cli.force || !fs.existsSync(existingLogoPath)) {
-      const exportsPath = path.join(srcAppDir, "exports.sh");
-      const exportsRaw = fs.existsSync(exportsPath) ? fs.readFileSync(exportsPath, "utf8") : "";
-      const { formFields: initialFormFields, staticExports } = parseUmbrelExports(
-        exportsRaw,
-        String(manifest.name || appId),
-      );
-
-      const composeRaw = fs.readFileSync(path.join(srcAppDir, "docker-compose.yml"), "utf8");
-      const umbrelCompose = YAML.parse(composeRaw, { merge: true }) as Record<string, any>;
-
-      const hasDeps = Array.isArray(manifest.dependencies) && manifest.dependencies.length > 0;
-      const transpiled = transpileCompose({
-        appId,
-        appName: String(manifest.name || appId),
-        manifestPort: Number(manifest.port) || allocatedPort,
-        allocatedPort,
-        umbrelCompose,
-        staticExports,
-        initialFormFields,
-        hasDependencies: hasDeps,
-      });
-
-      const tipiVersion = isNew ? 1 : prev.tipi_version + 1;
-      const createdAt = isNew ? nowSafe - 60000 : prev.created_at;
-      const updatedAt = nowSafe;
-
-      const { config, descriptionMd } = buildRuntipiConfigAndDescription({
-        appId,
-        umbrelManifest: manifest,
-        allocatedPort,
-        mainImageTag: transpiled.mainImageTag,
-        formFields: transpiled.formFields,
-        tipiVersion,
-        createdAt,
-        updatedAt,
-        uid: transpiled.uid,
-        gid: transpiled.gid,
-      });
-
-      const stagingDir = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-stage-"));
-      try {
-        fs.chmodSync(stagingDir, 0o755);
-        const stagingMetaDir = path.join(stagingDir, "metadata");
-        fs.mkdirSync(stagingMetaDir, { recursive: true });
-        fs.writeFileSync(path.join(stagingDir, "config.json"), `${JSON.stringify(config, null, 2)}\n`, "utf8");
-        fs.writeFileSync(
-          path.join(stagingDir, "docker-compose.json"),
-          `${JSON.stringify(transpiled.composeJson, null, 2)}\n`,
-          "utf8",
+      if (isUpstreamHashChanged || force || !fs.existsSync(existingLogoPath)) {
+        const exportsPath = path.join(srcAppDir, "exports.sh");
+        const exportsRaw = fs.existsSync(exportsPath) ? fs.readFileSync(exportsPath, "utf8") : "";
+        const { formFields: initialFormFields, staticExports } = parseUmbrelExports(
+          exportsRaw,
+          String(manifest.name || appId),
         );
-        const ymlDump = jsyaml.dump(transpiled.composeYamlObj, {
-          lineWidth: -1,
-          noRefs: true,
-          sortKeys: false,
-          indent: 2,
-        });
-        fs.writeFileSync(path.join(stagingDir, "docker-compose.yml"), ymlDump, "utf8");
-        fs.writeFileSync(path.join(stagingMetaDir, "description.md"), descriptionMd, "utf8");
 
-        copyAndPrepareAppDataFiles(srcAppDir, stagingDir, appId, transpiled.serviceRenameMap, {
-          resolvedStaticExports: transpiled.resolvedStaticExports,
-          keepTor: transpiled.keepTor,
-          referencedTemplates: transpiled.referencedTemplates,
+        const composeRaw = fs.readFileSync(path.join(srcAppDir, "docker-compose.yml"), "utf8");
+        const umbrelCompose = YAML.parse(composeRaw, { merge: true }) as Record<string, any>;
+
+        const depList = Array.isArray(manifest.dependencies) ? manifest.dependencies.map(String) : undefined;
+        const hasDeps = Boolean(depList && depList.length > 0);
+        const dependencyContracts = resolveContractsForApp(upstreamContractCatalog, appId, depList);
+        const transpiled = transpileCompose({
+          appId,
+          appName: String(manifest.name || appId),
+          manifestPort: Number(manifest.port) || allocatedPort,
+          allocatedPort,
+          umbrelCompose,
+          staticExports,
+          initialFormFields,
+          hasDependencies: hasDeps,
+          dependencyContracts,
         });
 
-        const hasExistingApp = !isNew && fs.existsSync(existingConfigPath) && fs.existsSync(existingLogoPath);
-        if (hasExistingApp && areRenderedAppsSemanticallyEqual(destAppDir, stagingDir)) {
-          // Semantic output is identical: only update upstream_hash if it actually changed
-          if (prev.upstream_hash !== upstreamHash) {
+        const tipiVersion = isNew ? 1 : prev.tipi_version + 1;
+        const createdAt = isNew ? nowSafe - 60000 : prev.created_at;
+        const updatedAt = nowSafe;
+
+        const { config, descriptionMd } = buildRuntipiConfigAndDescription({
+          appId,
+          umbrelManifest: manifest,
+          allocatedPort,
+          mainImageTag: transpiled.mainImageTag,
+          formFields: transpiled.formFields,
+          tipiVersion,
+          createdAt,
+          updatedAt,
+          uid: transpiled.uid,
+          gid: transpiled.gid,
+        });
+
+        const stagingDir = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-stage-"));
+        try {
+          fs.chmodSync(stagingDir, 0o755);
+          const stagingMetaDir = path.join(stagingDir, "metadata");
+          fs.mkdirSync(stagingMetaDir, { recursive: true });
+          fs.writeFileSync(path.join(stagingDir, "config.json"), `${JSON.stringify(config, null, 2)}\n`, "utf8");
+          fs.writeFileSync(
+            path.join(stagingDir, "docker-compose.json"),
+            `${JSON.stringify(transpiled.composeJson, null, 2)}\n`,
+            "utf8",
+          );
+          const ymlDump = jsyaml.dump(transpiled.composeYamlObj, {
+            lineWidth: -1,
+            noRefs: true,
+            sortKeys: false,
+            indent: 2,
+          });
+          fs.writeFileSync(path.join(stagingDir, "docker-compose.yml"), ymlDump, "utf8");
+          fs.writeFileSync(path.join(stagingMetaDir, "description.md"), descriptionMd, "utf8");
+
+          copyAndPrepareAppDataFiles(srcAppDir, stagingDir, appId, transpiled.serviceRenameMap, {
+            resolvedStaticExports: transpiled.resolvedStaticExports,
+            keepTor: transpiled.keepTor,
+            referencedTemplates: transpiled.referencedTemplates,
+          });
+
+          const hasExistingApp = !isNew && fs.existsSync(existingConfigPath) && fs.existsSync(existingLogoPath);
+          if (hasExistingApp && areRenderedAppsSemanticallyEqual(destAppDir, stagingDir)) {
+            // Semantic output is identical: only update upstream_hash if it actually changed
+            if (prev.upstream_hash !== upstreamHash) {
+              syncState.apps[appId] = {
+                ...prev,
+                upstream_hash: upstreamHash,
+              };
+              stateChanged = true;
+              hashOnlyUpdatedCount++;
+            }
+            unchangedCount++;
+
+            const existingConfig = JSON.parse(fs.readFileSync(existingConfigPath, "utf8"));
+            portedSummary.push({
+              id: appId,
+              name: existingConfig.name,
+              version: existingConfig.version,
+              port: existingConfig.port,
+              categories: existingConfig.categories,
+            });
+          } else {
+            await generateAppLogo(
+              appId,
+              String(manifest.name || appId),
+              galleryDir,
+              path.join(stagingMetaDir, "logo.jpg"),
+            );
+
+            const backupDir = fs.existsSync(destAppDir) ? `${destAppDir}.bak-${process.pid}` : "";
+            if (backupDir) {
+              fs.rmSync(backupDir, { recursive: true, force: true });
+              fs.renameSync(destAppDir, backupDir);
+            }
+            try {
+              fs.cpSync(stagingDir, destAppDir, { recursive: true, preserveTimestamps: false });
+              fs.chmodSync(destAppDir, 0o755);
+
+              // Ensure executable permissions survive cpSync consistently
+              const stagedDataFiles = collectFilesRelative(path.join(stagingDir, "data"));
+              for (const [relFile, info] of stagedDataFiles.entries()) {
+                if (info.isExec) {
+                  fs.chmodSync(path.join(destAppDir, "data", relFile), 0o755);
+                }
+              }
+              if (backupDir) {
+                fs.rmSync(backupDir, { recursive: true, force: true });
+              }
+            } catch (copyErr) {
+              fs.rmSync(destAppDir, { recursive: true, force: true });
+              if (backupDir && fs.existsSync(backupDir)) {
+                fs.renameSync(backupDir, destAppDir);
+              }
+              throw copyErr;
+            }
+
             syncState.apps[appId] = {
-              ...prev,
+              tipi_version: tipiVersion,
+              version: config.version,
+              port: allocatedPort,
+              created_at: createdAt,
+              updated_at: updatedAt,
               upstream_hash: upstreamHash,
             };
             stateChanged = true;
-            hashOnlyUpdatedCount++;
-          }
-          unchangedCount++;
 
-          const existingConfig = JSON.parse(fs.readFileSync(existingConfigPath, "utf8"));
+            if (isNew) createdCount++;
+            else updatedCount++;
+
+            portedSummary.push({
+              id: appId,
+              name: config.name,
+              version: config.version,
+              port: allocatedPort,
+              categories: config.categories,
+            });
+          }
+        } finally {
+          fs.rmSync(stagingDir, { recursive: true, force: true });
+        }
+      } else {
+        unchangedCount++;
+        const existingConfig = JSON.parse(fs.readFileSync(existingConfigPath, "utf8"));
+        portedSummary.push({
+          id: appId,
+          name: existingConfig.name,
+          version: existingConfig.version,
+          port: existingConfig.port,
+          categories: existingConfig.categories,
+        });
+      }
+    } catch (err) {
+      const message = (err as Error)?.message || String(err);
+      console.warn(`⚠️ Failed to sync/transpile app '${resolvedAppId}': ${message}`);
+      syncFailures.push({
+        appId: resolvedAppId,
+        status: "SYNC_TRANSPILE_FAILED",
+        stage: "prepare",
+        details: message,
+      });
+
+      const preservedConfigPath = path.join(appsOutputDir, resolvedAppId, "config.json");
+      if (fs.existsSync(preservedConfigPath)) {
+        try {
+          const existingConfig = JSON.parse(fs.readFileSync(preservedConfigPath, "utf8"));
           portedSummary.push({
-            id: appId,
+            id: resolvedAppId,
             name: existingConfig.name,
             version: existingConfig.version,
             port: existingConfig.port,
             categories: existingConfig.categories,
           });
-        } else {
-          await generateAppLogo(
-            appId,
-            String(manifest.name || appId),
-            galleryDir,
-            path.join(stagingMetaDir, "logo.jpg"),
-          );
-
-          fs.rmSync(destAppDir, { recursive: true, force: true });
-          fs.cpSync(stagingDir, destAppDir, { recursive: true, preserveTimestamps: false });
-          fs.chmodSync(destAppDir, 0o755);
-
-          // Ensure executable permissions survive cpSync consistently
-          const stagedDataFiles = collectFilesRelative(path.join(stagingDir, "data"));
-          for (const [relFile, info] of stagedDataFiles.entries()) {
-            if (info.isExec) {
-              fs.chmodSync(path.join(destAppDir, "data", relFile), 0o755);
-            }
-          }
-
-          syncState.apps[appId] = {
-            tipi_version: tipiVersion,
-            version: config.version,
-            port: allocatedPort,
-            created_at: createdAt,
-            updated_at: updatedAt,
-            upstream_hash: upstreamHash,
-          };
-          stateChanged = true;
-
-          if (isNew) createdCount++;
-          else updatedCount++;
-
-          portedSummary.push({
-            id: appId,
-            name: config.name,
-            version: config.version,
-            port: allocatedPort,
-            categories: config.categories,
-          });
+        } catch {
+          // ignore invalid existing config
         }
-      } finally {
-        fs.rmSync(stagingDir, { recursive: true, force: true });
       }
-    } else {
-      unchangedCount++;
-      const existingConfig = JSON.parse(fs.readFileSync(existingConfigPath, "utf8"));
-      portedSummary.push({
-        id: appId,
-        name: existingConfig.name,
-        version: existingConfig.version,
-        port: existingConfig.port,
-        categories: existingConfig.categories,
-      });
     }
   }
 
   // Prune any orphaned state entries whose app directory no longer exists (in full sync mode)
-  if (!cli.only) {
+  if (!only) {
     for (const id of Object.keys(syncState.apps)) {
       if (!fs.existsSync(path.join(appsOutputDir, id, "config.json"))) {
         delete syncState.apps[id];
@@ -605,16 +690,27 @@ export async function runSync() {
   }
 
   // Generate README.md (only when doing full sync)
-  if (!cli.only) {
+  if (!only) {
     generateReadme({
-      rootDir: ROOT_DIR,
+      rootDir,
       entries: portedSummary,
       skippedBlacklistCount,
     });
   }
 
+  if (failuresJsonPath) {
+    fs.mkdirSync(path.dirname(failuresJsonPath), { recursive: true });
+    fs.writeFileSync(failuresJsonPath, `${JSON.stringify(syncFailures, null, 2)}\n`, "utf8");
+  } else if (syncFailures.length > 0) {
+    throw new Error(
+      `Sync failed for ${syncFailures.length} app(s): ${syncFailures.map((f) => `${f.appId} (${f.details})`).join("; ")}`,
+    );
+  }
+
   console.log(
-    `Sync complete: ${portedSummary.length} total apps (${createdCount} created, ${updatedCount} updated, ${unchangedCount} unchanged [${hashOnlyUpdatedCount} hash-only skipped], ${skippedBlacklistCount} skipped via blacklist).`,
+    `Sync complete: ${portedSummary.length} total apps (${createdCount} created, ${updatedCount} updated, ${unchangedCount} unchanged [${hashOnlyUpdatedCount} hash-only skipped], ${skippedBlacklistCount} skipped via blacklist${
+      syncFailures.length > 0 ? `, ${syncFailures.length} isolated error(s)` : ""
+    }).`,
   );
 }
 

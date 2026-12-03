@@ -27,6 +27,7 @@ jobs:
     timeout-minutes: 25
     outputs:
       has_changes: ${{ steps.bundle.outputs.has_changes }}
+      has_prepare_quarantines: ${{ steps.verify.outputs.has_prepare_quarantines }}
       runtime_count: ${{ steps.plan.outputs.runtime_count }}
       syntax_count: ${{ steps.plan.outputs.syntax_count }}
       has_smoke_work: ${{ steps.plan.outputs.has_smoke_work }}
@@ -47,6 +48,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Run script typecheck, lint & unit tests (Layer 1)
+        timeout-minutes: 5
+        run: |
+          npm run typecheck
+          npm run lint
+          npm run test:unit
+
       - name: Refresh official Runtipi blacklist
         timeout-minutes: 10
         run: npm run update:blacklist
@@ -54,23 +62,37 @@ jobs:
       - name: Sync and transpile Umbrel apps
         timeout-minutes: 15
         run: |
+          mkdir -p .tmp-verify .tmp-bundle
           if [ "${{ inputs.force }}" = "true" ]; then
-            npm run sync -- --force
+            npm run sync -- --force --failures-json=.tmp-verify/sync-failures.json
           else
-            npm run sync
+            npm run sync -- --failures-json=.tmp-verify/sync-failures.json
           fi
 
-      - name: Run typecheck, linter, test & schema validation suite
-        timeout-minutes: 10
+      - name: Verify store invariants, schemas & compose syntax (with prepare quarantine)
+        id: verify
+        timeout-minutes: 15
         run: |
-          npm run typecheck
-          npm run lint
-          npm test
+          node --experimental-strip-types scripts/verify-sync.ts \
+            --sync-failures=.tmp-verify/sync-failures.json \
+            --quarantine-out=.tmp-bundle/prepare-quarantined.json \
+            --require-docker
+          node - <<'EOF'
+          const fs = require("node:fs");
+          const file = ".tmp-bundle/prepare-quarantined.json";
+          let hasQuarantines = false;
+          if (fs.existsSync(file)) {
+            const parsed = JSON.parse(fs.readFileSync(file, "utf8"));
+            if (Array.isArray(parsed) && parsed.length > 0) hasQuarantines = true;
+          }
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `has_prepare_quarantines=${hasQuarantines}\n`);
+          EOF
 
       - name: Clean temporary upstream clones and bundle workspace changes
         id: bundle
         run: |
-          rm -rf .tmp .tmp-bundle
+          rm -rf .tmp .tmp-verify
+          rm -f .tmp-bundle/sync-changes.tar.gz .tmp-bundle/deleted-paths.json .tmp-bundle/tar-paths.txt
           node - <<'EOF'
           const { execFileSync } = require("node:child_process");
           const fs = require("node:fs");
@@ -109,7 +131,7 @@ jobs:
           console.log(`Bundling ${pack.length} modified/new file(s) and ${deleted.length} deletion(s).`);
           EOF
 
-          if [ -d .tmp-bundle ]; then
+          if [ -d .tmp-bundle ] && [ -f .tmp-bundle/deleted-paths.json ]; then
             if [ -s .tmp-bundle/tar-paths.txt ]; then
               tar --null -T .tmp-bundle/tar-paths.txt -czf .tmp-bundle/sync-changes.tar.gz
             else
@@ -165,6 +187,14 @@ jobs:
           path: |
             .tmp-bundle/sync-changes.tar.gz
             .tmp-bundle/deleted-paths.json
+          retention-days: 1
+
+      - name: Upload prepare-stage quarantine report
+        if: steps.verify.outputs.has_prepare_quarantines == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: prepare-quarantined
+          path: .tmp-bundle/prepare-quarantined.json
           retention-days: 1
 
   smoke:
@@ -303,7 +333,7 @@ jobs:
   publish:
     name: Quarantine Failures & Publish Changes
     needs: [prepare, smoke]
-    if: always() && needs.prepare.outputs.has_changes == 'true'
+    if: always() && (needs.prepare.result == 'failure' || needs.prepare.outputs.has_changes == 'true' || needs.prepare.outputs.has_prepare_quarantines == 'true')
     permissions:
       contents: write
       pull-requests: write
@@ -331,12 +361,14 @@ jobs:
           fetch-depth: 0
 
       - name: Download bundled sync changes
+        if: needs.prepare.outputs.has_changes == 'true'
         uses: actions/download-artifact@v8
         with:
           name: sync-changes-bundle
           path: .tmp-bundle
 
       - name: Restore synced workspace changes
+        if: needs.prepare.outputs.has_changes == 'true'
         run: |
           node - <<'EOF'
           const fs = require("node:fs");
@@ -370,6 +402,21 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Download prepare-stage quarantine report
+        if: needs.prepare.outputs.has_prepare_quarantines == 'true'
+        uses: actions/download-artifact@v8
+        with:
+          name: prepare-quarantined
+          path: .tmp-prepare
+
+      - name: Report GitHub issues for prepare-stage quarantined apps
+        if: needs.prepare.outputs.has_prepare_quarantines == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm run quarantine -- --report-only .tmp-prepare/prepare-quarantined.json --stage=prepare
+          rm -rf .tmp-prepare
 
       - name: Download smoke shard reports
         if: needs.prepare.outputs.has_smoke_work == 'true'
@@ -485,6 +532,7 @@ jobs:
 
       - name: Check healthy changes after quarantine
         id: post_diff
+        if: needs.prepare.outputs.has_changes == 'true'
         run: |
           if [ -z "$(git status --porcelain apps/ blacklist.json README.md state/)" ]; then
             echo "has_healthy_changes=false" >> "$GITHUB_OUTPUT"
@@ -509,6 +557,7 @@ jobs:
           npm run typecheck
           npm run lint
           npm test
+          npm run validate:compose -- --changed --require-docker
 
       - name: Automatically commit and push version bumps directly to main
         if: steps.post_diff.outputs.has_healthy_changes == 'true' && steps.post_diff.outputs.is_new_app == 'false'

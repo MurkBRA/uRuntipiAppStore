@@ -1,5 +1,10 @@
 import { convertLegacyToYaml, parseComposeJson } from "@runtipi/common/schemas";
-import { type FormFieldInput, createFormFieldFromContract } from "./contracts.ts";
+import {
+  type ContractCatalog,
+  type FormFieldInput,
+  createFormFieldFromContract,
+  createFormFieldFromSpec,
+} from "./contracts.ts";
 import { APP_OVERRIDES } from "./overrides.ts";
 
 export interface TranspiledComposeResult {
@@ -242,55 +247,45 @@ function splitVolumeSpec(vol: string): string[] {
   return parts;
 }
 
-export function transpileCompose(params: {
+const PRESERVED_UPSTREAM_SERVICE_NAMES: Record<string, string[]> = {
+  bffless: ["backend", "frontend"],
+};
+
+export interface ServiceLayoutResult {
+  rawAppHostOrig: string;
+  rawAppHost: string;
+  internalPort: number;
+  keepTor: boolean;
+  keptServiceKeys: string[];
+  mainOrigKey: string;
+  serviceRenameMap: Record<string, string>;
+  serviceIpExports: Record<string, string>;
+}
+
+function getServiceIpv4AddressVar(rawSvc: Record<string, any> | undefined): string | undefined {
+  if (!rawSvc || typeof rawSvc.networks !== "object" || rawSvc.networks === null) return undefined;
+  const defaultIp = rawSvc.networks.default?.ipv4_address;
+  if (typeof defaultIp === "string" && defaultIp.trim()) return defaultIp.trim();
+  for (const netCfg of Object.values(rawSvc.networks)) {
+    const candidate = (netCfg as any)?.ipv4_address;
+    if (typeof candidate === "string" && candidate.trim()) return candidate.trim();
+  }
+  return undefined;
+}
+
+export function resolveServiceLayout(params: {
   appId: string;
-  appName: string;
-  manifestPort: number;
-  allocatedPort: number;
-  umbrelCompose: Record<string, any>;
+  rawServices: Record<string, any>;
   staticExports: Record<string, string>;
-  initialFormFields: FormFieldInput[];
-  hasDependencies: boolean;
-}): TranspiledComposeResult {
-  const {
-    appId,
-    appName,
-    manifestPort,
-    allocatedPort,
-    umbrelCompose,
-    staticExports,
-    initialFormFields,
-    hasDependencies,
-  } = params;
+  manifestPort?: number;
+  allocatedPort?: number;
+}): ServiceLayoutResult {
+  const { appId, rawServices, staticExports, manifestPort, allocatedPort } = params;
 
-  const rawServices: Record<string, any> = umbrelCompose?.services || {};
-  const formFields: FormFieldInput[] = [...initialFormFields];
-  const formFieldVars = new Set(formFields.map((f) => f.env_variable));
-
-  function ensureFormField(field: FormFieldInput): void {
-    if (formFieldVars.has(field.env_variable)) return;
-    // Never mark random fields as required (Runtipi test rule)
-    const cleanField: FormFieldInput = { ...field };
-    if (cleanField.type === "random") {
-      Reflect.deleteProperty(cleanField, "required");
-    }
-    formFields.push(cleanField);
-    formFieldVars.add(field.env_variable);
-  }
-
-  // Collect explicit *.template references from compose (excluding YAML comments)
-  const referencedTemplates = new Set<string>();
-  const composeSerialized = JSON.stringify(umbrelCompose || {});
-  for (const m of composeSerialized.matchAll(/([A-Za-z0-9_.-]+\.template)(?=["'\s:/]|$)/g)) {
-    referencedTemplates.add(m[1]);
-  }
-
-  // 1. Inspect app_proxy to identify main service and internalPort
   const proxyEnvEntries = parseEnvToMap(rawServices.app_proxy?.environment);
   const proxyEnv = new Map(proxyEnvEntries.map((e) => [e.key, String(e.value)]));
 
   const rawAppHostOrig = proxyEnv.get("APP_HOST") || "";
-  // Interpolate static exports if APP_HOST uses a variable
   const rawAppHost = rawAppHostOrig.replace(/\$\{?([A-Za-z0-9_]+)\}?/g, (_, v) => staticExports[v] ?? "");
 
   let rawAppPort = proxyEnv.get("APP_PORT") || "";
@@ -318,7 +313,6 @@ export function transpileCompose(params: {
     internalPort = manifestPort || allocatedPort || 8080;
   }
 
-  // 2. Determine whether Tor sidecar is self-contained and filter active services
   const keepTor = shouldKeepTorSidecar(rawServices);
   const keptServiceKeys = Object.keys(rawServices).filter(
     (key) =>
@@ -327,13 +321,8 @@ export function transpileCompose(params: {
       !isIgnoredSidecarService(key, rawServices[key], keepTor),
   );
 
-  if (keptServiceKeys.length === 0) {
-    throw new Error(`App ${appId} has no valid runtime services after filtering.`);
-  }
-
-  // Determine which kept service is the main web service
   let mainOrigKey = "";
-  if (rawAppHost) {
+  if (rawAppHost && keptServiceKeys.length > 0) {
     const prefix = `${appId}_`;
     const suffix = "_1";
     if (rawAppHost.startsWith(prefix) && rawAppHost.endsWith(suffix)) {
@@ -345,12 +334,11 @@ export function transpileCompose(params: {
     if (!mainOrigKey && keptServiceKeys.includes(rawAppHost)) {
       mainOrigKey = rawAppHost;
     }
-    // Check if rawAppHostOrig or rawAppHost matches a service's networks.default.ipv4_address
     if (!mainOrigKey) {
       const cleanHostVar = rawAppHostOrig.replace(/^\$\{?|\}?$/g, "");
       for (const k of keptServiceKeys) {
-        const svcIp = rawServices[k]?.networks?.default?.ipv4_address;
-        if (typeof svcIp === "string") {
+        const svcIp = getServiceIpv4AddressVar(rawServices[k]);
+        if (svcIp) {
           const cleanSvcIpVar = svcIp.replace(/^\$\{?|\}?$/g, "");
           const resolvedSvcIp = staticExports[cleanSvcIpVar] ?? cleanSvcIpVar;
           if (cleanSvcIpVar === cleanHostVar || resolvedSvcIp === rawAppHost) {
@@ -362,7 +350,7 @@ export function transpileCompose(params: {
     }
   }
 
-  if (!mainOrigKey) {
+  if (!mainOrigKey && keptServiceKeys.length > 0) {
     const preferredNames = [appId, "web", "app", "server", "frontend", "ui"];
     for (const p of preferredNames) {
       if (keptServiceKeys.includes(p)) {
@@ -371,15 +359,9 @@ export function transpileCompose(params: {
       }
     }
   }
-  if (!mainOrigKey) {
+  if (!mainOrigKey && keptServiceKeys.length > 0) {
     mainOrigKey = keptServiceKeys[0];
   }
-
-  // 3. Build service rename map: mainOrigKey -> appId
-  // Upstream services that must preserve their exact name because container images or configs hardcode the hostname
-  const PRESERVED_UPSTREAM_SERVICE_NAMES: Record<string, string[]> = {
-    bffless: ["backend", "frontend"],
-  };
 
   const serviceRenameMap: Record<string, string> = {};
   for (const key of keptServiceKeys) {
@@ -394,20 +376,94 @@ export function transpileCompose(params: {
     }
   }
 
+  const serviceIpExports: Record<string, string> = {};
+  for (const key of keptServiceKeys) {
+    const svcIp = getServiceIpv4AddressVar(rawServices[key]);
+    if (svcIp?.startsWith("$")) {
+      const ipVarName = svcIp.replace(/^\$\{?|\}?$/g, "");
+      if (ipVarName) {
+        serviceIpExports[ipVarName] = serviceRenameMap[key];
+      }
+    }
+  }
+
+  return {
+    rawAppHostOrig,
+    rawAppHost,
+    internalPort,
+    keepTor,
+    keptServiceKeys,
+    mainOrigKey,
+    serviceRenameMap,
+    serviceIpExports,
+  };
+}
+
+export function transpileCompose(params: {
+  appId: string;
+  appName: string;
+  manifestPort: number;
+  allocatedPort: number;
+  umbrelCompose: Record<string, any>;
+  staticExports: Record<string, string>;
+  initialFormFields: FormFieldInput[];
+  hasDependencies: boolean;
+  dependencyContracts?: ContractCatalog;
+}): TranspiledComposeResult {
+  const {
+    appId,
+    appName,
+    manifestPort,
+    allocatedPort,
+    umbrelCompose,
+    staticExports,
+    initialFormFields,
+    hasDependencies,
+    dependencyContracts,
+  } = params;
+
+  const rawServices: Record<string, any> = umbrelCompose?.services || {};
+  const formFields: FormFieldInput[] = [...initialFormFields];
+  const formFieldVars = new Set(formFields.map((f) => f.env_variable));
+
+  function ensureFormField(field: FormFieldInput): void {
+    if (formFieldVars.has(field.env_variable)) return;
+    // Never mark random fields as required (Runtipi test rule)
+    const cleanField: FormFieldInput = { ...field };
+    if (cleanField.type === "random") {
+      Reflect.deleteProperty(cleanField, "required");
+    }
+    formFields.push(cleanField);
+    formFieldVars.add(field.env_variable);
+  }
+
+  // Collect explicit *.template references from compose (excluding YAML comments)
+  const referencedTemplates = new Set<string>();
+  const composeSerialized = JSON.stringify(umbrelCompose || {});
+  for (const m of composeSerialized.matchAll(/([A-Za-z0-9_.-]+\.template)(?=["'\s:/]|$)/g)) {
+    referencedTemplates.add(m[1]);
+  }
+
+  // 1-3. Identify main service, internalPort, kept services, rename map, and IP exports
+  const { rawAppHost, internalPort, keepTor, keptServiceKeys, mainOrigKey, serviceRenameMap, serviceIpExports } =
+    resolveServiceLayout({
+      appId,
+      rawServices,
+      staticExports,
+      manifestPort,
+      allocatedPort,
+    });
+
+  if (keptServiceKeys.length === 0) {
+    throw new Error(`App ${appId} has no valid runtime services after filtering.`);
+  }
+
   // Map legacy Umbrel per-service ipv4_address variables ($APP_*_IP) to their Docker DNS service names
   const resolvedStaticExports: Record<string, string> = {
     ...staticExports,
     ...(APP_OVERRIDES[appId]?.staticEnvOverrides || {}),
+    ...serviceIpExports,
   };
-  for (const key of keptServiceKeys) {
-    const svcIp = rawServices[key]?.networks?.default?.ipv4_address;
-    if (typeof svcIp === "string" && svcIp.startsWith("$")) {
-      const ipVarName = svcIp.replace(/^\$\{?|\}?$/g, "");
-      if (ipVarName) {
-        resolvedStaticExports[ipVarName] = serviceRenameMap[key];
-      }
-    }
-  }
 
   // Iteratively resolve static export variables referencing each other (e.g. DATABASE_URL referencing USERNAME, HOST, etc.)
   let staticChanged = true;
@@ -584,6 +640,10 @@ export function transpileCompose(params: {
         return "${APP_SEED}";
       }
 
+      if (formFieldVars.has(varName)) {
+        return `\${${varName}}`;
+      }
+
       const contractField = createFormFieldFromContract(varName);
       if (contractField) {
         if (
@@ -593,7 +653,6 @@ export function transpileCompose(params: {
           varName.startsWith("APP_ELECTRS_") ||
           varName.startsWith("APP_FULCRUM_") ||
           varName.startsWith("APP_MEMPOOL_") ||
-          varName.startsWith("APP_NAMECOIN_") ||
           varName.startsWith("APP_NEXTCLOUD_")
         ) {
           usesExternalContract = true;
@@ -602,34 +661,39 @@ export function transpileCompose(params: {
         return `\${${varName}}`;
       }
 
-      if (!formFieldVars.has(varName)) {
-        // If fallback was explicitly declared in compose: ${VAR:-value}
-        const cleanFallback = fallback !== undefined ? transformString(fallback.trim()) : undefined;
+      const inferredSpec = dependencyContracts?.[varName];
+      if (inferredSpec) {
+        usesExternalContract = true;
+        ensureFormField(createFormFieldFromSpec(varName, inferredSpec));
+        return `\${${varName}}`;
+      }
 
-        if (cleanFallback !== undefined) {
-          ensureFormField({
-            type: "text",
-            label: `${appName} ${varName.toLowerCase().replace(/_/g, " ")}`,
-            required: false,
-            default: cleanFallback,
-            env_variable: varName,
-          });
-        } else if (/(?:PASSWORD|_PASS$|^PASS_|SECRET|KEY|TOKEN|SALT|HASH)/i.test(varName)) {
-          ensureFormField({
-            type: "random",
-            label: `${appName} ${varName.toLowerCase().replace(/_/g, " ")}`,
-            min: 32,
-            env_variable: varName,
-          });
-        } else {
-          ensureFormField({
-            type: "text",
-            label: `${appName} ${varName.toLowerCase().replace(/_/g, " ")}`,
-            required: false,
-            default: "default",
-            env_variable: varName,
-          });
-        }
+      // If fallback was explicitly declared in compose: ${VAR:-value}
+      const cleanFallback = fallback !== undefined ? transformString(fallback.trim()) : undefined;
+
+      if (cleanFallback !== undefined) {
+        ensureFormField({
+          type: "text",
+          label: `${appName} ${varName.toLowerCase().replace(/_/g, " ")}`,
+          required: false,
+          default: cleanFallback,
+          env_variable: varName,
+        });
+      } else if (/(?:PASSWORD|_PASS$|^PASS_|SECRET|KEY|TOKEN|SALT|HASH)/i.test(varName)) {
+        ensureFormField({
+          type: "random",
+          label: `${appName} ${varName.toLowerCase().replace(/_/g, " ")}`,
+          min: 32,
+          env_variable: varName,
+        });
+      } else {
+        ensureFormField({
+          type: "text",
+          label: `${appName} ${varName.toLowerCase().replace(/_/g, " ")}`,
+          required: false,
+          default: "default",
+          env_variable: varName,
+        });
       }
       return `\${${varName}}`;
     });
