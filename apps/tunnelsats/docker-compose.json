@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "tunnelsats",
+      "image": "tunnelsats/ts-umbrel-app:3.6.4",
+      "isMain": true,
+      "internalPort": 9740,
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "environment": [
+        {
+          "key": "TUNNELSATS_ROLE",
+          "value": "web"
+        },
+        {
+          "key": "TUNNELSATS_DAEMON_SOCKET",
+          "value": "/run/tunnelsats/daemon.sock"
+        },
+        {
+          "key": "DASHBOARD_BIND_HOST",
+          "value": "0.0.0.0"
+        },
+        {
+          "key": "DASHBOARD_BIND_PORT",
+          "value": "9740"
+        },
+        {
+          "key": "MANAGEMENT_BROWSER_SECURITY_ENABLED",
+          "value": "true"
+        },
+        {
+          "key": "MANAGEMENT_TRUSTED_PROXY_HOST",
+          "value": "app_proxy"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data",
+          "containerPath": "/data"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/runtime",
+          "containerPath": "/run/tunnelsats"
+        }
+      ],
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ]
+    },
+    {
+      "name": "tunnelsats-tunnelsats-daemon",
+      "image": "tunnelsats/ts-umbrel-app:3.6.4",
+      "networkMode": "host",
+      "environment": [
+        {
+          "key": "TUNNELSATS_ROLE",
+          "value": "daemon"
+        },
+        {
+          "key": "TUNNELSATS_DAEMON_SOCKET",
+          "value": "/run/tunnelsats/daemon.sock"
+        },
+        {
+          "key": "TUNNELSATS_WEB_UID",
+          "value": "1000"
+        },
+        {
+          "key": "TUNNELSATS_WEB_GID",
+          "value": "1000"
+        },
+        {
+          "key": "SECURE_MODE",
+          "value": "true"
+        },
+        {
+          "key": "RPC_BYPASS_PORTS",
+          "value": "${RPC_BYPASS_PORTS}"
+        },
+        {
+          "key": "MANAGEMENT_BROWSER_SECURITY_ENABLED",
+          "value": "false"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data",
+          "containerPath": "/data"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/runtime",
+          "containerPath": "/run/tunnelsats"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/../lightning/data/lnd",
+          "containerPath": "/lightning-data/lnd",
+          "readOnly": true
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/../core-lightning/data/lightningd",
+          "containerPath": "/lightning-data/cln",
+          "readOnly": true
+        }
+      ],
+      "capAdd": [
+        "NET_ADMIN"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+services:
+  freeport:
+    image: ghcr.io/ptrinh/freeport-self-hosted:0.7.1
+    ports:
+      - 1989:1989/tcp
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    environment:
+      - HOST=0.0.0.0
+      - PORT=1988
+      - RELAY_HOST=0.0.0.0
+      - RATE_LIMIT_PER_MIN=300
+      - RATE_LIMIT_BURST=60
+      - RATE_LIMIT_GLOBAL_PER_MIN=2500
+      - ENABLE_NOTIFY=1
+      - DATA_DIR=/data
+      - VAPID_SUBJECT=mailto:admin@umbrel.local
+      - REQUIRE_SUBSCRIBE_AUTH=1
+    stop_grace_period: 1m
+    x-runtipi:
+      internal_port: 1988
+      is_main: true
+x-runtipi:
+  schema_version: 2

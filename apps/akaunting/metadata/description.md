@@ -33,7 +33,7 @@ Key Features:
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
 
 ## Links
-- **Upstream Version**: `3.1.21`
+- **Upstream Version**: `3.3.1`
 - **Website**: https://akaunting.com/
 - **Source Repository**: https://github.com/akaunting/akaunting
 - **Support**: https://github.com/akaunting/akaunting/issues

@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "tela",
+      "image": "ghcr.io/zcag/tela-proxy:0.12.2",
+      "isMain": true,
+      "internalPort": 80,
+      "environment": [
+        {
+          "key": "TELA_SITE_ADDRESS",
+          "value": ":80"
+        },
+        {
+          "key": "TELA_UPSTREAM_BACKEND",
+          "value": "backend:8080"
+        },
+        {
+          "key": "TELA_UPSTREAM_FRONTEND",
+          "value": "frontend:80"
+        }
+      ],
+      "dependsOn": [
+        "tela-backend",
+        "tela-frontend"
+      ]
+    },
+    {
+      "name": "tela-backend",
+      "image": "ghcr.io/zcag/tela-backend:0.12.2",
+      "environment": [
+        {
+          "key": "TELA_PUBLIC_BASE_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "TELA_DATABASE_URL",
+          "value": "postgres://tela:${APP_TELA_POSTGRES_PASSWORD}@tela-postgres:5432/tela?sslmode=disable"
+        },
+        {
+          "key": "TELA_SHARE_SECRET",
+          "value": "${APP_TELA_SHARE_SECRET}"
+        },
+        {
+          "key": "TELA_API_KEY_SECRET",
+          "value": "${APP_TELA_API_KEY_SECRET}"
+        },
+        {
+          "key": "TELA_ADMIN_USERNAME",
+          "value": "umbrel"
+        },
+        {
+          "key": "TELA_ADMIN_PASSWORD",
+          "value": "${APP_PASSWORD}"
+        },
+        {
+          "key": "TELA_REGISTRATION_OPEN",
+          "value": "false"
+        },
+        {
+          "key": "TELA_UPDATE_CHECK",
+          "value": "0"
+        },
+        {
+          "key": "TELA_GOTENBERG_URL",
+          "value": "http://tela-gotenberg:3000"
+        },
+        {
+          "key": "TELA_PDF_RENDER_BASE_URL",
+          "value": "http://tela"
+        },
+        {
+          "key": "TELA_DECK_URL",
+          "value": "http://tela-deck:3344"
+        }
+      ],
+      "dependsOn": {
+        "tela-postgres": {
+          "condition": "service_healthy"
+        },
+        "tela-gotenberg": {
+          "condition": "service_started"
+        },
+        "tela-deck": {
+          "condition": "service_started"
+        }
+      }
+    },
+    {
+      "name": "tela-frontend",
+      "image": "ghcr.io/zcag/tela-frontend:0.12.2"
+    },
+    {
+      "name": "tela-postgres",
+      "image": "pgvector/pgvector:0.8.3-pg17",
+      "environment": [
+        {
+          "key": "POSTGRES_USER",
+          "value": "tela"
+        },
+        {
+          "key": "POSTGRES_PASSWORD",
+          "value": "${APP_TELA_POSTGRES_PASSWORD}"
+        },
+        {
+          "key": "POSTGRES_DB",
+          "value": "tela"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/db",
+          "containerPath": "/var/lib/postgresql/data"
+        }
+      ],
+      "healthCheck": {
+        "test": "pg_isready -U tela -d tela",
+        "interval": "5s",
+        "timeout": "3s",
+        "retries": 20,
+        "startPeriod": "10s"
+      }
+    },
+    {
+      "name": "tela-gotenberg",
+      "image": "gotenberg/gotenberg:8.34.0"
+    },
+    {
+      "name": "tela-deck",
+      "image": "ghcr.io/zcag/tela-deck:0.12.2",
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/deck",
+          "containerPath": "/data"
+        }
+      ],
+      "healthCheck": {
+        "test": "node -e require('http').get('http://localhost:3344/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))",
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 5,
+        "startPeriod": "30s"
+      }
+    }
+  ]
+}

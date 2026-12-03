@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "openthread-border-router",
-      "image": "ghcr.io/ownbee/hass-otbr-docker:v0.4.0",
+      "image": "ghcr.io/ownbee/hass-otbr-docker:v0.5.0",
       "isMain": true,
       "internalPort": 7586,
       "privileged": true,

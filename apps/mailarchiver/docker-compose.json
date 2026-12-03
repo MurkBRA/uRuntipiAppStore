@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "mailarchiver",
-      "image": "ghcr.io/s1t5/mailarchiver:2611.2",
+      "image": "ghcr.io/s1t5/mailarchiver:2611.3",
       "isMain": true,
       "internalPort": 5000,
       "volumes": [
@@ -16,6 +16,13 @@
           "containerPath": "/app/appsettings.json"
         }
       ],
+      "healthCheck": {
+        "test": "bash -c exec 3<>/dev/tcp/127.0.0.1/5000",
+        "interval": "30s",
+        "timeout": "5s",
+        "retries": 3,
+        "startPeriod": "60s"
+      },
       "dependsOn": {
         "mailarchiver-postgres": {
           "condition": "service_healthy"

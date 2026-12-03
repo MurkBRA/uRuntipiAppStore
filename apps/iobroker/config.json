@@ -1,0 +1,26 @@
+{
+  "name": "ioBroker",
+  "available": true,
+  "port": 8105,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "iobroker",
+  "description": "ioBroker is open source home automation that brings your devices, services, protocols, and data together in one place. Use it to control, automate, and monitor a smart home built from products by many different vendors.",
+  "tipi_version": 1,
+  "version": "12.0.0",
+  "categories": [
+    "automation"
+  ],
+  "short_desc": "Connect everything. Automate anything.",
+  "author": "ioBroker GmbH",
+  "source": "https://github.com/ioBroker/ioBroker",
+  "website": "https://www.iobroker.net/",
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796300455060,
+  "updated_at": 1796300515060,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

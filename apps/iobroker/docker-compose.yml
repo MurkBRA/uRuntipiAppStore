@@ -1,0 +1,12 @@
+services:
+  iobroker:
+    image: iobroker/iobroker:v12.0.0
+    volumes:
+      - ${APP_DATA_DIR}/data:/opt/iobroker
+    environment:
+      - IOB_ADMINPORT=8081
+    x-runtipi:
+      internal_port: 8081
+      is_main: true
+x-runtipi:
+  schema_version: 2

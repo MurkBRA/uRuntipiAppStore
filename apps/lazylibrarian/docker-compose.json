@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "lazylibrarian",
+      "image": "ghcr.io/linuxserver/lazylibrarian:c537b374-ls413",
+      "isMain": true,
+      "internalPort": 5299,
+      "stopGracePeriod": "1m",
+      "environment": [
+        {
+          "key": "PUID",
+          "value": "1000"
+        },
+        {
+          "key": "PGID",
+          "value": "1000"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/config",
+          "containerPath": "/config"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/downloads",
+          "containerPath": "/downloads"
+        }
+      ]
+    }
+  ]
+}

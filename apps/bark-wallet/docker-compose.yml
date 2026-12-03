@@ -10,10 +10,16 @@ services:
       is_main: true
   bark-wallet-api:
     image: secondark/bark-web-api:0.12.0
+    command: sh -c "umask 077 && mkdir -p /tmp/auth && printf '%s' \"$$APP_PASSWORD\" > /tmp/auth/ui_password && printf '%s' \"$$SESSION_SECRET\" > /tmp/auth/ui_session_secret && unset APP_PASSWORD SESSION_SECRET && exec node dist/index.js"
     volumes:
       - ${APP_DATA_DIR}/data/wallet:/wallet-data:ro
     environment:
       - PORT=4001
+      - UI_AUTH=true
+      - UI_PASSWORD_FILE=/tmp/auth/ui_password
+      - UI_SESSION_SECRET_FILE=/tmp/auth/ui_session_secret
+      - APP_PASSWORD=${APP_PASSWORD}
+      - SESSION_SECRET=${APP_BARK_WALLET_SESSION_SECRET}
       - WALLET_DIR=/wallet-data/.bark
       - WALLET_DATA_PATH=/Apps/bark-wallet/data/wallet/.bark/
       - BARKD_URL=http://bark-wallet-barkd:4000

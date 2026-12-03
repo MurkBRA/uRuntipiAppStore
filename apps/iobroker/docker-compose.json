@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "iobroker",
+      "image": "iobroker/iobroker:v12.0.0",
+      "isMain": true,
+      "internalPort": 8081,
+      "environment": [
+        {
+          "key": "IOB_ADMINPORT",
+          "value": 8081
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data",
+          "containerPath": "/opt/iobroker"
+        }
+      ]
+    }
+  ]
+}

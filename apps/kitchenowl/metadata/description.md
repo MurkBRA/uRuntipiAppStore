@@ -15,7 +15,7 @@ For shared living situations, KitchenOwl includes expense tracking capabilities.
 KitchenOwl is actively developed and maintained by a community of contributors who prioritize open access and user feedback. The project welcomes new users and developers alike to participate, offering detailed documentation and support to help anyone get started. With its thoughtful design and robust feature set, KitchenOwl provides a comprehensive solution for modern, collaborative kitchen management.
 
 ## Links
-- **Upstream Version**: `0.7.10-patch.1`
+- **Upstream Version**: `0.9.1`
 - **Website**: https://kitchenowl.org/
 - **Source Repository**: https://github.com/TomBursch/kitchenowl
 - **Support**: https://github.com/TomBursch/kitchenowl/issues

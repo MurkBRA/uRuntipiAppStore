@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "hestiacp",
+      "image": "alpine/socat:1.8.0.0",
+      "isMain": true,
+      "internalPort": 8081,
+      "command": [
+        "TCP-LISTEN:8081,fork,reuseaddr",
+        "OPENSSL-CONNECT:hestiacp-hestia:8083,verify=0"
+      ]
+    },
+    {
+      "name": "hestiacp-hestia",
+      "image": "ghcr.io/ptrinh/hestiacp:build-46609422088-web",
+      "stopGracePeriod": "1m",
+      "environment": [
+        {
+          "key": "APP_PASSWORD",
+          "value": "${APP_PASSWORD}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/home",
+          "containerPath": "/home"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/mysql",
+          "containerPath": "/var/lib/mysql"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/postgresql",
+          "containerPath": "/var/lib/postgresql"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/hestia",
+          "containerPath": "/usr/local/hestia/data"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/hestia-conf",
+          "containerPath": "/usr/local/hestia/conf"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/backup",
+          "containerPath": "/backup"
+        }
+      ],
+      "addPorts": [
+        {
+          "hostPort": 9088,
+          "containerPort": 80,
+          "tcp": true
+        },
+        {
+          "hostPort": 9448,
+          "containerPort": 443,
+          "tcp": true
+        }
+      ],
+      "healthCheck": {
+        "test": "test -f /usr/local/hestia/data/.admin-password-set && curl -k -fs https://localhost:8083/login/ | grep -q 'name=.user.' && curl -fs -o /dev/null --max-time 5 http://$$(hostname -i | awk '{print $$1}'):80/ || exit 1",
+        "interval": "30s",
+        "timeout": "10s",
+        "retries": 10,
+        "startPeriod": "5m"
+      }
+    }
+  ]
+}

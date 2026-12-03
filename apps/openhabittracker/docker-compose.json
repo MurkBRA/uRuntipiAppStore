@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "openhabittracker",
+      "image": "jinjinov/openhabittracker:1.2.6",
+      "isMain": true,
+      "internalPort": 8080,
+      "stopGracePeriod": "1m",
+      "environment": [
+        {
+          "key": "AppSettings__UserName",
+          "value": "umbrel"
+        },
+        {
+          "key": "AppSettings__Email",
+          "value": "umbrel@example.com"
+        },
+        {
+          "key": "AppSettings__Password",
+          "value": "${APP_PASSWORD}"
+        },
+        {
+          "key": "AppSettings__JwtSecret",
+          "value": "${APP_OPENHABITTRACKER_JWT_SECRET}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data",
+          "containerPath": "/app/.OpenHabitTracker"
+        }
+      ],
+      "healthCheck": {
+        "test": "bash -c cat < /dev/null > /dev/tcp/127.0.0.1/8080",
+        "interval": "30s",
+        "timeout": "10s",
+        "retries": 3,
+        "startPeriod": "15s"
+      }
+    }
+  ]
+}

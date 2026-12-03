@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "gitea-mirror",
   "description": "Gitea Mirror automatically mirrors your GitHub repositories to a self-hosted Gitea instance. It supports mirroring public and private repositories, organizations, starred repos, issues, wikis, and pull requests.",
-  "tipi_version": 8,
-  "version": "3.55.0",
+  "tipi_version": 9,
+  "version": "3.62.2",
   "categories": [
     "development"
   ],
@@ -41,7 +41,7 @@
     "amd64"
   ],
   "created_at": 1792501496571,
-  "updated_at": 1795543015492,
+  "updated_at": 1796300514749,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

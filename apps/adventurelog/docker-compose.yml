@@ -1,6 +1,6 @@
 services:
   adventurelog:
-    image: ghcr.io/seanmorley15/adventurelog-frontend:v0.13.1
+    image: ghcr.io/seanmorley15/adventurelog-frontend:v0.14.0
     environment:
       - PUBLIC_SERVER_URL=http://adventurelog-server:8000
       - PROTOCOL_HEADER=x-forwarded-proto
@@ -27,7 +27,7 @@ services:
       retries: 10
       start_period: 10s
   adventurelog-server:
-    image: ghcr.io/seanmorley15/adventurelog-backend:v0.13.1
+    image: ghcr.io/seanmorley15/adventurelog-backend:v0.14.0
     ports:
       - 8016:80/tcp
     volumes:
@@ -39,7 +39,7 @@ services:
       - PGPASSWORD=adventure
       - SECRET_KEY=adventure
       - DJANGO_ADMIN_USERNAME=admin
-      - DJANGO_ADMIN_PASSWORD=admin
+      - DJANGO_ADMIN_PASSWORD=${APP_PASSWORD}
       - DJANGO_ADMIN_EMAIL=admin@example.com
       - PUBLIC_URL=http://${APP_DOMAIN}:8016
       - CSRF_TRUSTED_ORIGINS=${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT},https://${LOCAL_DOMAIN}:${APP_PORT},http://${INTERNAL_IP}:${APP_PORT}
@@ -48,5 +48,6 @@ services:
     depends_on:
       adventurelog-db:
         condition: service_healthy
+    stop_grace_period: 70s
 x-runtipi:
   schema_version: 2

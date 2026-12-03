@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "auralog",
+      "image": "ghcr.io/nillawafa/auralog:1.1.3",
+      "isMain": true,
+      "internalPort": 80,
+      "stopGracePeriod": "1m",
+      "dependsOn": [
+        "auralog-proxy"
+      ]
+    },
+    {
+      "name": "auralog-proxy",
+      "image": "ghcr.io/nillawafa/auralog-proxy:1.1.3",
+      "stopGracePeriod": "1m",
+      "environment": [
+        {
+          "key": "PORT",
+          "value": "3851"
+        },
+        {
+          "key": "NODE_ENV",
+          "value": "production"
+        },
+        {
+          "key": "DATA_DIR",
+          "value": "/data"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data",
+          "containerPath": "/data"
+        }
+      ]
+    }
+  ]
+}

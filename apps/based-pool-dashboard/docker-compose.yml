@@ -1,0 +1,22 @@
+services:
+  based-pool-dashboard:
+    image: basedminingco/pool-dashboard:1.2.1
+    environment:
+      - SCANNER_HOST=${GATEWAY_IP}
+      - SCANNER_TOKEN=${APP_SEED}
+    stop_grace_period: 1m
+    x-runtipi:
+      internal_port: 8080
+      is_main: true
+  based-pool-dashboard-scanner:
+    image: basedminingco/pool-dashboard:1.2.1
+    command:
+      - python3
+      - /opt/scanner/scanner.py
+    environment:
+      - SCANNER_PORT=47800
+      - SCANNER_BIND_ADDRESS=${GATEWAY_IP}
+      - SCANNER_TOKEN=${APP_SEED}
+    network_mode: host
+x-runtipi:
+  schema_version: 2

@@ -1,0 +1,61 @@
+{
+  "name": "Namecoin Core",
+  "available": true,
+  "port": 18082,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "namecoin",
+  "description": "Namecoin is a decentralized, open source information registration and transfer system based on the Bitcoin cryptocurrency. It was the first fork of Bitcoin and the first to implement merged mining and a decentralized DNS.",
+  "tipi_version": 1,
+  "version": "32.1",
+  "categories": [
+    "finance"
+  ],
+  "short_desc": "Run a Namecoin full node — the first Bitcoin fork, powering decentralized DNS and identity",
+  "author": "Namecoin Developers",
+  "source": "https://github.com/namecoin/namecoin-core",
+  "website": "https://www.namecoin.org/",
+  "uid": 1000,
+  "gid": 1000,
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Namecoin Core namecoin rpc pass",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_NAMECOIN_RPC_PASS"
+    },
+    {
+      "type": "text",
+      "label": "Namecoin Core namecoin rpc hidden service",
+      "required": false,
+      "default": "",
+      "env_variable": "APP_NAMECOIN_RPC_HIDDEN_SERVICE"
+    },
+    {
+      "type": "text",
+      "label": "Namecoin Core namecoin p2p hidden service",
+      "required": false,
+      "default": "",
+      "env_variable": "APP_NAMECOIN_P2P_HIDDEN_SERVICE"
+    },
+    {
+      "type": "text",
+      "label": "Container User (UID:GID)",
+      "hint": "Process user and group ID (UID:GID). Keep 1000:1000 unless custom host permissions are required.",
+      "required": false,
+      "default": "1000:1000",
+      "regex": "^[0-9]+(:[0-9]+)?$",
+      "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
+      "env_variable": "APP_CONTAINER_USER"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796300455728,
+  "updated_at": 1796300515728,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

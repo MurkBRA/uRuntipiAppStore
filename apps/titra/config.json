@@ -1,0 +1,36 @@
+{
+  "name": "Titra",
+  "available": true,
+  "port": 3471,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "titra",
+  "description": "⏱️ Titra is a modern, open-source time tracking application designed for freelancers, small businesses, and teams that need a simple way to record and manage working hours. Its project-based approach allows you to quickly assign tracked time to customers, projects, tasks, or internal activities without complicated configuration or unnecessary distractions.",
+  "tipi_version": 1,
+  "version": "1.2.1",
+  "categories": [
+    "utilities",
+    "data"
+  ],
+  "short_desc": "A simple time tracker for teams",
+  "author": "Fabian Kromer",
+  "source": "https://github.com/titraio/titra",
+  "website": "https://titra.io/",
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Titra seed",
+      "min": 64,
+      "encoding": "hex",
+      "env_variable": "APP_SEED"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796300456444,
+  "updated_at": 1796300516444,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

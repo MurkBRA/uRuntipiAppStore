@@ -1,0 +1,42 @@
+{
+  "name": "BASED Pool Dashboard",
+  "available": true,
+  "port": 6780,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "based-pool-dashboard",
+  "description": "BASED Pool Dashboard connects your Runtipi and your miners to BASED Mining Pool, a solo Bitcoin pool with a 0% fee and a hybrid payout that rewards the block finder and every active miner.",
+  "tipi_version": 1,
+  "version": "1.2.1",
+  "categories": [
+    "finance"
+  ],
+  "short_desc": "Solo mine Bitcoin with a 1 BTC finder bonus and shared block rewards",
+  "author": "BASED Mining Co",
+  "source": "https://github.com/GeObts/based-pool-dashboard",
+  "website": "https://basedmining.xyz",
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Home Gateway IP",
+      "required": false,
+      "default": "192.168.1.1",
+      "env_variable": "GATEWAY_IP"
+    },
+    {
+      "type": "random",
+      "label": "BASED Pool Dashboard seed",
+      "min": 64,
+      "encoding": "hex",
+      "env_variable": "APP_SEED"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796300453848,
+  "updated_at": 1796300513848,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

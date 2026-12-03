@@ -5,31 +5,50 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "bolt12-pay",
-  "description": "BOLT12 Pay brings BOLT12 Offers to your LND node. You can connect an existing Phoenixd wallet as an additional payment backend. It supports BOLT12 Offers, BIP353 and LNURL Lightning Addresses, optional BOLT11 fallback invoices, Nostr identities, NIP-05 and Zaps.",
-  "tipi_version": 6,
-  "version": "0.3.30",
+  "description": "BOLT12 Pay is a self-hosted Lightning payment and identity platform with BOLT12, BIP353, LNURL, Nostr identities, Zaps and Nostr Wallet Connect.",
+  "tipi_version": 7,
+  "version": "0.4.2",
   "categories": [
     "finance"
   ],
-  "short_desc": "Self-hosted Lightning payments and identity with BOLT12, BIP353, LNURL, and Nostr",
+  "short_desc": "Self-hosted Lightning payments, on-chain management and Nostr identity",
   "author": "Alex71btc",
   "source": "https://github.com/Alex71btc/lndk-pay",
   "website": "https://github.com/Alex71btc",
   "form_fields": [
     {
-      "type": "text",
-      "label": "Bitcoin Network",
-      "required": false,
-      "default": "mainnet",
-      "hint": "Network mode for Bitcoin node (mainnet, testnet, signet, regtest)",
-      "env_variable": "APP_BITCOIN_NETWORK"
+      "type": "random",
+      "label": "BOLT12 Pay password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
     },
     {
       "type": "text",
-      "label": "Lightning (LND) Data Directory",
+      "label": "BOLT12 Pay bolt12 pay static lnd mount",
       "required": false,
-      "default": "/data/lnd",
-      "env_variable": "APP_LIGHTNING_NODE_DATA_DIR"
+      "default": "false",
+      "env_variable": "BOLT12_PAY_STATIC_LND_MOUNT"
+    },
+    {
+      "type": "text",
+      "label": "BOLT12 Pay bolt12 pay bitcoin network",
+      "required": false,
+      "default": "mainnet",
+      "env_variable": "BOLT12_PAY_BITCOIN_NETWORK"
+    },
+    {
+      "type": "text",
+      "label": "BOLT12 Pay bolt12 pay lnd rest url",
+      "required": false,
+      "default": "",
+      "env_variable": "BOLT12_PAY_LND_REST_URL"
+    },
+    {
+      "type": "text",
+      "label": "BOLT12 Pay bolt12 pay lnd grpc address",
+      "required": false,
+      "default": "",
+      "env_variable": "BOLT12_PAY_LND_GRPC_ADDRESS"
     }
   ],
   "supported_architectures": [
@@ -37,7 +56,7 @@
     "amd64"
   ],
   "created_at": 1792501490959,
-  "updated_at": 1795458552465,
+  "updated_at": 1796300513963,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

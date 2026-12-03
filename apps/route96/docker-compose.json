@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "route96",
-      "image": "voidic/route96:v0.7.0",
+      "image": "voidic/route96:v0.8.1",
       "isMain": true,
       "internalPort": 8002,
       "user": "${APP_CONTAINER_USER:-1000:1000}",

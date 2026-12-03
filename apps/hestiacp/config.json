@@ -1,0 +1,36 @@
+{
+  "name": "Hestia Control Panel",
+  "available": true,
+  "port": 9083,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "hestiacp",
+  "description": "Hestia Control Panel (HestiaCP) is a free, open-source web hosting control panel: host websites and manage their databases and files from a clean web UI, the kind of panel you'd normally run on a dedicated server, now on your Runtipi.",
+  "tipi_version": 1,
+  "version": "1.8.0.0",
+  "categories": [
+    "network",
+    "security"
+  ],
+  "short_desc": "Open-source web hosting control panel",
+  "author": "HestiaCP",
+  "source": "https://github.com/ptrinh/hestiacp-docker",
+  "website": "https://hestiacp.com",
+  "https": true,
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Hestia Control Panel password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796300454978,
+  "updated_at": 1796300514978,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

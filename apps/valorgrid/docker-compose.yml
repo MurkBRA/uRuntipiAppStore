@@ -1,6 +1,6 @@
 services:
   valorgrid:
-    image: ghcr.io/aivm23/valorgrid:v3.36.3
+    image: ghcr.io/aivm23/valorgrid:v3.36.4
     volumes:
       - ${APP_DATA_DIR}/data:/data
     environment:

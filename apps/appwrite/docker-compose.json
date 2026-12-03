@@ -1,0 +1,1430 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "appwrite",
+      "image": "nginx:1.30.8-alpine",
+      "isMain": true,
+      "internalPort": 80,
+      "command": [
+        "cat > /etc/nginx/conf.d/default.conf <<'EOF'\nmap $$http_upgrade $$connection_upgrade {\n  default upgrade;\n  '' close;\n}\n# Appwrite only trusts Origins it knows; a same-origin request (Origin\n# host:port equals Host) carries no Origin, so any address works.\nmap \"$$http_origin|$$http_host\" $$appwrite_origin {\n  \"~*^https?://([^|/]+)\\|\\1$$\" \"\";\n  default $$http_origin;\n}\n# Site and function domains, and console previews, go to the API router.\nmap \"$$host|$$http_x_appwrite_hostname\" $$backend {\n  \"~\\.(sites|functions)\\.\" http://appwrite-appwrite-sidecar;\n  \"~\\|.+$$\" http://appwrite-appwrite-sidecar;\n  default http://appwrite-appwrite-console:3000;\n}\nserver {\n  listen 80;\n  # Docker's DNS, for the proxy_pass that uses a variable.\n  resolver 127.0.0.11 valid=10s ipv6=off;\n  client_max_body_size 0;\n  proxy_read_timeout 3600s;\n  proxy_buffering off;\n  proxy_http_version 1.1;\n  proxy_set_header Host $$http_host;\n  proxy_set_header Upgrade $$http_upgrade;\n  proxy_set_header Connection $$connection_upgrade;\n  proxy_set_header Origin $$appwrite_origin;\n  proxy_set_header X-Forwarded-For $$proxy_add_x_forwarded_for;\n  proxy_set_header X-Forwarded-Proto $$scheme;\n  location /v1/realtime { proxy_pass http://appwrite-appwrite-realtime; }\n  location /v1 { proxy_pass http://appwrite-appwrite-sidecar; }\n  location /.well-known { proxy_pass http://appwrite-appwrite-sidecar; }\n  location / { proxy_pass $$backend; }\n}\nEOF\nexec nginx -g 'daemon off;'\n"
+      ],
+      "entrypoint": [
+        "/bin/sh",
+        "-ec"
+      ],
+      "dependsOn": [
+        "appwrite-appwrite-sidecar",
+        "appwrite-appwrite-console",
+        "appwrite-appwrite-realtime"
+      ]
+    },
+    {
+      "name": "appwrite-appwrite-sidecar",
+      "image": "appwrite/appwrite:2.7.5",
+      "environment": [
+        {
+          "key": "_APP_ENV",
+          "value": "production"
+        },
+        {
+          "key": "_APP_OPENSSL_KEY_V1",
+          "value": "${APP_APPWRITE_OPENSSL_KEY}"
+        },
+        {
+          "key": "_APP_NOTIFICATIONS_TRACKING_SECRET",
+          "value": "${APP_APPWRITE_TRACKING_SECRET}"
+        },
+        {
+          "key": "_APP_DOMAIN",
+          "value": "appwrite-api.internal"
+        },
+        {
+          "key": "_APP_CONSOLE_DOMAIN",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_CONSOLE_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_CONSOLE_HOSTNAMES",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DOMAIN_FUNCTIONS",
+          "value": "functions.${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DOMAIN_SITES",
+          "value": "sites.${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DOMAIN_TARGET_CNAME",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DB_ADAPTER",
+          "value": "postgresql"
+        },
+        {
+          "key": "_APP_DB_HOST",
+          "value": "appwrite-postgresql"
+        },
+        {
+          "key": "_APP_DB_PORT",
+          "value": "5432"
+        },
+        {
+          "key": "_APP_DB_SCHEMA",
+          "value": "appwrite"
+        },
+        {
+          "key": "_APP_DB_USER",
+          "value": "appwrite"
+        },
+        {
+          "key": "_APP_DB_PASS",
+          "value": "${APP_APPWRITE_DB_PASSWORD}"
+        },
+        {
+          "key": "_APP_OPTIONS_FORCE_HTTPS",
+          "value": "disabled"
+        },
+        {
+          "key": "_APP_SYSTEM_SECURITY_EMAIL_ADDRESS",
+          "value": "certs@appwrite.io"
+        },
+        {
+          "key": "_APP_STORAGE_LIMIT",
+          "value": "30000000"
+        },
+        {
+          "key": "_APP_COMPUTE_SIZE_LIMIT",
+          "value": "30000000"
+        },
+        {
+          "key": "_APP_COMPUTE_BUILD_TIMEOUT",
+          "value": "2700"
+        },
+        {
+          "key": "_APP_REDIS_HOST",
+          "value": "appwrite-redis"
+        },
+        {
+          "key": "_APP_REDIS_PORT",
+          "value": "6379"
+        },
+        {
+          "key": "_APP_USAGE_PASS",
+          "value": "${APP_APPWRITE_CLICKHOUSE_PASSWORD}"
+        },
+        {
+          "key": "_APP_CONNECTIONS_DB_USAGE",
+          "value": "http://appwrite:${APP_APPWRITE_CLICKHOUSE_PASSWORD}@appwrite-clickhouse:8123/appwrite"
+        },
+        {
+          "key": "_APP_CONNECTIONS_DB_EXECUTIONS",
+          "value": "http://appwrite:${APP_APPWRITE_CLICKHOUSE_PASSWORD}@appwrite-clickhouse:8123/appwrite"
+        },
+        {
+          "key": "_APP_EXECUTOR_HOST",
+          "value": "http://appwrite-docker/v1"
+        },
+        {
+          "key": "_APP_EXECUTOR_SECRET",
+          "value": "${APP_APPWRITE_EXECUTOR_SECRET}"
+        },
+        {
+          "key": "_APP_JOBS_HOST",
+          "value": "http://appwrite-docker:8080"
+        },
+        {
+          "key": "_APP_JOBS_SECRET",
+          "value": "${APP_APPWRITE_JOBS_SECRET}"
+        },
+        {
+          "key": "_APP_JOBS_ENDPOINT",
+          "value": "http://appwrite-api.internal"
+        },
+        {
+          "key": "_APP_GEO_ENDPOINT",
+          "value": "http://appwrite-appwrite-geo/v1"
+        },
+        {
+          "key": "_APP_GEO_SECRET",
+          "value": "${APP_APPWRITE_GEO_SECRET}"
+        },
+        {
+          "key": "_APP_EXIFTOOL_HOST",
+          "value": "http://appwrite-appwrite-exiftool:8080"
+        },
+        {
+          "key": "_APP_BROWSER_HOST",
+          "value": "http://appwrite-appwrite-browser:3000/v1"
+        },
+        {
+          "key": "_APP_WORKER_SCREENSHOTS_ROUTER",
+          "value": "http://appwrite-appwrite-sidecar"
+        },
+        {
+          "key": "_APP_MIGRATION_HOST",
+          "value": "appwrite-appwrite-sidecar"
+        },
+        {
+          "key": "_APP_EMBEDDING",
+          "value": "disabled"
+        },
+        {
+          "key": "_APP_FUNCTIONS_RUNTIMES",
+          "value": "node-16.0,node-22,php-8.0,python-3.9,ruby-3.0"
+        },
+        {
+          "key": "_APP_SITES_RUNTIMES",
+          "value": "static-1,node-22,flutter-3.29"
+        },
+        {
+          "key": "_APP_COMPUTE_RUNTIMES_NETWORK",
+          "value": "runtimes"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/uploads",
+          "containerPath": "/storage/uploads"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/imports",
+          "containerPath": "/storage/imports"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/cache",
+          "containerPath": "/storage/cache"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/config",
+          "containerPath": "/storage/config"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/certificates",
+          "containerPath": "/storage/certificates"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/functions",
+          "containerPath": "/storage/functions"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/sites",
+          "containerPath": "/storage/sites"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/builds",
+          "containerPath": "/storage/builds"
+        }
+      ],
+      "dependsOn": [
+        "appwrite-redis",
+        "appwrite-postgresql",
+        "appwrite-clickhouse",
+        "appwrite-appwrite-geo",
+        "appwrite-appwrite-exiftool"
+      ]
+    },
+    {
+      "name": "appwrite-appwrite-console",
+      "image": "appwrite/new:1.2.181-self-hosted",
+      "environment": [
+        {
+          "key": "VITE_CONSOLE_PROFILE",
+          "value": "self-hosted"
+        },
+        {
+          "key": "VITE_APPWRITE_VERSION",
+          "value": "2.7.5"
+        },
+        {
+          "key": "APPWRITE_ENDPOINT_SAME_ORIGIN",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "name": "appwrite-appwrite-realtime",
+      "image": "appwrite/appwrite:2.7.5",
+      "entrypoint": "realtime",
+      "environment": [
+        {
+          "key": "_APP_ENV",
+          "value": "production"
+        },
+        {
+          "key": "_APP_OPENSSL_KEY_V1",
+          "value": "${APP_APPWRITE_OPENSSL_KEY}"
+        },
+        {
+          "key": "_APP_NOTIFICATIONS_TRACKING_SECRET",
+          "value": "${APP_APPWRITE_TRACKING_SECRET}"
+        },
+        {
+          "key": "_APP_DOMAIN",
+          "value": "appwrite-api.internal"
+        },
+        {
+          "key": "_APP_CONSOLE_DOMAIN",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_CONSOLE_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_CONSOLE_HOSTNAMES",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DOMAIN_FUNCTIONS",
+          "value": "functions.${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DOMAIN_SITES",
+          "value": "sites.${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DOMAIN_TARGET_CNAME",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DB_ADAPTER",
+          "value": "postgresql"
+        },
+        {
+          "key": "_APP_DB_HOST",
+          "value": "appwrite-postgresql"
+        },
+        {
+          "key": "_APP_DB_PORT",
+          "value": "5432"
+        },
+        {
+          "key": "_APP_DB_SCHEMA",
+          "value": "appwrite"
+        },
+        {
+          "key": "_APP_DB_USER",
+          "value": "appwrite"
+        },
+        {
+          "key": "_APP_DB_PASS",
+          "value": "${APP_APPWRITE_DB_PASSWORD}"
+        },
+        {
+          "key": "_APP_OPTIONS_FORCE_HTTPS",
+          "value": "disabled"
+        },
+        {
+          "key": "_APP_SYSTEM_SECURITY_EMAIL_ADDRESS",
+          "value": "certs@appwrite.io"
+        },
+        {
+          "key": "_APP_STORAGE_LIMIT",
+          "value": "30000000"
+        },
+        {
+          "key": "_APP_COMPUTE_SIZE_LIMIT",
+          "value": "30000000"
+        },
+        {
+          "key": "_APP_COMPUTE_BUILD_TIMEOUT",
+          "value": "2700"
+        },
+        {
+          "key": "_APP_REDIS_HOST",
+          "value": "appwrite-redis"
+        },
+        {
+          "key": "_APP_REDIS_PORT",
+          "value": "6379"
+        },
+        {
+          "key": "_APP_USAGE_PASS",
+          "value": "${APP_APPWRITE_CLICKHOUSE_PASSWORD}"
+        },
+        {
+          "key": "_APP_CONNECTIONS_DB_USAGE",
+          "value": "http://appwrite:${APP_APPWRITE_CLICKHOUSE_PASSWORD}@appwrite-clickhouse:8123/appwrite"
+        },
+        {
+          "key": "_APP_CONNECTIONS_DB_EXECUTIONS",
+          "value": "http://appwrite:${APP_APPWRITE_CLICKHOUSE_PASSWORD}@appwrite-clickhouse:8123/appwrite"
+        },
+        {
+          "key": "_APP_EXECUTOR_HOST",
+          "value": "http://appwrite-docker/v1"
+        },
+        {
+          "key": "_APP_EXECUTOR_SECRET",
+          "value": "${APP_APPWRITE_EXECUTOR_SECRET}"
+        },
+        {
+          "key": "_APP_JOBS_HOST",
+          "value": "http://appwrite-docker:8080"
+        },
+        {
+          "key": "_APP_JOBS_SECRET",
+          "value": "${APP_APPWRITE_JOBS_SECRET}"
+        },
+        {
+          "key": "_APP_JOBS_ENDPOINT",
+          "value": "http://appwrite-api.internal"
+        },
+        {
+          "key": "_APP_GEO_ENDPOINT",
+          "value": "http://appwrite-appwrite-geo/v1"
+        },
+        {
+          "key": "_APP_GEO_SECRET",
+          "value": "${APP_APPWRITE_GEO_SECRET}"
+        },
+        {
+          "key": "_APP_EXIFTOOL_HOST",
+          "value": "http://appwrite-appwrite-exiftool:8080"
+        },
+        {
+          "key": "_APP_BROWSER_HOST",
+          "value": "http://appwrite-appwrite-browser:3000/v1"
+        },
+        {
+          "key": "_APP_WORKER_SCREENSHOTS_ROUTER",
+          "value": "http://appwrite-appwrite-sidecar"
+        },
+        {
+          "key": "_APP_MIGRATION_HOST",
+          "value": "appwrite-appwrite-sidecar"
+        },
+        {
+          "key": "_APP_EMBEDDING",
+          "value": "disabled"
+        },
+        {
+          "key": "_APP_FUNCTIONS_RUNTIMES",
+          "value": "node-16.0,node-22,php-8.0,python-3.9,ruby-3.0"
+        },
+        {
+          "key": "_APP_SITES_RUNTIMES",
+          "value": "static-1,node-22,flutter-3.29"
+        },
+        {
+          "key": "_APP_COMPUTE_RUNTIMES_NETWORK",
+          "value": "runtimes"
+        }
+      ],
+      "dependsOn": [
+        "appwrite-redis",
+        "appwrite-postgresql"
+      ]
+    },
+    {
+      "name": "appwrite-appwrite-worker",
+      "image": "appwrite/appwrite:2.7.5",
+      "entrypoint": "worker",
+      "environment": [
+        {
+          "key": "_APP_ENV",
+          "value": "production"
+        },
+        {
+          "key": "_APP_OPENSSL_KEY_V1",
+          "value": "${APP_APPWRITE_OPENSSL_KEY}"
+        },
+        {
+          "key": "_APP_NOTIFICATIONS_TRACKING_SECRET",
+          "value": "${APP_APPWRITE_TRACKING_SECRET}"
+        },
+        {
+          "key": "_APP_DOMAIN",
+          "value": "appwrite-api.internal"
+        },
+        {
+          "key": "_APP_CONSOLE_DOMAIN",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_CONSOLE_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_CONSOLE_HOSTNAMES",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DOMAIN_FUNCTIONS",
+          "value": "functions.${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DOMAIN_SITES",
+          "value": "sites.${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DOMAIN_TARGET_CNAME",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DB_ADAPTER",
+          "value": "postgresql"
+        },
+        {
+          "key": "_APP_DB_HOST",
+          "value": "appwrite-postgresql"
+        },
+        {
+          "key": "_APP_DB_PORT",
+          "value": "5432"
+        },
+        {
+          "key": "_APP_DB_SCHEMA",
+          "value": "appwrite"
+        },
+        {
+          "key": "_APP_DB_USER",
+          "value": "appwrite"
+        },
+        {
+          "key": "_APP_DB_PASS",
+          "value": "${APP_APPWRITE_DB_PASSWORD}"
+        },
+        {
+          "key": "_APP_OPTIONS_FORCE_HTTPS",
+          "value": "disabled"
+        },
+        {
+          "key": "_APP_SYSTEM_SECURITY_EMAIL_ADDRESS",
+          "value": "certs@appwrite.io"
+        },
+        {
+          "key": "_APP_STORAGE_LIMIT",
+          "value": "30000000"
+        },
+        {
+          "key": "_APP_COMPUTE_SIZE_LIMIT",
+          "value": "30000000"
+        },
+        {
+          "key": "_APP_COMPUTE_BUILD_TIMEOUT",
+          "value": "2700"
+        },
+        {
+          "key": "_APP_REDIS_HOST",
+          "value": "appwrite-redis"
+        },
+        {
+          "key": "_APP_REDIS_PORT",
+          "value": "6379"
+        },
+        {
+          "key": "_APP_USAGE_PASS",
+          "value": "${APP_APPWRITE_CLICKHOUSE_PASSWORD}"
+        },
+        {
+          "key": "_APP_CONNECTIONS_DB_USAGE",
+          "value": "http://appwrite:${APP_APPWRITE_CLICKHOUSE_PASSWORD}@appwrite-clickhouse:8123/appwrite"
+        },
+        {
+          "key": "_APP_CONNECTIONS_DB_EXECUTIONS",
+          "value": "http://appwrite:${APP_APPWRITE_CLICKHOUSE_PASSWORD}@appwrite-clickhouse:8123/appwrite"
+        },
+        {
+          "key": "_APP_EXECUTOR_HOST",
+          "value": "http://appwrite-docker/v1"
+        },
+        {
+          "key": "_APP_EXECUTOR_SECRET",
+          "value": "${APP_APPWRITE_EXECUTOR_SECRET}"
+        },
+        {
+          "key": "_APP_JOBS_HOST",
+          "value": "http://appwrite-docker:8080"
+        },
+        {
+          "key": "_APP_JOBS_SECRET",
+          "value": "${APP_APPWRITE_JOBS_SECRET}"
+        },
+        {
+          "key": "_APP_JOBS_ENDPOINT",
+          "value": "http://appwrite-api.internal"
+        },
+        {
+          "key": "_APP_GEO_ENDPOINT",
+          "value": "http://appwrite-appwrite-geo/v1"
+        },
+        {
+          "key": "_APP_GEO_SECRET",
+          "value": "${APP_APPWRITE_GEO_SECRET}"
+        },
+        {
+          "key": "_APP_EXIFTOOL_HOST",
+          "value": "http://appwrite-appwrite-exiftool:8080"
+        },
+        {
+          "key": "_APP_BROWSER_HOST",
+          "value": "http://appwrite-appwrite-browser:3000/v1"
+        },
+        {
+          "key": "_APP_WORKER_SCREENSHOTS_ROUTER",
+          "value": "http://appwrite-appwrite-sidecar"
+        },
+        {
+          "key": "_APP_MIGRATION_HOST",
+          "value": "appwrite-appwrite-sidecar"
+        },
+        {
+          "key": "_APP_EMBEDDING",
+          "value": "disabled"
+        },
+        {
+          "key": "_APP_FUNCTIONS_RUNTIMES",
+          "value": "node-16.0,node-22,php-8.0,python-3.9,ruby-3.0"
+        },
+        {
+          "key": "_APP_SITES_RUNTIMES",
+          "value": "static-1,node-22,flutter-3.29"
+        },
+        {
+          "key": "_APP_COMPUTE_RUNTIMES_NETWORK",
+          "value": "runtimes"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/uploads",
+          "containerPath": "/storage/uploads"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/imports",
+          "containerPath": "/storage/imports"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/cache",
+          "containerPath": "/storage/cache"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/config",
+          "containerPath": "/storage/config"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/certificates",
+          "containerPath": "/storage/certificates"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/functions",
+          "containerPath": "/storage/functions"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/sites",
+          "containerPath": "/storage/sites"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/builds",
+          "containerPath": "/storage/builds"
+        }
+      ],
+      "dependsOn": [
+        "appwrite-redis",
+        "appwrite-postgresql"
+      ]
+    },
+    {
+      "name": "appwrite-appwrite-task-scheduler",
+      "image": "appwrite/appwrite:2.7.5",
+      "entrypoint": "schedule",
+      "environment": [
+        {
+          "key": "_APP_ENV",
+          "value": "production"
+        },
+        {
+          "key": "_APP_OPENSSL_KEY_V1",
+          "value": "${APP_APPWRITE_OPENSSL_KEY}"
+        },
+        {
+          "key": "_APP_NOTIFICATIONS_TRACKING_SECRET",
+          "value": "${APP_APPWRITE_TRACKING_SECRET}"
+        },
+        {
+          "key": "_APP_DOMAIN",
+          "value": "appwrite-api.internal"
+        },
+        {
+          "key": "_APP_CONSOLE_DOMAIN",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_CONSOLE_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_CONSOLE_HOSTNAMES",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DOMAIN_FUNCTIONS",
+          "value": "functions.${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DOMAIN_SITES",
+          "value": "sites.${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DOMAIN_TARGET_CNAME",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DB_ADAPTER",
+          "value": "postgresql"
+        },
+        {
+          "key": "_APP_DB_HOST",
+          "value": "appwrite-postgresql"
+        },
+        {
+          "key": "_APP_DB_PORT",
+          "value": "5432"
+        },
+        {
+          "key": "_APP_DB_SCHEMA",
+          "value": "appwrite"
+        },
+        {
+          "key": "_APP_DB_USER",
+          "value": "appwrite"
+        },
+        {
+          "key": "_APP_DB_PASS",
+          "value": "${APP_APPWRITE_DB_PASSWORD}"
+        },
+        {
+          "key": "_APP_OPTIONS_FORCE_HTTPS",
+          "value": "disabled"
+        },
+        {
+          "key": "_APP_SYSTEM_SECURITY_EMAIL_ADDRESS",
+          "value": "certs@appwrite.io"
+        },
+        {
+          "key": "_APP_STORAGE_LIMIT",
+          "value": "30000000"
+        },
+        {
+          "key": "_APP_COMPUTE_SIZE_LIMIT",
+          "value": "30000000"
+        },
+        {
+          "key": "_APP_COMPUTE_BUILD_TIMEOUT",
+          "value": "2700"
+        },
+        {
+          "key": "_APP_REDIS_HOST",
+          "value": "appwrite-redis"
+        },
+        {
+          "key": "_APP_REDIS_PORT",
+          "value": "6379"
+        },
+        {
+          "key": "_APP_USAGE_PASS",
+          "value": "${APP_APPWRITE_CLICKHOUSE_PASSWORD}"
+        },
+        {
+          "key": "_APP_CONNECTIONS_DB_USAGE",
+          "value": "http://appwrite:${APP_APPWRITE_CLICKHOUSE_PASSWORD}@appwrite-clickhouse:8123/appwrite"
+        },
+        {
+          "key": "_APP_CONNECTIONS_DB_EXECUTIONS",
+          "value": "http://appwrite:${APP_APPWRITE_CLICKHOUSE_PASSWORD}@appwrite-clickhouse:8123/appwrite"
+        },
+        {
+          "key": "_APP_EXECUTOR_HOST",
+          "value": "http://appwrite-docker/v1"
+        },
+        {
+          "key": "_APP_EXECUTOR_SECRET",
+          "value": "${APP_APPWRITE_EXECUTOR_SECRET}"
+        },
+        {
+          "key": "_APP_JOBS_HOST",
+          "value": "http://appwrite-docker:8080"
+        },
+        {
+          "key": "_APP_JOBS_SECRET",
+          "value": "${APP_APPWRITE_JOBS_SECRET}"
+        },
+        {
+          "key": "_APP_JOBS_ENDPOINT",
+          "value": "http://appwrite-api.internal"
+        },
+        {
+          "key": "_APP_GEO_ENDPOINT",
+          "value": "http://appwrite-appwrite-geo/v1"
+        },
+        {
+          "key": "_APP_GEO_SECRET",
+          "value": "${APP_APPWRITE_GEO_SECRET}"
+        },
+        {
+          "key": "_APP_EXIFTOOL_HOST",
+          "value": "http://appwrite-appwrite-exiftool:8080"
+        },
+        {
+          "key": "_APP_BROWSER_HOST",
+          "value": "http://appwrite-appwrite-browser:3000/v1"
+        },
+        {
+          "key": "_APP_WORKER_SCREENSHOTS_ROUTER",
+          "value": "http://appwrite-appwrite-sidecar"
+        },
+        {
+          "key": "_APP_MIGRATION_HOST",
+          "value": "appwrite-appwrite-sidecar"
+        },
+        {
+          "key": "_APP_EMBEDDING",
+          "value": "disabled"
+        },
+        {
+          "key": "_APP_FUNCTIONS_RUNTIMES",
+          "value": "node-16.0,node-22,php-8.0,python-3.9,ruby-3.0"
+        },
+        {
+          "key": "_APP_SITES_RUNTIMES",
+          "value": "static-1,node-22,flutter-3.29"
+        },
+        {
+          "key": "_APP_COMPUTE_RUNTIMES_NETWORK",
+          "value": "runtimes"
+        }
+      ],
+      "dependsOn": [
+        "appwrite-redis",
+        "appwrite-postgresql"
+      ]
+    },
+    {
+      "name": "appwrite-appwrite-task-maintenance",
+      "image": "appwrite/appwrite:2.7.5",
+      "entrypoint": "maintenance",
+      "environment": [
+        {
+          "key": "_APP_ENV",
+          "value": "production"
+        },
+        {
+          "key": "_APP_OPENSSL_KEY_V1",
+          "value": "${APP_APPWRITE_OPENSSL_KEY}"
+        },
+        {
+          "key": "_APP_NOTIFICATIONS_TRACKING_SECRET",
+          "value": "${APP_APPWRITE_TRACKING_SECRET}"
+        },
+        {
+          "key": "_APP_DOMAIN",
+          "value": "appwrite-api.internal"
+        },
+        {
+          "key": "_APP_CONSOLE_DOMAIN",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_CONSOLE_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_CONSOLE_HOSTNAMES",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DOMAIN_FUNCTIONS",
+          "value": "functions.${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DOMAIN_SITES",
+          "value": "sites.${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DOMAIN_TARGET_CNAME",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DB_ADAPTER",
+          "value": "postgresql"
+        },
+        {
+          "key": "_APP_DB_HOST",
+          "value": "appwrite-postgresql"
+        },
+        {
+          "key": "_APP_DB_PORT",
+          "value": "5432"
+        },
+        {
+          "key": "_APP_DB_SCHEMA",
+          "value": "appwrite"
+        },
+        {
+          "key": "_APP_DB_USER",
+          "value": "appwrite"
+        },
+        {
+          "key": "_APP_DB_PASS",
+          "value": "${APP_APPWRITE_DB_PASSWORD}"
+        },
+        {
+          "key": "_APP_OPTIONS_FORCE_HTTPS",
+          "value": "disabled"
+        },
+        {
+          "key": "_APP_SYSTEM_SECURITY_EMAIL_ADDRESS",
+          "value": "certs@appwrite.io"
+        },
+        {
+          "key": "_APP_STORAGE_LIMIT",
+          "value": "30000000"
+        },
+        {
+          "key": "_APP_COMPUTE_SIZE_LIMIT",
+          "value": "30000000"
+        },
+        {
+          "key": "_APP_COMPUTE_BUILD_TIMEOUT",
+          "value": "2700"
+        },
+        {
+          "key": "_APP_REDIS_HOST",
+          "value": "appwrite-redis"
+        },
+        {
+          "key": "_APP_REDIS_PORT",
+          "value": "6379"
+        },
+        {
+          "key": "_APP_USAGE_PASS",
+          "value": "${APP_APPWRITE_CLICKHOUSE_PASSWORD}"
+        },
+        {
+          "key": "_APP_CONNECTIONS_DB_USAGE",
+          "value": "http://appwrite:${APP_APPWRITE_CLICKHOUSE_PASSWORD}@appwrite-clickhouse:8123/appwrite"
+        },
+        {
+          "key": "_APP_CONNECTIONS_DB_EXECUTIONS",
+          "value": "http://appwrite:${APP_APPWRITE_CLICKHOUSE_PASSWORD}@appwrite-clickhouse:8123/appwrite"
+        },
+        {
+          "key": "_APP_EXECUTOR_HOST",
+          "value": "http://appwrite-docker/v1"
+        },
+        {
+          "key": "_APP_EXECUTOR_SECRET",
+          "value": "${APP_APPWRITE_EXECUTOR_SECRET}"
+        },
+        {
+          "key": "_APP_JOBS_HOST",
+          "value": "http://appwrite-docker:8080"
+        },
+        {
+          "key": "_APP_JOBS_SECRET",
+          "value": "${APP_APPWRITE_JOBS_SECRET}"
+        },
+        {
+          "key": "_APP_JOBS_ENDPOINT",
+          "value": "http://appwrite-api.internal"
+        },
+        {
+          "key": "_APP_GEO_ENDPOINT",
+          "value": "http://appwrite-appwrite-geo/v1"
+        },
+        {
+          "key": "_APP_GEO_SECRET",
+          "value": "${APP_APPWRITE_GEO_SECRET}"
+        },
+        {
+          "key": "_APP_EXIFTOOL_HOST",
+          "value": "http://appwrite-appwrite-exiftool:8080"
+        },
+        {
+          "key": "_APP_BROWSER_HOST",
+          "value": "http://appwrite-appwrite-browser:3000/v1"
+        },
+        {
+          "key": "_APP_WORKER_SCREENSHOTS_ROUTER",
+          "value": "http://appwrite-appwrite-sidecar"
+        },
+        {
+          "key": "_APP_MIGRATION_HOST",
+          "value": "appwrite-appwrite-sidecar"
+        },
+        {
+          "key": "_APP_EMBEDDING",
+          "value": "disabled"
+        },
+        {
+          "key": "_APP_FUNCTIONS_RUNTIMES",
+          "value": "node-16.0,node-22,php-8.0,python-3.9,ruby-3.0"
+        },
+        {
+          "key": "_APP_SITES_RUNTIMES",
+          "value": "static-1,node-22,flutter-3.29"
+        },
+        {
+          "key": "_APP_COMPUTE_RUNTIMES_NETWORK",
+          "value": "runtimes"
+        }
+      ],
+      "dependsOn": [
+        "appwrite-redis",
+        "appwrite-postgresql"
+      ]
+    },
+    {
+      "name": "appwrite-appwrite-task-interval",
+      "image": "appwrite/appwrite:2.7.5",
+      "entrypoint": "interval",
+      "environment": [
+        {
+          "key": "_APP_ENV",
+          "value": "production"
+        },
+        {
+          "key": "_APP_OPENSSL_KEY_V1",
+          "value": "${APP_APPWRITE_OPENSSL_KEY}"
+        },
+        {
+          "key": "_APP_NOTIFICATIONS_TRACKING_SECRET",
+          "value": "${APP_APPWRITE_TRACKING_SECRET}"
+        },
+        {
+          "key": "_APP_DOMAIN",
+          "value": "appwrite-api.internal"
+        },
+        {
+          "key": "_APP_CONSOLE_DOMAIN",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_CONSOLE_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_CONSOLE_HOSTNAMES",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DOMAIN_FUNCTIONS",
+          "value": "functions.${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DOMAIN_SITES",
+          "value": "sites.${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DOMAIN_TARGET_CNAME",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_DB_ADAPTER",
+          "value": "postgresql"
+        },
+        {
+          "key": "_APP_DB_HOST",
+          "value": "appwrite-postgresql"
+        },
+        {
+          "key": "_APP_DB_PORT",
+          "value": "5432"
+        },
+        {
+          "key": "_APP_DB_SCHEMA",
+          "value": "appwrite"
+        },
+        {
+          "key": "_APP_DB_USER",
+          "value": "appwrite"
+        },
+        {
+          "key": "_APP_DB_PASS",
+          "value": "${APP_APPWRITE_DB_PASSWORD}"
+        },
+        {
+          "key": "_APP_OPTIONS_FORCE_HTTPS",
+          "value": "disabled"
+        },
+        {
+          "key": "_APP_SYSTEM_SECURITY_EMAIL_ADDRESS",
+          "value": "certs@appwrite.io"
+        },
+        {
+          "key": "_APP_STORAGE_LIMIT",
+          "value": "30000000"
+        },
+        {
+          "key": "_APP_COMPUTE_SIZE_LIMIT",
+          "value": "30000000"
+        },
+        {
+          "key": "_APP_COMPUTE_BUILD_TIMEOUT",
+          "value": "2700"
+        },
+        {
+          "key": "_APP_REDIS_HOST",
+          "value": "appwrite-redis"
+        },
+        {
+          "key": "_APP_REDIS_PORT",
+          "value": "6379"
+        },
+        {
+          "key": "_APP_USAGE_PASS",
+          "value": "${APP_APPWRITE_CLICKHOUSE_PASSWORD}"
+        },
+        {
+          "key": "_APP_CONNECTIONS_DB_USAGE",
+          "value": "http://appwrite:${APP_APPWRITE_CLICKHOUSE_PASSWORD}@appwrite-clickhouse:8123/appwrite"
+        },
+        {
+          "key": "_APP_CONNECTIONS_DB_EXECUTIONS",
+          "value": "http://appwrite:${APP_APPWRITE_CLICKHOUSE_PASSWORD}@appwrite-clickhouse:8123/appwrite"
+        },
+        {
+          "key": "_APP_EXECUTOR_HOST",
+          "value": "http://appwrite-docker/v1"
+        },
+        {
+          "key": "_APP_EXECUTOR_SECRET",
+          "value": "${APP_APPWRITE_EXECUTOR_SECRET}"
+        },
+        {
+          "key": "_APP_JOBS_HOST",
+          "value": "http://appwrite-docker:8080"
+        },
+        {
+          "key": "_APP_JOBS_SECRET",
+          "value": "${APP_APPWRITE_JOBS_SECRET}"
+        },
+        {
+          "key": "_APP_JOBS_ENDPOINT",
+          "value": "http://appwrite-api.internal"
+        },
+        {
+          "key": "_APP_GEO_ENDPOINT",
+          "value": "http://appwrite-appwrite-geo/v1"
+        },
+        {
+          "key": "_APP_GEO_SECRET",
+          "value": "${APP_APPWRITE_GEO_SECRET}"
+        },
+        {
+          "key": "_APP_EXIFTOOL_HOST",
+          "value": "http://appwrite-appwrite-exiftool:8080"
+        },
+        {
+          "key": "_APP_BROWSER_HOST",
+          "value": "http://appwrite-appwrite-browser:3000/v1"
+        },
+        {
+          "key": "_APP_WORKER_SCREENSHOTS_ROUTER",
+          "value": "http://appwrite-appwrite-sidecar"
+        },
+        {
+          "key": "_APP_MIGRATION_HOST",
+          "value": "appwrite-appwrite-sidecar"
+        },
+        {
+          "key": "_APP_EMBEDDING",
+          "value": "disabled"
+        },
+        {
+          "key": "_APP_FUNCTIONS_RUNTIMES",
+          "value": "node-16.0,node-22,php-8.0,python-3.9,ruby-3.0"
+        },
+        {
+          "key": "_APP_SITES_RUNTIMES",
+          "value": "static-1,node-22,flutter-3.29"
+        },
+        {
+          "key": "_APP_COMPUTE_RUNTIMES_NETWORK",
+          "value": "runtimes"
+        }
+      ],
+      "dependsOn": [
+        "appwrite-redis",
+        "appwrite-postgresql"
+      ]
+    },
+    {
+      "name": "appwrite-appwrite-browser",
+      "image": "appwrite/browser:0.3.10",
+      "environment": [
+        {
+          "key": "ALLOWED_HOSTS",
+          "value": "appwrite-appwrite-sidecar"
+        }
+      ]
+    },
+    {
+      "name": "appwrite-appwrite-geo",
+      "image": "appwrite/geo:0.3.2",
+      "environment": [
+        {
+          "key": "GEO_SECRET",
+          "value": "${APP_APPWRITE_GEO_SECRET}"
+        }
+      ]
+    },
+    {
+      "name": "appwrite-appwrite-exiftool",
+      "image": "ghcr.io/appwrite/exiftool:0.1.1"
+    },
+    {
+      "name": "appwrite-docker",
+      "image": "docker:29.10.1-dind",
+      "privileged": true,
+      "stopGracePeriod": "1m",
+      "command": [
+        "dockerd",
+        "--host=unix:///run/dind/docker.sock",
+        "--bip=10.36.0.1/24",
+        "--default-address-pool=base=10.37.0.0/16,size=24"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/docker",
+          "containerPath": "/var/lib/docker"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/docker-run",
+          "containerPath": "/run/dind"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/functions",
+          "containerPath": "/storage/functions"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/sites",
+          "containerPath": "/storage/sites"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/builds",
+          "containerPath": "/storage/builds"
+        }
+      ],
+      "healthCheck": {
+        "test": "docker --host=unix:///run/dind/docker.sock info",
+        "interval": "10s",
+        "timeout": "10s",
+        "retries": 12,
+        "startPeriod": "30s"
+      }
+    },
+    {
+      "name": "appwrite-openruntimes-executor",
+      "image": "docker:29.10.1-cli",
+      "stopSignal": "SIGINT",
+      "stopGracePeriod": "45s",
+      "command": [
+        "docker network inspect appwrite >/dev/null 2>&1 ||\n  docker network create appwrite\ndocker rm -f exc1 >/dev/null 2>&1 || true\nexec docker run --rm --name exc1 --hostname exc1 --network appwrite \\\n  --stop-signal SIGINT --publish 80:80 \\\n  --volume /run/dind/docker.sock:/var/run/docker.sock \\\n  --volume /storage/builds:/storage/builds \\\n  --volume /storage/functions:/storage/functions \\\n  --volume /storage/sites:/storage/sites \\\n  --volume /tmp:/tmp \\\n  --env OPR_EXECUTOR_ENV --env OPR_EXECUTOR_SECRET --env OPR_EXECUTOR_NETWORK \\\n  --env OPR_EXECUTOR_RUNTIMES --env OPR_EXECUTOR_RUNTIME_VERSIONS \\\n  --env OPR_EXECUTOR_INACTIVE_THRESHOLD --env OPR_EXECUTOR_MAINTENANCE_INTERVAL \\\n  --env OPR_EXECUTOR_CONNECTION_STORAGE --env OPR_EXECUTOR_IMAGES \\\n  \"$$IMAGE\"\n"
+      ],
+      "entrypoint": [
+        "/bin/sh",
+        "-ec"
+      ],
+      "environment": [
+        {
+          "key": "DOCKER_HOST",
+          "value": "unix:///run/dind/docker.sock"
+        },
+        {
+          "key": "IMAGE",
+          "value": "openruntimes/executor:1.3.7"
+        },
+        {
+          "key": "OPR_EXECUTOR_ENV",
+          "value": "production"
+        },
+        {
+          "key": "OPR_EXECUTOR_SECRET",
+          "value": "${APP_APPWRITE_EXECUTOR_SECRET}"
+        },
+        {
+          "key": "OPR_EXECUTOR_NETWORK",
+          "value": "runtimes"
+        },
+        {
+          "key": "OPR_EXECUTOR_RUNTIMES",
+          "value": "node-16.0,node-22,php-8.0,python-3.9,ruby-3.0,static-1,node-22,flutter-3.29"
+        },
+        {
+          "key": "OPR_EXECUTOR_RUNTIME_VERSIONS",
+          "value": "v5"
+        },
+        {
+          "key": "OPR_EXECUTOR_INACTIVE_THRESHOLD",
+          "value": "60"
+        },
+        {
+          "key": "OPR_EXECUTOR_MAINTENANCE_INTERVAL",
+          "value": "3600"
+        },
+        {
+          "key": "OPR_EXECUTOR_CONNECTION_STORAGE",
+          "value": "local://localhost"
+        },
+        {
+          "key": "OPR_EXECUTOR_IMAGES",
+          "value": "openruntimes/node:v5-22,openruntimes/static:v5-1,ghcr.io/open-runtimes/orchestrator/job-sidecar:5.0.0"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/docker-run",
+          "containerPath": "/run/dind"
+        }
+      ],
+      "dependsOn": {
+        "appwrite-docker": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "appwrite-openruntimes-orchestrator",
+      "image": "docker:29.10.1-cli",
+      "stopGracePeriod": "30s",
+      "command": [
+        "docker network inspect appwrite >/dev/null 2>&1 ||\n  docker network create appwrite\n# Build jobs mount subpaths of this named volume (_APP_BUILDS_VOLUME).\ndocker volume inspect appwrite-builds >/dev/null 2>&1 ||\n  docker volume create --opt type=none --opt o=bind \\\n    --opt device=/storage/builds appwrite-builds\ndocker rm -f orchestrator >/dev/null 2>&1 || true\nexec docker run --rm --name orchestrator --hostname orchestrator \\\n  --network appwrite \\\n  --user root --publish 8080:8080 \\\n  --volume /run/dind/docker.sock:/var/run/docker.sock \\\n  --env ORCHESTRATOR_BACKEND --env ORCHESTRATOR_NETWORK --env DOCKER_NETWORK \\\n  --env ARTIFACT_ENDPOINT --env API_KEY --env ALLOWED_VOLUMES \\\n  \"$$IMAGE\"\n"
+      ],
+      "entrypoint": [
+        "/bin/sh",
+        "-ec"
+      ],
+      "environment": [
+        {
+          "key": "DOCKER_HOST",
+          "value": "unix:///run/dind/docker.sock"
+        },
+        {
+          "key": "IMAGE",
+          "value": "ghcr.io/open-runtimes/orchestrator/orchestrator:5.0.0"
+        },
+        {
+          "key": "ORCHESTRATOR_BACKEND",
+          "value": "docker"
+        },
+        {
+          "key": "ORCHESTRATOR_NETWORK",
+          "value": "appwrite"
+        },
+        {
+          "key": "DOCKER_NETWORK",
+          "value": "appwrite"
+        },
+        {
+          "key": "ARTIFACT_ENDPOINT",
+          "value": "http://orchestrator:8080"
+        },
+        {
+          "key": "API_KEY",
+          "value": "${APP_APPWRITE_JOBS_SECRET}"
+        },
+        {
+          "key": "ALLOWED_VOLUMES",
+          "value": "appwrite-builds"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/docker-run",
+          "containerPath": "/run/dind"
+        }
+      ],
+      "dependsOn": {
+        "appwrite-docker": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "appwrite-postgresql",
+      "image": "appwrite/postgres:0.1.0",
+      "shmSize": "1g",
+      "environment": [
+        {
+          "key": "POSTGRES_DB",
+          "value": "appwrite"
+        },
+        {
+          "key": "POSTGRES_USER",
+          "value": "appwrite"
+        },
+        {
+          "key": "POSTGRES_PASSWORD",
+          "value": "${APP_APPWRITE_DB_PASSWORD}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/postgresql",
+          "containerPath": "/var/lib/postgresql"
+        }
+      ]
+    },
+    {
+      "name": "appwrite-clickhouse",
+      "image": "clickhouse/clickhouse-server:26.4.3-alpine",
+      "command": [
+        "cat > /etc/clickhouse-server/config.d/appwrite.xml <<'EOF'\n<clickhouse>\n  <asynchronous_metric_log remove=\"1\"/>\n  <metric_log remove=\"1\"/>\n  <histogram_metric_log remove=\"1\"/>\n  <query_metric_log remove=\"1\"/>\n  <processors_profile_log remove=\"1\"/>\n  <trace_log remove=\"1\"/>\n  <text_log remove=\"1\"/>\n  <asynchronous_insert_log><ttl>event_date + INTERVAL 3 DAY DELETE</ttl></asynchronous_insert_log>\n  <query_log><ttl>event_date + INTERVAL 7 DAY DELETE</ttl></query_log>\n  <query_views_log><ttl>event_date + INTERVAL 7 DAY DELETE</ttl></query_views_log>\n  <query_thread_log><ttl>event_date + INTERVAL 7 DAY DELETE</ttl></query_thread_log>\n  <part_log><ttl>event_date + INTERVAL 7 DAY DELETE</ttl></part_log>\n  <background_schedule_pool_log><ttl>event_date + INTERVAL 7 DAY DELETE</ttl></background_schedule_pool_log>\n  <error_log><ttl>event_date + INTERVAL 14 DAY DELETE</ttl></error_log>\n</clickhouse>\nEOF\nexec /entrypoint.sh\n"
+      ],
+      "entrypoint": [
+        "/bin/sh",
+        "-ec"
+      ],
+      "environment": [
+        {
+          "key": "CLICKHOUSE_DB",
+          "value": "appwrite"
+        },
+        {
+          "key": "CLICKHOUSE_USER",
+          "value": "appwrite"
+        },
+        {
+          "key": "CLICKHOUSE_PASSWORD",
+          "value": "${APP_APPWRITE_CLICKHOUSE_PASSWORD}"
+        },
+        {
+          "key": "CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT",
+          "value": "1"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/clickhouse",
+          "containerPath": "/var/lib/clickhouse"
+        }
+      ],
+      "ulimits": {
+        "nofile": {
+          "soft": 262144,
+          "hard": 262144
+        }
+      }
+    },
+    {
+      "name": "appwrite-redis",
+      "image": "redis:7.4.7-alpine",
+      "command": "redis-server --maxmemory 512mb --maxmemory-policy allkeys-lru --maxmemory-samples 5",
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/redis",
+          "containerPath": "/data"
+        }
+      ]
+    }
+  ]
+}

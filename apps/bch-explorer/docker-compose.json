@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "bch-explorer",
+      "image": "ghcr.io/danhaus93-ops/bch-explorer-frontend:a882733329df5bd80b5db9708b445c17de9925c5",
+      "isMain": true,
+      "internalPort": 8080,
+      "addToMainNetwork": true,
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "stopGracePeriod": "1m",
+      "command": "./wait-for bch-explorer-db:3306 --timeout=720 -- nginx -g 'daemon off;'",
+      "environment": [
+        {
+          "key": "FRONTEND_HTTP_PORT",
+          "value": "8080"
+        },
+        {
+          "key": "BACKEND_MAINNET_HTTP_HOST",
+          "value": "bch-explorer-api"
+        },
+        {
+          "key": "BACKEND_MAINNET_HTTP_PORT",
+          "value": "8999"
+        },
+        {
+          "key": "MAINNET_ENABLED",
+          "value": "true"
+        }
+      ],
+      "dependsOn": [
+        "bch-explorer-api"
+      ]
+    },
+    {
+      "name": "bch-explorer-api",
+      "image": "ghcr.io/danhaus93-ops/bch-explorer-backend:a882733329df5bd80b5db9708b445c17de9925c5",
+      "addToMainNetwork": true,
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "stopGracePeriod": "1m",
+      "command": "./wait-for-it.sh bch-explorer-db:3306 --timeout=720 --strict -- ./start.sh",
+      "environment": [
+        {
+          "key": "EXPLORER_BACKEND",
+          "value": "electrum"
+        },
+        {
+          "key": "EXPLORER_NETWORK",
+          "value": "mainnet"
+        },
+        {
+          "key": "EXPLORER_OFFICIAL",
+          "value": "false"
+        },
+        {
+          "key": "EXPLORER_POOLS_SOURCE",
+          "value": "github"
+        },
+        {
+          "key": "EXPLORER_POOLS_JSON_URL",
+          "value": "https://raw.githubusercontent.com/danhaus93-ops/umbrel-bch-apps/master/pools-v2.json"
+        },
+        {
+          "key": "EXPLORER_POOLS_JSON_TREE_URL",
+          "value": "https://api.github.com/repos/danhaus93-ops/umbrel-bch-apps/git/trees/master"
+        },
+        {
+          "key": "EXPLORER_INDEXING_BLOCKS_AMOUNT",
+          "value": "11000"
+        },
+        {
+          "key": "EXPLORER_USE_SECOND_NODE_FOR_MINFEE",
+          "value": "false"
+        },
+        {
+          "key": "CORE_RPC_HOST",
+          "value": "${APP_BITCOIN_CASH_NODE_NODE_IP}"
+        },
+        {
+          "key": "CORE_RPC_PORT",
+          "value": "${APP_BITCOIN_CASH_NODE_RPC_PORT}"
+        },
+        {
+          "key": "CORE_RPC_USERNAME",
+          "value": "${APP_BITCOIN_CASH_NODE_RPC_USER}"
+        },
+        {
+          "key": "CORE_RPC_PASSWORD",
+          "value": "${APP_BITCOIN_CASH_NODE_RPC_PASS}"
+        },
+        {
+          "key": "ELECTRUM_HOST",
+          "value": "${APP_FULCRUM_BCH_NODE_IP}"
+        },
+        {
+          "key": "ELECTRUM_PORT",
+          "value": "${APP_FULCRUM_BCH_NODE_PORT}"
+        },
+        {
+          "key": "ELECTRUM_TLS_ENABLED",
+          "value": "false"
+        },
+        {
+          "key": "DATABASE_ENABLED",
+          "value": "true"
+        },
+        {
+          "key": "DATABASE_HOST",
+          "value": "bch-explorer-db"
+        },
+        {
+          "key": "DATABASE_DATABASE",
+          "value": "explorer"
+        },
+        {
+          "key": "DATABASE_USERNAME",
+          "value": "explorer"
+        },
+        {
+          "key": "DATABASE_PASSWORD",
+          "value": "explorer"
+        },
+        {
+          "key": "STATISTICS_ENABLED",
+          "value": "true"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/cache",
+          "containerPath": "/backend/cache"
+        }
+      ],
+      "dependsOn": [
+        "bch-explorer-db"
+      ],
+      "ulimits": {
+        "nofile": {
+          "soft": 165535,
+          "hard": 500000
+        }
+      }
+    },
+    {
+      "name": "bch-explorer-db",
+      "image": "mariadb:11.8.2",
+      "addToMainNetwork": true,
+      "stopGracePeriod": "1m",
+      "environment": [
+        {
+          "key": "MYSQL_DATABASE",
+          "value": "explorer"
+        },
+        {
+          "key": "MYSQL_USER",
+          "value": "explorer"
+        },
+        {
+          "key": "MYSQL_PASSWORD",
+          "value": "explorer"
+        },
+        {
+          "key": "MYSQL_ROOT_PASSWORD",
+          "value": "explorer_root_local_pw"
+        },
+        {
+          "key": "MARIADB_AUTO_UPGRADE",
+          "value": "1"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/mysql",
+          "containerPath": "/var/lib/mysql"
+        }
+      ],
+      "ulimits": {
+        "nofile": {
+          "soft": 165535,
+          "hard": 500000
+        }
+      }
+    }
+  ]
+}

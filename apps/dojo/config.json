@@ -1,0 +1,177 @@
+{
+  "name": "Dojo",
+  "available": true,
+  "port": 3027,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "dojo",
+  "description": "Dojo indexes your own wallets against your own Bitcoin node, so the addresses and balances you look up never leave your Runtipi. Pair a wallet to it and nobody else learns which coins are yours.",
+  "tipi_version": 1,
+  "version": "1.29.3",
+  "categories": [
+    "finance"
+  ],
+  "short_desc": "Your own private backend for Ashigaru, Sentinel and Samourai",
+  "author": "Dojo Open Source Project",
+  "source": "https://github.com/Dojo-Open-Source-Project/samourai-dojo",
+  "website": "https://github.com/Dojo-Open-Source-Project",
+  "uid": 1000,
+  "gid": 1000,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Dojo hidden service",
+      "required": false,
+      "default": "",
+      "env_variable": "APP_DOJO_HIDDEN_SERVICE"
+    },
+    {
+      "type": "random",
+      "label": "Dojo node api key",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_DOJO_NODE_API_KEY"
+    },
+    {
+      "type": "random",
+      "label": "Dojo node admin key",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_DOJO_NODE_ADMIN_KEY"
+    },
+    {
+      "type": "random",
+      "label": "Dojo node jwt secret",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_DOJO_NODE_JWT_SECRET"
+    },
+    {
+      "type": "random",
+      "label": "Dojo mysql password",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_DOJO_MYSQL_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Dojo mysql root password",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_DOJO_MYSQL_ROOT_PASSWORD"
+    },
+    {
+      "type": "text",
+      "label": "Container User (UID:GID)",
+      "hint": "Process user and group ID (UID:GID). Keep 1000:1000 unless custom host permissions are required.",
+      "required": false,
+      "default": "1000:1000",
+      "regex": "^[0-9]+(:[0-9]+)?$",
+      "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
+      "env_variable": "APP_CONTAINER_USER"
+    },
+    {
+      "type": "text",
+      "label": "Dojo Bitcoin Network",
+      "hint": "Bitcoin network mode for Dojo (mainnet or testnet; use testnet for testnet3, testnet4, or signet).",
+      "required": false,
+      "default": "mainnet",
+      "env_variable": "APP_DOJO_BTC_NETWORK"
+    },
+    {
+      "type": "text",
+      "label": "Tor SOCKS Proxy Host / IP (Optional)",
+      "required": false,
+      "default": "127.0.0.1",
+      "env_variable": "TOR_PROXY_IP"
+    },
+    {
+      "type": "number",
+      "label": "Tor SOCKS Proxy Port (Optional)",
+      "required": false,
+      "default": 9050,
+      "env_variable": "TOR_PROXY_PORT"
+    },
+    {
+      "type": "text",
+      "label": "Bitcoin Node Host / IP",
+      "required": false,
+      "default": "bitcoind",
+      "hint": "Hostname or IP of your Bitcoin RPC node on the Runtipi network",
+      "env_variable": "APP_BITCOIN_NODE_IP"
+    },
+    {
+      "type": "number",
+      "label": "Bitcoin RPC Port",
+      "required": false,
+      "default": 8332,
+      "env_variable": "APP_BITCOIN_RPC_PORT"
+    },
+    {
+      "type": "text",
+      "label": "Bitcoin RPC Username",
+      "required": false,
+      "default": "umbrel",
+      "env_variable": "APP_BITCOIN_RPC_USER"
+    },
+    {
+      "type": "password",
+      "label": "Bitcoin RPC Password",
+      "required": false,
+      "default": "moneyprintergobrrr",
+      "env_variable": "APP_BITCOIN_RPC_PASS"
+    },
+    {
+      "type": "number",
+      "label": "Bitcoin ZMQ Rawtx Port",
+      "required": false,
+      "default": 28333,
+      "env_variable": "APP_BITCOIN_ZMQ_RAWTX_PORT"
+    },
+    {
+      "type": "number",
+      "label": "Bitcoin ZMQ Hashblock Port",
+      "required": false,
+      "default": 28334,
+      "env_variable": "APP_BITCOIN_ZMQ_HASHBLOCK_PORT"
+    },
+    {
+      "type": "text",
+      "label": "Electrs Server Host / IP",
+      "required": false,
+      "default": "electrs",
+      "env_variable": "APP_ELECTRS_NODE_IP"
+    },
+    {
+      "type": "number",
+      "label": "Electrs Server Port",
+      "required": false,
+      "default": 50001,
+      "env_variable": "APP_ELECTRS_NODE_PORT"
+    },
+    {
+      "type": "text",
+      "label": "Dojo Indexer Batch Support",
+      "hint": "Set to 'active' when using Fulcrum, or 'inactive' when using Electrs.",
+      "required": false,
+      "default": "inactive",
+      "env_variable": "APP_DOJO_INDEXER_BATCH_SUPPORT"
+    },
+    {
+      "type": "text",
+      "label": "Dojo Bitcoin Chain",
+      "hint": "Exact Bitcoin chain for Dojo Connect page & explorer links (mainnet, testnet, testnet4, or signet).",
+      "required": false,
+      "default": "mainnet",
+      "env_variable": "APP_DOJO_CHAIN"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796300454241,
+  "updated_at": 1796300514241,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

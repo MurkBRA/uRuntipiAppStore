@@ -23,7 +23,7 @@
     },
     {
       "name": "formicaio-app",
-      "image": "bochaco/formicaio:0.8.9-native-lcd-disabled",
+      "image": "bochaco/formicaio:0.8.10-native-lcd-disabled",
       "networkMode": "host",
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "stopGracePeriod": "5s",

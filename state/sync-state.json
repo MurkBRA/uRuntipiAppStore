@@ -1,13 +1,13 @@
 {
-  "last_synced_at": "2026-11-24T17:57:05.785Z",
+  "last_synced_at": "2026-12-03T12:22:06.811Z",
   "apps": {
     "adventurelog": {
-      "tipi_version": 3,
-      "version": "v0.13.1",
+      "tipi_version": 4,
+      "version": "v0.14.0",
       "port": 19442,
       "created_at": 1792501487646,
-      "updated_at": 1794674797071,
-      "upstream_hash": "53e9f52384935f60da048f09696b75e43c605e949081a71f0421b7cb2aaea144"
+      "updated_at": 1796300513637,
+      "upstream_hash": "31cad64e186739952cf83091e0f284660c2464c71b353bd341728a2b0fd5d083"
     },
     "agent-zero": {
       "tipi_version": 4,
@@ -34,12 +34,12 @@
       "upstream_hash": "a9a4f681c4b22166a9fdc7a35988a749cefa23c5a98ed5d00c11c3b3630e0a1b"
     },
     "akaunting": {
-      "tipi_version": 2,
-      "version": "3.1.21",
+      "tipi_version": 3,
+      "version": "3.3.1",
       "port": 8773,
       "created_at": 1792501488079,
-      "updated_at": 1794005949000,
-      "upstream_hash": "3c9ac2097a48e6f84d0958d8e1f491f382a39af8bc2ea0fbd2f2430777ae1864"
+      "updated_at": 1796300513673,
+      "upstream_hash": "279838b73e15d5138a986b5df3c0dce517a62f59c7fcd08408e892ac5f6700ba"
     },
     "albyhub": {
       "tipi_version": 5,
@@ -66,12 +66,12 @@
       "upstream_hash": "b3b2585ff78ae9348c654668631bf5d3f67de33cda00abe460b8d4ca40df1001"
     },
     "appsmith": {
-      "tipi_version": 6,
-      "version": "v2.7.2",
+      "tipi_version": 7,
+      "version": "v2.7.3",
       "port": 25946,
       "created_at": 1792501488625,
-      "updated_at": 1795458552328,
-      "upstream_hash": "2029d64a098311998a63e6ba4973dd2a639abd6b5b08c9627c2ac0f97174bb98"
+      "updated_at": 1796300513697,
+      "upstream_hash": "503881a3e0dd0e9508551e2ee3e1761254e04b521770a9c09eb289b8bbc0996a"
     },
     "arcane": {
       "tipi_version": 5,
@@ -82,20 +82,20 @@
       "upstream_hash": "de9fd42086d4e184768531d47230d6468353ea3d16d805a61db12cc909e08254"
     },
     "bark-wallet": {
-      "tipi_version": 5,
+      "tipi_version": 6,
       "version": "0.12.0",
       "port": 4004,
       "created_at": 1792501488876,
-      "updated_at": 1795458552401,
-      "upstream_hash": "232c06aba80bafd28c9fa5a348783edb38c9d37e3234b4e2594d27e0e9fd5714"
+      "updated_at": 1796300513829,
+      "upstream_hash": "74d7e4a598ec2882eee580dfee7ecb8acde3bdb936e44ac19b8bb59aa67dc8b8"
     },
     "bassin": {
-      "tipi_version": 3,
-      "version": "v1.8.11",
+      "tipi_version": 4,
+      "version": "0a40605",
       "port": 5008,
       "created_at": 1792501488971,
-      "updated_at": 1794674797407,
-      "upstream_hash": "7959fb2bae31c93056c3d23161fc298685b7dd5fc88e20fdb03a08cf61bdbb35"
+      "updated_at": 1796300513867,
+      "upstream_hash": "557731409715604aebb35fec50a69ccde7cdd2d6496757525a53e5e468261226"
     },
     "bentopdf": {
       "tipi_version": 3,
@@ -114,12 +114,12 @@
       "upstream_hash": "a7cc677fec71394846680d4d816e69c36a7966c6c632fd3f98b7cddd2c17dada"
     },
     "bisq2-node": {
-      "tipi_version": 2,
-      "version": "2.1.15.0",
+      "tipi_version": 3,
+      "version": "2.1.16.0",
       "port": 8390,
       "created_at": 1792501489296,
-      "updated_at": 1794005949054,
-      "upstream_hash": "bc96daeafd0ac15bb332f69d596df2612b511e6015edc4df431a56aaf9f03e68"
+      "updated_at": 1796300513921,
+      "upstream_hash": "a0eb4e00faa7aeb05ae8ecfb3cf506fec1165e4d16d5807c6c95f5aa9602df5d"
     },
     "bitaxe-sentry": {
       "tipi_version": 2,
@@ -218,12 +218,12 @@
       "upstream_hash": "3a8f46d99c6f245cceedb75a325e67c912e572ce7478756683a1fc56f69ab2c5"
     },
     "bolt12-pay": {
-      "tipi_version": 6,
-      "version": "0.3.30",
+      "tipi_version": 7,
+      "version": "0.4.2",
       "port": 8367,
       "created_at": 1792501490959,
-      "updated_at": 1795458552465,
-      "upstream_hash": "a1826aa3daf001fe06e80c82041b5bd8919cdeb0b13c6e9d72955a8b9447b2c8"
+      "updated_at": 1796300513963,
+      "upstream_hash": "5c5cc93f4b817d7f9612914397f29dde6d46ec10ac41fbcbad94fdef7975805a"
     },
     "booklore": {
       "tipi_version": 3,
@@ -255,23 +255,23 @@
       "port": 3947,
       "created_at": 1792501491749,
       "updated_at": 1794005949126,
-      "upstream_hash": "961602d945863893f5150de8ee4cce333777db005ee32ed3c54b385601acd8b4"
+      "upstream_hash": "b2195de178feda6e382a5696444a3a806e9d2896d84d204d8646fa554e9d39c3"
     },
     "campfire": {
-      "tipi_version": 6,
-      "version": "1.5.13",
+      "tipi_version": 7,
+      "version": "1.6.0",
       "port": 8004,
       "created_at": 1792501491867,
-      "updated_at": 1795458552591,
-      "upstream_hash": "b65ef9c69a64fc639c845632aa47011c4d3d861450a50253f439a48e9163f6d2"
+      "updated_at": 1796300514099,
+      "upstream_hash": "395c45298153b8cbfaad9752fa676f862e1fc168a5451259580204e9815c3679"
     },
     "canary": {
-      "tipi_version": 3,
-      "version": "1.7.2",
+      "tipi_version": 4,
+      "version": "1.7.3",
       "port": 3005,
       "created_at": 1792501492074,
-      "updated_at": 1795014751759,
-      "upstream_hash": "511195eace7843758b77ac5f6cb121e9c53f6801a33b5a942eed6984779c1076"
+      "updated_at": 1796300514134,
+      "upstream_hash": "11f575496896b2e8f6ef2e38a31dd32e318420c19bb1d2351090fe6a1f6ecdd8"
     },
     "cashu-me": {
       "tipi_version": 2,
@@ -338,12 +338,12 @@
       "upstream_hash": "aa69e8e4b512db1b54eb82ddef8884b825694c2b0277c20c73f0d7e246b1429a"
     },
     "core-lightning-rtl": {
-      "tipi_version": 4,
-      "version": "v0.15.17",
+      "tipi_version": 5,
+      "version": "v0.15.18",
       "port": 3100,
       "created_at": 1792501493622,
-      "updated_at": 1794237735325,
-      "upstream_hash": "a51135bf9ec045aef02bb277d3b7c1b89462bbd583e594a67e32f25f32f5d9cf"
+      "updated_at": 1796300514165,
+      "upstream_hash": "50f7ce2814df3f314fa2fdf587e9177d2e8d98af82b2545dc243e86c0a21ffcd"
     },
     "datum": {
       "tipi_version": 2,
@@ -378,12 +378,12 @@
       "upstream_hash": "7cbdcfb767ee9bebef348c0e065dda2db73d2e2b018557b3540e0466a52f9bb4"
     },
     "docuseal": {
-      "tipi_version": 6,
-      "version": "3.4.0",
+      "tipi_version": 7,
+      "version": "3.4.1",
       "port": 8387,
       "created_at": 1792501494122,
-      "updated_at": 1795543015408,
-      "upstream_hash": "57ff9d03c66305bd1cdcdb4716643dd0ec66589c69b568612137de17611592aa"
+      "updated_at": 1796300514218,
+      "upstream_hash": "3d051b6b33d3c3ee21072d432194a64ad85cec81fa1813ce425fbf9a7deb49fe"
     },
     "domain-locker": {
       "tipi_version": 2,
@@ -394,20 +394,20 @@
       "upstream_hash": "80bbdb520bb7396b6ad3e31a8d7ba9eb5d5eaeae8efe9e8b274c86481a90fc6d"
     },
     "donetick": {
-      "tipi_version": 3,
-      "version": "0.1.89",
+      "tipi_version": 4,
+      "version": "0.1.91",
       "port": 27781,
       "created_at": 1792501494308,
-      "updated_at": 1795458552706,
-      "upstream_hash": "fbf678c8b2d3b8261d8a5bf8319195783306d24598dea3e23ac7ff7e8e1e86bf"
+      "updated_at": 1796300514267,
+      "upstream_hash": "14b74f73e60014a5a848c191efeda9263d56b2672d8427885390d20975de67e2"
     },
     "downtify": {
-      "tipi_version": 7,
-      "version": "3.14.0",
+      "tipi_version": 8,
+      "version": "3.15.0",
       "port": 8789,
       "created_at": 1792501494467,
-      "updated_at": 1795543015442,
-      "upstream_hash": "f8e1b8225ed64795bd5ef0bbda7611f6ddd78a372d8da50a99274ded0f589135"
+      "updated_at": 1796300514292,
+      "upstream_hash": "acdcc980e97ec01a25f6137a04560b7b7b224a8c031232571a7f93ac622378f2"
     },
     "dropgate-server": {
       "tipi_version": 2,
@@ -442,12 +442,12 @@
       "upstream_hash": "a782a5a70708f9243badb5af8bc80f6976587362f97af2589461e9c910e97729"
     },
     "ekko-studio": {
-      "tipi_version": 11,
-      "version": "0.8.30",
+      "tipi_version": 12,
+      "version": "0.8.33",
       "port": 6063,
       "created_at": 1792501494907,
-      "updated_at": 1795458552760,
-      "upstream_hash": "f0ac92a5934666d0c0bcbac1bf3256c5527ed80669ca22116af2094fe55a6964"
+      "updated_at": 1796300514313,
+      "upstream_hash": "fb51b4c567129bc730cab554c1f5630808aa87186d6a4c496024797bbb45e6bd"
     },
     "electrumx": {
       "tipi_version": 3,
@@ -458,12 +458,12 @@
       "upstream_hash": "38634fb9a098f828681605d53ef6c4b4de3a559260512ae3ed1bf796c4a905ce"
     },
     "element": {
-      "tipi_version": 3,
-      "version": "1.12.35",
+      "tipi_version": 4,
+      "version": "1.12.36",
       "port": 25597,
       "created_at": 1792501495235,
-      "updated_at": 1794929676866,
-      "upstream_hash": "b1eebb81b6222e792e94fc1175317de768dcde400ec870c94df0a4a3e164e60a"
+      "updated_at": 1796300514446,
+      "upstream_hash": "bd7a703082f1338b35315040b470c1d7d1b4f7c75909cc8fa2f94b6e54b25072"
     },
     "elements": {
       "tipi_version": 2,
@@ -482,20 +482,20 @@
       "upstream_hash": "4d6af9f4b56223cb11be07b6dfead3fb4ef8751888025ce27ba06c31ce018ec8"
     },
     "endurain": {
-      "tipi_version": 3,
-      "version": "0.20.2",
+      "tipi_version": 4,
+      "version": "0.21.2",
       "port": 8865,
       "created_at": 1792501495476,
-      "updated_at": 1794005949218,
-      "upstream_hash": "6023870e5154e56f50f153586e3cca92191a6620d8e4b6f52dbb97bc3f0f36b3"
+      "updated_at": 1796300514468,
+      "upstream_hash": "a15a26f845c4c63d13b376513bf31d088a767e323329f656d7604dcfeffb56dd"
     },
     "ersatztv-legacy": {
-      "tipi_version": 4,
-      "version": "26.13.0",
+      "tipi_version": 5,
+      "version": "26.14.0",
       "port": 8409,
       "created_at": 1792501495546,
-      "updated_at": 1795458552922,
-      "upstream_hash": "cb4b07015baa5f52161160ad2a9a9c5a321f7e8293daac485ee61314e1ad5e4e"
+      "updated_at": 1796300514493,
+      "upstream_hash": "4ce34aad61379c632a9d7e1a94e6a6f06dc35d9423088391d6bffc595734a99b"
     },
     "etherpad": {
       "tipi_version": 6,
@@ -506,20 +506,20 @@
       "upstream_hash": "085e4f2227ba82fc49310038f7d5adf0a149bc9a96f612f33f7f19e35b57a0fc"
     },
     "fedimint-gateway": {
-      "tipi_version": 2,
-      "version": "v0.13.0",
+      "tipi_version": 3,
+      "version": "v0.13.1",
       "port": 21335,
       "created_at": 1792501495732,
-      "updated_at": 1794005949229,
-      "upstream_hash": "c83a42b2bf5a115d74aa967aa7f5fede2568731c5b2ea42681e09ca16fac5d53"
+      "updated_at": 1796300514529,
+      "upstream_hash": "af9cbf447a6d3cb2f3af7c560d232cd8164350bd4b6c81c3c2d52a7ce4cdd7a4"
     },
     "fedimintd": {
-      "tipi_version": 2,
-      "version": "v0.13.0",
+      "tipi_version": 3,
+      "version": "v0.13.1",
       "port": 28099,
       "created_at": 1792501495860,
-      "updated_at": 1794005949232,
-      "upstream_hash": "6755b0daf7923014a14fa5ce520b4d055325c5035deae9a00ee5eb66d3c05473"
+      "updated_at": 1796300514586,
+      "upstream_hash": "fa5f3d7fa71083777efc36dfdfc90f66978249742aba95ec9eaca7a92c690b51"
     },
     "fizzy": {
       "tipi_version": 2,
@@ -530,20 +530,20 @@
       "upstream_hash": "c17e8665963077a73ab542756ad48e44c1c3bac0b5a65571e3921574475b9dec"
     },
     "foldergram": {
-      "tipi_version": 4,
-      "version": "1.3.3",
+      "tipi_version": 5,
+      "version": "1.4.2",
       "port": 4141,
       "created_at": 1792501496158,
-      "updated_at": 1795458552998,
-      "upstream_hash": "87b217b847de6ff61b7d519832fe68c7072d60feeb572d6090e069f490936ae9"
+      "updated_at": 1796300514616,
+      "upstream_hash": "9b37428f19172315ddd51a8c8c5ffc2fc8a9f675111cc08ad5e8491b57a07a9b"
     },
     "formicaio": {
-      "tipi_version": 2,
+      "tipi_version": 3,
       "version": "0.3.0",
       "port": 52100,
       "created_at": 1792501496242,
-      "updated_at": 1794005949243,
-      "upstream_hash": "d06856450d6b4923d71895d66c4364342b0941c95fd26c03bb8a80c08fdd85dd"
+      "updated_at": 1796300514639,
+      "upstream_hash": "e84cb5a0e67f72ec0398d7bb11aa23b30dc1c73ee3e5d64a6e285e203a611f2e"
     },
     "frigate": {
       "tipi_version": 3,
@@ -562,12 +562,12 @@
       "upstream_hash": "6bb04038b9a1f89bd1642987f0430ca7677bd58e187e2cafdfd0b52975073c31"
     },
     "gitea-mirror": {
-      "tipi_version": 8,
-      "version": "3.55.0",
+      "tipi_version": 9,
+      "version": "3.62.2",
       "port": 4322,
       "created_at": 1792501496571,
-      "updated_at": 1795543015492,
-      "upstream_hash": "3cc0bebb8e0dedf4edb90712a80a5f3cd9a372189c818181822b6a0fae8c1abe"
+      "updated_at": 1796300514749,
+      "upstream_hash": "44470cd858bd020329fc8da1d1524aebf19c81e781907be13f39766364424b80"
     },
     "gitingest": {
       "tipi_version": 2,
@@ -578,20 +578,20 @@
       "upstream_hash": "5f43ef2993e750c6d971827f151c42d63145faecb8e838883018dfb83e89aab7"
     },
     "gitlab": {
-      "tipi_version": 6,
-      "version": "19.6.0",
+      "tipi_version": 7,
+      "version": "19.6.2",
       "port": 8929,
       "created_at": 1792501496766,
-      "updated_at": 1795458553059,
-      "upstream_hash": "a27e556f4e06d8c09dc7c53e3232fae2eb1c2a48643dd4aa20e468b86d38a0e0"
+      "updated_at": 1796300514784,
+      "upstream_hash": "13540b2bbb804ed09cb35802c50043a84736007a5557588e45ce15b100213c3b"
     },
     "glasshome": {
-      "tipi_version": 2,
-      "version": "1.4.5",
+      "tipi_version": 3,
+      "version": "1.5.1",
       "port": 3123,
       "created_at": 1792501496819,
-      "updated_at": 1794005949262,
-      "upstream_hash": "cc993fa16698ef01a3efed72d00508b5c13af44ba8943a06effe891ee0e72615"
+      "updated_at": 1796300514802,
+      "upstream_hash": "2888c558f63cc71937b20440bef77636d88df671e216bf6df7f2c45d9eb0dcb3"
     },
     "gobrrr-pool": {
       "tipi_version": 3,
@@ -602,12 +602,12 @@
       "upstream_hash": "0f2b737633d694ab6370e9094a8095eaf224e20d4506670bc5a4a9b30e4ace02"
     },
     "gupt": {
-      "tipi_version": 9,
-      "version": "6.2.0",
+      "tipi_version": 10,
+      "version": "2026.11.23",
       "port": 8423,
       "created_at": 1792501497145,
-      "updated_at": 1795458553085,
-      "upstream_hash": "4cce1188234a0ab288c8ecb6cb6e377295cf8db1991cfddbb22f5125c21b7b40"
+      "updated_at": 1796300514884,
+      "upstream_hash": "5eb5c8607f36d13b3814c555a7ccfb8ee7debd425282ea444e0e2da41669c0cf"
     },
     "habitica": {
       "tipi_version": 3,
@@ -618,12 +618,12 @@
       "upstream_hash": "630da03012a4a2ea1e9e5d6ef14645a75a4758a0c15efa58dbea166b4fd7d326"
     },
     "hashrate-autopilot": {
-      "tipi_version": 3,
-      "version": "1.18.3",
+      "tipi_version": 4,
+      "version": "1.18.4",
       "port": 3018,
       "created_at": 1792501497302,
-      "updated_at": 1795458553150,
-      "upstream_hash": "90907a149b148b404bfc87ce8330cb52f060bcf4e0016ed257f4e707c338d7f8"
+      "updated_at": 1796300514911,
+      "upstream_hash": "995df307513126f559bccbb7a4ac4bea1df236bb29bc7717c19b417fd27b1aa7"
     },
     "helipad": {
       "tipi_version": 2,
@@ -634,12 +634,12 @@
       "upstream_hash": "cc1a49a9c95c1dbe904aa10cdc155257bc5cb5066e4dfacf060869722c7a07f0"
     },
     "hermes-agent": {
-      "tipi_version": 7,
-      "version": "0.23.3",
+      "tipi_version": 8,
+      "version": "v0.23.5-2",
       "port": 18790,
       "created_at": 1792501497466,
-      "updated_at": 1795272448290,
-      "upstream_hash": "d8b44212f8d5ff4b85aed2713d693798c341a1f8afb0ad91a1ad967a7d530293"
+      "updated_at": 1796300514941,
+      "upstream_hash": "c077a131a26387a5ef6cf0c608f4eb6ca16dc47bc8d8ea92edacf0a2c2baf3d5"
     },
     "hermitstash": {
       "tipi_version": 4,
@@ -674,12 +674,12 @@
       "upstream_hash": "74bf9ae062485aa7e4eaf9f73032ab88636047c4c3aa8c359427a0f711510bde"
     },
     "homey": {
-      "tipi_version": 5,
-      "version": "13.5.4",
+      "tipi_version": 6,
+      "version": "13.5.5",
       "port": 4859,
       "created_at": 1792501498020,
-      "updated_at": 1794841079385,
-      "upstream_hash": "c6b07f95b3de0fa4f46667e15a3ae4203482b5ef3a3e425e47177626da74a0c7"
+      "updated_at": 1796300515003,
+      "upstream_hash": "20a815d5a8c2c390202d33c704a64e1bbf83d151e4ebd374101966797c8deda6"
     },
     "hortusfox": {
       "tipi_version": 3,
@@ -706,12 +706,12 @@
       "upstream_hash": "4a37bf5b53a571c0bc956ce483f257e3c9bc2171a954240df278fa79c1a3d8e6"
     },
     "invio": {
-      "tipi_version": 3,
-      "version": "2.5.0",
+      "tipi_version": 4,
+      "version": "2.6.0",
       "port": 26954,
       "created_at": 1792501498429,
-      "updated_at": 1795458553231,
-      "upstream_hash": "1cf89ebde050e55166155f9f8a1552e6b9c2a5c55a5fe8a0b85a5a683171bcab"
+      "updated_at": 1796300515039,
+      "upstream_hash": "ead695749f547addacc0b51852e8db26077d91d35e169846bc7fce093b88573c"
     },
     "ipfs-podcasting": {
       "tipi_version": 2,
@@ -754,20 +754,20 @@
       "upstream_hash": "369c55652239146adefe8c42df702024746b927bc88c8406fc66406fb28ea425"
     },
     "kan": {
-      "tipi_version": 2,
-      "version": "0.7.0",
+      "tipi_version": 3,
+      "version": "0.8.0",
       "port": 8373,
       "created_at": 1792501498981,
-      "updated_at": 1794005949327,
-      "upstream_hash": "1c554eb57a87580d4f03b66247c96f285033b72cce15c1086a55acfb6946914e"
+      "updated_at": 1796300515083,
+      "upstream_hash": "1e04f1f02073dfcb858419ff5e39332d58ba8caf58fb687170d269be6295024f"
     },
     "kitchenowl": {
-      "tipi_version": 2,
-      "version": "v0.7.10",
+      "tipi_version": 3,
+      "version": "0.9.1",
       "port": 8474,
       "created_at": 1792501499096,
-      "updated_at": 1794005949330,
-      "upstream_hash": "75d440a85e3a8ca737266e4d5a996d4e324fc1d356e62657a9f4a94ce5ab5e74"
+      "updated_at": 1796300515101,
+      "upstream_hash": "6ed05d975b30d4a3b6b96fbb4e33dfb815cb43057d38208e3f9165396079bdd3"
     },
     "kokoro": {
       "tipi_version": 3,
@@ -794,20 +794,20 @@
       "upstream_hash": "9598435d9360004d02f70d3133b659f8216dab96b43890a48a5dca40fecfd840"
     },
     "langflow": {
-      "tipi_version": 5,
-      "version": "1.13.3",
+      "tipi_version": 6,
+      "version": "1.13.5",
       "port": 8862,
       "created_at": 1792501499589,
-      "updated_at": 1795014752141,
-      "upstream_hash": "aba50f7938db09a2cc2bfa419aef0e67a04afe4a76e638fc3f14e784a3f0833b"
+      "updated_at": 1796300515134,
+      "upstream_hash": "b59f7b765f0ce98950cb95b6f8dc4df8d53f6e56e92fd08ab5ca95ec9df3ca6f"
     },
     "leafwiki": {
-      "tipi_version": 3,
-      "version": "0.15.0",
+      "tipi_version": 4,
+      "version": "0.15.1",
       "port": 8066,
       "created_at": 1792501499646,
-      "updated_at": 1795458553268,
-      "upstream_hash": "c6a460a89cddb668fbc33b53885db857345706361e92586112ea978b22ebdc3c"
+      "updated_at": 1796300515203,
+      "upstream_hash": "5bc42fee34fa943b3cc636e2748c80c777d748cf23eddb6bda8c774d67c41395"
     },
     "librechat": {
       "tipi_version": 2,
@@ -890,12 +890,12 @@
       "upstream_hash": "a36da1098e6b4645123fcd7f1610e6f3b4c7e8ab662e15debae084efbe8a311d"
     },
     "localai": {
-      "tipi_version": 5,
-      "version": "v5.0.1",
+      "tipi_version": 6,
+      "version": "v5.1.1",
       "port": 8793,
       "created_at": 1792501500868,
-      "updated_at": 1795458553311,
-      "upstream_hash": "c01597fdc09ae1e6f2d8c5ce3ddb89d4f28aee234159fc716a437eaf9d29423b"
+      "updated_at": 1796300515275,
+      "upstream_hash": "74966973f4ce1cefeef32e3ec8e7801daa7668b990a9de7bb5cb3dd51945a8f1"
     },
     "lunalytics": {
       "tipi_version": 2,
@@ -906,20 +906,20 @@
       "upstream_hash": "d26b730511cd12a9aa358877f6e9d4cfec140aac619b052841e1b0448de7d9cf"
     },
     "mailarchiver": {
-      "tipi_version": 3,
-      "version": "2611.2",
+      "tipi_version": 4,
+      "version": "2611.3",
       "port": 5006,
       "created_at": 1792501501069,
-      "updated_at": 1794237735432,
-      "upstream_hash": "553e0f8715dc376bbe99fe304fda0591740ef25a7cb6cc31c145f43603059758"
+      "updated_at": 1796300515394,
+      "upstream_hash": "c410594455b3b33063c3ddcc5a62fa9ae61e108d64c46c42a316770adf7c92d0"
     },
     "mailflow": {
-      "tipi_version": 6,
-      "version": "4.5.1",
+      "tipi_version": 7,
+      "version": "4.5.2",
       "port": 3395,
       "created_at": 1792501501136,
-      "updated_at": 1795458553398,
-      "upstream_hash": "78c926668fd0e68b32cd60d37a6ad17b529acacd9f2c3db332c3b38965a2d8c3"
+      "updated_at": 1796300515418,
+      "upstream_hash": "9ee9733a303408d25bf9b50b012f1201fdd7f363670c6b1a08bb5dc692b01b8e"
     },
     "mainsail": {
       "tipi_version": 2,
@@ -930,12 +930,12 @@
       "upstream_hash": "42fc118b482d4a4a87c56109108fbce023d583ac5027fcab379a55732f3a7652"
     },
     "manifold-fedimint-guardian": {
-      "tipi_version": 7,
-      "version": "520189cfd333e3a94435ac7c7668443395aa2efa",
+      "tipi_version": 8,
+      "version": "cce6c56bb9cbf6d3dfa082b3f6be278ea9cf59e0",
       "port": 8483,
       "created_at": 1792501501284,
-      "updated_at": 1795458553427,
-      "upstream_hash": "a2bbab1b86ceecf8989e5e11191f3fc26ace410aef66c542398b12999c11c488"
+      "updated_at": 1796300515442,
+      "upstream_hash": "4341b71f2eca45923dd8b3d22b74f0062b7b50e2dafc650c93e05dfd176116d2"
     },
     "maybe": {
       "tipi_version": 2,
@@ -954,12 +954,12 @@
       "upstream_hash": "c332a1523cb106e111aed2234e6de88e4b73ed7c6e2734670ed6036595851583"
     },
     "meshchatx": {
-      "tipi_version": 2,
-      "version": "4.12.0",
+      "tipi_version": 3,
+      "version": "4.12.2",
       "port": 8985,
       "created_at": 1792501501966,
-      "updated_at": 1795458553500,
-      "upstream_hash": "2cf15fce352e101d58e2e65c8d58d70a2f996638365387b98521ddf80d48fdd2"
+      "updated_at": 1796300515540,
+      "upstream_hash": "b692b0e2123126fd0c726196f189a6b253d8cc411437c0eb195f609551790166"
     },
     "miner-sentinel": {
       "tipi_version": 3,
@@ -970,12 +970,12 @@
       "upstream_hash": "bcaa550fed288937189cbb5d8c276517b6f48ffee8ddfb40a02a955c85abbcc9"
     },
     "monetr": {
-      "tipi_version": 5,
-      "version": "1.22.2",
+      "tipi_version": 6,
+      "version": "1.22.3",
       "port": 8379,
       "created_at": 1792501502184,
-      "updated_at": 1794929677045,
-      "upstream_hash": "1b8330ac57c976a18bd5ccb9b782130904d9e6a90246bd92d7b7f25ea21061ef"
+      "updated_at": 1796300515592,
+      "upstream_hash": "1023c7e3428ac7e25c45cd6da69a63e3b30f0cc48f0a3544cda17d53778ec875"
     },
     "morphos": {
       "tipi_version": 2,
@@ -986,20 +986,20 @@
       "upstream_hash": "28e1f96dcfd27e78ec51a8da4042a90d6cb39ee13e2b95f706e0775b201ce836"
     },
     "murmur": {
-      "tipi_version": 7,
-      "version": "0.15.2",
+      "tipi_version": 8,
+      "version": "0.16.0",
       "port": 18793,
       "created_at": 1792501502335,
-      "updated_at": 1795458553568,
-      "upstream_hash": "1ccb40ec9bdd771aeef067ff270b28d94a434bdd09c1102b7f829a5e09b56ef7"
+      "updated_at": 1796300515615,
+      "upstream_hash": "77c0390aca091b34423c628729d11dae28761f4dd4d68a83143a25eb6d2bc3af"
     },
     "music-assistant": {
-      "tipi_version": 4,
-      "version": "2.10.13",
+      "tipi_version": 5,
+      "version": "2.10.15",
       "port": 8896,
       "created_at": 1792501502574,
-      "updated_at": 1795458553668,
-      "upstream_hash": "72c90f5b8443c951d4b56d0a24fe3785869637250acbfbf71c47e8c4b41e8b4d"
+      "updated_at": 1796300515702,
+      "upstream_hash": "5cc4d9504805a2691b12cf390cc25445e547309d2c3844209ac418296ae327c0"
     },
     "myspeed": {
       "tipi_version": 2,
@@ -1018,12 +1018,12 @@
       "upstream_hash": "0f38a5c8caacfac707d0f6e92c72bce71727cf04f16666926695d002d661e692"
     },
     "netbird": {
-      "tipi_version": 6,
+      "tipi_version": 7,
       "version": "1.30.7-alpine",
       "port": 8479,
       "created_at": 1792501502864,
-      "updated_at": 1795458553700,
-      "upstream_hash": "a3634cee070c644f4b2fb3e34d8b52d64226489158bf511b5d027819cda6f3b2"
+      "updated_at": 1796300515832,
+      "upstream_hash": "a516682e207698a79baa7c1f16f8ab4e49e46965deb0babc9f357317231db9e1"
     },
     "networkingtoolbox": {
       "tipi_version": 2,
@@ -1050,12 +1050,12 @@
       "upstream_hash": "3c0c30c43e9e8207435c0ca34dd10d978b87e593acc3bcfbbba20aca6641c8ff"
     },
     "nostr-vpn": {
-      "tipi_version": 4,
-      "version": "v4.1.23",
+      "tipi_version": 5,
+      "version": "v4.1.24",
       "port": 38180,
       "created_at": 1792501503232,
-      "updated_at": 1795458553764,
-      "upstream_hash": "5661b05f85a3eda477680145687f743c36ac9e7ccc846adeda7e592d9c07f6f5"
+      "updated_at": 1796300515855,
+      "upstream_hash": "b632f8dee6e8680656c414a257765db38c7758962552439857f868309069de92"
     },
     "nostrudel": {
       "tipi_version": 2,
@@ -1066,12 +1066,12 @@
       "upstream_hash": "77f4cf1caa49f45ec325c60a87cb5a49aeb260138d9aa2da2cd6d3428b69365a"
     },
     "notediscovery": {
-      "tipi_version": 5,
-      "version": "0.36.0",
+      "tipi_version": 6,
+      "version": "0.36.2",
       "port": 8736,
       "created_at": 1792501503363,
-      "updated_at": 1795543015601,
-      "upstream_hash": "bc6f67c7d10eb37cfaf6e1b4b8146be93ed12b80002f655561cbbb8a12b40e9f"
+      "updated_at": 1796300515880,
+      "upstream_hash": "dffc7533db5da549dba5620ebd286bbafb911306d952d2910847ac4e72e7d36e"
     },
     "nutstash-wallet": {
       "tipi_version": 2,
@@ -1090,12 +1090,12 @@
       "upstream_hash": "64b7f7532f95b3087097f38339e3d07ca725b6656477796659445c6dcced4170"
     },
     "octoprint": {
-      "tipi_version": 2,
-      "version": "1.11.8",
+      "tipi_version": 3,
+      "version": "2.0.2",
       "port": 5003,
       "created_at": 1792501503728,
-      "updated_at": 1794005949458,
-      "upstream_hash": "ad466ecb6a45714ce8f94c6b865610a797b0c72dd8d80a50db4b81b90d71c2da"
+      "updated_at": 1796300515907,
+      "upstream_hash": "3bfdd2040d419d7641c8121a489c2fd035f95a40173272c08d54a2520f2610c7"
     },
     "omnitools": {
       "tipi_version": 3,
@@ -1114,12 +1114,12 @@
       "upstream_hash": "d97e3a445985ddfce6f71b268af21f893666474fdf384b359fa90f1effb0fd81"
     },
     "opencode": {
-      "tipi_version": 3,
-      "version": "1.19.6",
+      "tipi_version": 4,
+      "version": "2.4.4",
       "port": 4096,
       "created_at": 1792501503951,
-      "updated_at": 1795014752287,
-      "upstream_hash": "86294dd1780e9d66dfb80f92dcadddf3c6321c49213fb16740f93fce2ba3f57c"
+      "updated_at": 1796300515948,
+      "upstream_hash": "4e694eefdb75f036db210915c03a4be6e437482668916fe052be229b12778fb9"
     },
     "opengist": {
       "tipi_version": 4,
@@ -1130,28 +1130,28 @@
       "upstream_hash": "b4f5b95c818954302716ae68804b5b45d014b634a29b10292c44deb7687fd7ca"
     },
     "openreader": {
-      "tipi_version": 7,
+      "tipi_version": 8,
       "version": "1.30.7-alpine",
       "port": 3391,
       "created_at": 1792501504196,
-      "updated_at": 1795458553823,
-      "upstream_hash": "75df4df9b50c3b6d0031dee3f3f6c7f6ef9c2d2baf37250ca6024a31d685bc67"
+      "updated_at": 1796300515987,
+      "upstream_hash": "8f5e67bac20fd2c2dc0ba675c24df669da6aee28a766be68fab8a97412a30793"
     },
     "openresty-manager": {
-      "tipi_version": 3,
-      "version": "2.4.7",
+      "tipi_version": 4,
+      "version": "2.4.8",
       "port": 34567,
       "created_at": 1792501504304,
-      "updated_at": 1795458553858,
-      "upstream_hash": "628b2b03336e649178652cb0fd7ee5b1a52098bfd0b1e4e467c00ca4c94b5731"
+      "updated_at": 1796300516015,
+      "upstream_hash": "5f926b1fcef001a3fdd77d826ed45d3f8bb50d6f9b8cccca1f7f6741e9a218f4"
     },
     "openthread-border-router": {
-      "tipi_version": 2,
-      "version": "0.4.0",
+      "tipi_version": 3,
+      "version": "0.5.0",
       "port": 7586,
       "created_at": 1792501504379,
-      "updated_at": 1794005949477,
-      "upstream_hash": "6186dd7880591dac89f3d2078912e517c52602a83db61cf18418a45bceea5274"
+      "updated_at": 1796300516036,
+      "upstream_hash": "10db525a24ab6c7288b40ecd1023eaf501f32e7a6c7c1a3f3f6dd364087065a8"
     },
     "ordinals": {
       "tipi_version": 4,
@@ -1194,12 +1194,12 @@
       "upstream_hash": "2cb673b63d1b3ac166e4cb6bccec39854f613093e45ca8ba11f68ab129fa1d90"
     },
     "passky-server": {
-      "tipi_version": 3,
-      "version": "9.0.0",
+      "tipi_version": 4,
+      "version": "10.0.0",
       "port": 5050,
       "created_at": 1792501504858,
-      "updated_at": 1794005949493,
-      "upstream_hash": "244a30e8a2c2328f44f69eadf2934ef0d8eedff7e4483f16296ed2c700639139"
+      "updated_at": 1796300516062,
+      "upstream_hash": "7c532f9c63543773aa13acdc3df21b1056fcbe5ebedb2d7603e4795e342cf6ce"
     },
     "pastefy": {
       "tipi_version": 2,
@@ -1263,15 +1263,15 @@
       "port": 5663,
       "created_at": 1792501505650,
       "updated_at": 1794674799903,
-      "upstream_hash": "bf08e6c06a7309b0a5504da4aea2f78b82ab49cbc47e3bc6886ed2088a2c9713"
+      "upstream_hash": "683441ae318e630e050036c788b6f9cdc57e082fecc408c57b411239ccc19967"
     },
     "poznote": {
-      "tipi_version": 12,
-      "version": "6.158.2",
+      "tipi_version": 13,
+      "version": "6.162.0",
       "port": 8389,
       "created_at": 1792501505846,
-      "updated_at": 1795543015660,
-      "upstream_hash": "0099c16976575617dd77ba09a932e50f3e219651327b5dfc83b767755295ff45"
+      "updated_at": 1796300516153,
+      "upstream_hash": "85fcfd8228314d5a2df3ba7359bf8d643fd2796960fa7c212095548135930cde"
     },
     "public-pool": {
       "tipi_version": 3,
@@ -1306,20 +1306,20 @@
       "upstream_hash": "d83d010ee2d04d09ee37132a6b271ec251f4e3428157dd28562e77b54561e687"
     },
     "readur": {
-      "tipi_version": 4,
-      "version": "3.1.4",
+      "tipi_version": 5,
+      "version": "3.1.5",
       "port": 19289,
       "created_at": 1792501506499,
-      "updated_at": 1795458553983,
-      "upstream_hash": "0c896b7711013add1dffc37ccbf400d242dec86bfbf500593c20877ef2efa57d"
+      "updated_at": 1796300516178,
+      "upstream_hash": "9aece319611c1563353e2c70ae0421eb881e9b7addf32150863928f67c2c7139"
     },
     "reitti": {
-      "tipi_version": 7,
-      "version": "5.12.1",
+      "tipi_version": 8,
+      "version": "5.13.3",
       "port": 20684,
       "created_at": 1792501506577,
-      "updated_at": 1795458554009,
-      "upstream_hash": "be2c22297c331fa24c15f4e24676e55d16a37500ad0c4473462600b9005d7fc2"
+      "updated_at": 1796300516202,
+      "upstream_hash": "5d74a477cc746e9affef5b8736648202426ab4d4a6cb2c2707294adf12f4199d"
     },
     "remmina": {
       "tipi_version": 3,
@@ -1338,12 +1338,12 @@
       "upstream_hash": "df267b172b86aa3807c4c4bf75ee51608a02dcd6e5e9379f4a849132a0fdedcd"
     },
     "ride-the-lightning": {
-      "tipi_version": 5,
-      "version": "v0.15.17",
+      "tipi_version": 6,
+      "version": "v0.15.18",
       "port": 3001,
       "created_at": 1792501506848,
-      "updated_at": 1794674800193,
-      "upstream_hash": "b78d98fcb0083516d27e90e3755460c171e915697bdb1eb5cb2a4a134fdd76fd"
+      "updated_at": 1796300516230,
+      "upstream_hash": "cc34d47d0cff8608dce55c2ebe23977ba309f954a31cfe4d09d5516f187e3b0a"
     },
     "robosats": {
       "tipi_version": 3,
@@ -1362,12 +1362,12 @@
       "upstream_hash": "f8f3dbac2161770c498ff440e5d8ec78d5c31dcb3ab1d101334805b40be7a843"
     },
     "route96": {
-      "tipi_version": 2,
-      "version": "0.7.0",
+      "tipi_version": 3,
+      "version": "0.8.1",
       "port": 25904,
       "created_at": 1792501507025,
-      "updated_at": 1794005949574,
-      "upstream_hash": "e07eea60be4c41898d576f55c7efb63cb8f5ea6704cc9f8e3e9e45b96dcfd8fe"
+      "updated_at": 1796300516276,
+      "upstream_hash": "10b69fec90fe388603dbf8050efda59b8613909b4a24bb984abdd903e7fb1d56"
     },
     "rustdesk-server": {
       "tipi_version": 3,
@@ -1522,12 +1522,12 @@
       "upstream_hash": "34154c0de5931d8395d6daef957ba8c5a56312f06d1089dff7b91ec229448ccf"
     },
     "specter-desktop": {
-      "tipi_version": 3,
-      "version": "2.3.0",
+      "tipi_version": 4,
+      "version": "2.4.0",
       "port": 25441,
       "created_at": 1792501509650,
-      "updated_at": 1794841079742,
-      "upstream_hash": "02aae1caad721fdb6497b481c290beacb9b51a273405272d089e9fa64586b1aa"
+      "updated_at": 1796300516303,
+      "upstream_hash": "f61c112efc76969e740edc4976ea8a04359be80236fc4f34d7e706155293ecf1"
     },
     "sphinx-relay": {
       "tipi_version": 2,
@@ -1578,20 +1578,20 @@
       "upstream_hash": "666517ab7987a622dec76ca6a8cb8fcba017c8ffe458b92aecfc6e13001b5a53"
     },
     "super-productivity": {
-      "tipi_version": 5,
-      "version": "20.1.0",
+      "tipi_version": 6,
+      "version": "20.2.0",
       "port": 8020,
       "created_at": 1792501510233,
-      "updated_at": 1795458554094,
-      "upstream_hash": "a9f88666a7a06e36ecf3fe4a7f9b73f70182cb4e65d96222f5e2f6796259c664"
+      "updated_at": 1796300516349,
+      "upstream_hash": "3bb449e0cfa81c9df06bf89742fa0addcf1609d25cc5f2add1d203b46422284d"
     },
     "sure": {
-      "tipi_version": 2,
-      "version": "0.7.6",
+      "tipi_version": 3,
+      "version": "2026.11.30",
       "port": 3064,
       "created_at": 1792501510312,
-      "updated_at": 1794005949655,
-      "upstream_hash": "1bba013192905bdcaf9ca32b6560f75327c661af2d73f739bfbd4cf82f5477fa"
+      "updated_at": 1796300516377,
+      "upstream_hash": "773a16ac422b1bd411dc273fcaad0d12755ece0d21100cdae9c550de4c5ddc6f"
     },
     "suredbits-wallet": {
       "tipi_version": 2,
@@ -1618,12 +1618,12 @@
       "upstream_hash": "3b8f27a81337e5bc89e41015609ac6dd027e7729ef54df9edf688c376704e5c5"
     },
     "synapse": {
-      "tipi_version": 3,
-      "version": "1.165.0",
+      "tipi_version": 4,
+      "version": "1.166.0",
       "port": 20060,
       "created_at": 1792501510600,
-      "updated_at": 1794674800566,
-      "upstream_hash": "e0c1b45e440d6ca7af2332088d41b5e3ecd261cff8b02cabaf4cdbbe1f4416c3"
+      "updated_at": 1796300516400,
+      "upstream_hash": "8f974a9cc292136df325a2658719afa42913b4a7342594bb2006284414a022cc"
     },
     "syslog-ng": {
       "tipi_version": 2,
@@ -1714,12 +1714,12 @@
       "upstream_hash": "df155453b965db0a4f065c95041d418b9ed4a222ec794912cdd5ddf9e8b20b3f"
     },
     "transmute": {
-      "tipi_version": 2,
-      "version": "2.1.1",
+      "tipi_version": 3,
+      "version": "2.2.0",
       "port": 3313,
       "created_at": 1792501511691,
-      "updated_at": 1794005949698,
-      "upstream_hash": "ccd9fe07ef784bc7400419c5b053467f445f6aa3f18da1448f581243b7678af1"
+      "updated_at": 1796300516464,
+      "upstream_hash": "c408b197502ad720ed9fa547b04f081d4ef5cbb501606ca48381cf10c2c51fe4"
     },
     "trip": {
       "tipi_version": 2,
@@ -1730,12 +1730,12 @@
       "upstream_hash": "eaeeaba71b369a94ae5e3a1d7c7ad2e16d5fbb2691e3381b9635db8689cf4578"
     },
     "twenty": {
-      "tipi_version": 10,
-      "version": "2.62.2",
+      "tipi_version": 11,
+      "version": "2.66.2",
       "port": 2020,
       "created_at": 1792501511931,
-      "updated_at": 1795543015734,
-      "upstream_hash": "af3403d09dfa204f83bf2e3beaeb231db2151ef68c6ce845f70492ac76b43151"
+      "updated_at": 1796300516691,
+      "upstream_hash": "ef372a2907d68dea4d2c0a1cf1cbabf7daf55773a905510109e77bf7ff756865"
     },
     "urbit": {
       "tipi_version": 2,
@@ -1762,12 +1762,12 @@
       "upstream_hash": "77665265c961e6b0f254626d95eb9564297fff5466a014cf307ed63f2563d122"
     },
     "valorgrid": {
-      "tipi_version": 2,
-      "version": "3.36.3",
+      "tipi_version": 3,
+      "version": "3.36.4",
       "port": 1325,
       "created_at": 1792501512235,
-      "updated_at": 1794005949713,
-      "upstream_hash": "9967c13a3410d2ac4abfe59f7405411b78c67618387e0662a188b7c28778c368"
+      "updated_at": 1796300516721,
+      "upstream_hash": "4b9881b12993dec3e8a2eceb78d7a27780ab14c24bc63646e9b78f1168adb9ee"
     },
     "vert": {
       "tipi_version": 5,
@@ -1850,12 +1850,12 @@
       "upstream_hash": "3b8f871711536a70170663a224c91a90ea43b1b0c104115d72c39241a089ad88"
     },
     "yuvomi": {
-      "tipi_version": 9,
-      "version": "2.94.0",
+      "tipi_version": 10,
+      "version": "2.98.0",
       "port": 26765,
       "created_at": 1792501513448,
-      "updated_at": 1795458554264,
-      "upstream_hash": "19e7d1c9e7853f8c1638485ecc2aa2edd92a7b06e7d71472bd00240ed65ace15"
+      "updated_at": 1796300516773,
+      "upstream_hash": "6998ced5ebf5344c43b51486688f1181bc43a2e6c70cf41cdc6813d81e53710e"
     },
     "zabbix": {
       "tipi_version": 3,
@@ -1873,14 +1873,6 @@
       "updated_at": 1794005949751,
       "upstream_hash": "9fd9282fa59c885e131e5c9f09437aa63a22b64e05ea4ff78f22acbcfa811652"
     },
-    "zeronote": {
-      "tipi_version": 2,
-      "version": "1.0.12",
-      "port": 18817,
-      "created_at": 1792501513651,
-      "updated_at": 1794005949753,
-      "upstream_hash": "1f8bce344f68db7d211936bf892814c8510735e28ebc7e393f7f00161d763c5b"
-    },
     "zoraxy": {
       "tipi_version": 3,
       "version": "3.3.5",
@@ -1890,12 +1882,12 @@
       "upstream_hash": "8311160669a484c06d138394f4ccbb6915908b222f9a3e2254e7d7da8eabc919"
     },
     "plane": {
-      "tipi_version": 3,
+      "tipi_version": 4,
       "version": "1.30.7-alpine",
       "port": 8762,
       "created_at": 1794010927640,
-      "updated_at": 1795101649169,
-      "upstream_hash": "9bb424657cd79026adb0a8c52b0e9baeeb7e980c051f2fb043deb904288cc5d6"
+      "updated_at": 1796300516114,
+      "upstream_hash": "11021b00e94fe85d366cce28ecab8693cd8c250f439b9954d081cdec45bb548c"
     },
     "openhands": {
       "tipi_version": 2,
@@ -1906,20 +1898,12 @@
       "upstream_hash": "9c891f87e781d5486f99d91ac825ee9dac01f604ab51202b2d4f9b6fdbb434dd"
     },
     "mattermost": {
-      "tipi_version": 3,
-      "version": "12.1.0",
+      "tipi_version": 4,
+      "version": "12.1.1",
       "port": 8765,
       "created_at": 1794010929634,
-      "updated_at": 1795101649083,
-      "upstream_hash": "e1bda7f9e8c6a5af4ac7cb8976fb439462b87eda2c96e330ced823272bd01406"
-    },
-    "samourai-server": {
-      "tipi_version": 1,
-      "version": "1.21-alpine",
-      "port": 3021,
-      "created_at": 1794011085130,
-      "updated_at": 1794011145130,
-      "upstream_hash": "a0bedba5891cccb577a2b322666e65e489965fa3af7229b4110bd85d1d5dc5d2"
+      "updated_at": 1796300515517,
+      "upstream_hash": "7c2ee7377a1a405f35e43eed9ed484bb1368cb73309dfb356303f8bf5606958a"
     },
     "wanderer": {
       "tipi_version": 1,
@@ -1938,12 +1922,12 @@
       "upstream_hash": "d5b2b2b10f39d92d274d2f254d09673e0ca76f3fbfad29598adc92cd25eb28d7"
     },
     "omada-controller": {
-      "tipi_version": 1,
+      "tipi_version": 2,
       "version": "2.11.9-alpine",
       "port": 8074,
       "created_at": 1794674739636,
-      "updated_at": 1794674799636,
-      "upstream_hash": "efca3495a09816e11a6907d939933f6200dbfecbdb935c180c7aa86153b32318"
+      "updated_at": 1796300515924,
+      "upstream_hash": "f90549d2d3c6429bef4f2b01d30ad19f415853dc619f0e0a36e49a3e7254d785"
     },
     "portainer-business": {
       "tipi_version": 2,
@@ -1952,6 +1936,190 @@
       "created_at": 1794674739996,
       "updated_at": 1795458553901,
       "upstream_hash": "ed7167507cac0b61491d60eac4dbadcd387b2fd3883886192fb44f53bf317a37"
+    },
+    "appwrite": {
+      "tipi_version": 1,
+      "version": "1.30.8-alpine",
+      "port": 8197,
+      "created_at": 1796300453730,
+      "updated_at": 1796300513730,
+      "upstream_hash": "f4eac0f6566ef56c124ce696abca094c0daae76b20af3c7e6d1fd7556df2d87a"
+    },
+    "auralog": {
+      "tipi_version": 1,
+      "version": "1.1.3",
+      "port": 3850,
+      "created_at": 1796300453769,
+      "updated_at": 1796300513769,
+      "upstream_hash": "e447a812e7b69c62e2dd31f43ee0783b0a1948a7053e59eaad030becf363ca9a"
+    },
+    "based-pool-dashboard": {
+      "tipi_version": 1,
+      "version": "1.2.1",
+      "port": 6780,
+      "created_at": 1796300453848,
+      "updated_at": 1796300513848,
+      "upstream_hash": "d4f3c7f5766d2767975761eb877467123050819b83555f414c3d95ffd3861ca9"
+    },
+    "bch-explorer": {
+      "tipi_version": 1,
+      "version": "a882733329df5bd80b5db9708b445c17de9925c5",
+      "port": 3019,
+      "created_at": 1796300453893,
+      "updated_at": 1796300513893,
+      "upstream_hash": "0a4d074cfa11a6dff4d0aa0f441d05bfe7d9bd21c9a12612be4920dd7c7c1b7c"
+    },
+    "bloglite": {
+      "tipi_version": 1,
+      "version": "3.1.0",
+      "port": 8232,
+      "created_at": 1796300453948,
+      "updated_at": 1796300513948,
+      "upstream_hash": "27e3f9c652afff526d655e8ea307448e080a85bb890dedb6ceff5ca0dc351fa7"
+    },
+    "cryptgeon": {
+      "tipi_version": 1,
+      "version": "2.9.3",
+      "port": 8760,
+      "created_at": 1796300454190,
+      "updated_at": 1796300514190,
+      "upstream_hash": "e68ec37451670241673b920f09e87e43f06353736294a58f612c2dda23925c48"
+    },
+    "dojo": {
+      "tipi_version": 1,
+      "version": "1.29.3",
+      "port": 3027,
+      "created_at": 1796300454241,
+      "updated_at": 1796300514241,
+      "upstream_hash": "10e58b408a5e27803d820ff107802d31a5b8c5ee55dbd409d1847ad80be4a21f"
+    },
+    "freeport": {
+      "tipi_version": 1,
+      "version": "0.7.1",
+      "port": 1988,
+      "created_at": 1796300454666,
+      "updated_at": 1796300514666,
+      "upstream_hash": "18aa1fad4fe8f40e3238e832698bc9de0160ea21527a96698fc4606101be7dff"
+    },
+    "fulcrum-bch": {
+      "tipi_version": 1,
+      "version": "56c54ace144de796cbd095f857ed9f051ea4d18b",
+      "port": 3024,
+      "created_at": 1796300454693,
+      "updated_at": 1796300514693,
+      "upstream_hash": "5894e5f3609423c7ed1e627c3a56f9d4d0a2a24a6687ca2d662abf3ac52c1550"
+    },
+    "hestiacp": {
+      "tipi_version": 1,
+      "version": "1.8.0.0",
+      "port": 9083,
+      "created_at": 1796300454978,
+      "updated_at": 1796300514978,
+      "upstream_hash": "326d6faef5fd9d96454cda0a5189f4dfae21483108231bc7a2dffcd07a47fb2e"
+    },
+    "iobroker": {
+      "tipi_version": 1,
+      "version": "12.0.0",
+      "port": 8105,
+      "created_at": 1796300455060,
+      "updated_at": 1796300515060,
+      "upstream_hash": "e6a78cbfe2075e83d7b90fa9f26fb23ff712b1c2d90c83968df3d5bfd92fdf37"
+    },
+    "lawallet-nwc": {
+      "tipi_version": 1,
+      "version": "2.11.0",
+      "port": 2288,
+      "created_at": 1796300455154,
+      "updated_at": 1796300515154,
+      "upstream_hash": "9cd5582732ba7407d7e2eb4bde06a598ddbb42ca12263dda22d4b8d6b6b445e0"
+    },
+    "lazylibrarian": {
+      "tipi_version": 1,
+      "version": "c537b374",
+      "port": 5299,
+      "created_at": 1796300455177,
+      "updated_at": 1796300515177,
+      "upstream_hash": "2f3608bba2f5121d7241f7c59f8e23a1cf8e2c5b9f30870f7e0d28a6e2573191"
+    },
+    "libredb-studio": {
+      "tipi_version": 1,
+      "version": "1.3.0",
+      "port": 8832,
+      "created_at": 1796300455230,
+      "updated_at": 1796300515230,
+      "upstream_hash": "fc770d76343737d031fe866db8d97eaf40ee52b3eb9262b968a4b73dd4d305b8"
+    },
+    "lively": {
+      "tipi_version": 1,
+      "version": "0.2.0",
+      "port": 8401,
+      "created_at": 1796300455258,
+      "updated_at": 1796300515258,
+      "upstream_hash": "ff1ba57b5f3628ec87a33a9cf56ce447d697de32eefa7b17f4b4a980bd0e3361"
+    },
+    "lonestrike": {
+      "tipi_version": 1,
+      "version": "3.7.6",
+      "port": 32226,
+      "created_at": 1796300455351,
+      "updated_at": 1796300515351,
+      "upstream_hash": "915967c6d6033d816e3aed3fb4c34a0399496189beafb20d7db566041e9bc494"
+    },
+    "namecoin": {
+      "tipi_version": 1,
+      "version": "32.1",
+      "port": 18082,
+      "created_at": 1796300455728,
+      "updated_at": 1796300515728,
+      "upstream_hash": "b4438e79ae4c5e6907354e26050b8bddb89dc74645c205b0fc1c5cc23f3493aa"
+    },
+    "namecoin-electrumx": {
+      "tipi_version": 1,
+      "version": "1.16.0",
+      "port": 18084,
+      "created_at": 1796300455748,
+      "updated_at": 1796300515748,
+      "upstream_hash": "408ec23753159fe02985d88d990bba76c5b0e316a42e4c01d40d39f67372fabf"
+    },
+    "openhabittracker": {
+      "tipi_version": 1,
+      "version": "1.2.6",
+      "port": 8425,
+      "created_at": 1796300455963,
+      "updated_at": 1796300515963,
+      "upstream_hash": "8f08bd9809508f884245e7393463ea5cb0b0fa30bca4b05da56c45d4c5006b5c"
+    },
+    "rocketchat": {
+      "tipi_version": 1,
+      "version": "9.0.0",
+      "port": 3112,
+      "created_at": 1796300456255,
+      "updated_at": 1796300516255,
+      "upstream_hash": "e5fc47803c198632190f77f3f3d4b157300f754bf40f0f7269ef88483a707e32"
+    },
+    "tela": {
+      "tipi_version": 1,
+      "version": "0.12.2",
+      "port": 8780,
+      "created_at": 1796300456422,
+      "updated_at": 1796300516422,
+      "upstream_hash": "4836edcf6604ae21bb94f6ab91544330db2bc99c6f8797a863804c74993e61b1"
+    },
+    "titra": {
+      "tipi_version": 1,
+      "version": "1.2.1",
+      "port": 3471,
+      "created_at": 1796300456444,
+      "updated_at": 1796300516444,
+      "upstream_hash": "8068d03baca908e2a18a608565dd5ce572fd8ea697908d43fa5f9b2bc62a99f7"
+    },
+    "tunnelsats": {
+      "tipi_version": 1,
+      "version": "3.6.4",
+      "port": 9739,
+      "created_at": 1796300456484,
+      "updated_at": 1796300516484,
+      "upstream_hash": "7a6c7ba780c6178a4207772af8e6de835f0dcf3cb5a2b232dd45bc5e9b0d97c1"
     }
   }
 }

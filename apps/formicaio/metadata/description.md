@@ -24,7 +24,7 @@ The agent connects to any OpenAI-compatible LLM backend running on your machine 
 Formicaio exposes an MCP server that any external AI agent or workflow automation tool can connect to, enabling automated node management from platforms like n8n or custom AI pipelines. This allows you to build workflows that monitor and manage your node fleet using AI-driven decisions.
 
 ## Links
-- **Upstream Version**: `0.8.9`
+- **Upstream Version**: `0.8.10`
 - **Website**: https://github.com/bochaco/formicaio
 - **Source Repository**: https://github.com/bochaco/formicaio
 - **Support**: https://github.com/bochaco/formicaio/issues

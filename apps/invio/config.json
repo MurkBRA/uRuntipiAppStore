@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "invio",
   "description": "Invio is a self-hosted invoicing without the bloat. A fast, minimalist, and privacy-friendly invoicing system built for freelancers and small teams who want control, not clutter.",
-  "tipi_version": 3,
-  "version": "2.5.0",
+  "tipi_version": 4,
+  "version": "2.6.0",
   "categories": [
     "finance"
   ],
@@ -35,7 +35,7 @@
     "amd64"
   ],
   "created_at": 1792501498429,
-  "updated_at": 1795458553231,
+  "updated_at": 1796300515039,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

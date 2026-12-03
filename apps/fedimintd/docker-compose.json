@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "fedimintd",
-      "image": "fedimint/fedimintd:v0.13.0",
+      "image": "fedimint/fedimintd:v0.13.1",
       "isMain": true,
       "internalPort": 8175,
       "addToMainNetwork": true,

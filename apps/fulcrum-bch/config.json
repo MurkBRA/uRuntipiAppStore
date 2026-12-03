@@ -1,0 +1,58 @@
+{
+  "name": "Fulcrum (BCH)",
+  "available": true,
+  "port": 3024,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "fulcrum-bch",
+  "description": "Fulcrum is a fast Electrum server for Bitcoin Cash. It indexes the blockchain from your Bitcoin Cash Node app so wallets and explorers can look up address histories instantly.",
+  "tipi_version": 1,
+  "version": "56c54ace144de796cbd095f857ed9f051ea4d18b",
+  "categories": [
+    "finance"
+  ],
+  "short_desc": "Fast Electrum server for your Bitcoin Cash node",
+  "author": "LoneStrike Labs",
+  "source": "https://github.com/danhaus93-ops/umbrel-bch-apps",
+  "website": "https://github.com/cculianu/Fulcrum",
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Bitcoin Cash Node Node Ip",
+      "required": false,
+      "default": "bitcoin-cash-node-bitcoind",
+      "hint": "Hostname or IP of Bitcoin Cash Node on the Runtipi network (service bitcoin-cash-node-bitcoind)",
+      "env_variable": "APP_BITCOIN_CASH_NODE_NODE_IP"
+    },
+    {
+      "type": "number",
+      "label": "Bitcoin Cash Node Rpc Port",
+      "required": false,
+      "default": 8332,
+      "env_variable": "APP_BITCOIN_CASH_NODE_RPC_PORT"
+    },
+    {
+      "type": "text",
+      "label": "Bitcoin Cash Node Rpc User",
+      "required": false,
+      "default": "umbrel",
+      "env_variable": "APP_BITCOIN_CASH_NODE_RPC_USER"
+    },
+    {
+      "type": "password",
+      "label": "Bitcoin Cash Node rpc pass",
+      "required": false,
+      "default": "changeme",
+      "hint": "Match the credential configured in your Bitcoin Cash Node app",
+      "env_variable": "APP_BITCOIN_CASH_NODE_RPC_PASS"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796300454693,
+  "updated_at": 1796300514693,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

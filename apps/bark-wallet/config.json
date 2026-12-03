@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "bark-wallet",
   "description": "Send and receive bitcoin across Lightning, Ark, and on-chain from a single, simple wallet. Bark Wallet is self-custodial with no channels to open or liquidity to manage. Just install the wallet and start making payments.",
-  "tipi_version": 5,
+  "tipi_version": 6,
   "version": "0.12.0",
   "categories": [
     "finance"
@@ -15,12 +15,27 @@
   "author": "Second",
   "source": "https://gitlab.com/ark-bitcoin/bark-web",
   "website": "https://second.tech",
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Bark Wallet session secret",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_BARK_WALLET_SESSION_SECRET"
+    },
+    {
+      "type": "random",
+      "label": "Bark Wallet password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
+    }
+  ],
   "supported_architectures": [
     "arm64",
     "amd64"
   ],
   "created_at": 1792501488876,
-  "updated_at": 1795458552401,
+  "updated_at": 1796300513829,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

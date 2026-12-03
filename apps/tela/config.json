@@ -1,0 +1,56 @@
+{
+  "name": "tela",
+  "available": true,
+  "port": 8780,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "tela",
+  "description": "tela is a self-hostable, markdown-native team wiki. The backend is Go + PostgreSQL; the editor is a React app with live Yjs collaborative editing, so teammates write together in real time. Every page is canonical markdown.",
+  "tipi_version": 1,
+  "version": "0.12.2",
+  "categories": [
+    "utilities",
+    "data"
+  ],
+  "short_desc": "Markdown-native team wiki with live collaboration and first-class AI agents",
+  "author": "zcag",
+  "source": "https://github.com/zcag/tela",
+  "website": "https://telawiki.com",
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "tela postgres password",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_TELA_POSTGRES_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "tela share secret",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_TELA_SHARE_SECRET"
+    },
+    {
+      "type": "random",
+      "label": "tela api key secret",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_TELA_API_KEY_SECRET"
+    },
+    {
+      "type": "random",
+      "label": "tela password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796300456422,
+  "updated_at": 1796300516422,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

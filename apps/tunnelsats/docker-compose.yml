@@ -1,0 +1,41 @@
+services:
+  tunnelsats:
+    image: tunnelsats/ts-umbrel-app:3.6.4
+    user: ${APP_CONTAINER_USER:-1000:1000}
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+      - ${APP_DATA_DIR}/data/runtime:/run/tunnelsats
+    environment:
+      - TUNNELSATS_ROLE=web
+      - TUNNELSATS_DAEMON_SOCKET=/run/tunnelsats/daemon.sock
+      - DASHBOARD_BIND_HOST=0.0.0.0
+      - DASHBOARD_BIND_PORT=9740
+      - MANAGEMENT_BROWSER_SECURITY_ENABLED=true
+      - MANAGEMENT_TRUSTED_PROXY_HOST=app_proxy
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    x-runtipi:
+      internal_port: 9740
+      is_main: true
+  tunnelsats-tunnelsats-daemon:
+    image: tunnelsats/ts-umbrel-app:3.6.4
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+      - ${APP_DATA_DIR}/data/runtime:/run/tunnelsats
+      - ${APP_DATA_DIR}/data/../lightning/data/lnd:/lightning-data/lnd:ro
+      - ${APP_DATA_DIR}/data/../core-lightning/data/lightningd:/lightning-data/cln:ro
+    environment:
+      - TUNNELSATS_ROLE=daemon
+      - TUNNELSATS_DAEMON_SOCKET=/run/tunnelsats/daemon.sock
+      - TUNNELSATS_WEB_UID=1000
+      - TUNNELSATS_WEB_GID=1000
+      - SECURE_MODE=true
+      - RPC_BYPASS_PORTS=${RPC_BYPASS_PORTS}
+      - MANAGEMENT_BROWSER_SECURITY_ENABLED=false
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+x-runtipi:
+  schema_version: 2

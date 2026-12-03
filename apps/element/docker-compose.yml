@@ -1,6 +1,6 @@
 services:
   element:
-    image: vectorim/element-web:v1.12.35
+    image: vectorim/element-web:v1.12.36
     user: nginx:nginx
     stop_grace_period: 1m
     x-runtipi:

@@ -1,0 +1,42 @@
+{
+  "name": "Lively",
+  "available": true,
+  "port": 8401,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "lively",
+  "description": "Lively is an open source realtime collaboration framework, a self-hosted alternative to Liveblocks. This app bundles four collaborative tools that run entirely on your Runtipi: a shared whiteboard, a Notion-style block editor, a live markdown editor, and a shared todo list.",
+  "tipi_version": 1,
+  "version": "0.2.0",
+  "categories": [
+    "utilities",
+    "data"
+  ],
+  "short_desc": "A shared whiteboard, notes, markdown and todos in real time",
+  "author": "Ryan Waits",
+  "source": "https://github.com/ryanwaits/lively",
+  "website": "https://github.com/ryanwaits/lively",
+  "https": true,
+  "uid": 1000,
+  "gid": 1000,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Container User (UID:GID)",
+      "hint": "Process user and group ID (UID:GID). Keep 1000:1000 unless custom host permissions are required.",
+      "required": false,
+      "default": "1000:1000",
+      "regex": "^[0-9]+(:[0-9]+)?$",
+      "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
+      "env_variable": "APP_CONTAINER_USER"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796300455258,
+  "updated_at": 1796300515258,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

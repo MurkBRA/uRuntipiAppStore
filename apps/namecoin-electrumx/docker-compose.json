@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "namecoin-electrumx",
+      "image": "ghcr.io/mstrofnone/namecoin-electrumx-umbrel-web:1.16.0-umbrel.ci.2",
+      "isMain": true,
+      "internalPort": 18081,
+      "addToMainNetwork": true,
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "environment": [
+        {
+          "key": "ELECTRUMX_RPC_HOST",
+          "value": "namecoin-electrumx-electrumx"
+        },
+        {
+          "key": "ELECTRUMX_RPC_PORT",
+          "value": "8010"
+        },
+        {
+          "key": "ELECTRUMX_TCP_PORT",
+          "value": "50011"
+        },
+        {
+          "key": "ELECTRUMX_SSL_PORT",
+          "value": "50012"
+        },
+        {
+          "key": "ELECTRUMX_WS_PORT",
+          "value": "50013"
+        },
+        {
+          "key": "ELECTRUMX_WSS_PORT",
+          "value": "50014"
+        },
+        {
+          "key": "ELECTRUM_HIDDEN_SERVICE",
+          "value": "${APP_NAMECOIN_ELECTRUMX_HIDDEN_SERVICE}"
+        },
+        {
+          "key": "ELECTRUM_WSS_HIDDEN_SERVICE",
+          "value": "${APP_NAMECOIN_ELECTRUMX_WSS_HIDDEN_SERVICE}"
+        },
+        {
+          "key": "ELECTRUM_LOCAL_SERVICE",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "PORT",
+          "value": 18081
+        }
+      ],
+      "dependsOn": [
+        "namecoin-electrumx-electrumx"
+      ]
+    },
+    {
+      "name": "namecoin-electrumx-electrumx",
+      "image": "ghcr.io/mstrofnone/namecoin-electrumx:1.16.0-umbrel.ci.2",
+      "addToMainNetwork": true,
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "stopGracePeriod": "5m",
+      "environment": [
+        {
+          "key": "COIN",
+          "value": "Namecoin"
+        },
+        {
+          "key": "NET",
+          "value": "mainnet"
+        },
+        {
+          "key": "DB_ENGINE",
+          "value": "leveldb"
+        },
+        {
+          "key": "DB_DIRECTORY",
+          "value": "/data/electrumx-db"
+        },
+        {
+          "key": "DAEMON_URL",
+          "value": "http://${APP_NAMECOIN_RPC_USER}:${APP_NAMECOIN_RPC_PASS}@${APP_NAMECOIN_NODE_IP}:${APP_NAMECOIN_RPC_PORT}/"
+        },
+        {
+          "key": "SERVICES",
+          "value": "tcp://0.0.0.0:50011,ssl://0.0.0.0:50012,ws://0.0.0.0:50013,wss://0.0.0.0:50014,rpc://0.0.0.0:8010"
+        },
+        {
+          "key": "SSL_CERTFILE",
+          "value": "/data/ssl/electrumx.crt"
+        },
+        {
+          "key": "SSL_KEYFILE",
+          "value": "/data/ssl/electrumx.key"
+        },
+        {
+          "key": "CACHE_MB",
+          "value": "400"
+        },
+        {
+          "key": "MAX_SESSIONS",
+          "value": "200"
+        },
+        {
+          "key": "REQUEST_TIMEOUT",
+          "value": "30"
+        },
+        {
+          "key": "INITIAL_CONCURRENT",
+          "value": "20"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/electrumx-db",
+          "containerPath": "/data/electrumx-db"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/ssl",
+          "containerPath": "/data/ssl"
+        }
+      ],
+      "addPorts": [
+        {
+          "hostPort": 50011,
+          "containerPort": 50011,
+          "tcp": true
+        },
+        {
+          "hostPort": 50012,
+          "containerPort": 50012,
+          "tcp": true
+        },
+        {
+          "hostPort": 50013,
+          "containerPort": 50013,
+          "tcp": true
+        },
+        {
+          "hostPort": 50014,
+          "containerPort": 50014,
+          "tcp": true
+        }
+      ]
+    }
+  ]
+}

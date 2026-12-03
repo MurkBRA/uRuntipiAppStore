@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "glasshome",
-      "image": "ghcr.io/glasshome/dash:1.4.5",
+      "image": "ghcr.io/glasshome/dash:1.5.1",
       "isMain": true,
       "internalPort": 3123,
       "environment": [

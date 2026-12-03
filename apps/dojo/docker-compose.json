@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "dojo",
+      "image": "ghcr.io/dojo-open-source-project/dojo-nginx:1.29.3-umbrel19",
+      "isMain": true,
+      "internalPort": 8081,
+      "addToMainNetwork": true,
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "environment": [
+        {
+          "key": "COMMON_BTC_NETWORK",
+          "value": "${APP_DOJO_BTC_NETWORK}"
+        },
+        {
+          "key": "DOJO_CHAIN",
+          "value": "${APP_DOJO_CHAIN}"
+        },
+        {
+          "key": "DOJO_VERSION_TAG",
+          "value": "1.29.3"
+        },
+        {
+          "key": "DOJO_API_PORT",
+          "value": "3028"
+        },
+        {
+          "key": "DOJO_HIDDEN_SERVICE",
+          "value": "${APP_DOJO_HIDDEN_SERVICE}"
+        },
+        {
+          "key": "DOJO_PUBLIC_EXPLORER",
+          "value": "mempoolhqx4isw62xs7abwphsq7ldayuidyx2v2oethdhhj6mlo2r6ad.onion"
+        },
+        {
+          "key": "DEVICE_DOMAIN_NAME",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "NODE_ADMIN_KEY",
+          "value": "${APP_DOJO_NODE_ADMIN_KEY}"
+        },
+        {
+          "key": "NODE_PREFIX_SUPPORT",
+          "value": "support"
+        },
+        {
+          "key": "NODE_HOST",
+          "value": "dojo-node"
+        },
+        {
+          "key": "NODE_PANDOTX_PUSH",
+          "value": "on"
+        },
+        {
+          "key": "NODE_PANDOTX_PROCESS",
+          "value": "off"
+        },
+        {
+          "key": "SOROBAN_ANNOUNCE",
+          "value": "off"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/tor",
+          "containerPath": "/var/lib/tor/hsv3dojo",
+          "readOnly": true
+        }
+      ],
+      "addPorts": [
+        {
+          "hostPort": 3028,
+          "containerPort": 8080,
+          "tcp": true
+        }
+      ],
+      "dependsOn": [
+        "dojo-node"
+      ]
+    },
+    {
+      "name": "dojo-db",
+      "image": "ghcr.io/dojo-open-source-project/dojo-db:1.7.0-umbrel19",
+      "addToMainNetwork": true,
+      "stopGracePeriod": "5m",
+      "environment": [
+        {
+          "key": "MYSQL_DATABASE",
+          "value": "samourai-main"
+        },
+        {
+          "key": "MYSQL_USER",
+          "value": "samourai"
+        },
+        {
+          "key": "MYSQL_PASSWORD",
+          "value": "${APP_DOJO_MYSQL_PASSWORD}"
+        },
+        {
+          "key": "MYSQL_ROOT_PASSWORD",
+          "value": "${APP_DOJO_MYSQL_ROOT_PASSWORD}"
+        },
+        {
+          "key": "MARIADB_AUTO_UPGRADE",
+          "value": "true"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/mysql",
+          "containerPath": "/var/lib/mysql"
+        }
+      ],
+      "healthCheck": {
+        "test": "healthcheck.sh --connect --innodb_initialized",
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 6,
+        "startPeriod": "1m"
+      }
+    },
+    {
+      "name": "dojo-node",
+      "image": "ghcr.io/dojo-open-source-project/dojo-nodejs:1.29.3-umbrel19",
+      "addToMainNetwork": true,
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "command": "sh -c 'if [ \"$$SOROBAN_ANNOUNCE\" = \"on\" ]; then n=0; while [ ! -f /var/lib/tor/hsv3soroban/hostname ] && [ $$n -lt 90 ]; do n=$$((n+1)); sleep 2; done; fi; exec /home/node/app/wait-for-it.sh dojo-db:3306 --timeout=720 --strict -- /home/node/app/restart.sh'",
+      "environment": [
+        {
+          "key": "HOME",
+          "value": "/home/node"
+        },
+        {
+          "key": "COMMON_BTC_NETWORK",
+          "value": "${APP_DOJO_BTC_NETWORK}"
+        },
+        {
+          "key": "DOJO_VERSION_TAG",
+          "value": "1.29.3"
+        },
+        {
+          "key": "NET_DOJO_MYSQL_IPV4",
+          "value": "dojo-db"
+        },
+        {
+          "key": "NET_DOJO_TOR_IPV4",
+          "value": "${TOR_PROXY_IP}"
+        },
+        {
+          "key": "TOR_SOCKS_PORT",
+          "value": "${TOR_PROXY_PORT}"
+        },
+        {
+          "key": "MYSQL_DATABASE",
+          "value": "samourai-main"
+        },
+        {
+          "key": "MYSQL_USER",
+          "value": "samourai"
+        },
+        {
+          "key": "MYSQL_PASSWORD",
+          "value": "${APP_DOJO_MYSQL_PASSWORD}"
+        },
+        {
+          "key": "BITCOIND_IP",
+          "value": "${APP_BITCOIN_NODE_IP}"
+        },
+        {
+          "key": "BITCOIND_RPC_PORT",
+          "value": "${APP_BITCOIN_RPC_PORT}"
+        },
+        {
+          "key": "BITCOIND_RPC_USER",
+          "value": "${APP_BITCOIN_RPC_USER}"
+        },
+        {
+          "key": "BITCOIND_RPC_PASSWORD",
+          "value": "${APP_BITCOIN_RPC_PASS}"
+        },
+        {
+          "key": "BITCOIND_ZMQ_RAWTXS",
+          "value": "${APP_BITCOIN_ZMQ_RAWTX_PORT}"
+        },
+        {
+          "key": "BITCOIND_ZMQ_BLK_HASH",
+          "value": "${APP_BITCOIN_ZMQ_HASHBLOCK_PORT}"
+        },
+        {
+          "key": "NODE_ACTIVE_INDEXER",
+          "value": "local_indexer"
+        },
+        {
+          "key": "INDEXER_IP",
+          "value": "${APP_ELECTRS_NODE_IP}"
+        },
+        {
+          "key": "INDEXER_RPC_PORT",
+          "value": "${APP_ELECTRS_NODE_PORT}"
+        },
+        {
+          "key": "INDEXER_PROTOCOL",
+          "value": "tcp"
+        },
+        {
+          "key": "INDEXER_BATCH_SUPPORT",
+          "value": "${APP_DOJO_INDEXER_BATCH_SUPPORT}"
+        },
+        {
+          "key": "EXPLORER_INSTALL",
+          "value": "on"
+        },
+        {
+          "key": "EXPLORER_TYPE",
+          "value": "mempool_space"
+        },
+        {
+          "key": "SOROBAN_INSTALL",
+          "value": "on"
+        },
+        {
+          "key": "SOROBAN_ANNOUNCE",
+          "value": "off"
+        },
+        {
+          "key": "NET_DOJO_SOROBAN_IPV4",
+          "value": "dojo-soroban"
+        },
+        {
+          "key": "SOROBAN_PORT",
+          "value": "4242"
+        },
+        {
+          "key": "SOROBAN_ANNOUNCE_KEY_MAIN",
+          "value": "soroban.cluster.mainnet.nodes"
+        },
+        {
+          "key": "SOROBAN_ANNOUNCE_KEY_TEST",
+          "value": "soroban.cluster.testnet.nodes"
+        },
+        {
+          "key": "NODE_PANDOTX_PUSH",
+          "value": "on"
+        },
+        {
+          "key": "NODE_PANDOTX_PROCESS",
+          "value": "off"
+        },
+        {
+          "key": "NODE_PANDOTX_FALLBACK_MODE",
+          "value": "convenient"
+        },
+        {
+          "key": "NODE_PANDOTX_NB_RETRIES",
+          "value": 2
+        },
+        {
+          "key": "NODE_API_KEY",
+          "value": "${APP_DOJO_NODE_API_KEY}"
+        },
+        {
+          "key": "NODE_ADMIN_KEY",
+          "value": "${APP_DOJO_NODE_ADMIN_KEY}"
+        },
+        {
+          "key": "NODE_JWT_SECRET",
+          "value": "${APP_DOJO_NODE_JWT_SECRET}"
+        },
+        {
+          "key": "NODE_GAP_EXTERNAL",
+          "value": 100
+        },
+        {
+          "key": "NODE_GAP_INTERNAL",
+          "value": 100
+        },
+        {
+          "key": "NODE_ADDR_FILTER_THRESHOLD",
+          "value": 1000
+        },
+        {
+          "key": "NODE_ADDR_DERIVATION_MIN_CHILD",
+          "value": 2
+        },
+        {
+          "key": "NODE_ADDR_DERIVATION_MAX_CHILD",
+          "value": 2
+        },
+        {
+          "key": "NODE_ADDR_DERIVATION_THRESHOLD",
+          "value": 10
+        },
+        {
+          "key": "NODE_TXS_SCHED_MAX_ENTRIES",
+          "value": 10
+        },
+        {
+          "key": "NODE_TXS_SCHED_MAX_DELTA_HEIGHT",
+          "value": 18
+        },
+        {
+          "key": "NODE_JWT_ACCESS_EXPIRES",
+          "value": 900
+        },
+        {
+          "key": "NODE_JWT_REFRESH_EXPIRES",
+          "value": 7200
+        },
+        {
+          "key": "NODE_PREFIX_STATUS",
+          "value": "status"
+        },
+        {
+          "key": "NODE_PREFIX_SUPPORT",
+          "value": "support"
+        },
+        {
+          "key": "NODE_PREFIX_STATUS_PUSHTX",
+          "value": "status"
+        },
+        {
+          "key": "NODE_TRACKER_MEMPOOL_PERIOD",
+          "value": 10000
+        },
+        {
+          "key": "NODE_TRACKER_UNCONF_TXS_PERIOD",
+          "value": 300000
+        },
+        {
+          "key": "NODE_FEE_TYPE",
+          "value": "ECONOMICAL"
+        },
+        {
+          "key": "NODE_URL_OXT_API",
+          "value": "https://api.oxt.me"
+        },
+        {
+          "key": "NODE_URL_ESPLORA_API",
+          "value": "https://blockstream.info/testnet"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/tor",
+          "containerPath": "/var/lib/tor/hsv3dojo",
+          "readOnly": true
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/explorer",
+          "containerPath": "/var/lib/tor/hsv3explorer",
+          "readOnly": true
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/soroban",
+          "containerPath": "/var/lib/tor/hsv3soroban",
+          "readOnly": true
+        }
+      ],
+      "dependsOn": {
+        "dojo-db": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "dojo-soroban",
+      "image": "ghcr.io/dojo-open-source-project/dojo-soroban:0.4.2-umbrel19",
+      "addToMainNetwork": true,
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "environment": [
+        {
+          "key": "HOME",
+          "value": "/home/soroban"
+        },
+        {
+          "key": "COMMON_BTC_NETWORK",
+          "value": "${APP_DOJO_BTC_NETWORK}"
+        },
+        {
+          "key": "NET_DOJO_SOROBAN_IPV4",
+          "value": "dojo-soroban"
+        },
+        {
+          "key": "SOROBAN_PORT",
+          "value": "4242"
+        },
+        {
+          "key": "SOROBAN_ANNOUNCE",
+          "value": "off"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/soroban",
+          "containerPath": "/home/soroban/data"
+        }
+      ]
+    }
+  ]
+}

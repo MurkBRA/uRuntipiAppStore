@@ -22,7 +22,7 @@ OpenThread Border Router (OTBR) lets you bridge a Thread mesh network to your lo
   verifies this.
 
 ## Links
-- **Upstream Version**: `0.4.0`
+- **Upstream Version**: `0.5.0`
 - **Website**: https://github.com/ownbee/hass-otbr-docker
 - **Source Repository**: https://github.com/ownbee/hass-otbr-docker
 - **Support**: https://github.com/ownbee/hass-otbr-docker/issues

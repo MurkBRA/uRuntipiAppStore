@@ -9,7 +9,7 @@ The app is built for both manual conversions and automated workflows. Its API ma
 Transmute helps simplify everyday format changes, from converting media files into more compatible formats to transforming documents, data files, and diagrams for further use. It brings many different conversion tasks together in one place and makes them easy to access.
 
 ## Links
-- **Upstream Version**: `2.1.1`
+- **Upstream Version**: `2.2.0`
 - **Website**: https://transmute.sh/
 - **Source Repository**: https://github.com/transmute-app/transmute
 - **Support**: https://github.com/transmute-app/transmute/issues

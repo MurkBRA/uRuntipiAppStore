@@ -1,6 +1,6 @@
 services:
   fedimintd:
-    image: fedimint/fedimintd:v0.13.0
+    image: fedimint/fedimintd:v0.13.1
     ports:
       - 8173:8173/tcp
       - 8173:8173/udp
