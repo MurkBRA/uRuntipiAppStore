@@ -581,6 +581,53 @@ export function parseUmbrelExports(exportsContent: string, appName: string): Par
       unquoted = unquoted.slice(1, -1);
     }
 
+    // Detect if unquoted references a local variable backed by an entropy/random generator (e.g. "${secret:0:32}")
+    let referencedRandomExpr = "";
+    let sliceLength: number | undefined;
+    for (const m of unquoted.matchAll(/\$\{([A-Za-z0-9_]+)(?::\d+:(\d+))?\}|\$([A-Za-z0-9_]+)/g)) {
+      const ref = m[1] || m[3];
+      const localVal = ref ? localAssignments[ref] : undefined;
+      if (
+        localVal &&
+        (localVal.includes("derive_entropy") ||
+          localVal.includes("openssl rand") ||
+          localVal.includes("/dev/urandom") ||
+          localVal.includes("APP_SEED") ||
+          localVal.includes("APP_PASSWORD"))
+      ) {
+        referencedRandomExpr = localVal;
+        if (m[2]) {
+          const parsedSlice = Number.parseInt(m[2], 10);
+          if (parsedSlice >= 8 && parsedSlice <= 128) {
+            sliceLength = parsedSlice;
+          }
+        }
+        break;
+      }
+    }
+
+    if (referencedRandomExpr) {
+      let length = sliceLength ?? 32;
+      const headMatch = referencedRandomExpr.match(/head\s+-c\s*(\d+)/);
+      if (!sliceLength && headMatch) {
+        const parsedLen = Number.parseInt(headMatch[1], 10);
+        if (parsedLen >= 8 && parsedLen <= 128) {
+          length = parsedLen;
+        }
+      }
+      seenVars.add(varName);
+      formFields.push({
+        type: "random",
+        label: humanizeVarName(varName, appName),
+        min: length,
+        ...(referencedRandomExpr.includes("hex") || referencedRandomExpr.includes("derive_entropy")
+          ? { encoding: "hex" as const }
+          : {}),
+        env_variable: varName,
+      });
+      continue;
+    }
+
     // Resolve any references to earlier localAssignments
     unquoted = unquoted.replace(/\$\{([A-Za-z0-9_]+)\}|\$([A-Za-z0-9_]+)/g, (full, brk, plain) => {
       const ref = brk || plain;
@@ -682,12 +729,12 @@ export function parseUmbrelExports(exportsContent: string, appName: string): Par
       continue;
     }
 
-    // Normalize Umbrel export-time paths (including default fallbacks like ${EXPORTS_APP_DATA_DIR:-...})
+    // Normalize Umbrel export-time paths (including default/required modifiers like ${EXPORTS_APP_DATA_DIR:-...} or ${EXPORTS_APP_DIR:?})
     const normalizedVal = unquoted
-      .replace(/\$\{EXPORTS_APP_DATA_DIR(?::-[^}]*)?\}|\$EXPORTS_APP_DATA_DIR\b/g, "${APP_DATA_DIR}/data")
-      .replace(/\$\{EXPORTS_APP_DIR(?::-[^}]*)?\}|\$EXPORTS_APP_DIR\b/g, "${APP_DATA_DIR}/data")
-      .replace(/\$\{EXPORTS_DATA_ROOT(?::-[^}]*)?\}|\$EXPORTS_DATA_ROOT\b/g, "${APP_DATA_DIR}/data")
-      .replace(/\$\{EXPORTS_TOR_DATA_DIR(?::-[^}]*)?\}|\$EXPORTS_TOR_DATA_DIR\b/g, "${APP_DATA_DIR}/data/tor");
+      .replace(/\$\{EXPORTS_APP_DATA_DIR(?::[?-][^}]*)?\}|\$EXPORTS_APP_DATA_DIR\b/g, "${APP_DATA_DIR}/data")
+      .replace(/\$\{EXPORTS_APP_DIR(?::[?-][^}]*)?\}|\$EXPORTS_APP_DIR\b/g, "${APP_DATA_DIR}/data")
+      .replace(/\$\{EXPORTS_DATA_ROOT(?::[?-][^}]*)?\}|\$EXPORTS_DATA_ROOT\b/g, "${APP_DATA_DIR}/data")
+      .replace(/\$\{EXPORTS_TOR_DATA_DIR(?::[?-][^}]*)?\}|\$EXPORTS_TOR_DATA_DIR\b/g, "${APP_DATA_DIR}/data/tor");
 
     seenVars.add(varName);
     staticExports[varName] = normalizedVal;
