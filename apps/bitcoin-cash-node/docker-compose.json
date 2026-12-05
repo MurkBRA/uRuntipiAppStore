@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "bitcoin-cash-node",
-      "image": "ghcr.io/danhaus93-ops/bchn-dashboard:8bb17f3689d837dbd370ac0d35e4a158ea12b75a",
+      "image": "ghcr.io/danhaus93-ops/bchn-dashboard:db30e426ea243b426e5f5152f20941905352fc1d",
       "isMain": true,
       "internalPort": 3000,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
@@ -14,7 +14,7 @@
         },
         {
           "key": "APP_VERSION",
-          "value": "v29.1.37"
+          "value": "v29.1.38"
         },
         {
           "key": "TOR_IP",
@@ -35,6 +35,10 @@
         {
           "key": "RPC_PASS",
           "value": "${APP_BITCOIN_CASH_NODE_RPC_PASS}"
+        },
+        {
+          "key": "APP_PASSWORD",
+          "value": "${APP_PASSWORD}"
         },
         {
           "key": "PUBLIC_HOST",
@@ -78,7 +82,8 @@
         "-txindex=1",
         "-disablewallet=1",
         "-maxconnections=64",
-        "-zmqpubhashblock=tcp://0.0.0.0:28332"
+        "-zmqpubhashblock=tcp://0.0.0.0:28332",
+        "-torpassword=${APP_BITCOIN_CASH_NODE_TOR_CONTROL_PASS}"
       ],
       "entrypoint": [
         "bitcoind"

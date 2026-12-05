@@ -12,8 +12,11 @@ Initial sync downloads the full Bitcoin Cash blockchain and may take some time. 
 
 Donations are never expected. If LoneStrike Labs apps are useful to you, contributions help keep development going: qpp8hg2n60mhhlsr2apw6l60x5vrdq0vp5pq3j4gyt
 
+## Default Credentials
+- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+
 ## Links
-- **Upstream Version**: `29.1.37-patch.1`
+- **Upstream Version**: `29.1.38`
 - **Website**: https://bitcoincashnode.org
 - **Source Repository**: https://github.com/danhaus93-ops/umbrel-bch-apps
 - **Support**: https://github.com/danhaus93-ops/umbrel-bch-apps/issues

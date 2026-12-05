@@ -5,9 +5,9 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "cobalt",
-  "description": "⚙️ In order use your own cobalt instance, go to settings > instances > and toggle \"use a custom processing server\". Add http://<IP-DO-SERVIDOR>:9013 as your server.",
-  "tipi_version": 2,
-  "version": "11.5",
+  "description": "cobalt uses the processing server on your Runtipi by default. You can select a different server in Settings → Instances.",
+  "tipi_version": 3,
+  "version": "11.7.1",
   "categories": [
     "media",
     "music"
@@ -35,7 +35,7 @@
     "amd64"
   ],
   "created_at": 1792501493010,
-  "updated_at": 1794005949147,
+  "updated_at": 1796485647200,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }
