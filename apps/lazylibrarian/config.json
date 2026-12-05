@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "lazylibrarian",
   "description": "LazyLibrarian is a self-hosted collection manager for ebooks, audiobooks, magazines, and comics. Follow authors, track wanted titles, search for releases, and organize your digital reading library.",
-  "tipi_version": 2,
-  "version": "c537b374",
+  "tipi_version": 3,
+  "version": "dea688c7",
   "categories": [
     "media"
   ],
@@ -21,7 +21,7 @@
     "amd64"
   ],
   "created_at": 1796300455177,
-  "updated_at": 1796304633137,
+  "updated_at": 1796485647311,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

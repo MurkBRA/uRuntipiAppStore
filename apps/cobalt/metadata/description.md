@@ -2,7 +2,7 @@
 
 > Best way to save what you love
 
-⚙️ In order use your own cobalt instance, go to settings > instances > and toggle "use a custom processing server". Add http://<IP-DO-SERVIDOR>:9013 as your server.
+cobalt uses the processing server on your Runtipi by default. You can select a different server in Settings → Instances.
 
 cobalt is a powerful and intuitive media downloader built to simplify the process of saving your favorite content from the web. Designed for users who want to enjoy their media without the interruptions of ads, trackers, or paywalls, cobalt offers a streamlined experience. Whether you're downloading videos, music, images, or other types of media, cobalt acts as a proxy that fetches content directly from its source, ensuring a fast and seamless process.
 
@@ -11,7 +11,7 @@ What sets cobalt apart is its commitment to user privacy and freedom. The tool d
 cobalt is ideal for anyone who values simplicity and control over their media downloads. With its easy-to-use interface and efficient functionality, you can quickly retrieve and store content without the usual hassle. Whether you're an enthusiast collecting media or someone simply trying to access content without restrictions, cobalt makes it easy to download what you love, whenever you want.
 
 ## Links
-- **Upstream Version**: `11.5`
+- **Upstream Version**: `11.7.1`
 - **Website**: https://cobalt.tools/
 - **Source Repository**: https://github.com/imputnet/cobalt
 - **Support**: https://github.com/imputnet/cobalt/issues

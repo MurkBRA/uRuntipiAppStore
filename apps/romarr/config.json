@@ -1,0 +1,34 @@
+{
+  "name": "ROMarr",
+  "available": true,
+  "port": 6868,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "romarr",
+  "description": "Request a title and ROMarr searches your indexers through Prowlarr, hands the winner to your download client, verifies what arrived and files the game into your library where it can actually be played. If you run Radarr for films and Sonarr for TV, this is the missing one.",
+  "tipi_version": 1,
+  "version": "1.21.2",
+  "categories": [
+    "media"
+  ],
+  "short_desc": "The *arr for games",
+  "author": "Move Weight",
+  "source": "https://github.com/BlizzHacker/romarr",
+  "website": "https://romarr.app",
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "ROMarr password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796485587584,
+  "updated_at": 1796485647584,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

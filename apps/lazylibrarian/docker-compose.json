@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "lazylibrarian",
-      "image": "ghcr.io/linuxserver/lazylibrarian:c537b374-ls413",
+      "image": "ghcr.io/linuxserver/lazylibrarian:dea688c7-ls414",
       "isMain": true,
       "internalPort": 5299,
       "stopGracePeriod": "1m",

@@ -1,6 +1,6 @@
 services:
   murmur:
-    image: ghcr.io/getumbrel/murmur:v0.16.0
+    image: ghcr.io/getumbrel/murmur:v0.16.1
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data/murmur:/data
@@ -10,11 +10,14 @@ services:
       - MURMUR_BUILTIN_HERMES_PASSWORD=${APP_MURMUR_HERMES_PASSWORD}
       - MURMUR_FIND_HERMES=Hermes Agent=http://hermes-agent_web_1:18789
       - MURMUR_ALLOWED_HOSTS=*
+    depends_on:
+      murmur-init-permissions:
+        condition: service_completed_successfully
     x-runtipi:
       internal_port: 3000
       is_main: true
   murmur-hermes:
-    image: ghcr.io/getumbrel/hermes-agent-umbrel:v0.23.5-2
+    image: ghcr.io/getumbrel/hermes-agent-umbrel:v0.23.6-1
     command:
       - gateway
       - run
@@ -30,5 +33,15 @@ services:
       - HERMES_GATEWAY_BOOTSTRAP_STATE=running
       - UMBREL_APP_NAME=Murmur
     stop_grace_period: 1m
+  murmur-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/murmur:/target-0
 x-runtipi:
   schema_version: 2

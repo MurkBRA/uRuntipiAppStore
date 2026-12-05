@@ -1,0 +1,26 @@
+{
+  "name": "MyTube",
+  "available": true,
+  "port": 5551,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "mytube",
+  "description": "Download, organize, and watch videos from YouTube, Bilibili, Twitch, and other yt-dlp-supported sites on your Runtipi.",
+  "tipi_version": 1,
+  "version": "1.11.27",
+  "categories": [
+    "media"
+  ],
+  "short_desc": "Your personal video library and downloader",
+  "author": "Frank Li",
+  "source": "https://github.com/franklioxygen/MyTube",
+  "website": "https://franklioxygen.github.io/mytube/",
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796485587442,
+  "updated_at": 1796485647442,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}
