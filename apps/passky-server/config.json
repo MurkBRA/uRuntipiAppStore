@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "passky-server",
   "description": "With Passky, you can easily and securely store all of your passwords in one place.",
-  "tipi_version": 4,
-  "version": "10.0.0",
+  "tipi_version": 5,
+  "version": "10.1.0",
   "categories": [
     "utilities",
     "data"
@@ -29,7 +29,7 @@
     "amd64"
   ],
   "created_at": 1792501504858,
-  "updated_at": 1796300516062,
+  "updated_at": 1796572134257,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

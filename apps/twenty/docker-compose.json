@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "twenty",
-      "image": "twentycrm/twenty:v2.66.2",
+      "image": "twentycrm/twenty:v2.66.3",
       "isMain": true,
       "internalPort": 3000,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
@@ -56,12 +56,15 @@
         },
         "twenty-redis": {
           "condition": "service_started"
+        },
+        "twenty-init-permissions": {
+          "condition": "service_completed_successfully"
         }
       }
     },
     {
       "name": "twenty-worker",
-      "image": "twentycrm/twenty:v2.66.2",
+      "image": "twentycrm/twenty:v2.66.3",
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "command": [
         "yarn",
@@ -105,6 +108,9 @@
         },
         "twenty": {
           "condition": "service_healthy"
+        },
+        "twenty-init-permissions": {
+          "condition": "service_completed_successfully"
         }
       }
     },
@@ -145,6 +151,28 @@
         {
           "hostPath": "${APP_DATA_DIR}/data/redis",
           "containerPath": "/data"
+        }
+      ]
+    },
+    {
+      "name": "twenty-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/server-local-data",
+          "containerPath": "/target-0"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/docker-data",
+          "containerPath": "/target-1"
         }
       ]
     }

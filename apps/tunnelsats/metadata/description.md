@@ -17,7 +17,7 @@ It works with Lightning Node (LND) and Core Lightning, and is useful if you have
 - Home screen widgets for tunnel status, data used and days left
 
 ## Links
-- **Upstream Version**: `3.6.4`
+- **Upstream Version**: `3.6.5`
 - **Website**: https://tunnelsats.com
 - **Source Repository**: https://github.com/Tunnelsats/ts-umbrel-app
 - **Support**: https://tunnelsats.com/join-telegram

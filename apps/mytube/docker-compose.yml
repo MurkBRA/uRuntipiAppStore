@@ -1,0 +1,11 @@
+services:
+  mytube:
+    image: ghcr.io/franklioxygen/mytube:v1.11.27
+    volumes:
+      - ${APP_DATA_DIR}/data/app:/app/data
+      - ${APP_DATA_DIR}/data/uploads:/app/uploads
+    x-runtipi:
+      internal_port: 5551
+      is_main: true
+x-runtipi:
+  schema_version: 2

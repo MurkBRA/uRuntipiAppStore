@@ -1,6 +1,6 @@
 services:
   twenty:
-    image: twentycrm/twenty:v2.66.2
+    image: twentycrm/twenty:v2.66.3
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data/server-local-data:/app/packages/twenty-server/.local-storage
@@ -17,6 +17,8 @@ services:
         condition: service_healthy
       twenty-redis:
         condition: service_started
+      twenty-init-permissions:
+        condition: service_completed_successfully
     healthcheck:
       test: curl --fail http://localhost:3000/healthz
       interval: 10s
@@ -27,7 +29,7 @@ services:
       internal_port: 3000
       is_main: true
   twenty-worker:
-    image: twentycrm/twenty:v2.66.2
+    image: twentycrm/twenty:v2.66.3
     command:
       - yarn
       - worker:prod
@@ -46,6 +48,8 @@ services:
         condition: service_healthy
       twenty:
         condition: service_healthy
+      twenty-init-permissions:
+        condition: service_completed_successfully
   twenty-db:
     image: postgres:16.8
     volumes:
@@ -63,5 +67,16 @@ services:
     image: redis:7.4.2
     volumes:
       - ${APP_DATA_DIR}/data/redis:/data
+  twenty-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/server-local-data:/target-0
+      - ${APP_DATA_DIR}/data/docker-data:/target-1
 x-runtipi:
   schema_version: 2
