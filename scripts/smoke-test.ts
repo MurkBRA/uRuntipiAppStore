@@ -517,7 +517,7 @@ export function buildAppEnv(
     const envMatches = content.matchAll(/\$\{([A-Z0-9_]+)(?::-[^}]*)?\}/g);
     for (const match of envMatches) {
       const varName = match[1];
-      if (!env[varName]) {
+      if (env[varName] === undefined) {
         if (varName.includes("PASS") || varName.includes("KEY") || varName.includes("SECRET")) {
           env[varName] = "0123456789abcdef0123456789abcdef";
         } else if (varName.includes("DIR") || varName.includes("PATH")) {

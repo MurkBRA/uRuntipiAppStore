@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "murmur",
-      "image": "ghcr.io/getumbrel/murmur:v0.16.0",
+      "image": "ghcr.io/getumbrel/murmur:v0.17.0",
       "isMain": true,
       "internalPort": 3000,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
@@ -22,7 +22,7 @@
         },
         {
           "key": "MURMUR_FIND_HERMES",
-          "value": "Hermes Agent=http://hermes-agent_web_1:18789"
+          "value": "Hermes Agent=http://hermes-agent:18789"
         },
         {
           "key": "MURMUR_ALLOWED_HOSTS",
@@ -34,11 +34,18 @@
           "hostPath": "${APP_DATA_DIR}/data/murmur",
           "containerPath": "/data"
         }
-      ]
+      ],
+      "addToMainNetwork": true,
+      "dependsOn": {
+        "murmur-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "murmur-hermes",
-      "image": "ghcr.io/getumbrel/hermes-agent-umbrel:v0.23.5-2",
+      "image": "ghcr.io/getumbrel/hermes-agent-umbrel:v0.23.6-1",
+      "addToMainNetwork": true,
       "stopGracePeriod": "1m",
       "command": [
         "gateway",
@@ -82,6 +89,24 @@
         {
           "hostPath": "${APP_DATA_DIR}/data/hermes",
           "containerPath": "/opt/data"
+        }
+      ]
+    },
+    {
+      "name": "murmur-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/murmur",
+          "containerPath": "/target-0"
         }
       ]
     }

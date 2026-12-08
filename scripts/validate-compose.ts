@@ -61,9 +61,25 @@ export function parseComposeValidationArgs(argv: string[]): ComposeValidationCli
   return { mode, baseRef, appIds, reportJsonPath, requireDocker };
 }
 
+export const DEFAULT_COMPOSE_TIMEOUT_MS = 30_000;
+
+export type ComposeExecRunner = (
+  args: string[],
+  options: { cwd: string; env: Record<string, string>; maxBuffer: number; timeout: number },
+) => Promise<unknown>;
+
 function isDockerComposeAvailable(): boolean {
   try {
-    execFileSync("docker", ["compose", "version"], { stdio: "ignore" });
+    execFileSync("docker", ["compose", "version"], { stdio: "ignore", timeout: 15_000 });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function isDockerComposeAvailableAsync(timeoutMs = 15_000): Promise<boolean> {
+  try {
+    await execFileAsync("docker", ["compose", "version"], { timeout: timeoutMs });
     return true;
   } catch {
     return false;
@@ -83,7 +99,7 @@ function listAllApps(rootDir: string): string[] {
 
 export async function validateSingleAppCompose(
   appId: string,
-  options?: { rootDir?: string; dataBaseDir?: string },
+  options?: { rootDir?: string; dataBaseDir?: string; timeoutMs?: number; execCompose?: ComposeExecRunner },
 ): Promise<ComposeValidationFailure | null> {
   const rootDir = options?.rootDir ?? ROOT_DIR;
   const appDir = path.join(rootDir, "apps", appId);
@@ -99,6 +115,9 @@ export async function validateSingleAppCompose(
 
   const ownedTempDir = !options?.dataBaseDir;
   const dataBaseDir = options?.dataBaseDir ?? fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-compose-check-"));
+  const timeout = options?.timeoutMs ?? DEFAULT_COMPOSE_TIMEOUT_MS;
+  const runCompose: ComposeExecRunner =
+    options?.execCompose ?? ((args, execOpts) => execFileAsync("docker", args, execOpts));
 
   try {
     const appEnv = buildAppEnv(appId, { rootDir, dataBaseDir });
@@ -110,10 +129,11 @@ export async function validateSingleAppCompose(
       APP_CONTAINER_USER: "1000:1000",
     };
 
-    await execFileAsync("docker", ["compose", "-f", composeFile, "config", "-q"], {
+    await runCompose(["compose", "-f", composeFile, "config", "-q"], {
       cwd: appDir,
       env: fullEnv,
       maxBuffer: 1024 * 1024,
+      timeout,
     });
     return null;
   } catch (err: any) {

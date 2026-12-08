@@ -32,7 +32,7 @@ Completed downloads are read from `Downloads/complete`.
 LazyLibrarian is protected by Runtipi authentication. If you expose it outside Runtipi's protected app proxy, enable LazyLibrarian's own authentication in its Interface settings.
 
 ## Links
-- **Upstream Version**: `c537b374`
+- **Upstream Version**: `dea688c7`
 - **Website**: https://lazylibrarian.gitlab.io/
 - **Source Repository**: https://gitlab.com/LazyLibrarian/LazyLibrarian
 - **Support**: https://gitlab.com/LazyLibrarian/LazyLibrarian/-/issues

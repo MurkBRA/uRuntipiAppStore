@@ -14,7 +14,12 @@ import {
   parseCliArgs,
 } from "../smoke-test.ts";
 import { generateReadme, runSync } from "../sync-umbrel.ts";
-import { parseComposeValidationArgs, validateSingleAppCompose } from "../validate-compose.ts";
+import {
+  DEFAULT_COMPOSE_TIMEOUT_MS,
+  isDockerComposeAvailableAsync,
+  parseComposeValidationArgs,
+  validateSingleAppCompose,
+} from "../validate-compose.ts";
 import { classifyExternalReportFailures, classifyVitestAppsReport } from "../verify-sync.ts";
 
 describe("Automation Scripts Unit & Regression Tests", () => {
@@ -455,7 +460,49 @@ describe("Automation Scripts Unit & Regression Tests", () => {
     expect(external.globalFailures[0]).toContain("untouched-app");
   });
 
-  it("parseComposeValidationArgs parses flags and validateSingleAppCompose catches broken compose files when Docker is present", async () => {
+  it("buildAppEnv preserves explicit empty-string form_field defaults instead of clobbering them with placeholder values", () => {
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-empty-default-"));
+    try {
+      const appDir = path.join(tmpRoot, "apps", "executor");
+      fs.mkdirSync(appDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(appDir, "config.json"),
+        JSON.stringify({
+          id: "executor",
+          port: 4788,
+          form_fields: [
+            {
+              type: "text",
+              label: "Executor trusted origins",
+              required: false,
+              default: "",
+              env_variable: "APP_EXECUTOR_TRUSTED_ORIGINS",
+            },
+          ],
+        }),
+      );
+      fs.writeFileSync(
+        path.join(appDir, "docker-compose.yml"),
+        [
+          "services:",
+          "  executor:",
+          "    image: alpine:latest",
+          "    environment:",
+          "      - EXECUTOR_TRUSTED_ORIGINS=${APP_EXECUTOR_TRUSTED_ORIGINS:-https://${APP_DOMAIN}}",
+          "      - UNDECLARED_VAR=${UNDECLARED_CUSTOM_TOKEN}",
+          "",
+        ].join("\n"),
+      );
+
+      const env = buildAppEnv("executor", { rootDir: tmpRoot, dataBaseDir: path.join(tmpRoot, "smoke") });
+      expect(env.APP_EXECUTOR_TRUSTED_ORIGINS).toBe("");
+      expect(env.UNDECLARED_CUSTOM_TOKEN).toBe("default");
+    } finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("parseComposeValidationArgs parses flags and validateSingleAppCompose wires env, timeout, and error handling deterministically", async () => {
     const cli = parseComposeValidationArgs([
       "--changed",
       "--base=origin/main",
@@ -469,15 +516,69 @@ describe("Automation Scripts Unit & Regression Tests", () => {
     expect(cli.reportJsonPath).toBe("/tmp/out.json");
     expect(cli.requireDocker).toBe(true);
 
-    let hasDocker = true;
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-compose-unit-"));
     try {
-      execFileSync("docker", ["compose", "version"], { stdio: "ignore" });
-    } catch {
-      hasDocker = false;
+      const missing = await validateSingleAppCompose("missing-app", { rootDir: tmpRoot });
+      expect(missing).toEqual({
+        appId: "missing-app",
+        status: "compose-invalid",
+        details: "Missing apps/missing-app/docker-compose.yml",
+      });
+
+      const okDir = path.join(tmpRoot, "apps", "valid-app");
+      fs.mkdirSync(okDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(okDir, "config.json"),
+        JSON.stringify({ id: "valid-app", port: 8099, form_fields: [] }),
+      );
+      fs.writeFileSync(
+        path.join(okDir, "docker-compose.yml"),
+        "services:\n  valid-app:\n    image: alpine:latest\n    environment:\n      - PORT=${APP_PORT}\n",
+      );
+
+      let seenArgs: string[] = [];
+      let seenTimeout = 0;
+      let seenEnv: Record<string, string> = {};
+      const okResult = await validateSingleAppCompose("valid-app", {
+        rootDir: tmpRoot,
+        execCompose: async (args, opts) => {
+          seenArgs = args;
+          seenTimeout = opts.timeout;
+          seenEnv = opts.env;
+        },
+      });
+      expect(okResult).toBeNull();
+      expect(seenArgs).toEqual(["compose", "-f", path.join(okDir, "docker-compose.yml"), "config", "-q"]);
+      expect(seenTimeout).toBe(DEFAULT_COMPOSE_TIMEOUT_MS);
+      expect(seenEnv.APP_PORT).toBe("8099");
+      expect(seenEnv.ROOT_FOLDER_HOST).toBe(seenEnv.APP_DATA_DIR);
+      expect(seenEnv.APP_CONTAINER_USER).toBe("1000:1000");
+
+      const errResult = await validateSingleAppCompose("valid-app", {
+        rootDir: tmpRoot,
+        timeoutMs: 12_345,
+        execCompose: async (_args, opts) => {
+          expect(opts.timeout).toBe(12_345);
+          const err: any = new Error("compose failed");
+          err.stderr = "service depends on undefined service nonexistent-service";
+          throw err;
+        },
+      });
+      expect(errResult).toEqual({
+        appId: "valid-app",
+        status: "compose-invalid",
+        details: "service depends on undefined service nonexistent-service",
+      });
+    } finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
     }
-    if (!hasDocker) return;
+  });
+
+  it("validateSingleAppCompose validates valid and catches broken compose files against real Docker Compose CLI", async () => {
+    if (!(await isDockerComposeAvailableAsync())) return;
 
     const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-compose-val-"));
+    const sharedDataDir = path.join(tmpRoot, "smoke-data");
     try {
       const okDir = path.join(tmpRoot, "apps", "valid-app");
       fs.mkdirSync(okDir, { recursive: true });
@@ -489,7 +590,6 @@ describe("Automation Scripts Unit & Regression Tests", () => {
         path.join(okDir, "docker-compose.yml"),
         "services:\n  valid-app:\n    image: alpine:latest\n    environment:\n      - PORT=${APP_PORT}\n",
       );
-      expect(await validateSingleAppCompose("valid-app", { rootDir: tmpRoot })).toBeNull();
 
       const badDir = path.join(tmpRoot, "apps", "broken-app");
       fs.mkdirSync(badDir, { recursive: true });
@@ -498,13 +598,19 @@ describe("Automation Scripts Unit & Regression Tests", () => {
         path.join(badDir, "docker-compose.yml"),
         "services:\n  broken-app:\n    image: alpine:latest\n    depends_on:\n      - nonexistent-service\n",
       );
-      const failure = await validateSingleAppCompose("broken-app", { rootDir: tmpRoot });
-      expect(failure?.appId).toBe("broken-app");
-      expect(failure?.status).toBe("compose-invalid");
+
+      const [validResult, brokenResult] = await Promise.all([
+        validateSingleAppCompose("valid-app", { rootDir: tmpRoot, dataBaseDir: sharedDataDir }),
+        validateSingleAppCompose("broken-app", { rootDir: tmpRoot, dataBaseDir: sharedDataDir }),
+      ]);
+
+      expect(validResult).toBeNull();
+      expect(brokenResult?.appId).toBe("broken-app");
+      expect(brokenResult?.status).toBe("compose-invalid");
     } finally {
       fs.rmSync(tmpRoot, { recursive: true, force: true });
     }
-  });
+  }, 30_000);
 
   it("formatQuarantineIssueContent differentiates prepare vs smoke issue titles and runSync isolates per-app errors", async () => {
     const prepIssue = formatQuarantineIssueContent({

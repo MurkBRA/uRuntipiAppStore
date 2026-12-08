@@ -1,6 +1,6 @@
 services:
   tunnelsats:
-    image: tunnelsats/ts-umbrel-app:3.6.4
+    image: tunnelsats/ts-umbrel-app:3.6.5
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data:/data
@@ -23,7 +23,7 @@ services:
       internal_port: 9740
       is_main: true
   tunnelsats-tunnelsats-daemon:
-    image: tunnelsats/ts-umbrel-app:3.6.4
+    image: tunnelsats/ts-umbrel-app:3.6.5
     volumes:
       - ${APP_DATA_DIR}/data:/data
       - ${APP_DATA_DIR}/data/runtime:/run/tunnelsats

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "romarr",
+      "image": "ghcr.io/blizzhacker/romarr:1.24.0",
+      "isMain": true,
+      "internalPort": 6868,
+      "addToMainNetwork": true,
+      "stopGracePeriod": "1m",
+      "environment": [
+        {
+          "key": "LIBRARY_PATH",
+          "value": "/downloads/roms"
+        },
+        {
+          "key": "ROMARR_PASSWORD",
+          "value": "${APP_PASSWORD}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/config",
+          "containerPath": "/config"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/downloads",
+          "containerPath": "/downloads"
+        }
+      ]
+    }
+  ]
+}

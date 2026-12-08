@@ -11,7 +11,7 @@ Share images, videos, voice messages and files, mention teammates, react to mess
 ⚠️ Open Rocket.Chat at <IP-DO-SERVIDOR>:3112. To use it from another address, such as your Runtipi's IP address or Tailscale, first change the Site URL under Administration > Settings > General, otherwise the app stays offline.
 
 ## Links
-- **Upstream Version**: `9.0.0`
+- **Upstream Version**: `9.1.0`
 - **Website**: https://www.rocket.chat
 - **Source Repository**: https://github.com/RocketChat/Rocket.Chat
 - **Support**: https://github.com/RocketChat/Rocket.Chat/issues

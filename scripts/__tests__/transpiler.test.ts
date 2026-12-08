@@ -2394,4 +2394,149 @@ export AFTER_IF="top_level_keyword if then fi"
       condition: "service_completed_successfully",
     });
   });
+
+  it("applies executor trusted origins fallback and am-i-exposed dynamic nginx resolver overrides", () => {
+    const execExports = parseUmbrelExports(
+      `export APP_EXECUTOR_TRUSTED_ORIGINS="$(
+  local_ips=$(hostname --all-ip-addresses 2>/dev/null) || local_ips=""
+  for host in "\${DEVICE_DOMAIN_NAME}" "\${DEVICE_HOSTNAME}" $local_ips; do
+    case "$host" in
+      ""|*[!a-zA-Z0-9.:-]*) continue ;;
+      *:*) host="[$host]" ;;
+    esac
+    printf 'http://%s:4788,https://%s:4788,' "$host" "$host"
+  done | sed 's/,$//'
+)"`,
+      "Executor",
+    );
+    const execRes = transpileCompose({
+      appId: "executor",
+      appName: "Executor",
+      manifestPort: 4788,
+      allocatedPort: 4788,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "executor_web_1", APP_PORT: 4788 } },
+          web: {
+            image: "ghcr.io/usefulsoftwareco/executor-selfhost:v1.6.11",
+            user: "1000:1000",
+            environment: {
+              EXECUTOR_WEB_BASE_URL: "http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}",
+              EXECUTOR_TRUSTED_ORIGINS: "${APP_EXECUTOR_TRUSTED_ORIGINS}",
+            },
+            volumes: ["${APP_DATA_DIR}/data:/data"],
+          },
+        },
+      },
+      staticExports: execExports.staticExports,
+      initialFormFields: execExports.formFields,
+      hasDependencies: false,
+    });
+    const execMain = execRes.composeJson.services.find((s: any) => s.name === "executor");
+    const trustedEnv = execMain?.environment?.find((e: any) => e.key === "EXECUTOR_TRUSTED_ORIGINS");
+    expect(trustedEnv?.value).toBe(
+      "${APP_EXECUTOR_TRUSTED_ORIGINS:-https://${APP_DOMAIN},http://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT},https://${LOCAL_DOMAIN}:${APP_PORT},http://${INTERNAL_IP}:${APP_PORT}}",
+    );
+    const trustedField = execRes.formFields.find((f) => f.env_variable === "APP_EXECUTOR_TRUSTED_ORIGINS");
+    expect(trustedField?.default).toBe("");
+    expect(trustedField?.required).toBe(false);
+
+    const exposedRes = transpileCompose({
+      appId: "am-i-exposed",
+      appName: "am-i.exposed",
+      manifestPort: 4080,
+      allocatedPort: 4080,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "am-i-exposed_web_1", APP_PORT: 8080 } },
+          web: {
+            image: "ghcr.io/copexit/am-i-exposed-umbrel:v0.44.0",
+            user: "101:101",
+            environment: {
+              APP_MEMPOOL_IP: "${APP_MEMPOOL_IP}",
+              APP_MEMPOOL_PORT: "${APP_MEMPOOL_PORT}",
+              APP_MEMPOOL_HIDDEN_SERVICE: "${APP_MEMPOOL_HIDDEN_SERVICE}",
+              APP_TOR_PROXY_IP: "tor-proxy",
+              APP_TOR_PROXY_PORT: "3001",
+            },
+            depends_on: ["tor-proxy"],
+          },
+          "tor-proxy": {
+            image: "ghcr.io/copexit/am-i-exposed-tor-proxy:v0.44.0",
+            user: "1000:1000",
+            environment: {
+              PORT: "3001",
+              TOR_PROXY_IP: "${TOR_PROXY_IP}",
+              TOR_PROXY_PORT: "${TOR_PROXY_PORT}",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: true,
+    });
+    const exposedMain = exposedRes.composeJson.services.find((s: any) => s.name === "am-i-exposed");
+    expect(exposedMain?.environment).toEqual(
+      expect.arrayContaining([
+        { key: "NGINX_ENTRYPOINT_LOCAL_RESOLVERS", value: "1" },
+        { key: "NGINX_ENVSUBST_TEMPLATE_DIR", value: "/tmp/nginx-templates" },
+      ]),
+    );
+    expect(exposedMain?.entrypoint).toEqual(["/bin/sh", "-c"]);
+    expect(exposedMain?.command?.[0]).toContain("resolver $${NGINX_LOCAL_RESOLVERS}");
+    expect(exposedMain?.command?.[0]).toContain("proxy_pass $$mempool_upstream");
+    const mempoolPortField = exposedRes.formFields.find((f) => f.env_variable === "APP_MEMPOOL_PORT");
+    expect(mempoolPortField?.default).toBe(8080);
+  });
+
+  it("rewrites cross-app Umbrel DNS references in compose environments and app descriptions", () => {
+    const murmurRes = transpileCompose({
+      appId: "murmur",
+      appName: "Murmur",
+      manifestPort: 3000,
+      allocatedPort: 3000,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "murmur_web_1", APP_PORT: 3000 } },
+          web: {
+            image: "ghcr.io/getumbrel/murmur:v0.17.0",
+            environment: {
+              MURMUR_FIND_HERMES: "Hermes Agent=http://hermes-agent_web_1:18789",
+              FULL_NODE_APPS: "Fulcrum=fulcrum-bch_fulcrum_1,Explorer=bch-explorer_api_1",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+      knownExternalAppIds: new Set(["hermes-agent"]),
+      externalServiceDnsMap: {
+        "hermes-agent_web_1": "hermes-agent",
+        "fulcrum-bch_fulcrum_1": "fulcrum-bch",
+        "bch-explorer_api_1": "bch-explorer-api",
+      },
+    });
+    const murmurMain = murmurRes.composeJson.services.find((s: any) => s.name === "murmur");
+    expect(murmurMain?.addToMainNetwork).toBe(true);
+    expect(murmurMain?.environment).toEqual([
+      { key: "MURMUR_FIND_HERMES", value: "Hermes Agent=http://hermes-agent:18789" },
+      { key: "FULL_NODE_APPS", value: "Fulcrum=fulcrum-bch,Explorer=bch-explorer-api" },
+    ]);
+
+    const desc = sanitizeUmbrelDescriptionText(
+      "Use `transmission_server_1`, `qbittorrent_server_1`, `sabnzbd_web_1`, `http://prowlarr_server_1:9696`, and `http://sportarr_server_1:1867`.",
+      1867,
+      1867,
+      {
+        appId: "sportarr",
+        serviceRenameMap: { server: "sportarr" },
+        knownExternalAppIds: new Set(["transmission", "qbittorrent", "sabnzbd", "prowlarr"]),
+      },
+    );
+    expect(desc).toBe(
+      "Use `transmission`, `qbittorrent`, `sabnzbd`, `http://prowlarr:9696`, and `http://sportarr:1867`.",
+    );
+  });
 });

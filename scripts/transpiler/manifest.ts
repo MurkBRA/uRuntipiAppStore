@@ -66,7 +66,19 @@ export function replaceUmbrelProse(text: string): string {
     .join("");
 }
 
-export function sanitizeUmbrelDescriptionText(text: string, manifestPort: number, allocatedPort: number): string {
+export interface DescriptionDnsRewriteOptions {
+  appId?: string;
+  serviceRenameMap?: Record<string, string>;
+  knownExternalAppIds?: Set<string>;
+  externalServiceDnsMap?: Record<string, string>;
+}
+
+export function sanitizeUmbrelDescriptionText(
+  text: string,
+  manifestPort: number,
+  allocatedPort: number,
+  dnsRewriteOptions?: DescriptionDnsRewriteOptions,
+): string {
   if (!text) return text;
   let out = text;
 
@@ -80,6 +92,30 @@ export function sanitizeUmbrelDescriptionText(text: string, manifestPort: number
 
   // Replace remaining standalone umbrel.local hostnames (not preceded by @)
   out = out.replace(/(?<!@)\bumbrel\.local\b/gi, "<IP-DO-SERVIDOR>");
+
+  // Rewrite Umbrel container DNS names (<appId>_<service>_1 -> Runtipi service name) in setup instructions
+  if (dnsRewriteOptions) {
+    const { appId, serviceRenameMap, knownExternalAppIds, externalServiceDnsMap } = dnsRewriteOptions;
+    if (appId && serviceRenameMap) {
+      for (const [origKey, finalKey] of Object.entries(serviceRenameMap)) {
+        out = out.replaceAll(`${appId}_${origKey}_1`, finalKey);
+      }
+    }
+    if (externalServiceDnsMap || knownExternalAppIds) {
+      out = out.replace(/\b([a-z0-9][a-z0-9-]*)_([a-z0-9][a-z0-9_-]*)_1\b/g, (full, targetAppId, targetSvc) => {
+        if (externalServiceDnsMap && Object.prototype.hasOwnProperty.call(externalServiceDnsMap, full)) {
+          return externalServiceDnsMap[full];
+        }
+        if (
+          knownExternalAppIds?.has(targetAppId) &&
+          (targetSvc === "server" || targetSvc === "web" || targetSvc === "app" || targetSvc === "main")
+        ) {
+          return targetAppId;
+        }
+        return full;
+      });
+    }
+  }
 
   // Replace umbrelOS and Umbrel in prose text with Runtipi
   out = replaceUmbrelProse(out);
@@ -98,6 +134,9 @@ export function buildRuntipiConfigAndDescription(params: {
   updatedAt?: number;
   uid?: number;
   gid?: number;
+  serviceRenameMap?: Record<string, string>;
+  knownExternalAppIds?: Set<string>;
+  externalServiceDnsMap?: Record<string, string>;
 }): { config: Record<string, any>; descriptionMd: string } {
   const {
     appId,
@@ -110,6 +149,9 @@ export function buildRuntipiConfigAndDescription(params: {
     updatedAt,
     uid,
     gid,
+    serviceRenameMap,
+    knownExternalAppIds,
+    externalServiceDnsMap,
   } = params;
 
   const resolvedId = (appId || String(umbrelManifest.id || "app")).trim();
@@ -119,15 +161,23 @@ export function buildRuntipiConfigAndDescription(params: {
 
   const name = String(umbrelManifest.name ?? resolvedId).trim();
   const manifestPort = Number(umbrelManifest.port) || allocatedPort;
+  const dnsRewriteOptions: DescriptionDnsRewriteOptions = {
+    appId: resolvedId,
+    serviceRenameMap,
+    knownExternalAppIds,
+    externalServiceDnsMap,
+  };
   const tagline = sanitizeUmbrelDescriptionText(
     String(umbrelManifest.tagline ?? name).trim(),
     manifestPort,
     allocatedPort,
+    dnsRewriteOptions,
   );
   const fullDescription = sanitizeUmbrelDescriptionText(
     String(umbrelManifest.description ?? tagline).trim(),
     manifestPort,
     allocatedPort,
+    dnsRewriteOptions,
   );
   const firstParagraph =
     fullDescription

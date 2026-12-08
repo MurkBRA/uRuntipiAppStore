@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "tunnelsats",
-      "image": "tunnelsats/ts-umbrel-app:3.6.4",
+      "image": "tunnelsats/ts-umbrel-app:3.6.5",
       "isMain": true,
       "internalPort": 9740,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
@@ -57,7 +57,7 @@
     },
     {
       "name": "tunnelsats-tunnelsats-daemon",
-      "image": "tunnelsats/ts-umbrel-app:3.6.4",
+      "image": "tunnelsats/ts-umbrel-app:3.6.5",
       "networkMode": "host",
       "environment": [
         {

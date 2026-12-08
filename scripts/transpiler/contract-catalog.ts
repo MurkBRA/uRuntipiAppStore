@@ -13,6 +13,7 @@ export interface GlobalContractEntry {
 export interface UpstreamContractCatalog {
   byProvider: Record<string, ContractCatalog>;
   global: Record<string, GlobalContractEntry>;
+  serviceDnsMap: Record<string, string>;
 }
 
 const IGNORED_DEPENDENCY_EXPORTS = new Set([
@@ -124,6 +125,7 @@ export function buildUpstreamContractCatalog(umbrelDir: string): UpstreamContrac
   const catalog: UpstreamContractCatalog = {
     byProvider: {},
     global: {},
+    serviceDnsMap: {},
   };
 
   if (!fs.existsSync(umbrelDir)) {
@@ -182,7 +184,17 @@ export function buildUpstreamContractCatalog(umbrelDir: string): UpstreamContrac
             staticExports: parsedExports.staticExports,
             manifestPort: Number(manifest.port) || undefined,
           })
-        : { serviceIpExports: {} as Record<string, string> };
+        : {
+            serviceIpExports: {} as Record<string, string>,
+            serviceRenameMap: {} as Record<string, string>,
+          };
+
+    for (const [origKey, finalKey] of Object.entries(layout.serviceRenameMap)) {
+      const dnsName = `${providerId}_${origKey}_1`;
+      if (!catalog.serviceDnsMap[dnsName]) {
+        catalog.serviceDnsMap[dnsName] = finalKey;
+      }
+    }
 
     const providerContracts: ContractCatalog = {};
     const resolvedStatics = resolveStaticExportsPass(parsedExports.staticExports);

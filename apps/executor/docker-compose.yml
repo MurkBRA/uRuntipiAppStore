@@ -1,0 +1,28 @@
+services:
+  executor:
+    image: ghcr.io/usefulsoftwareco/executor-selfhost:v1.6.11
+    user: ${APP_CONTAINER_USER:-1000:1000}
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    environment:
+      - EXECUTOR_WEB_BASE_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
+      - EXECUTOR_TRUSTED_ORIGINS=${APP_EXECUTOR_TRUSTED_ORIGINS:-https://${APP_DOMAIN},http://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT},https://${LOCAL_DOMAIN}:${APP_PORT},http://${INTERNAL_IP}:${APP_PORT}}
+    depends_on:
+      executor-init-permissions:
+        condition: service_completed_successfully
+    stop_grace_period: 1m
+    x-runtipi:
+      internal_port: 4788
+      is_main: true
+  executor-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data:/target-0
+x-runtipi:
+  schema_version: 2
