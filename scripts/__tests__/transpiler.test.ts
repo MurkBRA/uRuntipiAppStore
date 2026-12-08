@@ -3,7 +3,12 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { areRenderedAppsSemanticallyEqual, generateReadme, normalizeConfigForDiff } from "../sync-umbrel.ts";
-import { isDatabaseImage, shouldKeepTorSidecar, transpileCompose } from "../transpiler/compose.ts";
+import {
+  isDatabaseImage,
+  loadEnvFileTemplateEntries,
+  shouldKeepTorSidecar,
+  transpileCompose,
+} from "../transpiler/compose.ts";
 import { buildUpstreamContractCatalog, resolveContractsForApp } from "../transpiler/contract-catalog.ts";
 import { createFormFieldFromContract } from "../transpiler/contracts.ts";
 import { copyAndPrepareAppDataFiles, parseUmbrelExports, splitShellStatements } from "../transpiler/exports-hooks.ts";
@@ -1959,12 +1964,12 @@ export AFTER_IF="top_level_keyword if then fi"
       ],
       hasDependencies: false,
     });
-    expect(albyRes.formFields.find((f) => f.env_variable === "APP_ALBYHUB_LND_ADDRESS")?.default).toBe(
+    expect(albyRes.formFields.find((f) => f.env_variable === "APP_ALBYHUB_LND_ADDRESS")?.default).toBe("");
+    expect(albyRes.formFields.find((f) => f.env_variable === "APP_ALBYHUB_LND_ADDRESS")?.hint).toContain(
       "lightning:10009",
     );
-    expect(albyRes.formFields.find((f) => f.env_variable === "APP_ALBYHUB_LND_CERT_FILE")?.default).toBe(
-      "/lnd/tls.cert",
-    );
+    expect(albyRes.formFields.find((f) => f.env_variable === "APP_ALBYHUB_LND_CERT_FILE")?.default).toBe("");
+    expect(albyRes.formFields.find((f) => f.env_variable === "APP_ALBYHUB_LND_MACAROON_FILE")?.default).toBe("");
 
     const lightningRes = transpileCompose({
       appId: "lightning",
@@ -2538,5 +2543,194 @@ export AFTER_IF="top_level_keyword if then fi"
     expect(desc).toBe(
       "Use `transmission`, `qbittorrent`, `sabnzbd`, `http://prowlarr:9696`, and `http://sportarr:1867`.",
     );
+  });
+
+  it("inlines declarative *.template env_file entries (dojo soroban) while keeping explicit environment precedence and ignoring mutable settings.env", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-envfile-"));
+    try {
+      fs.writeFileSync(
+        path.join(tmpDir, "soroban.env.template"),
+        [
+          "# Soroban constants",
+          'SOROBAN_LOG_LEVEL="info"',
+          "SOROBAN_P2P_LISTEN_PORT=1042",
+          "SOROBAN_P2P_LOWWATER=16 # inline comment",
+          'SOROBAN_ANNOUNCE="on"',
+          "PLACEHOLDER=changeme",
+        ].join("\n"),
+        "utf8",
+      );
+      fs.writeFileSync(path.join(tmpDir, "settings.env"), "FERNET_KEY=changeme\nCUSTOM_FLAG=should_ignore\n", "utf8");
+
+      const direct = loadEnvFileTemplateEntries(
+        ["${APP_DATA_DIR}/soroban.env", { path: "${APP_DATA_DIR}/settings.env" }],
+        tmpDir,
+      );
+      expect(direct).toEqual([
+        { key: "SOROBAN_LOG_LEVEL", value: "info" },
+        { key: "SOROBAN_P2P_LISTEN_PORT", value: "1042" },
+        { key: "SOROBAN_P2P_LOWWATER", value: "16" },
+        { key: "SOROBAN_ANNOUNCE", value: "on" },
+      ]);
+
+      const res = transpileCompose({
+        appId: "dojo",
+        appName: "Dojo",
+        manifestPort: 3027,
+        allocatedPort: 3027,
+        umbrelAppDir: tmpDir,
+        umbrelCompose: {
+          services: {
+            app_proxy: { environment: { APP_HOST: "dojo_nginx_1", APP_PORT: 8081 } },
+            nginx: { image: "ghcr.io/dojo-open-source-project/dojo-nginx:1.30.0-umbrel1" },
+            soroban: {
+              image: "ghcr.io/dojo-open-source-project/dojo-soroban:0.4.2-umbrel1",
+              env_file: ["${APP_DATA_DIR}/soroban.env"],
+              environment: {
+                SOROBAN_ANNOUNCE: "off",
+                NET_DOJO_SOROBAN_IPV4: "dojo_soroban_1",
+              },
+            },
+          },
+        },
+        staticExports: {},
+        initialFormFields: [],
+        hasDependencies: true,
+      });
+
+      const sorobanSvc = res.composeJson.services.find((s: any) => s.name === "dojo-soroban");
+      expect(sorobanSvc?.environment).toEqual(
+        expect.arrayContaining([
+          { key: "SOROBAN_LOG_LEVEL", value: "info" },
+          { key: "SOROBAN_P2P_LISTEN_PORT", value: "1042" },
+          { key: "SOROBAN_P2P_LOWWATER", value: "16" },
+          { key: "SOROBAN_ANNOUNCE", value: "off" },
+          { key: "NET_DOJO_SOROBAN_IPV4", value: "dojo-soroban" },
+        ]),
+      );
+      expect(sorobanSvc?.environment?.some((e: any) => e.key === "PLACEHOLDER")).toBe(false);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("applies etherpad postgres healthcheck, manifold-fedimint-guardian 0600 password init, and zennotes trusted proxy overrides", () => {
+    // 1. Etherpad
+    const etherpadRes = transpileCompose({
+      appId: "etherpad",
+      appName: "Etherpad",
+      manifestPort: 9001,
+      allocatedPort: 9001,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "etherpad_app_1", APP_PORT: 9001 } },
+          app: {
+            image: "etherpad/etherpad:3.3.24",
+            user: "5001:0",
+            depends_on: ["postgres"],
+            volumes: ["${APP_DATA_DIR}/data/etherpad-var:/opt/etherpad-lite/var:rw"],
+            environment: {
+              ADMIN_PASSWORD: "${APP_PASSWORD}",
+              DB_HOST: "etherpad_postgres_1",
+            },
+          },
+          postgres: {
+            image: "postgres:15-alpine",
+            user: "1000:1000",
+            environment: { POSTGRES_DB: "etherpad", POSTGRES_USER: "admin", POSTGRES_PASSWORD: "admin" },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    const pgSvc = etherpadRes.composeJson.services.find((s: any) => s.name === "etherpad-postgres");
+    expect(pgSvc?.healthCheck?.test).toBe("pg_isready -U admin -d etherpad");
+    expect(pgSvc?.user).toBeUndefined();
+    const epMain = etherpadRes.composeJson.services.find((s: any) => s.name === "etherpad");
+    expect(epMain?.dependsOn).toEqual({
+      "etherpad-postgres": { condition: "service_healthy" },
+      "etherpad-init-permissions": { condition: "service_completed_successfully" },
+    });
+
+    // 2. Manifold Fedimint Guardian
+    const manifoldRes = transpileCompose({
+      appId: "manifold-fedimint-guardian",
+      appName: "Manifold Fedimint Guardian",
+      manifestPort: 8483,
+      allocatedPort: 8483,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "manifold-fedimint-guardian_app_1", APP_PORT: 8181 } },
+          app: {
+            image: "ghcr.io/fedibtc/manifold-fman:3bf597d3f73122678d91b69c2c32da7dfa850084",
+            environment: {
+              FLEET_MANAGER_ADMIN_HTTP_AUTH: "password",
+              FLEET_MANAGER_ADMIN_HTTP_PASSWORD_FILE: "/admin-password",
+            },
+            volumes: ["${APP_DATA_DIR}/data:/data", "${APP_DATA_DIR}/admin-password:/admin-password:ro"],
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: true,
+    });
+    const manifoldMain = manifoldRes.composeJson.services.find((s: any) => s.name === "manifold-fedimint-guardian");
+    const manifoldInit = manifoldRes.composeJson.services.find(
+      (s: any) => s.name === "manifold-fedimint-guardian-init-password",
+    );
+    expect(manifoldMain?.environment?.find((e: any) => e.key === "FLEET_MANAGER_ADMIN_HTTP_PASSWORD_FILE")?.value).toBe(
+      "/data/.admin-password",
+    );
+    expect(manifoldMain?.volumes?.some((v: any) => v.containerPath === "/admin-password")).toBe(false);
+    expect(manifoldMain?.dependsOn).toEqual({
+      "manifold-fedimint-guardian-init-password": { condition: "service_completed_successfully" },
+    });
+    expect(manifoldInit?.image).toBe("busybox:1.37");
+    expect(manifoldInit?.user).toBe("0:0");
+    expect(manifoldInit?.environment).toEqual([{ key: "ADMIN_PASSWORD", value: "${APP_PASSWORD}" }]);
+    expect(manifoldInit?.command?.[0]).toContain("chmod 600 /data/.admin-password");
+    expect(manifoldRes.formFields.some((f) => f.env_variable === "APP_PASSWORD" && f.type === "random")).toBe(true);
+
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-manifold-data-"));
+    try {
+      const srcDir = path.join(tmpDir, "src");
+      const destDir = path.join(tmpDir, "dest");
+      fs.mkdirSync(srcDir, { recursive: true });
+      fs.writeFileSync(path.join(srcDir, "admin-password.template"), "${APP_PASSWORD}\n", "utf8");
+      copyAndPrepareAppDataFiles(srcDir, destDir, "manifold-fedimint-guardian", {
+        app: "manifold-fedimint-guardian",
+      });
+      expect(fs.existsSync(path.join(destDir, "data", "admin-password"))).toBe(false);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+
+    // 3. ZenNotes
+    const zenRes = transpileCompose({
+      appId: "zennotes",
+      appName: "ZenNotes",
+      manifestPort: 7878,
+      allocatedPort: 7878,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "zennotes_web_1", APP_PORT: 7878 } },
+          web: {
+            image: "adibhanna/zennotes:2.97.0",
+            environment: {
+              ZENNOTES_AUTH_TOKEN: "${APP_PASSWORD}",
+              ZENNOTES_TRUSTED_PROXIES: "10.21.0.1/32",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    const zenMain = zenRes.composeJson.services.find((s: any) => s.name === "zennotes");
+    expect(zenMain?.environment?.find((e: any) => e.key === "ZENNOTES_TRUSTED_PROXIES")?.value).toBe("172.16.0.0/12");
   });
 });

@@ -1,0 +1,27 @@
+{
+  "name": "ArtCraft",
+  "available": true,
+  "port": 8277,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "artcraft",
+  "description": "Open a shared creative desktop in your browser and choose from ten ArtCraft editors. It opens over HTTPS. Everyone with access shares the same desktop and files.",
+  "tipi_version": 1,
+  "version": "0.24.3",
+  "categories": [
+    "media"
+  ],
+  "short_desc": "A creative suite for photos, video, vectors and 3D textures",
+  "author": "ArtCraft",
+  "source": "https://github.com/orgs/storytold/repositories",
+  "website": "https://getartcraft.com/apps",
+  "https": true,
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796728942213,
+  "updated_at": 1796729002213,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

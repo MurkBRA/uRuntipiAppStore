@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "caravan",
+      "image": "caravanbitcoin/coordinator:1.19.2",
+      "isMain": true,
+      "internalPort": 80
+    }
+  ]
+}

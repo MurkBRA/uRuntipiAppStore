@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "artcraft",
+      "image": "ghcr.io/linuxserver/craft-apps:v0.24.3-ls26",
+      "isMain": true,
+      "internalPort": 3000,
+      "shmSize": "1gb",
+      "environment": [
+        {
+          "key": "PUID",
+          "value": "1000"
+        },
+        {
+          "key": "PGID",
+          "value": "1000"
+        },
+        {
+          "key": "DISABLE_SUDO",
+          "value": "true"
+        },
+        {
+          "key": "DISABLE_TERMINALS",
+          "value": "true"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/config",
+          "containerPath": "/config"
+        }
+      ]
+    }
+  ]
+}

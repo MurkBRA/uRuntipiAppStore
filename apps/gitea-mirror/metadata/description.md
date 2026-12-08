@@ -15,7 +15,7 @@ Key features include:
   - Header-based authentication for reverse proxy SSO
 
 
-**Connecting to Gitea on Runtipi:** If you have the Gitea app installed on your Runtipi, use `http://gitea_server_1:8085` as the Gitea URL in the mirror settings.
+**Connecting to Gitea on Runtipi:** If you have the Gitea app installed on your Runtipi, use `http://gitea:8085` as the Gitea URL in the mirror settings.
 
 The **Gitea Access Token** should have the following permissions:
   - write:repository
@@ -23,7 +23,7 @@ The **Gitea Access Token** should have the following permissions:
   - write:organization (optional)
 
 ## Links
-- **Upstream Version**: `3.62.2`
+- **Upstream Version**: `3.69.0`
 - **Website**: https://github.com/raylabshq/gitea-mirror
 - **Source Repository**: https://github.com/raylabshq/gitea-mirror
 - **Support**: https://github.com/raylabshq/gitea-mirror/issues

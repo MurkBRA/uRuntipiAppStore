@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "lonestrike",
   "description": "LoneStrike is a solo Bitcoin mining pool that runs on your Runtipi. It uses the ckpool-solo engine with your own Bitcoin node, so if one of your miners finds a block, the whole reward goes to your address. There are no pool fees and no middleman.",
-  "tipi_version": 1,
-  "version": "3.7.6",
+  "tipi_version": 2,
+  "version": "3.7.10",
   "categories": [
     "finance"
   ],
@@ -63,6 +63,12 @@
       "regex": "^[0-9]+(:[0-9]+)?$",
       "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
       "env_variable": "APP_CONTAINER_USER"
+    },
+    {
+      "type": "random",
+      "label": "LoneStrike password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
     }
   ],
   "supported_architectures": [
@@ -70,7 +76,7 @@
     "amd64"
   ],
   "created_at": 1796300455351,
-  "updated_at": 1796300515351,
+  "updated_at": 1796729004038,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

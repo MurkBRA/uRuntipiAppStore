@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "brave",
+      "image": "ghcr.io/linuxserver/brave:1.100.62-ls149",
+      "isMain": true,
+      "internalPort": 3000,
+      "shmSize": "1gb",
+      "environment": [
+        {
+          "key": "PUID",
+          "value": "1000"
+        },
+        {
+          "key": "PGID",
+          "value": "1000"
+        },
+        {
+          "key": "FILE_MANAGER_PATH",
+          "value": "/config/Downloads"
+        },
+        {
+          "key": "DISABLE_SUDO",
+          "value": "true"
+        },
+        {
+          "key": "DISABLE_TERMINALS",
+          "value": "true"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/config",
+          "containerPath": "/config"
+        }
+      ]
+    }
+  ]
+}

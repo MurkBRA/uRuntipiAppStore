@@ -1,6 +1,6 @@
 services:
   homey:
-    image: ghcr.io/athombv/homey-shs:13.5.5
+    image: ghcr.io/athombv/homey-shs:13.6.0
     volumes:
       - ${APP_DATA_DIR}/data:/homey/user
     privileged: true

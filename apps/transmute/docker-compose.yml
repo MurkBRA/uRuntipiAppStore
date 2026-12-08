@@ -1,6 +1,6 @@
 services:
   transmute:
-    image: ghcr.io/transmute-app/transmute:2.2.0
+    image: ghcr.io/transmute-app/transmute:2.2.1
     volumes:
       - ${APP_DATA_DIR}/data:/app/data
     environment:

@@ -527,6 +527,44 @@ describe("Automation Scripts Unit & Regression Tests", () => {
     }
   });
 
+  it("buildAppEnv only chmods script files (.sh or shebang) executable without widening non-script secret/config modes", () => {
+    if (process.platform === "win32") return;
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-chmod-scope-"));
+    try {
+      const appDir = path.join(tmpRoot, "apps", "secret-app");
+      fs.mkdirSync(path.join(appDir, "data"), { recursive: true });
+      fs.writeFileSync(
+        path.join(appDir, "config.json"),
+        JSON.stringify({ id: "secret-app", port: 8181, form_fields: [] }),
+      );
+      fs.writeFileSync(
+        path.join(appDir, "docker-compose.yml"),
+        "services:\n  secret-app:\n    image: alpine:latest\n    volumes:\n      - ${APP_DATA_DIR}/data:/data\n",
+      );
+
+      const secretFile = path.join(appDir, "data", "admin-password");
+      const shFile = path.join(appDir, "data", "run.sh");
+      const shebangFile = path.join(appDir, "data", "entrypoint");
+      fs.writeFileSync(secretFile, "supersecret\n", "utf8");
+      fs.chmodSync(secretFile, 0o600);
+      fs.writeFileSync(shFile, "echo ok\n", "utf8");
+      fs.chmodSync(shFile, 0o644);
+      fs.writeFileSync(shebangFile, "#!/bin/sh\necho ok\n", "utf8");
+      fs.chmodSync(shebangFile, 0o644);
+
+      const env = buildAppEnv("secret-app", { rootDir: tmpRoot, dataBaseDir: path.join(tmpRoot, "smoke") });
+      const copiedSecretMode = fs.statSync(path.join(env.APP_DATA_DIR, "data", "admin-password")).mode & 0o777;
+      const copiedShMode = fs.statSync(path.join(env.APP_DATA_DIR, "data", "run.sh")).mode & 0o777;
+      const copiedShebangMode = fs.statSync(path.join(env.APP_DATA_DIR, "data", "entrypoint")).mode & 0o777;
+
+      expect(copiedSecretMode & 0o077).toBe(0);
+      expect(copiedShMode & 0o111).toBeGreaterThan(0);
+      expect(copiedShebangMode & 0o111).toBeGreaterThan(0);
+    } finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
+
   it("parseComposeValidationArgs parses flags and validateSingleAppCompose wires env, timeout, and error handling deterministically", async () => {
     const cli = parseComposeValidationArgs([
       "--changed",

@@ -1,0 +1,65 @@
+services:
+  koel:
+    image: phanan/koel:10.0.0
+    entrypoint:
+      - /bin/sh
+      - '-c'
+      - |
+        touch /var/www/html/.env
+        chown www-data:www-data /var/www/html/storage/app/public/images /var/www/html/storage/search-indexes
+        # Koel creates its first admin with the same password on every install (KoelIsCool). Run Koel's
+        # init before Apache starts, then swap that password for the Umbrel app password unless the user
+        # has changed it, so the default login is never reachable. The image's entrypoint runs init again.
+        runuser -u www-data -- /usr/local/bin/koel-init
+        runuser -u www-data -- env XDG_CONFIG_HOME=/tmp php artisan tinker --execute '
+          $$admin = App\Models\User::query()->whereRole(App\Enums\Acl\Role::ADMIN)->oldest()->first();
+          if ($$admin && Hash::check(App\Models\User::FIRST_ADMIN_PASSWORD, $$admin->password)) {
+              $$admin->password = getenv("KOEL_ADMIN_PASSWORD");
+              $$admin->save();
+              echo "Set the Koel admin password to the Umbrel app password\n";
+          }' || echo "Could not check the Koel admin password"
+        exec /usr/local/bin/koel-entrypoint apache2-foreground
+    volumes:
+      - ${APP_DATA_DIR}/data/downloads/music:/music
+      - ${APP_DATA_DIR}/data/images:/var/www/html/storage/app/public/images
+      - ${APP_DATA_DIR}/data/search-indexes:/var/www/html/storage/search-indexes
+    environment:
+      - DB_CONNECTION=pgsql
+      - DB_HOST=koel-database
+      - DB_PORT=5432
+      - DB_USERNAME=koel
+      - DB_PASSWORD=${APP_KOEL_DB_PASSWORD}
+      - DB_DATABASE=koel
+      - APP_KEY=${APP_KOEL_APP_KEY}
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - OPTIMIZE_CONFIG=true
+      - KOEL_ADMIN_PASSWORD=${APP_PASSWORD}
+    depends_on:
+      koel-database:
+        condition: service_healthy
+    healthcheck:
+      test: test -s /var/run/apache2/apache2.pid
+      interval: 2s
+      timeout: 2s
+      retries: 30
+      start_period: 5s
+    x-runtipi:
+      internal_port: 80
+      is_main: true
+  koel-database:
+    image: postgres:16-alpine
+    volumes:
+      - ${APP_DATA_DIR}/data/db:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=koel
+      - POSTGRES_USER=koel
+      - POSTGRES_PASSWORD=${APP_KOEL_DB_PASSWORD}
+    healthcheck:
+      test: pg_isready --username=koel --dbname=koel
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+x-runtipi:
+  schema_version: 2

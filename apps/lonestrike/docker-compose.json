@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "lonestrike",
-      "image": "ghcr.io/danhaus93-ops/solostrike-ui:v3.7.6",
+      "image": "ghcr.io/danhaus93-ops/solostrike-ui:v3.7.10",
       "isMain": true,
       "internalPort": 8080,
       "addToMainNetwork": true,
@@ -22,7 +22,7 @@
     },
     {
       "name": "lonestrike-init-permissions",
-      "image": "alpine:3.20",
+      "image": "alpine:3.25.0",
       "addToMainNetwork": true,
       "user": "0:0",
       "command": [
@@ -61,7 +61,7 @@
     },
     {
       "name": "lonestrike-ckpool",
-      "image": "ghcr.io/getumbrel/docker-ckpool-solo:590fb2a",
+      "image": "ghcr.io/danhaus93-ops/lonestrike-ckpool:v1.2.0-216-c6650dd-r2",
       "addToMainNetwork": true,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "stopGracePeriod": "1m",
@@ -116,7 +116,7 @@
     },
     {
       "name": "lonestrike-stunnel",
-      "image": "ghcr.io/danhaus93-ops/solostrike-stunnel:v3.7.6",
+      "image": "ghcr.io/danhaus93-ops/solostrike-stunnel:v3.7.10",
       "addToMainNetwork": true,
       "environment": [
         {
@@ -148,13 +148,17 @@
     },
     {
       "name": "lonestrike-api",
-      "image": "ghcr.io/danhaus93-ops/solostrike-api:v3.7.6",
+      "image": "ghcr.io/danhaus93-ops/solostrike-api:v3.7.10",
       "addToMainNetwork": true,
       "stopGracePeriod": "30s",
       "environment": [
         {
           "key": "NODE_ENV",
           "value": "production"
+        },
+        {
+          "key": "APP_PASSWORD",
+          "value": "${APP_PASSWORD}"
         },
         {
           "key": "CKPOOL_LOG_DIR",

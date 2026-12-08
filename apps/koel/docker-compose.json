@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "koel",
+      "image": "phanan/koel:10.0.0",
+      "isMain": true,
+      "internalPort": 80,
+      "entrypoint": [
+        "/bin/sh",
+        "-c",
+        "touch /var/www/html/.env\nchown www-data:www-data /var/www/html/storage/app/public/images /var/www/html/storage/search-indexes\n# Koel creates its first admin with the same password on every install (KoelIsCool). Run Koel's\n# init before Apache starts, then swap that password for the Umbrel app password unless the user\n# has changed it, so the default login is never reachable. The image's entrypoint runs init again.\nrunuser -u www-data -- /usr/local/bin/koel-init\nrunuser -u www-data -- env XDG_CONFIG_HOME=/tmp php artisan tinker --execute '\n  $$admin = App\\Models\\User::query()->whereRole(App\\Enums\\Acl\\Role::ADMIN)->oldest()->first();\n  if ($$admin && Hash::check(App\\Models\\User::FIRST_ADMIN_PASSWORD, $$admin->password)) {\n      $$admin->password = getenv(\"KOEL_ADMIN_PASSWORD\");\n      $$admin->save();\n      echo \"Set the Koel admin password to the Umbrel app password\\n\";\n  }' || echo \"Could not check the Koel admin password\"\nexec /usr/local/bin/koel-entrypoint apache2-foreground\n"
+      ],
+      "environment": [
+        {
+          "key": "DB_CONNECTION",
+          "value": "pgsql"
+        },
+        {
+          "key": "DB_HOST",
+          "value": "koel-database"
+        },
+        {
+          "key": "DB_PORT",
+          "value": 5432
+        },
+        {
+          "key": "DB_USERNAME",
+          "value": "koel"
+        },
+        {
+          "key": "DB_PASSWORD",
+          "value": "${APP_KOEL_DB_PASSWORD}"
+        },
+        {
+          "key": "DB_DATABASE",
+          "value": "koel"
+        },
+        {
+          "key": "APP_KEY",
+          "value": "${APP_KOEL_APP_KEY}"
+        },
+        {
+          "key": "APP_ENV",
+          "value": "production"
+        },
+        {
+          "key": "APP_DEBUG",
+          "value": "false"
+        },
+        {
+          "key": "OPTIMIZE_CONFIG",
+          "value": "true"
+        },
+        {
+          "key": "KOEL_ADMIN_PASSWORD",
+          "value": "${APP_PASSWORD}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/downloads/music",
+          "containerPath": "/music"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/images",
+          "containerPath": "/var/www/html/storage/app/public/images"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/search-indexes",
+          "containerPath": "/var/www/html/storage/search-indexes"
+        }
+      ],
+      "healthCheck": {
+        "test": "test -s /var/run/apache2/apache2.pid",
+        "interval": "2s",
+        "timeout": "2s",
+        "retries": 30,
+        "startPeriod": "5s"
+      },
+      "dependsOn": {
+        "koel-database": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "koel-database",
+      "image": "postgres:16-alpine",
+      "environment": [
+        {
+          "key": "POSTGRES_DB",
+          "value": "koel"
+        },
+        {
+          "key": "POSTGRES_USER",
+          "value": "koel"
+        },
+        {
+          "key": "POSTGRES_PASSWORD",
+          "value": "${APP_KOEL_DB_PASSWORD}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/db",
+          "containerPath": "/var/lib/postgresql/data"
+        }
+      ],
+      "healthCheck": {
+        "test": "pg_isready --username=koel --dbname=koel",
+        "interval": "5s",
+        "timeout": "5s",
+        "retries": 20,
+        "startPeriod": "10s"
+      }
+    }
+  ]
+}

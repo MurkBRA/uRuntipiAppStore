@@ -1,0 +1,47 @@
+{
+  "name": "ZenNotes",
+  "available": true,
+  "port": 7879,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "zennotes",
+  "description": "📝 ZenNotes is a powerful note-taking application for creating, editing, and organizing Markdown notes. It helps users build structured knowledge collections, connect related ideas, and quickly find information through full-text search.",
+  "tipi_version": 1,
+  "version": "2.97.0",
+  "categories": [
+    "utilities",
+    "data"
+  ],
+  "short_desc": "A keyboard-first Markdown workspace for notes",
+  "author": "ZenNotes",
+  "source": "https://github.com/ZenNotes/zennotes",
+  "website": "https://zennotes.org/",
+  "uid": 1000,
+  "gid": 1000,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Container User (UID:GID)",
+      "hint": "Process user and group ID (UID:GID). Keep 1000:1000 unless custom host permissions are required.",
+      "required": false,
+      "default": "1000:1000",
+      "regex": "^[0-9]+(:[0-9]+)?$",
+      "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
+      "env_variable": "APP_CONTAINER_USER"
+    },
+    {
+      "type": "random",
+      "label": "ZenNotes password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796728945207,
+  "updated_at": 1796729005207,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

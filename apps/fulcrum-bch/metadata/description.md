@@ -13,7 +13,7 @@ Donations are never expected, but if LoneStrike Labs apps are useful to you, the
 This package integrates with **bitcoin-cash-node** on the Runtipi shared network (`tipi_main_network`). You can customize the target hostnames, ports, and RPC credentials in the install form fields.
 
 ## Links
-- **Upstream Version**: `2.1.4`
+- **Upstream Version**: `2.1.4-patch.1`
 - **Website**: https://github.com/cculianu/Fulcrum
 - **Source Repository**: https://github.com/danhaus93-ops/umbrel-bch-apps
 - **Support**: https://github.com/danhaus93-ops/umbrel-bch-apps/issues

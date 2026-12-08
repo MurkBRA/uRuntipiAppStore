@@ -1,0 +1,40 @@
+services:
+  zennotes:
+    image: adibhanna/zennotes:2.97.0
+    user: ${APP_CONTAINER_USER:-1000:1000}
+    volumes:
+      - ${APP_DATA_DIR}/data/vault:/workspace
+      - ${APP_DATA_DIR}/data/app_data:/data
+    environment:
+      - ZENNOTES_BIND=0.0.0.0:7878
+      - ZENNOTES_CONFIG_PATH=/data/server.json
+      - ZENNOTES_DEFAULT_VAULT_PATH=/workspace
+      - ZENNOTES_BROWSE_ROOTS=/workspace
+      - ZENNOTES_AUTH_TOKEN=${APP_PASSWORD}
+      - ZENNOTES_ALLOW_INSECURE_NOAUTH=0
+      - ZENNOTES_PERSIST_SESSIONS=1
+      - ZENNOTES_TRUSTED_PROXIES=172.16.0.0/12
+    depends_on:
+      zennotes-init-permissions:
+        condition: service_completed_successfully
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    x-runtipi:
+      internal_port: 7878
+      is_main: true
+  zennotes-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/vault:/target-0
+      - ${APP_DATA_DIR}/data/app_data:/target-1
+x-runtipi:
+  schema_version: 2

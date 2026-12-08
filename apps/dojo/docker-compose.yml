@@ -1,6 +1,6 @@
 services:
   dojo:
-    image: ghcr.io/dojo-open-source-project/dojo-nginx:1.29.3-umbrel19
+    image: ghcr.io/dojo-open-source-project/dojo-nginx:1.30.0-umbrel1
     user: ${APP_CONTAINER_USER:-1000:1000}
     ports:
       - 3028:8080/tcp
@@ -9,7 +9,7 @@ services:
     environment:
       - COMMON_BTC_NETWORK=${APP_DOJO_BTC_NETWORK}
       - DOJO_CHAIN=${APP_DOJO_CHAIN}
-      - DOJO_VERSION_TAG=1.29.3
+      - DOJO_VERSION_TAG=1.30.0
       - DOJO_API_PORT=3028
       - DOJO_HIDDEN_SERVICE=${APP_DOJO_HIDDEN_SERVICE}
       - DOJO_PUBLIC_EXPLORER=mempoolhqx4isw62xs7abwphsq7ldayuidyx2v2oethdhhj6mlo2r6ad.onion
@@ -27,7 +27,7 @@ services:
       add_to_main_network: true
       is_main: true
   dojo-db:
-    image: ghcr.io/dojo-open-source-project/dojo-db:1.7.0-umbrel19
+    image: ghcr.io/dojo-open-source-project/dojo-db:1.7.0-umbrel1
     volumes:
       - ${APP_DATA_DIR}/data/mysql:/var/lib/mysql
     environment:
@@ -46,7 +46,7 @@ services:
     x-runtipi:
       add_to_main_network: true
   dojo-node:
-    image: ghcr.io/dojo-open-source-project/dojo-nodejs:1.29.3-umbrel19
+    image: ghcr.io/dojo-open-source-project/dojo-nodejs:1.30.0-umbrel1
     command: sh -c 'if [ "$$SOROBAN_ANNOUNCE" = "on" ]; then n=0; while [ ! -f /var/lib/tor/hsv3soroban/hostname ] && [ $$n -lt 90 ]; do n=$$((n+1)); sleep 2; done; fi; exec /home/node/app/wait-for-it.sh dojo-db:3306 --timeout=720 --strict -- /home/node/app/restart.sh'
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
@@ -56,7 +56,7 @@ services:
     environment:
       - HOME=/home/node
       - COMMON_BTC_NETWORK=${APP_DOJO_BTC_NETWORK}
-      - DOJO_VERSION_TAG=1.29.3
+      - DOJO_VERSION_TAG=1.30.0
       - NET_DOJO_MYSQL_IPV4=dojo-db
       - NET_DOJO_TOR_IPV4=${TOR_PROXY_IP}
       - TOR_SOCKS_PORT=${TOR_PROXY_PORT}
@@ -89,8 +89,8 @@ services:
       - NODE_API_KEY=${APP_DOJO_NODE_API_KEY}
       - NODE_ADMIN_KEY=${APP_DOJO_NODE_ADMIN_KEY}
       - NODE_JWT_SECRET=${APP_DOJO_NODE_JWT_SECRET}
-      - NODE_GAP_EXTERNAL=100
-      - NODE_GAP_INTERNAL=100
+      - NODE_GAP_EXTERNAL=1000
+      - NODE_GAP_INTERNAL=1000
       - NODE_ADDR_FILTER_THRESHOLD=1000
       - NODE_ADDR_DERIVATION_MIN_CHILD=2
       - NODE_ADDR_DERIVATION_MAX_CHILD=2
@@ -113,17 +113,55 @@ services:
     x-runtipi:
       add_to_main_network: true
   dojo-soroban:
-    image: ghcr.io/dojo-open-source-project/dojo-soroban:0.4.2-umbrel19
+    image: ghcr.io/dojo-open-source-project/dojo-soroban:0.4.2-umbrel1
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data/soroban:/home/soroban/data
     environment:
+      - SOROBAN_LOG_LEVEL=info
+      - SOROBAN_DOMAIN_MAIN=soroban
+      - SOROBAN_DOMAIN_TEST=soroban-test
+      - SOROBAN_ONION_FILE=/home/soroban/data/hostname
+      - SOROBAN_DHT_SERVER_MODE=off
+      - SOROBAN_ANNOUNCE_KEY_MAIN=soroban.cluster.mainnet.nodes
+      - SOROBAN_ANNOUNCE_KEY_TEST=soroban.cluster.testnet.nodes
+      - SOROBAN_P2P_ROOM_MAIN=soroban-dojo
+      - SOROBAN_P2P_ROOM_TEST=soroban-dojo-test
+      - SOROBAN_P2P_LISTEN_PORT=1042
+      - SOROBAN_P2P_LOWWATER=16
+      - SOROBAN_P2P_HIGHWATER=40
+      - SOROBAN_P2P_PEERSTORE_FILE=/home/soroban/data/peerstore
+      - SOROBAN_P2P_BOOTSTRAP_MAIN=/onion3/mainq7mcl4v74chajbkum2lbwt57v6nrh7xob36yzft3wumc4c6bweyd:8043/p2p/16Uiu2HAmMuSBrBZUhA5crgPZ177WcrHRayyWy9KEuMBC1eU2Haik,/onion3/mainuz2njlb2xzyv2toazln6dn5uxwne6f5pqyhspj64mwov4ol5iiyd:8043/p2p/16Uiu2HAm4aVNSPB9FAchDEyVD3EmiXmND8Q72Lw37JWSqYSLxwUN,/onion3/mainghjzdkk27k2qaszorxubtj6v5cjx2epq2eibso3bqccttxvqcuqd:8055/p2p/16Uiu2HAm722GWWwkXMWvMHMY4iWgBxxbk3jNEKYyx5k956W8bern,/onion3/maingcdb5iqmzloaamj47nlpoylvq2pwd243xthbatfgeanchys5tuyd:8055/p2p/16Uiu2HAm1pZHHrNXUrV3buwwRGB5hS2v4dBV2PkB6C6T3EkgkCfH,/onion3/mainjqnhx5fdlnybynjz4tlf7bhqsu4lh6g7nxfwdktq5exvgw4iryad:8043/p2p/16Uiu2HAm4zAwRPKRTsiz8jUzXyUcG5d6VU9cQi4BWo4oq8HxV1yg
+      - SOROBAN_P2P_BOOTSTRAP_TEST=/onion3/sorisiuznu6pq6bu3mi5wju3tbgqvxukjcwq43zoiywdqspea2bjjtid:8043/p2p/16Uiu2HAmQTYgs7ec8tdXmLBhoVeFcmQTdGCso95cqLGKMt3B4qCL,/onion3/sor6dlytdec7povaomplfylbgmxwfvk3nezejsme57iymqgfpm3eloid:8045/p2p/16Uiu2HAkvsdHAUzhEP7nhrD8oB3BnAKqEyku7RFCbX1whhoBwoNn,/onion3/sorqyjhyngcninys3yqdr6lth22wmdcs6bsu7k2fbgkajcixcmadfayd:8047/p2p/16Uiu2HAm1FiuZhRn23RsSTzkDbM1KXwthWxuKoUyuuEmbGrCpVxf,/onion3/testuolntc6khi6he35ladivnd3k2qhluu62vgik5v74zxcvb2niskad:8043/p2p/16Uiu2HAmGDhC3ziYzsUUDMXbQ3VTZz3FBbRfoXXVi9A2FnSYYT3R,/onion3/testrxrg5lfkfsdvlmibat752t7ufanvitbv3hz5mjvpw5owlrxfabid:8043/p2p/16Uiu2HAmR5iYTB9vU5C1CqirZ2ty1aKuzHm4z6QAwgjtVP5nVLFJ
+      - SOROBAN_GOSSIP_D=10
+      - SOROBAN_GOSSIP_DLO=8
+      - SOROBAN_GOSSIP_DHI=20
+      - SOROBAN_GOSSIP_DOUT=5
+      - SOROBAN_GOSSIP_DSCORE=7
+      - SOROBAN_GOSSIP_DLAZY=10
+      - SOROBAN_GOSSIP_PRUNE_PEERS=40
+      - SOROBAN_GOSSIP_LIMIT=40
+      - SOROBAN_IPC_CHILD_COUNT=2
+      - SOROBAN_IPC_NATS_PORT=4322
       - HOME=/home/soroban
       - COMMON_BTC_NETWORK=${APP_DOJO_BTC_NETWORK}
       - NET_DOJO_SOROBAN_IPV4=dojo-soroban
       - SOROBAN_PORT=4242
       - SOROBAN_ANNOUNCE=off
+    depends_on:
+      dojo-init-permissions:
+        condition: service_completed_successfully
     x-runtipi:
       add_to_main_network: true
+  dojo-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/soroban:/target-0
 x-runtipi:
   schema_version: 2

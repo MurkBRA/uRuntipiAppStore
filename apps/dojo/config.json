@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "dojo",
   "description": "Dojo indexes your own wallets against your own Bitcoin node, so the addresses and balances you look up never leave your Runtipi. Pair a wallet to it and nobody else learns which coins are yours.",
-  "tipi_version": 1,
-  "version": "1.29.3",
+  "tipi_version": 2,
+  "version": "1.30.0",
   "categories": [
     "finance"
   ],
@@ -171,7 +171,7 @@
     "amd64"
   ],
   "created_at": 1796300454241,
-  "updated_at": 1796300514241,
+  "updated_at": 1796729002844,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

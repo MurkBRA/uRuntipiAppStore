@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "docuseal",
-      "image": "docuseal/docuseal:3.4.1",
+      "image": "docuseal/docuseal:3.4.2",
       "isMain": true,
       "internalPort": 3000,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
@@ -20,9 +20,14 @@
           "containerPath": "/data/docuseal"
         }
       ],
-      "dependsOn": [
-        "docuseal-db"
-      ]
+      "dependsOn": {
+        "docuseal-db": {
+          "condition": "service_started"
+        },
+        "docuseal-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "docuseal-db",
@@ -45,6 +50,24 @@
         {
           "hostPath": "${APP_DATA_DIR}/data/db",
           "containerPath": "/var/lib/postgresql/data"
+        }
+      ]
+    },
+    {
+      "name": "docuseal-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/app",
+          "containerPath": "/target-0"
         }
       ]
     }

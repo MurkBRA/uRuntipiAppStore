@@ -1,17 +1,17 @@
 # Passky Client
 
-> Simple, modern, lightweight, open source and secure password manager
+> Simple, modern, open source and secure password manager
 
-With Passky, you can easily and securely store all of your passwords in one place.
+Passky keeps your logins, passkeys, SSH keys, PGP keys, secure notes and payment cards in one vault. Everything is encrypted on your device before it leaves it, so not even the server can read your data.
 
-Say goodbye to the hassle of remembering multiple complex passwords - with Passky, all you need is one master password to access all of your accounts.
+This app is the Passky web vault. Use it in any browser with your Passky Server on Runtipi, or with the official Passky servers.
 
-Passky uses advanced encryption technology to keep your passwords safe and secure, so you can have peace of mind knowing that your sensitive information is protected.
+Passky can also find weak, reused and old passwords, keep the two factor codes of your logins, share folders with people you verified, and import from Bitwarden, 1Password, LastPass, KeePassXC, Chrome, Firefox and more.
 
-Plus, Passky is easy to use and available on all of your devices, so you can access your passwords wherever you go. Try Passky today and take control of your online security!
+Passky is also available for Windows, macOS, Linux, Android and as a browser extension. All of them work with your Passky Server on Runtipi.
 
 ## Links
-- **Upstream Version**: `8.1.1`
+- **Upstream Version**: `10.2.0`
 - **Website**: https://passky.org
-- **Source Repository**: https://github.com/Rabbit-Company/Passky-Website
+- **Source Repository**: https://github.com/Rabbit-Company/Passky-Client
 - **Support**: https://passky.org/contact

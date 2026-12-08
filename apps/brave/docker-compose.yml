@@ -1,0 +1,17 @@
+services:
+  brave:
+    image: ghcr.io/linuxserver/brave:1.100.62-ls149
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - FILE_MANAGER_PATH=/config/Downloads
+      - DISABLE_SUDO=true
+      - DISABLE_TERMINALS=true
+    shm_size: 1gb
+    x-runtipi:
+      internal_port: 3000
+      is_main: true
+x-runtipi:
+  schema_version: 2

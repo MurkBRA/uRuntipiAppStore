@@ -1,0 +1,35 @@
+services:
+  tududi:
+    image: chrisvel/tududi:2.1.6
+    volumes:
+      - ${APP_DATA_DIR}/data/uploads:/app/uploads
+      - ${APP_DATA_DIR}/data/backups:/app/backups
+    environment:
+      - TUDUDI_USER_EMAIL=${TUDUDI_USER_EMAIL}
+      - TUDUDI_USER_PASSWORD=${APP_PASSWORD}
+      - TUDUDI_SESSION_SECRET=${APP_TUDUDI_SESSION_SECRET}
+      - TUDUDI_TRUST_PROXY=true
+      - DATABASE_URL=postgres://tududi:${APP_TUDUDI_DB_PASSWORD}@tududi-db:5432/tududi
+      - PUID=1000
+      - PGID=1000
+    depends_on:
+      tududi-db:
+        condition: service_healthy
+    x-runtipi:
+      internal_port: 3002
+      is_main: true
+  tududi-db:
+    image: postgres:16-alpine
+    volumes:
+      - ${APP_DATA_DIR}/data/db:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=tududi
+      - POSTGRES_USER=tududi
+      - POSTGRES_PASSWORD=${APP_TUDUDI_DB_PASSWORD}
+    healthcheck:
+      test: pg_isready -U tududi -d tududi
+      interval: 5s
+      timeout: 3s
+      retries: 10
+x-runtipi:
+  schema_version: 2

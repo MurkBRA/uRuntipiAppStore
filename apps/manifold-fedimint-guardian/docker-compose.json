@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "manifold-fedimint-guardian",
-      "image": "ghcr.io/fedibtc/manifold-fman:cce6c56bb9cbf6d3dfa082b3f6be278ea9cf59e0",
+      "image": "ghcr.io/fedibtc/manifold-fman:3bf597d3f73122678d91b69c2c32da7dfa850084",
       "isMain": true,
       "internalPort": 8181,
       "addToMainNetwork": true,
@@ -39,18 +39,42 @@
         },
         {
           "key": "FLEET_MANAGER_ADMIN_HTTP_PASSWORD_FILE",
-          "value": "/admin-password"
+          "value": "/data/.admin-password"
         }
       ],
       "volumes": [
         {
           "hostPath": "${APP_DATA_DIR}/data",
           "containerPath": "/data"
-        },
+        }
+      ],
+      "dependsOn": {
+        "manifold-fedimint-guardian-init-password": {
+          "condition": "service_completed_successfully"
+        }
+      }
+    },
+    {
+      "name": "manifold-fedimint-guardian-init-password",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "environment": [
         {
-          "hostPath": "${APP_DATA_DIR}/data/admin-password",
-          "containerPath": "/admin-password",
-          "readOnly": true
+          "key": "ADMIN_PASSWORD",
+          "value": "${APP_PASSWORD}"
+        }
+      ],
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "umask 077 && printf '%s\\n' \"$$ADMIN_PASSWORD\" > /data/.admin-password && chmod 600 /data/.admin-password"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data",
+          "containerPath": "/data"
         }
       ]
     }

@@ -865,6 +865,7 @@ export function copyAndPrepareAppDataFiles(
       if (normRel === "hooks" || normRel.startsWith("hooks/")) continue;
       if (!relDir && IGNORED_PACKAGE_ROOT_FILES.has(entry.name)) continue;
       if (!relDir && !keepTor && TOR_ROOT_FILES.has(entry.name)) continue;
+      if (!relDir && appId === "manifold-fedimint-guardian" && entry.name === "admin-password.template") continue;
       if (entry.name === ".gitkeep") continue;
 
       const fullSrcPath = path.join(currentSrcDir, entry.name);
