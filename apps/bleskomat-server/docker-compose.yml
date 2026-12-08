@@ -19,7 +19,10 @@ services:
       - BLESKOMAT_SERVER_ADMIN_PASSWORD_PLAINTEXT=${APP_PASSWORD}
       - BLESKOMAT_SERVER_ENV_FILEPATH=./data/.env
     depends_on:
-      - bleskomat-server-db
+      bleskomat-server-db:
+        condition: service_started
+      bleskomat-server-init-permissions:
+        condition: service_completed_successfully
     stop_grace_period: 1m
     x-runtipi:
       internal_port: 3333
@@ -36,5 +39,15 @@ services:
     stop_grace_period: 1m
     x-runtipi:
       add_to_main_network: true
+  bleskomat-server-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/web:/target-0
 x-runtipi:
   schema_version: 2

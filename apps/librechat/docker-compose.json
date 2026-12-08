@@ -80,10 +80,17 @@
           "containerPath": "/app/api/logs"
         }
       ],
-      "dependsOn": [
-        "librechat-mongodb",
-        "librechat-rag_api"
-      ]
+      "dependsOn": {
+        "librechat-mongodb": {
+          "condition": "service_started"
+        },
+        "librechat-rag_api": {
+          "condition": "service_started"
+        },
+        "librechat-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "librechat-mongodb",
@@ -119,7 +126,12 @@
           "hostPath": "${APP_DATA_DIR}/data/meilisearch",
           "containerPath": "/meili_data"
         }
-      ]
+      ],
+      "dependsOn": {
+        "librechat-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "librechat-vectordb",
@@ -143,7 +155,14 @@
           "hostPath": "${APP_DATA_DIR}/data/vectordb",
           "containerPath": "/var/lib/postgresql/data"
         }
-      ]
+      ],
+      "healthCheck": {
+        "test": "pg_isready -U myuser -d mydatabase",
+        "interval": "5s",
+        "timeout": "5s",
+        "retries": 20,
+        "startPeriod": "10s"
+      }
     },
     {
       "name": "librechat-rag_api",
@@ -174,8 +193,40 @@
           "value": "user_provided"
         }
       ],
-      "dependsOn": [
-        "librechat-vectordb"
+      "dependsOn": {
+        "librechat-vectordb": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "librechat-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ \"$$(stat -c '%u' /target-2 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2) && mkdir -p /target-3 && ([ \"$$(stat -c '%u' /target-3 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-3)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/api/images",
+          "containerPath": "/target-0"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/api/uploads",
+          "containerPath": "/target-1"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/api/logs",
+          "containerPath": "/target-2"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/meilisearch",
+          "containerPath": "/target-3"
+        }
       ]
     }
   ]

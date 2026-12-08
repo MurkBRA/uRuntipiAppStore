@@ -2,13 +2,13 @@ services:
   bark-wallet:
     image: secondark/bark-web:0.12.0
     depends_on:
-      - bark-wallet-api
-      - bark-wallet-barkd
+      - api
+      - barkd
     stop_grace_period: 1m
     x-runtipi:
       internal_port: 8080
       is_main: true
-  bark-wallet-api:
+  api:
     image: secondark/bark-web-api:0.12.0
     command: sh -c "umask 077 && mkdir -p /tmp/auth && printf '%s' \"$$APP_PASSWORD\" > /tmp/auth/ui_password && printf '%s' \"$$SESSION_SECRET\" > /tmp/auth/ui_session_secret && unset APP_PASSWORD SESSION_SECRET && exec node dist/index.js"
     volumes:
@@ -22,14 +22,14 @@ services:
       - SESSION_SECRET=${APP_BARK_WALLET_SESSION_SECRET}
       - WALLET_DIR=/wallet-data/.bark
       - WALLET_DATA_PATH=/Apps/bark-wallet/data/wallet/.bark/
-      - BARKD_URL=http://bark-wallet-barkd:4000
+      - BARKD_URL=http://barkd:4000
       - ARK_SERVER=https://ark.second.tech
       - CHAIN_SOURCE=https://mempool.second.tech/api
       - BARK_NETWORK=mainnet
     depends_on:
-      - bark-wallet-barkd
+      - barkd
     stop_grace_period: 1m
-  bark-wallet-barkd:
+  barkd:
     image: secondark/bark:0.9.0
     command: sh -c "mkdir -p /data/.bark && chown -R 1000:1000 /data && exec setpriv --reuid 1000 --regid 1000 --clear-groups /usr/local/bin/barkd --port 4000 --host 0.0.0.0 --datadir /data/.bark --expose-mnemonic"
     user: '0:0'

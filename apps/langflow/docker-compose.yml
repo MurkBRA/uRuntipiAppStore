@@ -11,6 +11,9 @@ services:
       - LANGFLOW_AUTO_LOGIN=true
       - LANGFLOW_SUPERUSER_PASSWORD=${APP_PASSWORD}
       - LANGFLOW_DATABASE_URL=postgresql://langflow:langflow@langflow-db:5432/langflow
+    depends_on:
+      langflow-init-permissions:
+        condition: service_completed_successfully
     x-runtipi:
       internal_port: 7860
       is_main: true
@@ -22,5 +25,15 @@ services:
       - POSTGRES_USER=langflow
       - POSTGRES_PASSWORD=langflow
       - POSTGRES_DB=langflow
+  langflow-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/app:/target-0
 x-runtipi:
   schema_version: 2

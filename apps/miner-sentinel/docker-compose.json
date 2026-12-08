@@ -14,7 +14,7 @@
         }
       ],
       "dependsOn": [
-        "miner-sentinel-backend"
+        "backend"
       ]
     },
     {
@@ -49,7 +49,7 @@
       }
     },
     {
-      "name": "miner-sentinel-backend",
+      "name": "backend",
       "image": "dcbert/minersentinel-backend:v1.2.0",
       "stopGracePeriod": "1m",
       "command": "sh -c \"\n  python manage.py migrate &&\n  python manage.py collectstatic --noinput &&\n  (python manage.py createsuperuser --no-input ||\n  echo 'Superuser already exists or created — winning!') &&\n  gunicorn minersentinel.wsgi:application --bind 0.0.0.0:8000 --workers 2 --timeout 120\n\"",
@@ -111,9 +111,11 @@
           "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
         }
       ],
-      "dependsOn": [
-        "miner-sentinel-db"
-      ]
+      "dependsOn": {
+        "miner-sentinel-db": {
+          "condition": "service_healthy"
+        }
+      }
     },
     {
       "name": "miner-sentinel-data-service",
@@ -142,7 +144,7 @@
         },
         {
           "key": "BACKEND_URL",
-          "value": "http://miner-sentinel-backend:8000"
+          "value": "http://backend:8000"
         },
         {
           "key": "BITAXE_POLL_INTERVAL",
@@ -157,10 +159,14 @@
           "value": 300
         }
       ],
-      "dependsOn": [
-        "miner-sentinel-db",
-        "miner-sentinel-backend"
-      ]
+      "dependsOn": {
+        "miner-sentinel-db": {
+          "condition": "service_healthy"
+        },
+        "backend": {
+          "condition": "service_started"
+        }
+      }
     }
   ]
 }

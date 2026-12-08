@@ -39,7 +39,6 @@
       "name": "torq-db",
       "image": "timescale/timescaledb:2.8.1-pg14",
       "addToMainNetwork": true,
-      "user": "${APP_CONTAINER_USER:-1000:1000}",
       "stopGracePeriod": "1m",
       "environment": [
         {

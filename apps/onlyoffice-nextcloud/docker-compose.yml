@@ -4,7 +4,7 @@ services:
     environment:
       - DOCS_ADDRESS=http://${APP_DOMAIN}:5672
       - DOCS_INTERNAL_ADDRESS=http://onlyoffice-nextcloud-documentserver
-      - NEXTCLOUD_INTERNAL_ADDRESS=http://nextcloud_web_1
+      - NEXTCLOUD_INTERNAL_ADDRESS=http://nextcloud
       - NEXTCLOUD_WEB_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
     x-runtipi:
       internal_port: 3000

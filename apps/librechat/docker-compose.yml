@@ -23,8 +23,12 @@ services:
       - JWT_SECRET=16f8c0ef4a5d391b26034086c628469d3f9f497f08163ab9b40137092f2909ef
       - JWT_REFRESH_SECRET=eaa5191f2914e30b9387fd84e254e4ba6fc51b4654968a9b0803b456a54b8418
     depends_on:
-      - librechat-mongodb
-      - librechat-rag_api
+      librechat-mongodb:
+        condition: service_started
+      librechat-rag_api:
+        condition: service_started
+      librechat-init-permissions:
+        condition: service_completed_successfully
     x-runtipi:
       internal_port: 3080
       is_main: true
@@ -42,6 +46,9 @@ services:
       - MEILI_HOST=http://librechat-meilisearch:7700
       - MEILI_NO_ANALYTICS=true
       - MEILI_MASTER_KEY=DrhYf7zENyR6AlUCKmnz0eYASOQdl6zxH7s7MKFSfFCt
+    depends_on:
+      librechat-init-permissions:
+        condition: service_completed_successfully
   librechat-vectordb:
     image: ankane/pgvector:v0.5.1
     volumes:
@@ -50,6 +57,12 @@ services:
       - POSTGRES_DB=mydatabase
       - POSTGRES_USER=myuser
       - POSTGRES_PASSWORD=mypassword
+    healthcheck:
+      test: pg_isready -U myuser -d mydatabase
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
   librechat-rag_api:
     image: ghcr.io/danny-avila/librechat-rag-api-dev-lite:v0.7.3
     environment:
@@ -60,6 +73,20 @@ services:
       - ANTHROPIC_API_KEY=user_provided
       - ASSISTANTS_API_KEY=user_provided
     depends_on:
-      - librechat-vectordb
+      librechat-vectordb:
+        condition: service_healthy
+  librechat-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ "$$(stat -c ''%u'' /target-2 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2) && mkdir -p /target-3 && ([ "$$(stat -c ''%u'' /target-3 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-3)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/api/images:/target-0
+      - ${APP_DATA_DIR}/data/api/uploads:/target-1
+      - ${APP_DATA_DIR}/data/api/logs:/target-2
+      - ${APP_DATA_DIR}/data/meilisearch:/target-3
 x-runtipi:
   schema_version: 2

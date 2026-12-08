@@ -16,6 +16,15 @@ services:
       - OCEAN_NO_TLS=true
       - OCEAN_NO_PROFILER=true
       - OCEAN_UTXO_EXPIRY_DURATION_IN_SECONDS=240
+    depends_on:
+      tdex-init-permissions:
+        condition: service_completed_successfully
+    healthcheck:
+      test: bash -c 'echo >/dev/tcp/127.0.0.1/18000'
+      interval: 2s
+      timeout: 2s
+      retries: 15
+      start_period: 1s
     tty: true
     stop_grace_period: 1m
   tdex-tdexd:
@@ -29,11 +38,14 @@ services:
       - TDEX_OPERATOR_LISTENING_PORT=9092
       - TDEX_TRADE_LISTENING_PORT=9092
       - TDEX_NO_OPERATOR_TLS=true
-      - TDEX_WALLET_ADDR=oceand:18000
+      - TDEX_WALLET_ADDR=tdex-oceand:18000
       - TDEX_CONNECT_ADDR=${APP_TDEX_DAEMON_HIDDEN_SERVICE}
       - TDEX_CONNECT_PROTO=http
     depends_on:
-      - tdex-oceand
+      tdex-oceand:
+        condition: service_healthy
+      tdex-init-permissions:
+        condition: service_completed_successfully
     tty: true
     stop_grace_period: 1m
   tdex-dashboard:
@@ -42,5 +54,16 @@ services:
       - USE_PROXY=false
       - IS_PACKAGED=true
       - TRADER_HIDDEN_SERVICE=${APP_TDEX_DAEMON_HIDDEN_SERVICE}
+  tdex-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-1)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/ocean-data:/target-0
+      - ${APP_DATA_DIR}/data/tdexd:/target-1
 x-runtipi:
   schema_version: 2

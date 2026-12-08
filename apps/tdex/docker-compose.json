@@ -45,7 +45,19 @@
           "hostPath": "${APP_DATA_DIR}/data/ocean-data",
           "containerPath": "/home/ocean/.oceand"
         }
-      ]
+      ],
+      "healthCheck": {
+        "test": "bash -c 'echo >/dev/tcp/127.0.0.1/18000'",
+        "interval": "2s",
+        "timeout": "2s",
+        "retries": 15,
+        "startPeriod": "1s"
+      },
+      "dependsOn": {
+        "tdex-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "tdex-tdexd",
@@ -71,7 +83,7 @@
         },
         {
           "key": "TDEX_WALLET_ADDR",
-          "value": "oceand:18000"
+          "value": "tdex-oceand:18000"
         },
         {
           "key": "TDEX_CONNECT_ADDR",
@@ -95,9 +107,14 @@
           "tcp": true
         }
       ],
-      "dependsOn": [
-        "tdex-oceand"
-      ]
+      "dependsOn": {
+        "tdex-oceand": {
+          "condition": "service_healthy"
+        },
+        "tdex-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "tdex-dashboard",
@@ -114,6 +131,28 @@
         {
           "key": "TRADER_HIDDEN_SERVICE",
           "value": "${APP_TDEX_DAEMON_HIDDEN_SERVICE}"
+        }
+      ]
+    },
+    {
+      "name": "tdex-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo 1000:1000 | cut -d: -f1)\" ] || chown -R 1000:1000 /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo 1000:1000 | cut -d: -f1)\" ] || chown -R 1000:1000 /target-1)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/ocean-data",
+          "containerPath": "/target-0"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/tdexd",
+          "containerPath": "/target-1"
         }
       ]
     }

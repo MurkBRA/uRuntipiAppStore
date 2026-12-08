@@ -9,7 +9,10 @@ services:
       - DB_PATH=/var/lib/bitaxe/bitaxe_sentry.db
       - DB_DATA_DIR=/var/lib/bitaxe
     depends_on:
-      - bitaxe-sentry-sentry
+      bitaxe-sentry-sentry:
+        condition: service_started
+      bitaxe-sentry-init-permissions:
+        condition: service_completed_successfully
     stop_grace_period: 1m
     x-runtipi:
       internal_port: 7070
@@ -22,6 +25,19 @@ services:
     environment:
       - DB_PATH=/var/lib/bitaxe/bitaxe_sentry.db
       - DB_DATA_DIR=/var/lib/bitaxe
+    depends_on:
+      bitaxe-sentry-init-permissions:
+        condition: service_completed_successfully
     stop_grace_period: 1m
+  bitaxe-sentry-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/sentry:/target-0
 x-runtipi:
   schema_version: 2

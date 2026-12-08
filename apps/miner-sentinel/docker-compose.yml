@@ -4,7 +4,7 @@ services:
     environment:
       - VITE_API_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
     depends_on:
-      - miner-sentinel-backend
+      - backend
     stop_grace_period: 1m
     x-runtipi:
       internal_port: 80
@@ -23,7 +23,7 @@ services:
       timeout: 5s
       retries: 5
     stop_grace_period: 1m
-  miner-sentinel-backend:
+  backend:
     image: dcbert/minersentinel-backend:v1.2.0
     command: |-
       sh -c "
@@ -49,7 +49,8 @@ services:
       - DJANGO_SUPERUSER_EMAIL=${DJANGO_SUPERUSER_EMAIL}
       - API_BASE_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
     depends_on:
-      - miner-sentinel-db
+      miner-sentinel-db:
+        condition: service_healthy
     stop_grace_period: 1m
   miner-sentinel-data-service:
     image: dcbert/minersentinel-data-service:v1.2.0
@@ -59,13 +60,15 @@ services:
       - POSTGRES_DB=minersentinel
       - POSTGRES_USER=minersentinel
       - POSTGRES_PASSWORD=minersentinel
-      - BACKEND_URL=http://miner-sentinel-backend:8000
+      - BACKEND_URL=http://backend:8000
       - BITAXE_POLL_INTERVAL=60
       - AVALON_POLL_INTERVAL=60
       - POOL_POLL_INTERVAL=300
     depends_on:
-      - miner-sentinel-db
-      - miner-sentinel-backend
+      miner-sentinel-db:
+        condition: service_healthy
+      backend:
+        condition: service_started
     stop_grace_period: 1m
 x-runtipi:
   schema_version: 2

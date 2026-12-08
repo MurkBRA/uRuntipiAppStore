@@ -14,11 +14,11 @@
         }
       ],
       "dependsOn": [
-        "nostrudel-cors"
+        "cors"
       ]
     },
     {
-      "name": "nostrudel-cors",
+      "name": "cors",
       "image": "ghcr.io/hzrd149/docker-cors-anywhere:0.4.5",
       "environment": [
         {

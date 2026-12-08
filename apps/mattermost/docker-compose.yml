@@ -20,6 +20,8 @@ services:
     depends_on:
       mattermost-db:
         condition: service_healthy
+      mattermost-init-permissions:
+        condition: service_completed_successfully
     stop_grace_period: 1m
     x-runtipi:
       internal_port: 8000
@@ -39,5 +41,19 @@ services:
       timeout: 5s
       retries: 5
     stop_grace_period: 1m
+  mattermost-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ "$$(stat -c ''%u'' /target-2 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2) && mkdir -p /target-3 && ([ "$$(stat -c ''%u'' /target-3 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-3) && mkdir -p /target-4 && ([ "$$(stat -c ''%u'' /target-4 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-4)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/app/mattermost/config:/target-0
+      - ${APP_DATA_DIR}/data/app/mattermost/data:/target-1
+      - ${APP_DATA_DIR}/data/app/mattermost/logs:/target-2
+      - ${APP_DATA_DIR}/data/app/mattermost/plugins:/target-3
+      - ${APP_DATA_DIR}/data/app/mattermost/client-plugins:/target-4
 x-runtipi:
   schema_version: 2

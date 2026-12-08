@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "zabbix",
   "description": "⚠️ Zabbix may take a few minutes to initialize after installation. Please be patient.",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "8.0.0",
   "categories": [
     "network",
@@ -21,7 +21,7 @@
     "amd64"
   ],
   "created_at": 1792501513504,
-  "updated_at": 1794005949748,
+  "updated_at": 1796732807404,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

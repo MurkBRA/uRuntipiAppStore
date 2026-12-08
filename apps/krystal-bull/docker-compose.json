@@ -44,9 +44,14 @@
           "containerPath": "/log"
         }
       ],
-      "dependsOn": [
-        "krystal-bull-oracleserver"
-      ]
+      "dependsOn": {
+        "krystal-bull-oracleserver": {
+          "condition": "service_started"
+        },
+        "krystal-bull-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "krystal-bull-oracleserver",
@@ -81,6 +86,33 @@
         {
           "hostPath": "${APP_DATA_DIR}/data/oracleserver",
           "containerPath": "/bitcoin-s"
+        }
+      ],
+      "dependsOn": {
+        "krystal-bull-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
+    },
+    {
+      "name": "krystal-bull-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/oracleserver",
+          "containerPath": "/target-0"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/log",
+          "containerPath": "/target-1"
         }
       ]
     }

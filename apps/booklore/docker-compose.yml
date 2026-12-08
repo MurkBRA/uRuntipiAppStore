@@ -11,7 +11,7 @@ services:
       - DATABASE_PASSWORD=booklorepass
     depends_on:
       booklore-db:
-        condition: service_started
+        condition: service_healthy
     x-runtipi:
       internal_port: 6060
       is_main: true
@@ -24,5 +24,11 @@ services:
       - MARIADB_USER=bookloreuser
       - MARIADB_PASSWORD=booklorepass
       - MARIADB_ROOT_PASSWORD=rootpass
+    healthcheck:
+      test: healthcheck.sh --connect --innodb_initialized
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
 x-runtipi:
   schema_version: 2

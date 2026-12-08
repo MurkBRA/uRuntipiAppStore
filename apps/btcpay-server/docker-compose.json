@@ -82,10 +82,17 @@
           "readOnly": true
         }
       ],
-      "dependsOn": [
-        "btcpay-server-nbxplorer",
-        "btcpay-server-postgres"
-      ]
+      "dependsOn": {
+        "btcpay-server-nbxplorer": {
+          "condition": "service_started"
+        },
+        "btcpay-server-postgres": {
+          "condition": "service_started"
+        },
+        "btcpay-server-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "btcpay-server-nbxplorer",
@@ -145,9 +152,14 @@
           "containerPath": "/data"
         }
       ],
-      "dependsOn": [
-        "btcpay-server-postgres"
-      ]
+      "dependsOn": {
+        "btcpay-server-postgres": {
+          "condition": "service_started"
+        },
+        "btcpay-server-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "btcpay-server-postgres",
@@ -170,6 +182,28 @@
         {
           "hostPath": "${APP_DATA_DIR}/data/postgres",
           "containerPath": "/var/lib/postgresql/data"
+        }
+      ]
+    },
+    {
+      "name": "btcpay-server-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/btcpay",
+          "containerPath": "/target-0"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/nbxplorer",
+          "containerPath": "/target-1"
         }
       ]
     }

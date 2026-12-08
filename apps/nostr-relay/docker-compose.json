@@ -43,7 +43,12 @@
           "hostPath": "${APP_DATA_DIR}/data/relay/db",
           "containerPath": "/app/db"
         }
-      ]
+      ],
+      "dependsOn": {
+        "nostr-relay-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "nostr-relay-relay-proxy",
@@ -65,8 +70,35 @@
           "containerPath": "/app/data"
         }
       ],
-      "dependsOn": [
-        "nostr-relay-relay"
+      "dependsOn": {
+        "nostr-relay-relay": {
+          "condition": "service_started"
+        },
+        "nostr-relay-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
+    },
+    {
+      "name": "nostr-relay-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/relay/db",
+          "containerPath": "/target-0"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/relay-proxy",
+          "containerPath": "/target-1"
+        }
       ]
     }
   ]

@@ -20,7 +20,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/docstore:/app/docstore
     environment:
-      - API_BASE=http://kokoro_web_1:8880/v1
+      - API_BASE=http://kokoro:8880/v1
       - API_MODEL_NAME=kokoro
       - BASE_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
       - AUTH_SECRET=${APP_SEED}
@@ -29,7 +29,20 @@ services:
       - TTS_PLAYBACK_TOKEN_SECRET=${APP_OPENREADER_PLAYBACK_SECRET}
       - COMPUTE_WORKER_HOST=0.0.0.0
       - COMPUTE_WORKER_PUBLIC_URL=http://openreader-playback.invalid
+    depends_on:
+      openreader-init-permissions:
+        condition: service_completed_successfully
     x-runtipi:
       add_to_main_network: true
+  openreader-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/docstore:/target-0
 x-runtipi:
   schema_version: 2

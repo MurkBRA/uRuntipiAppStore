@@ -37,6 +37,9 @@ services:
       - DCRD_EXTRA_ARGS=--txindex
       - TOR_PROXY_IP=${TOR_PROXY_IP}
       - TOR_PROXY_PORT=${TOR_PROXY_PORT}
+    depends_on:
+      dcrpulse-init-permissions:
+        condition: service_completed_successfully
     healthcheck:
       test: 'sh -c curl -k -u ${APP_SEED}:${APP_SEED} -H ''Content-Type: application/json'' -d ''{"jsonrpc":"1.0","method":"getinfo","params":[],"id":1}'' https://127.0.0.1:9109 || exit 1'
       interval: 30s
@@ -62,6 +65,8 @@ services:
     depends_on:
       dcrpulse-dcrd:
         condition: service_healthy
+      dcrpulse-init-permissions:
+        condition: service_completed_successfully
     healthcheck:
       test: sh -c nc -z 127.0.0.1 9110 && nc -z 127.0.0.1 9111 || exit 1
       interval: 10s
@@ -69,5 +74,15 @@ services:
       retries: 3
       start_period: 10s
     stop_grace_period: 1m
+  dcrpulse-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data:/target-0
 x-runtipi:
   schema_version: 2

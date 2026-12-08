@@ -3,8 +3,8 @@ services:
     image: ghcr.io/zcag/tela-proxy:0.12.2
     environment:
       - TELA_SITE_ADDRESS=:80
-      - TELA_UPSTREAM_BACKEND=backend:8080
-      - TELA_UPSTREAM_FRONTEND=frontend:80
+      - TELA_UPSTREAM_BACKEND=tela-backend:8080
+      - TELA_UPSTREAM_FRONTEND=tela-frontend:80
     depends_on:
       - tela-backend
       - tela-frontend

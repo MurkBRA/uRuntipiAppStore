@@ -6,7 +6,7 @@ services:
     environment:
       - LOCK_TRANSMISSION_CONFIG=1
       - CONFIG_LOCATION=/config/config.json
-      - 'CONFIG={"indexers": [], "transmission": {"host": "transmission_server_1", "port": 9091}}'
+      - 'CONFIG={"indexers": [], "transmission": {"host": "transmission", "port": 9091}}'
     stop_grace_period: 1m
     x-runtipi:
       internal_port: 5000

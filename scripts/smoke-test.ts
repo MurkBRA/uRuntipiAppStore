@@ -1,4 +1,5 @@
 import { type ChildProcess, execFileSync, spawn, spawnSync } from "node:child_process";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import net from "node:net";
 import os from "node:os";
@@ -33,6 +34,26 @@ const SKIP_CONTAINER_STARTUP = new Set([
   "immich",
   "immich-machine-learning", // Heavy ML models
   "nextcloud", // Multi-container complex bootstrap
+  // Apps that strictly exit on startup without live external bitcoind / lnd / electrs daemons:
+  "agora",
+  "bluewallet",
+  "circuitbreaker",
+  "elements",
+  "fedimint-gateway",
+  "fedimintd",
+  "gobrrr-pool",
+  "helipad",
+  "lightningmate",
+  "ln-visualizer",
+  "lndg",
+  "ordinals",
+  "pogolo",
+  "saifa",
+  "satwatch",
+  "sphinx-relay",
+  "squeaknode",
+  // Sidecar qoomon/docker-host requires host /lib/modules via modprobe (unavailable in CI runners)
+  "nginx-proxy-manager",
 ]);
 
 const EXTENSIONLESS_CONFIG_FILES = new Set(["torrc", "Caddyfile", "Dockerfile", "Procfile"]);
@@ -511,9 +532,18 @@ export function buildAppEnv(
         env[key] = String(field.default);
       } else if (field.type === "random") {
         const targetLen = typeof field.min === "number" ? field.min : 64;
-        env[key] = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
-          .repeat(Math.ceil(targetLen / 64))
-          .slice(0, targetLen);
+        if (field.encoding === "base64") {
+          const seedBytes = crypto.createHash("sha256").update(`smoketest-${appId}-${key}`).digest();
+          const buf = Buffer.alloc(targetLen);
+          for (let i = 0; i < targetLen; i++) {
+            buf[i] = seedBytes[i % seedBytes.length];
+          }
+          env[key] = buf.toString("base64");
+        } else {
+          env[key] = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+            .repeat(Math.ceil(targetLen / 64))
+            .slice(0, targetLen);
+        }
       } else if (field.type === "number") {
         env[key] = "1000";
       } else if (field.type === "boolean") {
@@ -585,7 +615,7 @@ async function pullImagesWithRetry(
   let lastErr = "";
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     log(`  - Pull attempt ${attempt}/${maxAttempts}...`);
-    const res = spawnSync("docker", ["compose", "-f", composePath, "pull"], {
+    const res = spawnSync("docker", ["compose", "-f", composePath, "pull", "--policy", "missing"], {
       env,
       encoding: "utf8",
       timeout: 180000,

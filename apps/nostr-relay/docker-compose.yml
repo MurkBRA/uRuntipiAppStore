@@ -17,6 +17,9 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/relay/config.toml:/app/config.toml
       - ${APP_DATA_DIR}/data/relay/db:/app/db
+    depends_on:
+      nostr-relay-init-permissions:
+        condition: service_completed_successfully
   nostr-relay-relay-proxy:
     image: ghcr.io/getumbrel/umbrel-nostr-relay-proxy:v1.2.1
     user: ${APP_CONTAINER_USER:-1000:1000}
@@ -26,6 +29,20 @@ services:
       - RELAY_HOST=nostr-relay-relay
       - RELAY_PORT=8080
     depends_on:
-      - nostr-relay-relay
+      nostr-relay-relay:
+        condition: service_started
+      nostr-relay-init-permissions:
+        condition: service_completed_successfully
+  nostr-relay-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/relay/db:/target-0
+      - ${APP_DATA_DIR}/data/relay-proxy:/target-1
 x-runtipi:
   schema_version: 2

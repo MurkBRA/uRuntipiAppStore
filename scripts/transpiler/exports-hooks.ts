@@ -17,6 +17,7 @@ export interface CopyDataFilesOptions {
   keepTor?: boolean;
   referencedTemplates?: Set<string>;
   knownExternalAppIds?: Set<string>;
+  containerNameMap?: Record<string, string>;
 }
 
 const IGNORED_PACKAGE_ROOT_FILES = new Set([
@@ -566,11 +567,16 @@ export function parseUmbrelExports(exportsContent: string, appName: string): Par
         }
       }
       seenVars.add(varName);
+      const encoding = value.includes("base64")
+        ? ("base64" as const)
+        : value.includes("hex") || value.includes("derive_entropy")
+          ? ("hex" as const)
+          : undefined;
       formFields.push({
         type: "random",
         label: humanizeVarName(varName, appName),
         min: length,
-        ...(value.includes("hex") || value.includes("derive_entropy") ? { encoding: "hex" as const } : {}),
+        ...(encoding ? { encoding } : {}),
         env_variable: varName,
       });
       continue;
@@ -617,13 +623,16 @@ export function parseUmbrelExports(exportsContent: string, appName: string): Par
         }
       }
       seenVars.add(varName);
+      const refEncoding = referencedRandomExpr.includes("base64")
+        ? ("base64" as const)
+        : referencedRandomExpr.includes("hex") || referencedRandomExpr.includes("derive_entropy")
+          ? ("hex" as const)
+          : undefined;
       formFields.push({
         type: "random",
         label: humanizeVarName(varName, appName),
         min: length,
-        ...(referencedRandomExpr.includes("hex") || referencedRandomExpr.includes("derive_entropy")
-          ? { encoding: "hex" as const }
-          : {}),
+        ...(refEncoding ? { encoding: refEncoding } : {}),
         env_variable: varName,
       });
       continue;
@@ -759,6 +768,7 @@ export function copyAndPrepareAppDataFiles(
   const staticMap = options?.resolvedStaticExports || {};
   const keepTor = Boolean(options?.keepTor);
   const referencedTemplates = options?.referencedTemplates;
+  const containerNameMap = options?.containerNameMap || {};
 
   const knownExternalApps = options?.knownExternalAppIds ?? new Set(["transmission", "qbittorrent", "sabnzbd"]);
 
@@ -771,6 +781,12 @@ export function copyAndPrepareAppDataFiles(
     for (const [origService, newService] of Object.entries(serviceRenameMap)) {
       const umbrelDns = `${appId}_${origService}_1`;
       out = out.replaceAll(umbrelDns, newService);
+    }
+
+    // Rewrite explicit upstream container_name references (e.g. plane-minio-1 -> plane-minio)
+    for (const [containerName, targetService] of Object.entries(containerNameMap)) {
+      const escaped = containerName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      out = out.replace(new RegExp(`(?<![A-Za-z0-9_-])${escaped}(?![A-Za-z0-9_-])`, "g"), targetService);
     }
 
     // Rewrite cross-app Umbrel main service DNS references (<otherAppId>_web_1 / _server_1 -> <otherAppId>)
@@ -860,6 +876,20 @@ export function copyAndPrepareAppDataFiles(
     for (const entry of entries) {
       const relPath = relDir ? path.join(relDir, entry.name) : entry.name;
       const normRel = relPath.replace(/\\/g, "/");
+      const fullSrcPath = path.join(currentSrcDir, entry.name);
+
+      // Copy akaunting's runtime entrypoint script hooks/pre-start -> data/umbrel-bootstrap
+      if (appId === "akaunting" && normRel === "hooks" && entry.isDirectory()) {
+        walkAndCopy(fullSrcPath, relPath);
+        continue;
+      }
+      if (appId === "akaunting" && normRel === "hooks/pre-start" && entry.isFile()) {
+        const destBootstrapPath = path.join(destDataRoot, "umbrel-bootstrap");
+        fs.mkdirSync(path.dirname(destBootstrapPath), { recursive: true });
+        fs.copyFileSync(fullSrcPath, destBootstrapPath);
+        fs.chmodSync(destBootstrapPath, 0o755);
+        continue;
+      }
 
       // Skip hooks dir and root metadata files
       if (normRel === "hooks" || normRel.startsWith("hooks/")) continue;
@@ -867,8 +897,6 @@ export function copyAndPrepareAppDataFiles(
       if (!relDir && !keepTor && TOR_ROOT_FILES.has(entry.name)) continue;
       if (!relDir && appId === "manifold-fedimint-guardian" && entry.name === "admin-password.template") continue;
       if (entry.name === ".gitkeep") continue;
-
-      const fullSrcPath = path.join(currentSrcDir, entry.name);
 
       if (entry.isDirectory()) {
         walkAndCopy(fullSrcPath, relPath);
@@ -888,8 +916,9 @@ export function copyAndPrepareAppDataFiles(
       const stat = fs.statSync(fullSrcPath);
       const isTextFile =
         isTemplate ||
-        /\.(conf|yml|yaml|json|sh|env|ini|toml|xml|py|js|php|html|css|sql|txt|Caddyfile)$/i.test(fullDestPath) ||
-        path.posix.basename(targetRelInData) === "torrc";
+        /\.(conf|yml|yaml|json|sh|env|ini|toml|xml|py|js|php|html|css|sql|txt)$/i.test(fullDestPath) ||
+        path.posix.basename(targetRelInData) === "torrc" ||
+        path.posix.basename(targetRelInData) === "Caddyfile";
 
       if (isTextFile && stat.size < 512 * 1024) {
         const raw = fs.readFileSync(fullSrcPath, "utf8");

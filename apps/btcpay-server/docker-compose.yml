@@ -24,8 +24,12 @@ services:
       - BTCPAY_EXPLORERPOSTGRES=User ID=postgres;Host=btcpay-server-postgres;Port=5432;Application Name=nbxplorer;MaxPoolSize=20;Database=nbxplorer${APP_BITCOIN_NETWORK}
       - BTCPAY_TORSERVICES=btcpayserver:${APP_DOMAIN}
     depends_on:
-      - btcpay-server-nbxplorer
-      - btcpay-server-postgres
+      btcpay-server-nbxplorer:
+        condition: service_started
+      btcpay-server-postgres:
+        condition: service_started
+      btcpay-server-init-permissions:
+        condition: service_completed_successfully
     stop_grace_period: 1m
     x-runtipi:
       internal_port: 3003
@@ -49,7 +53,10 @@ services:
       - NBXPLORER_POSTGRES=User ID=postgres;Host=btcpay-server-postgres;Port=5432;Application Name=nbxplorer;MaxPoolSize=20;Database=nbxplorer${APP_BITCOIN_NETWORK}
       - NBXPLORER_BTCHASTXINDEX=1
     depends_on:
-      - btcpay-server-postgres
+      btcpay-server-postgres:
+        condition: service_started
+      btcpay-server-init-permissions:
+        condition: service_completed_successfully
     stop_grace_period: 1m
     x-runtipi:
       add_to_main_network: true
@@ -67,5 +74,16 @@ services:
     stop_grace_period: 1m
     x-runtipi:
       add_to_main_network: true
+  btcpay-server-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/btcpay:/target-0
+      - ${APP_DATA_DIR}/data/nbxplorer:/target-1
 x-runtipi:
   schema_version: 2

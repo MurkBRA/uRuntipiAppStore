@@ -43,7 +43,7 @@
         },
         {
           "key": "BHA_DATUM_API_URL",
-          "value": "http://datum_datum_1:21000"
+          "value": "http://datum:21000"
         },
         {
           "key": "BHA_ELECTRS_HOST",

@@ -1228,7 +1228,7 @@
       "stopSignal": "SIGINT",
       "stopGracePeriod": "45s",
       "command": [
-        "docker network inspect appwrite >/dev/null 2>&1 ||\n  docker network create appwrite\ndocker rm -f exc1 >/dev/null 2>&1 || true\nexec docker run --rm --name exc1 --hostname exc1 --network appwrite \\\n  --stop-signal SIGINT --publish 80:80 \\\n  --volume /run/dind/docker.sock:/var/run/docker.sock \\\n  --volume /storage/builds:/storage/builds \\\n  --volume /storage/functions:/storage/functions \\\n  --volume /storage/sites:/storage/sites \\\n  --volume /tmp:/tmp \\\n  --env OPR_EXECUTOR_ENV --env OPR_EXECUTOR_SECRET --env OPR_EXECUTOR_NETWORK \\\n  --env OPR_EXECUTOR_RUNTIMES --env OPR_EXECUTOR_RUNTIME_VERSIONS \\\n  --env OPR_EXECUTOR_INACTIVE_THRESHOLD --env OPR_EXECUTOR_MAINTENANCE_INTERVAL \\\n  --env OPR_EXECUTOR_CONNECTION_STORAGE --env OPR_EXECUTOR_IMAGES \\\n  \"$$IMAGE\"\n"
+        "docker network inspect appwrite >/dev/null 2>&1 || docker network create appwrite || docker network inspect appwrite >/dev/null 2>&1\ndocker rm -f exc1 >/dev/null 2>&1 || true\nexec docker run --rm --name exc1 --hostname exc1 --network appwrite \\\n  --stop-signal SIGINT --publish 80:80 \\\n  --volume /run/dind/docker.sock:/var/run/docker.sock \\\n  --volume /storage/builds:/storage/builds \\\n  --volume /storage/functions:/storage/functions \\\n  --volume /storage/sites:/storage/sites \\\n  --volume /tmp:/tmp \\\n  --env OPR_EXECUTOR_ENV --env OPR_EXECUTOR_SECRET --env OPR_EXECUTOR_NETWORK \\\n  --env OPR_EXECUTOR_RUNTIMES --env OPR_EXECUTOR_RUNTIME_VERSIONS \\\n  --env OPR_EXECUTOR_INACTIVE_THRESHOLD --env OPR_EXECUTOR_MAINTENANCE_INTERVAL \\\n  --env OPR_EXECUTOR_CONNECTION_STORAGE --env OPR_EXECUTOR_IMAGES \\\n  \"$$IMAGE\"\n"
       ],
       "entrypoint": [
         "/bin/sh",
@@ -1297,7 +1297,7 @@
       "image": "docker:29.10.1-cli",
       "stopGracePeriod": "30s",
       "command": [
-        "docker network inspect appwrite >/dev/null 2>&1 ||\n  docker network create appwrite\n# Build jobs mount subpaths of this named volume (_APP_BUILDS_VOLUME).\ndocker volume inspect appwrite-builds >/dev/null 2>&1 ||\n  docker volume create --opt type=none --opt o=bind \\\n    --opt device=/storage/builds appwrite-builds\ndocker rm -f orchestrator >/dev/null 2>&1 || true\nexec docker run --rm --name orchestrator --hostname orchestrator \\\n  --network appwrite \\\n  --user root --publish 8080:8080 \\\n  --volume /run/dind/docker.sock:/var/run/docker.sock \\\n  --env ORCHESTRATOR_BACKEND --env ORCHESTRATOR_NETWORK --env DOCKER_NETWORK \\\n  --env ARTIFACT_ENDPOINT --env API_KEY --env ALLOWED_VOLUMES \\\n  \"$$IMAGE\"\n"
+        "docker network inspect appwrite >/dev/null 2>&1 || docker network create appwrite || docker network inspect appwrite >/dev/null 2>&1\n# Build jobs mount subpaths of this named volume (_APP_BUILDS_VOLUME).\ndocker volume inspect appwrite-builds >/dev/null 2>&1 ||\n  docker volume create --opt type=none --opt o=bind \\\n    --opt device=/storage/builds appwrite-builds\ndocker rm -f orchestrator >/dev/null 2>&1 || true\nexec docker run --rm --name orchestrator --hostname orchestrator \\\n  --network appwrite \\\n  --user root --publish 8080:8080 \\\n  --volume /run/dind/docker.sock:/var/run/docker.sock \\\n  --env ORCHESTRATOR_BACKEND --env ORCHESTRATOR_NETWORK --env DOCKER_NETWORK \\\n  --env ARTIFACT_ENDPOINT --env API_KEY --env ALLOWED_VOLUMES \\\n  \"$$IMAGE\"\n"
       ],
       "entrypoint": [
         "/bin/sh",

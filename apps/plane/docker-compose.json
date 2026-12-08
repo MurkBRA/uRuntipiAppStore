@@ -132,6 +132,46 @@
         {
           "key": "CSRF_COOKIE_SECURE",
           "value": 0
+        },
+        {
+          "key": "WEB_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "API_BASE_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_DOMAIN",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "ALLOWED_HOSTS",
+          "value": "*"
+        },
+        {
+          "key": "CORS_ALLOWED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "CSRF_TRUSTED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "NGINX_HOST",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_PROTOCOL",
+          "value": "${APP_PROTOCOL:-http}"
+        },
+        {
+          "key": "ENABLE_SIGNUP",
+          "value": "0"
+        },
+        {
+          "key": "DEBUG",
+          "value": "0"
         }
       ],
       "volumes": [
@@ -273,6 +313,46 @@
         {
           "key": "CSRF_COOKIE_SECURE",
           "value": 0
+        },
+        {
+          "key": "WEB_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "API_BASE_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_DOMAIN",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "ALLOWED_HOSTS",
+          "value": "*"
+        },
+        {
+          "key": "CORS_ALLOWED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "CSRF_TRUSTED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "NGINX_HOST",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_PROTOCOL",
+          "value": "${APP_PROTOCOL:-http}"
+        },
+        {
+          "key": "ENABLE_SIGNUP",
+          "value": "0"
+        },
+        {
+          "key": "DEBUG",
+          "value": "0"
         }
       ],
       "volumes": [
@@ -280,7 +360,12 @@
           "hostPath": "${APP_DATA_DIR}/data/rabbitmq",
           "containerPath": "/var/lib/rabbitmq"
         }
-      ]
+      ],
+      "dependsOn": {
+        "plane-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "plane-minio",
@@ -399,6 +484,46 @@
         {
           "key": "CSRF_COOKIE_SECURE",
           "value": 0
+        },
+        {
+          "key": "WEB_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "API_BASE_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_DOMAIN",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "ALLOWED_HOSTS",
+          "value": "*"
+        },
+        {
+          "key": "CORS_ALLOWED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "CSRF_TRUSTED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "NGINX_HOST",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_PROTOCOL",
+          "value": "${APP_PROTOCOL:-http}"
+        },
+        {
+          "key": "ENABLE_SIGNUP",
+          "value": "0"
+        },
+        {
+          "key": "DEBUG",
+          "value": "0"
         }
       ],
       "volumes": [
@@ -413,7 +538,12 @@
           "containerPort": 8763,
           "tcp": true
         }
-      ]
+      ],
+      "dependsOn": {
+        "plane-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "plane-api",
@@ -531,6 +661,46 @@
         {
           "key": "CSRF_COOKIE_SECURE",
           "value": 0
+        },
+        {
+          "key": "WEB_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "API_BASE_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_DOMAIN",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "ALLOWED_HOSTS",
+          "value": "*"
+        },
+        {
+          "key": "CORS_ALLOWED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "CSRF_TRUSTED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "NGINX_HOST",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_PROTOCOL",
+          "value": "${APP_PROTOCOL:-http}"
+        },
+        {
+          "key": "ENABLE_SIGNUP",
+          "value": "0"
+        },
+        {
+          "key": "DEBUG",
+          "value": "0"
         }
       ],
       "dependsOn": {
@@ -666,6 +836,46 @@
         {
           "key": "CSRF_COOKIE_SECURE",
           "value": 0
+        },
+        {
+          "key": "WEB_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "API_BASE_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_DOMAIN",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "ALLOWED_HOSTS",
+          "value": "*"
+        },
+        {
+          "key": "CORS_ALLOWED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "CSRF_TRUSTED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "NGINX_HOST",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_PROTOCOL",
+          "value": "${APP_PROTOCOL:-http}"
+        },
+        {
+          "key": "ENABLE_SIGNUP",
+          "value": "0"
+        },
+        {
+          "key": "DEBUG",
+          "value": "0"
         }
       ],
       "dependsOn": {
@@ -801,6 +1011,46 @@
         {
           "key": "CSRF_COOKIE_SECURE",
           "value": 0
+        },
+        {
+          "key": "WEB_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "API_BASE_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_DOMAIN",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "ALLOWED_HOSTS",
+          "value": "*"
+        },
+        {
+          "key": "CORS_ALLOWED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "CSRF_TRUSTED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "NGINX_HOST",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_PROTOCOL",
+          "value": "${APP_PROTOCOL:-http}"
+        },
+        {
+          "key": "ENABLE_SIGNUP",
+          "value": "0"
+        },
+        {
+          "key": "DEBUG",
+          "value": "0"
         }
       ],
       "dependsOn": {
@@ -939,6 +1189,46 @@
         {
           "key": "CSRF_COOKIE_SECURE",
           "value": 0
+        },
+        {
+          "key": "WEB_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "API_BASE_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_DOMAIN",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "ALLOWED_HOSTS",
+          "value": "*"
+        },
+        {
+          "key": "CORS_ALLOWED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "CSRF_TRUSTED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "NGINX_HOST",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_PROTOCOL",
+          "value": "${APP_PROTOCOL:-http}"
+        },
+        {
+          "key": "ENABLE_SIGNUP",
+          "value": "0"
+        },
+        {
+          "key": "DEBUG",
+          "value": "0"
         }
       ],
       "dependsOn": {
@@ -1067,6 +1357,46 @@
         {
           "key": "CSRF_COOKIE_SECURE",
           "value": 0
+        },
+        {
+          "key": "WEB_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "API_BASE_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_DOMAIN",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "ALLOWED_HOSTS",
+          "value": "*"
+        },
+        {
+          "key": "CORS_ALLOWED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "CSRF_TRUSTED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "NGINX_HOST",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_PROTOCOL",
+          "value": "${APP_PROTOCOL:-http}"
+        },
+        {
+          "key": "ENABLE_SIGNUP",
+          "value": "0"
+        },
+        {
+          "key": "DEBUG",
+          "value": "0"
         }
       ],
       "dependsOn": [
@@ -1190,6 +1520,46 @@
         {
           "key": "CSRF_COOKIE_SECURE",
           "value": 0
+        },
+        {
+          "key": "WEB_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "API_BASE_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_DOMAIN",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "ALLOWED_HOSTS",
+          "value": "*"
+        },
+        {
+          "key": "CORS_ALLOWED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "CSRF_TRUSTED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "NGINX_HOST",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_PROTOCOL",
+          "value": "${APP_PROTOCOL:-http}"
+        },
+        {
+          "key": "ENABLE_SIGNUP",
+          "value": "0"
+        },
+        {
+          "key": "DEBUG",
+          "value": "0"
         }
       ],
       "dependsOn": [
@@ -1312,6 +1682,46 @@
         {
           "key": "CSRF_COOKIE_SECURE",
           "value": 0
+        },
+        {
+          "key": "WEB_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "API_BASE_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_DOMAIN",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "ALLOWED_HOSTS",
+          "value": "*"
+        },
+        {
+          "key": "CORS_ALLOWED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "CSRF_TRUSTED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "NGINX_HOST",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_PROTOCOL",
+          "value": "${APP_PROTOCOL:-http}"
+        },
+        {
+          "key": "ENABLE_SIGNUP",
+          "value": "0"
+        },
+        {
+          "key": "DEBUG",
+          "value": "0"
         }
       ],
       "healthCheck": {
@@ -1445,10 +1855,72 @@
         {
           "key": "CSRF_COOKIE_SECURE",
           "value": 0
+        },
+        {
+          "key": "WEB_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "API_BASE_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_DOMAIN",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "ALLOWED_HOSTS",
+          "value": "*"
+        },
+        {
+          "key": "CORS_ALLOWED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "CSRF_TRUSTED_ORIGINS",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"
+        },
+        {
+          "key": "NGINX_HOST",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "APP_PROTOCOL",
+          "value": "${APP_PROTOCOL:-http}"
+        },
+        {
+          "key": "ENABLE_SIGNUP",
+          "value": "0"
+        },
+        {
+          "key": "DEBUG",
+          "value": "0"
         }
       ],
       "dependsOn": [
         "plane-api"
+      ]
+    },
+    {
+      "name": "plane-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/rabbitmq",
+          "containerPath": "/target-0"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/uploads",
+          "containerPath": "/target-1"
+        }
       ]
     }
   ]

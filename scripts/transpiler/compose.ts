@@ -18,6 +18,7 @@ export interface TranspiledComposeResult {
   resolvedStaticExports: Record<string, string>;
   keepTor: boolean;
   referencedTemplates: Set<string>;
+  containerNameMap: Record<string, string>;
   uid?: number;
   gid?: number;
 }
@@ -50,8 +51,9 @@ export function isDatabaseImage(image: string): boolean {
   if (!image) return false;
   const clean = image.toLowerCase();
   return (
-    /(?:^|\/)(?:postgres|postgis|mariadb|mysql|mongo|mongodb|redis|valkey)(?::|$)/i.test(clean) ||
-    /-(?:db|database)(?::|$)/i.test(clean)
+    /(?:^|\/)(?:postgres|postgres-documentdb|timescaledb(?!-ha)|postgis|mariadb|mysql|mongo|mongodb|redis|valkey)(?::|$)/i.test(
+      clean,
+    ) || /-(?:db|database)(?::|$)/i.test(clean)
   );
 }
 
@@ -322,6 +324,9 @@ function splitVolumeSpec(vol: string): string[] {
 
 const PRESERVED_UPSTREAM_SERVICE_NAMES: Record<string, string[]> = {
   bffless: ["backend", "frontend"],
+  "bark-wallet": ["api", "barkd"],
+  "miner-sentinel": ["backend"],
+  nostrudel: ["cors"],
 };
 
 export interface ServiceLayoutResult {
@@ -619,7 +624,7 @@ export function transpileCompose(params: {
   // Helper to transform strings (DNS names, Umbrel vars, static exports)
   let usesExternalContract = hasDependencies;
 
-  function transformString(input: string): string {
+  function transformString(input: string, opts?: { isImageRef?: boolean }): string {
     let out = input;
 
     // 0. Unescape %5F URL-encoded underscores in hostnames
@@ -654,12 +659,18 @@ export function transpileCompose(params: {
 
       // If the service was prefixed, also replace internal URL / URI references to the raw original service name
       if (origKey !== finalKey) {
+        const escapedOrig = origKey.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
         // Replace URL / URI hostnames: http://origKey:port, postgres://user:pass@origKey:5432, etc.
         const urlHostRegex = new RegExp(
-          `((?:https?|postgres|postgresql|mysql|redis|mongodb|grpc|wss?):\\/\\/(?:[^@\\/\\s"']+@)?)${origKey}((?::\\d+)?(?:\\/|["'\\s]|$))`,
+          `((?:https?|postgres|postgresql|mysql|redis|mongodb|grpc|wss?):\\/\\/(?:[^@\\/\\s"']+@)?)${escapedOrig}((?::\\d+)?(?:\\/|["'\\s]|$))`,
           "g",
         );
         out = out.replace(urlHostRegex, `$1${finalKey}$2`);
+        if (!opts?.isImageRef) {
+          // Also catch bare host:port references (e.g. TDEX_WALLET_ADDR=oceand:18000) in non-image values
+          const bareHostPortRegex = new RegExp(`(^|[\\s=,;@"'])${escapedOrig}(:\\d{2,5})(?=$|[\\s,;/"'])`, "g");
+          out = out.replace(bareHostPortRegex, `$1${finalKey}$2`);
+        }
       }
     }
     // Also catch any removed tor service references
@@ -857,7 +868,7 @@ export function transpileCompose(params: {
     const finalName = serviceRenameMap[origKey];
     const isMain = origKey === mainOrigKey;
 
-    const cleanImage = transformString(stripImageDigest(String(raw.image)));
+    const cleanImage = transformString(stripImageDigest(String(raw.image)), { isImageRef: true });
     if (isMain) {
       mainImageTag = extractImageVersionTag(cleanImage);
     }
@@ -1500,8 +1511,9 @@ export function transpileCompose(params: {
     transpiledServices[0].addToMainNetwork = true;
   }
 
-  // Ensure non-root storage/database containers (e.g. pgsty/silo, timescale/timescaledb-ha) have 1000:1000 ownership on mounted directories
-  const NON_ROOT_STORAGE_IMAGE_RE = /(?:^|\/)(?:pgsty\/silo|timescale\/timescaledb-ha|block\/buzz)(?::|$)/i;
+  // Ensure non-root storage/database containers (e.g. pgsty/silo, timescale/timescaledb-ha, baked-in UID 1000 apps) have 1000:1000 ownership on mounted directories
+  const NON_ROOT_STORAGE_IMAGE_RE =
+    /(?:^|\/)(?:pgsty\/silo|timescale\/timescaledb-ha|block\/buzz|endurain-project\/endurain|satsale\/satsale|cryptoadvance\/specter-desktop|vulpemventures\/oceand|tdex-network\/tdexd|ibz\/usocial|aivm23\/valorgrid)(?::|$)/i;
   const EXTENSIONLESS_CONFIG_NAMES = new Set(["torrc", "Caddyfile", "Dockerfile", "Procfile"]);
   const hasExistingInit = transpiledServices.some(
     (s) =>
@@ -1626,6 +1638,7 @@ export function transpileCompose(params: {
     resolvedStaticExports,
     keepTor,
     referencedTemplates,
+    containerNameMap,
     uid: detectedUid,
     gid: detectedGid,
   };

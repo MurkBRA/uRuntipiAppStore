@@ -14,7 +14,10 @@ services:
       - APP_BITCOIN_RPC_PORT=${APP_BITCOIN_RPC_PORT}
       - SERVER_LOGS_FILEPATH=/app/logs/server.log
     depends_on:
-      - woofbot-mongodb
+      woofbot-mongodb:
+        condition: service_started
+      woofbot-init-permissions:
+        condition: service_completed_successfully
     stop_grace_period: 1m
     x-runtipi:
       internal_port: 8080
@@ -29,5 +32,15 @@ services:
     stop_grace_period: 1m
     x-runtipi:
       add_to_main_network: true
+  woofbot-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/server-logs:/target-0
 x-runtipi:
   schema_version: 2

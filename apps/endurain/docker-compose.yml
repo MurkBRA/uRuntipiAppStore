@@ -4,6 +4,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/app:/app/backend/data
       - ${APP_DATA_DIR}/data/logs:/app/backend/logs
+      - ${APP_DATA_DIR}/data/secrets:/secrets:ro
     environment:
       - DB_TYPE=postgres
       - DB_HOST=endurain-db
@@ -14,9 +15,15 @@ services:
       - TRUSTED_PROXIES=${INTERNAL_IP}/16
       - DEPLOYMENT_PROFILE=local
       - WEB_WORKERS=1
+      - FERNET_KEY_FILE=/secrets/fernet_key
+      - ENDURAIN_HOST=${APP_PROTOCOL:-http}://${APP_DOMAIN}
     depends_on:
       endurain-db:
         condition: service_healthy
+      endurain-init-permissions:
+        condition: service_completed_successfully
+      endurain-init-key:
+        condition: service_completed_successfully
     x-runtipi:
       internal_port: 8080
       is_main: true
@@ -34,5 +41,26 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+  endurain-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-1)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/app:/target-0
+      - ${APP_DATA_DIR}/data/logs:/target-1
+  endurain-init-key:
+    image: busybox:1.37
+    command:
+      - mkdir -p /secrets && if [ ! -s /secrets/fernet_key ]; then head -c 32 /dev/urandom | base64 | tr '+/' '-_' | tr -d '\n' > /secrets/fernet_key; fi && chown 1000:1000 /secrets /secrets/fernet_key && chmod 600 /secrets/fernet_key
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/secrets:/secrets
 x-runtipi:
   schema_version: 2

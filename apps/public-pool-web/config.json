@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "public-pool-web",
   "description": "Public Pool's Web provides a sleek, user-friendly interface for managing and monitoring your Public Pool's data.",
-  "tipi_version": 2,
+  "tipi_version": 3,
   "version": "0.2.0",
   "categories": [
     "finance"
@@ -34,7 +34,7 @@
     "amd64"
   ],
   "created_at": 1792501506039,
-  "updated_at": 1794005949542,
+  "updated_at": 1796732804765,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

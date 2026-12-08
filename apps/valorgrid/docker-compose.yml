@@ -9,8 +9,21 @@ services:
       - PORTFOLIO_DB_PATH=/data/portfolio.sqlite
       - VALORGRID_BACKUP_DIR=/data/backups
       - VALORGRID_AUTH_USER=valorgrid
+    depends_on:
+      valorgrid-init-permissions:
+        condition: service_completed_successfully
     x-runtipi:
       internal_port: 1325
       is_main: true
+  valorgrid-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data:/target-0
 x-runtipi:
   schema_version: 2

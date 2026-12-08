@@ -75,9 +75,14 @@
           "readOnly": true
         }
       ],
-      "dependsOn": [
-        "woofbot-lnd-mongodb"
-      ]
+      "dependsOn": {
+        "woofbot-lnd-mongodb": {
+          "condition": "service_started"
+        },
+        "woofbot-lnd-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "woofbot-lnd-mongodb",
@@ -96,6 +101,24 @@
         {
           "hostPath": "${APP_DATA_DIR}/data/db/journal",
           "containerPath": "/data/db/journal"
+        }
+      ]
+    },
+    {
+      "name": "woofbot-lnd-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/server-logs",
+          "containerPath": "/target-0"
         }
       ]
     }

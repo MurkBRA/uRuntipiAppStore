@@ -509,4 +509,282 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
       }
     },
   },
+  akaunting: {
+    modifyService: (serviceName, service) => {
+      if (serviceName === "akaunting" && Array.isArray(service.volumes)) {
+        for (const vol of service.volumes) {
+          if (vol?.hostPath === "${APP_DATA_DIR}/data/hooks/pre-start") {
+            vol.hostPath = "${APP_DATA_DIR}/data/umbrel-bootstrap";
+          }
+        }
+      }
+    },
+  },
+  booklore: {
+    modifyService: (serviceName, service) => {
+      if (serviceName === "booklore-db") {
+        service.healthCheck = {
+          test: "healthcheck.sh --connect --innodb_initialized",
+          interval: "5s",
+          timeout: "5s",
+          retries: 20,
+          startPeriod: "15s",
+        };
+      }
+      if (serviceName === "booklore") {
+        const prevDeps =
+          service.dependsOn && typeof service.dependsOn === "object" && !Array.isArray(service.dependsOn)
+            ? service.dependsOn
+            : {};
+        service.dependsOn = {
+          ...prevDeps,
+          "booklore-db": { condition: "service_healthy" },
+        };
+      }
+    },
+  },
+  appwrite: {
+    modifyService: (serviceName, service) => {
+      if (
+        (serviceName === "appwrite-openruntimes-executor" || serviceName === "appwrite-openruntimes-orchestrator") &&
+        Array.isArray(service.command)
+      ) {
+        service.command = service.command.map((cmd: string) =>
+          typeof cmd === "string"
+            ? cmd.replace(
+                /docker network inspect appwrite >\/dev\/null 2>&1 \|\|\s*\n\s*docker network create appwrite/g,
+                "docker network inspect appwrite >/dev/null 2>&1 || docker network create appwrite || docker network inspect appwrite >/dev/null 2>&1",
+              )
+            : cmd,
+        );
+      }
+    },
+  },
+  plane: {
+    modifyServicesList: (services) => {
+      const planeRuntimeEnv: Array<[string, string]> = [
+        ["WEB_URL", "${APP_PROTOCOL:-http}://${APP_DOMAIN}"],
+        ["API_BASE_URL", "${APP_PROTOCOL:-http}://${APP_DOMAIN}"],
+        ["APP_DOMAIN", "${APP_DOMAIN}"],
+        ["ALLOWED_HOSTS", "*"],
+        ["CORS_ALLOWED_ORIGINS", "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"],
+        ["CSRF_TRUSTED_ORIGINS", "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT}"],
+        ["NGINX_HOST", "${APP_DOMAIN}"],
+        ["APP_PROTOCOL", "${APP_PROTOCOL:-http}"],
+        ["ENABLE_SIGNUP", "0"],
+        ["DEBUG", "0"],
+      ];
+      for (const svc of services) {
+        if (!Array.isArray(svc.environment)) continue;
+        const hasPlaneEnv = svc.environment.some((e: any) => e?.key === "LIVE_SERVER_SECRET_KEY");
+        if (!hasPlaneEnv) continue;
+        for (const [key, value] of planeRuntimeEnv) {
+          const existing = svc.environment.find((e: any) => e?.key === key);
+          if (existing) {
+            existing.value = value;
+          } else {
+            svc.environment.push({ key, value });
+          }
+        }
+      }
+    },
+  },
+  "miner-sentinel": {
+    modifyService: (serviceName, service) => {
+      if ((serviceName === "backend" || serviceName === "miner-sentinel-data-service") && service.dependsOn) {
+        const prevDeps =
+          typeof service.dependsOn === "object" && !Array.isArray(service.dependsOn)
+            ? service.dependsOn
+            : Object.fromEntries(
+                (Array.isArray(service.dependsOn) ? service.dependsOn : []).map((d: any) => [
+                  String(d),
+                  { condition: "service_started" },
+                ]),
+              );
+        if ("miner-sentinel-db" in prevDeps) {
+          prevDeps["miner-sentinel-db"] = { condition: "service_healthy" };
+        }
+        service.dependsOn = prevDeps;
+      }
+    },
+  },
+  komodo: {
+    modifyService: (serviceName, service) => {
+      if (serviceName === "komodo-postgres") {
+        service.healthCheck = {
+          test: "pg_isready -U admin -d postgres",
+          interval: "5s",
+          timeout: "5s",
+          retries: 20,
+          startPeriod: "10s",
+        };
+      }
+      if (serviceName === "komodo-ferretdb") {
+        const prevDeps =
+          service.dependsOn && typeof service.dependsOn === "object" && !Array.isArray(service.dependsOn)
+            ? service.dependsOn
+            : {};
+        service.dependsOn = {
+          ...prevDeps,
+          "komodo-postgres": { condition: "service_healthy" },
+        };
+      }
+      if (serviceName === "komodo") {
+        const prevDeps =
+          service.dependsOn && typeof service.dependsOn === "object" && !Array.isArray(service.dependsOn)
+            ? service.dependsOn
+            : {};
+        service.dependsOn = {
+          ...prevDeps,
+          "komodo-postgres": { condition: "service_healthy" },
+          "komodo-ferretdb": { condition: "service_started" },
+        };
+        if (!Array.isArray(service.environment)) service.environment = [];
+        const komodoEnv: Array<[string, string]> = [
+          ["KOMODO_HOST", "${APP_PROTOCOL:-http}://${APP_DOMAIN}"],
+          ["KOMODO_TITLE", "Komodo"],
+          ["KOMODO_LOCAL_AUTH", "true"],
+          ["KOMODO_DISABLE_USER_REGISTRATION", "false"],
+          ["KOMODO_ENABLE_NEW_USERS", "false"],
+          ["KOMODO_DISABLE_NON_ADMIN_CREATE", "false"],
+          ["KOMODO_TRANSPARENT_MODE", "false"],
+          ["KOMODO_LOGGING_PRETTY", "false"],
+          ["KOMODO_PRETTY_STARTUP_CONFIG", "false"],
+          ["KOMODO_OIDC_ENABLED", "false"],
+          ["KOMODO_GITHUB_OAUTH_ENABLED", "false"],
+          ["KOMODO_GOOGLE_OAUTH_ENABLED", "false"],
+          ["KOMODO_DISABLE_CONFIRM_DIALOG", "false"],
+          ["KOMODO_MONITORING_INTERVAL", "15-sec"],
+          ["KOMODO_RESOURCE_POLL_INTERVAL", "1-hr"],
+          ["KOMODO_WEBHOOK_SECRET", "${APP_SEED}"],
+          ["KOMODO_JWT_TTL", "1-day"],
+        ];
+        for (const [key, value] of komodoEnv) {
+          const existing = service.environment.find((e: any) => e?.key === key);
+          if (!existing) {
+            service.environment.push({ key, value });
+          }
+        }
+      }
+    },
+  },
+  endurain: {
+    modifyService: (serviceName, service) => {
+      if (serviceName === "endurain") {
+        if (!Array.isArray(service.environment)) service.environment = [];
+        const extraEnv: Array<[string, string]> = [
+          ["FERNET_KEY_FILE", "/secrets/fernet_key"],
+          ["ENDURAIN_HOST", "${APP_PROTOCOL:-http}://${APP_DOMAIN}"],
+        ];
+        for (const [key, value] of extraEnv) {
+          if (!service.environment.some((e: any) => e?.key === key)) {
+            service.environment.push({ key, value });
+          }
+        }
+        if (!Array.isArray(service.volumes)) service.volumes = [];
+        if (!service.volumes.some((v: any) => v?.containerPath === "/secrets")) {
+          service.volumes.push({ hostPath: "${APP_DATA_DIR}/data/secrets", containerPath: "/secrets", readOnly: true });
+        }
+      }
+    },
+    modifyServicesList: (services) => {
+      if (!services.some((s) => s.name === "endurain-init-key")) {
+        services.push({
+          name: "endurain-init-key",
+          image: "busybox:1.37",
+          user: "0:0",
+          entrypoint: ["/bin/sh", "-c"],
+          command: [
+            "mkdir -p /secrets && if [ ! -s /secrets/fernet_key ]; then head -c 32 /dev/urandom | base64 | tr '+/' '-_' | tr -d '\\n' > /secrets/fernet_key; fi && chown 1000:1000 /secrets /secrets/fernet_key && chmod 600 /secrets/fernet_key",
+          ],
+          volumes: [{ hostPath: "${APP_DATA_DIR}/data/secrets", containerPath: "/secrets" }],
+        });
+      }
+      const mainSvc = services.find((s) => s.name === "endurain");
+      if (mainSvc) {
+        const prevDeps =
+          mainSvc.dependsOn && typeof mainSvc.dependsOn === "object" && !Array.isArray(mainSvc.dependsOn)
+            ? mainSvc.dependsOn
+            : {};
+        mainSvc.dependsOn = {
+          ...prevDeps,
+          "endurain-init-key": { condition: "service_completed_successfully" },
+        };
+      }
+    },
+  },
+  tdex: {
+    modifyService: (serviceName, service) => {
+      if (serviceName === "tdex-oceand") {
+        service.healthCheck = {
+          test: "bash -c 'echo >/dev/tcp/127.0.0.1/18000'",
+          interval: "2s",
+          timeout: "2s",
+          retries: 15,
+          startPeriod: "1s",
+        };
+      }
+      if (serviceName === "tdex-tdexd") {
+        const prevDeps =
+          service.dependsOn && typeof service.dependsOn === "object" && !Array.isArray(service.dependsOn)
+            ? service.dependsOn
+            : {};
+        service.dependsOn = {
+          ...prevDeps,
+          "tdex-oceand": { condition: "service_healthy" },
+        };
+      }
+    },
+  },
+  librechat: {
+    modifyService: (serviceName, service) => {
+      if (serviceName === "librechat-vectordb") {
+        service.healthCheck = {
+          test: "pg_isready -U myuser -d mydatabase",
+          interval: "5s",
+          timeout: "5s",
+          retries: 20,
+          startPeriod: "10s",
+        };
+      }
+      if (serviceName === "librechat-rag_api") {
+        const prevDeps =
+          service.dependsOn && typeof service.dependsOn === "object" && !Array.isArray(service.dependsOn)
+            ? service.dependsOn
+            : {};
+        service.dependsOn = {
+          ...prevDeps,
+          "librechat-vectordb": { condition: "service_healthy" },
+        };
+      }
+    },
+  },
+  solidtime: {
+    modifyServicesList: (services) => {
+      if (!services.some((s) => s.name === "solidtime-init-keys")) {
+        services.push({
+          name: "solidtime-init-keys",
+          image: "solidtime/solidtime:0.23.0",
+          user: "0:0",
+          entrypoint: ["/bin/sh", "-c"],
+          command: [
+            "mkdir -p /var/www/html/storage/app/public /var/www/html/storage/framework/cache/data /var/www/html/storage/framework/sessions /var/www/html/storage/framework/testing /var/www/html/storage/framework/views /var/www/html/storage/logs && if [ ! -s /var/www/html/storage/.keys.env ]; then php /var/www/html/artisan self-host:generate-keys | grep -E '^(APP_KEY|PASSPORT_)' > /var/www/html/storage/.keys.env; fi && chown -R ${APP_CONTAINER_USER:-1000:1000} /var/www/html/storage && chmod 600 /var/www/html/storage/.keys.env",
+          ],
+          volumes: [{ hostPath: "${APP_DATA_DIR}/data/app", containerPath: "/var/www/html/storage" }],
+        });
+      }
+      for (const svcName of ["solidtime", "solidtime-scheduler", "solidtime-queue"]) {
+        const svc = services.find((s) => s.name === svcName);
+        if (!svc) continue;
+        svc.entrypoint = ["/bin/sh", "-c"];
+        svc.command = ["set -a && . /var/www/html/storage/.keys.env && set +a && exec start-container"];
+        const prevDeps =
+          svc.dependsOn && typeof svc.dependsOn === "object" && !Array.isArray(svc.dependsOn) ? svc.dependsOn : {};
+        svc.dependsOn = {
+          ...prevDeps,
+          "solidtime-init-keys": { condition: "service_completed_successfully" },
+        };
+      }
+    },
+  },
 };
