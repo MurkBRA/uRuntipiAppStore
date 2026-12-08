@@ -355,6 +355,23 @@ export function getAppWeight(appId: string, rootDir = ROOT_DIR): number {
   }
 }
 
+export const MAX_FREE_PLAN_SHARDS = 20;
+
+export function computeSmokeShardCount(
+  runtimeCount: number,
+  syntaxOnlyCount = 0,
+  maxShards = MAX_FREE_PLAN_SHARDS,
+): number {
+  const safeMax = Math.max(1, Math.floor(maxShards));
+  if (runtimeCount > 0) {
+    return Math.min(safeMax, runtimeCount);
+  }
+  if (syntaxOnlyCount > 0) {
+    return 1;
+  }
+  return 0;
+}
+
 export function applySharding(apps: string[], shardStr: string, rootDir = ROOT_DIR): string[] {
   const match = shardStr.match(/^(\d+)\/(\d+)$/);
   if (!match) return apps;
@@ -625,16 +642,21 @@ export async function runSmokeTests() {
         console.warn(`Warning: app "${app}" not found under apps/`);
       }
     }
+    const formatPlanJson = (runtimeApps: string[], syntaxOnlyApps: string[]) => {
+      const totalShards = computeSmokeShardCount(runtimeApps.length, syntaxOnlyApps.length);
+      return JSON.stringify({
+        totalChanged: runtimeApps.length + syntaxOnlyApps.length,
+        runtimeCount: runtimeApps.length,
+        syntaxOnlyCount: syntaxOnlyApps.length,
+        totalShards,
+        shardMatrix: Array.from({ length: totalShards }, (_, i) => i + 1),
+        runtimeApps,
+        syntaxOnlyApps,
+      });
+    };
+
     if (cli.listPlanJson) {
-      console.log(
-        JSON.stringify({
-          totalChanged: targetApps.length,
-          runtimeCount: targetApps.length,
-          syntaxOnlyCount: 0,
-          runtimeApps: targetApps,
-          syntaxOnlyApps: [],
-        }),
-      );
+      console.log(formatPlanJson(targetApps, []));
       return;
     }
     if (cli.listRuntimeCount) {
@@ -655,11 +677,14 @@ export async function runSmokeTests() {
     });
 
     if (cli.listPlanJson) {
+      const totalShards = computeSmokeShardCount(plan.runtimeApps.length, plan.syntaxOnlyApps.length);
       console.log(
         JSON.stringify({
           totalChanged: plan.allChangedApps.length,
           runtimeCount: plan.runtimeApps.length,
           syntaxOnlyCount: plan.syntaxOnlyApps.length,
+          totalShards,
+          shardMatrix: Array.from({ length: totalShards }, (_, i) => i + 1),
           runtimeApps: plan.runtimeApps,
           syntaxOnlyApps: plan.syntaxOnlyApps,
         }),
@@ -703,11 +728,14 @@ export async function runSmokeTests() {
       return;
     }
     if (cli.listPlanJson) {
+      const totalShards = computeSmokeShardCount(targetApps.length, 0);
       console.log(
         JSON.stringify({
           totalChanged: targetApps.length,
           runtimeCount: targetApps.length,
           syntaxOnlyCount: 0,
+          totalShards,
+          shardMatrix: Array.from({ length: totalShards }, (_, i) => i + 1),
           runtimeApps: targetApps,
           syntaxOnlyApps: [],
         }),
@@ -731,11 +759,14 @@ export async function runSmokeTests() {
       return;
     }
     if (cli.listPlanJson) {
+      const totalShards = computeSmokeShardCount(plan.runtimeApps.length, plan.syntaxOnlyApps.length);
       console.log(
         JSON.stringify({
           totalChanged: plan.allChangedApps.length,
           runtimeCount: plan.runtimeApps.length,
           syntaxOnlyCount: plan.syntaxOnlyApps.length,
+          totalShards,
+          shardMatrix: Array.from({ length: totalShards }, (_, i) => i + 1),
           runtimeApps: plan.runtimeApps,
           syntaxOnlyApps: plan.syntaxOnlyApps,
         }),
