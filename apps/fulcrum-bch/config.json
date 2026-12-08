@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "fulcrum-bch",
   "description": "Fulcrum is a fast Electrum server for Bitcoin Cash. It indexes the blockchain from your Bitcoin Cash Node app so wallets and explorers can look up address histories instantly.",
-  "tipi_version": 1,
-  "version": "56c54ace144de796cbd095f857ed9f051ea4d18b",
+  "tipi_version": 2,
+  "version": "de5bab336c06fddf5c5a4acd71f303c865c46413",
   "categories": [
     "finance"
   ],
@@ -52,7 +52,7 @@
     "amd64"
   ],
   "created_at": 1796300454693,
-  "updated_at": 1796300514693,
+  "updated_at": 1796727453468,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

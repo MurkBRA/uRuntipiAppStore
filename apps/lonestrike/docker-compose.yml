@@ -1,6 +1,6 @@
 services:
   lonestrike:
-    image: ghcr.io/danhaus93-ops/solostrike-ui:v3.7.6
+    image: ghcr.io/danhaus93-ops/solostrike-ui:v3.7.10
     environment:
       - API_HOST=lonestrike-api
     depends_on:
@@ -12,7 +12,7 @@ services:
       add_to_main_network: true
       is_main: true
   lonestrike-init-permissions:
-    image: alpine:3.20
+    image: alpine:3.25.0
     command:
       - sh
       - '-c'
@@ -110,7 +110,7 @@ services:
     x-runtipi:
       add_to_main_network: true
   lonestrike-ckpool:
-    image: ghcr.io/getumbrel/docker-ckpool-solo:590fb2a
+    image: ghcr.io/danhaus93-ops/lonestrike-ckpool:v1.2.0-216-c6650dd-r2
     command:
       - '--btcsolo'
       - '--log-shares'
@@ -139,7 +139,7 @@ services:
     x-runtipi:
       add_to_main_network: true
   lonestrike-stunnel:
-    image: ghcr.io/danhaus93-ops/solostrike-stunnel:v3.7.6
+    image: ghcr.io/danhaus93-ops/solostrike-stunnel:v3.7.10
     ports:
       - 32224:4333/tcp
     volumes:
@@ -154,13 +154,14 @@ services:
     x-runtipi:
       add_to_main_network: true
   lonestrike-api:
-    image: ghcr.io/danhaus93-ops/solostrike-api:v3.7.6
+    image: ghcr.io/danhaus93-ops/solostrike-api:v3.7.10
     volumes:
       - ${APP_DATA_DIR}/data/ckpool/logs:/var/log/ckpool:ro
       - ${APP_DATA_DIR}/data/ckpool/config:/etc/ckpool
       - ${APP_DATA_DIR}/data/config:/app/config
     environment:
       - NODE_ENV=production
+      - APP_PASSWORD=${APP_PASSWORD}
       - CKPOOL_LOG_DIR=/var/log/ckpool
       - CKPOOL_CONFIG_DIR=/etc/ckpool
       - CONFIG_DIR=/app/config

@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "bch-explorer",
   "description": "Explore the Bitcoin Cash blockchain privately with your own node. Browse blocks, transactions and address histories without sending your lookups to a third-party explorer.",
-  "tipi_version": 2,
+  "tipi_version": 3,
   "version": "a882733329df5bd80b5db9708b445c17de9925c5",
   "categories": [
     "finance"
@@ -18,6 +18,20 @@
   "uid": 1000,
   "gid": 1000,
   "form_fields": [
+    {
+      "type": "random",
+      "label": "BCH Explorer db pass",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_BCH_EXPLORER_DB_PASS"
+    },
+    {
+      "type": "random",
+      "label": "BCH Explorer db root pass",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_BCH_EXPLORER_DB_ROOT_PASS"
+    },
     {
       "type": "text",
       "label": "Container User (UID:GID)",
@@ -79,7 +93,7 @@
     "amd64"
   ],
   "created_at": 1796300453893,
-  "updated_at": 1796305419681,
+  "updated_at": 1796727452826,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

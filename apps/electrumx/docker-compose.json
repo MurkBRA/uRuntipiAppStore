@@ -53,6 +53,11 @@
       "name": "electrumx-electrumx-sidecar",
       "image": "lukechilds/electrumx:v1.16.0",
       "addToMainNetwork": true,
+      "entrypoint": [
+        "sh",
+        "-c",
+        "flush_count() {\n  # Opening a missing database creates an empty hist folder that\n  # ElectrumX then refuses to open, so skip fresh installs.\n  [ -f /data/hist/CURRENT ] || { echo 0; return; }\n  python3 -c \"import ast, plyvel; print(ast.literal_eval(plyvel.DB('/data/hist').get(b'state\\0\\0').decode())['flush_count'])\" 2>/dev/null || echo 0\n}\nif [ \"$$(flush_count)\" -ge 65000 ]; then\n  echo \"ElectrumX: history flush counter is near its limit. Compacting history before starting; this can take several hours.\"\n  /electrumx/electrumx_compact_history\n  if [ \"$$(flush_count)\" -ge 65000 ]; then\n    echo \"ElectrumX: history compaction did not complete. Retrying.\"\n    exit 1\n  fi\nfi\nexec init\n"
+      ],
       "environment": [
         {
           "key": "DAEMON_URL",

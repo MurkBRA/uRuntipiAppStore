@@ -1,0 +1,26 @@
+{
+  "name": "Caravan",
+  "available": true,
+  "port": 8376,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "caravan",
+  "description": "🏜️ Caravan is a stateless Bitcoin multisig coordinator for creating wallets, generating receive addresses, reviewing balances, constructing transactions, and coordinating signatures without handing custody of private keys to the application.",
+  "tipi_version": 1,
+  "version": "1.19.2",
+  "categories": [
+    "finance"
+  ],
+  "short_desc": "A stateless coordinator for secure Bitcoin multisig wallets",
+  "author": "Caravan Bitcoin",
+  "source": "https://github.com/caravan-bitcoin/caravan",
+  "website": "https://www.caravanmultisig.com",
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796727393009,
+  "updated_at": 1796727453009,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

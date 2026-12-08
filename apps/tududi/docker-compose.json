@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "tududi",
+      "image": "chrisvel/tududi:2.1.6",
+      "isMain": true,
+      "internalPort": 3002,
+      "environment": [
+        {
+          "key": "TUDUDI_USER_EMAIL",
+          "value": "${TUDUDI_USER_EMAIL}"
+        },
+        {
+          "key": "TUDUDI_USER_PASSWORD",
+          "value": "${APP_PASSWORD}"
+        },
+        {
+          "key": "TUDUDI_SESSION_SECRET",
+          "value": "${APP_TUDUDI_SESSION_SECRET}"
+        },
+        {
+          "key": "TUDUDI_TRUST_PROXY",
+          "value": "true"
+        },
+        {
+          "key": "DATABASE_URL",
+          "value": "postgres://tududi:${APP_TUDUDI_DB_PASSWORD}@tududi-db:5432/tududi"
+        },
+        {
+          "key": "PUID",
+          "value": "1000"
+        },
+        {
+          "key": "PGID",
+          "value": "1000"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/uploads",
+          "containerPath": "/app/uploads"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/backups",
+          "containerPath": "/app/backups"
+        }
+      ],
+      "dependsOn": {
+        "tududi-db": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "tududi-db",
+      "image": "postgres:16-alpine",
+      "environment": [
+        {
+          "key": "POSTGRES_DB",
+          "value": "tududi"
+        },
+        {
+          "key": "POSTGRES_USER",
+          "value": "tududi"
+        },
+        {
+          "key": "POSTGRES_PASSWORD",
+          "value": "${APP_TUDUDI_DB_PASSWORD}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/db",
+          "containerPath": "/var/lib/postgresql/data"
+        }
+      ],
+      "healthCheck": {
+        "test": "pg_isready -U tududi -d tududi",
+        "interval": "5s",
+        "timeout": "3s",
+        "retries": 10
+      }
+    }
+  ]
+}

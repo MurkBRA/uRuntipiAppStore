@@ -1,11 +1,14 @@
 services:
   meshchatx:
-    image: ghcr.io/quad4-software/meshchatx:4.12.2
+    image: ghcr.io/quad4-software/meshchatx:4.13.0
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data:/config
     environment:
       - MESHCHAT_NO_HTTPS=true
+    depends_on:
+      meshchatx-init-permissions:
+        condition: service_completed_successfully
     healthcheck:
       test: python -c import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/status')
       interval: 30s
@@ -19,5 +22,15 @@ services:
     x-runtipi:
       internal_port: 8000
       is_main: true
+  meshchatx-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data:/target-0
 x-runtipi:
   schema_version: 2

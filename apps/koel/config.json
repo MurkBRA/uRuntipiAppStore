@@ -1,0 +1,49 @@
+{
+  "name": "Koel",
+  "available": true,
+  "port": 8337,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "koel",
+  "description": "🎵 Koel is a personal music streaming application for organizing, browsing, searching, and playing a private music collection through a modern web interface. Music can be explored by artist, album, genre, or song, while playlists and favorites make it easy to create and revisit personal collections.",
+  "tipi_version": 1,
+  "version": "10.0.0",
+  "categories": [
+    "media",
+    "music"
+  ],
+  "short_desc": "An API-enabled audio server for private music streaming",
+  "author": "Phan An",
+  "source": "https://github.com/koel/koel",
+  "website": "https://koel.dev/",
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Koel key",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_KOEL_APP_KEY"
+    },
+    {
+      "type": "random",
+      "label": "Koel db password",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_KOEL_DB_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Koel password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796727393642,
+  "updated_at": 1796727453642,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

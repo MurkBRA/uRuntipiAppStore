@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "localai",
   "description": "LocalAI is the free, Open Source OpenAI alternative. LocalAI act as a drop-in replacement REST API that's compatible with OpenAI API specifications for local inferencing.",
-  "tipi_version": 6,
-  "version": "v5.1.1",
+  "tipi_version": 7,
+  "version": "v5.2.0",
   "categories": [
     "ai"
   ],
@@ -29,7 +29,7 @@
     "amd64"
   ],
   "created_at": 1792501500868,
-  "updated_at": 1796300515275,
+  "updated_at": 1796727453692,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "zennotes",
+      "image": "adibhanna/zennotes:2.97.0",
+      "isMain": true,
+      "internalPort": 7878,
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "readOnly": true,
+      "environment": [
+        {
+          "key": "ZENNOTES_BIND",
+          "value": "0.0.0.0:7878"
+        },
+        {
+          "key": "ZENNOTES_CONFIG_PATH",
+          "value": "/data/server.json"
+        },
+        {
+          "key": "ZENNOTES_DEFAULT_VAULT_PATH",
+          "value": "/workspace"
+        },
+        {
+          "key": "ZENNOTES_BROWSE_ROOTS",
+          "value": "/workspace"
+        },
+        {
+          "key": "ZENNOTES_AUTH_TOKEN",
+          "value": "${APP_PASSWORD}"
+        },
+        {
+          "key": "ZENNOTES_ALLOW_INSECURE_NOAUTH",
+          "value": "0"
+        },
+        {
+          "key": "ZENNOTES_PERSIST_SESSIONS",
+          "value": "1"
+        },
+        {
+          "key": "ZENNOTES_TRUSTED_PROXIES",
+          "value": "10.21.0.1/32"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/vault",
+          "containerPath": "/workspace"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/app_data",
+          "containerPath": "/data"
+        }
+      ],
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ],
+      "dependsOn": {
+        "zennotes-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
+    },
+    {
+      "name": "zennotes-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/vault",
+          "containerPath": "/target-0"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/app_data",
+          "containerPath": "/target-1"
+        }
+      ]
+    }
+  ]
+}
