@@ -16,6 +16,9 @@ services:
       - JWT_SECRET=${APP_ANYTHING_LLM_JWT_SECRET}
       - SIG_KEY=${APP_ANYTHING_LLM_SIG_KEY}
       - SIG_SALT=${APP_ANYTHING_LLM_SIG_SALT}
+    depends_on:
+      anything-llm-init-permissions:
+        condition: service_completed_successfully
     extra_hosts:
       - host.docker.internal:host-gateway
     cap_add:
@@ -23,5 +26,17 @@ services:
     x-runtipi:
       internal_port: 3001
       is_main: true
+  anything-llm-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ "$$(stat -c ''%u'' /target-2 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/server-storage:/target-0
+      - ${APP_DATA_DIR}/data/collector-hotdir:/target-1
+      - ${APP_DATA_DIR}/data/collector-outputs:/target-2
 x-runtipi:
   schema_version: 2

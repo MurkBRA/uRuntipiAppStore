@@ -133,8 +133,21 @@
       "dependsOn": {
         "solidtime-db": {
           "condition": "service_healthy"
+        },
+        "solidtime-init-permissions": {
+          "condition": "service_completed_successfully"
+        },
+        "solidtime-init-keys": {
+          "condition": "service_completed_successfully"
         }
-      }
+      },
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "set -a && . /var/www/html/storage/.keys.env && set +a && exec start-container"
+      ]
     },
     {
       "name": "solidtime-scheduler",
@@ -262,8 +275,21 @@
       "dependsOn": {
         "solidtime-db": {
           "condition": "service_healthy"
+        },
+        "solidtime-init-permissions": {
+          "condition": "service_completed_successfully"
+        },
+        "solidtime-init-keys": {
+          "condition": "service_completed_successfully"
         }
-      }
+      },
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "set -a && . /var/www/html/storage/.keys.env && set +a && exec start-container"
+      ]
     },
     {
       "name": "solidtime-queue",
@@ -395,8 +421,21 @@
       "dependsOn": {
         "solidtime-db": {
           "condition": "service_healthy"
+        },
+        "solidtime-init-permissions": {
+          "condition": "service_completed_successfully"
+        },
+        "solidtime-init-keys": {
+          "condition": "service_completed_successfully"
         }
-      }
+      },
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "set -a && . /var/www/html/storage/.keys.env && set +a && exec start-container"
+      ]
     },
     {
       "name": "solidtime-db",
@@ -438,6 +477,42 @@
       "healthCheck": {
         "test": "curl --silent --fail http://localhost:3000/health"
       }
+    },
+    {
+      "name": "solidtime-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/app",
+          "containerPath": "/target-0"
+        }
+      ]
+    },
+    {
+      "name": "solidtime-init-keys",
+      "image": "solidtime/solidtime:0.23.0",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /var/www/html/storage/app/public /var/www/html/storage/framework/cache/data /var/www/html/storage/framework/sessions /var/www/html/storage/framework/testing /var/www/html/storage/framework/views /var/www/html/storage/logs && if [ ! -s /var/www/html/storage/.keys.env ]; then php /var/www/html/artisan self-host:generate-keys | grep -E '^(APP_KEY|PASSPORT_)' > /var/www/html/storage/.keys.env; fi && chown -R ${APP_CONTAINER_USER:-1000:1000} /var/www/html/storage && chmod 600 /var/www/html/storage/.keys.env"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/app",
+          "containerPath": "/var/www/html/storage"
+        }
+      ]
     }
   ]
 }

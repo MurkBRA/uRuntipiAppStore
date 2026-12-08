@@ -7,7 +7,7 @@ services:
       - '--container'
     volumes:
       - ${APP_DATA_DIR}/data/app:/var/www/html/storage/app
-      - ${APP_DATA_DIR}/data/hooks/pre-start:/umbrel-bootstrap:ro
+      - ${APP_DATA_DIR}/data/umbrel-bootstrap:/umbrel-bootstrap:ro
     environment:
       - LOCALE=en-US
       - APP_LOCALE=en-US

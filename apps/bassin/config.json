@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "bassin",
   "description": "A zero-fee Bitcoin solo mining pool for Runtipi. Run your own ckPool at home.",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "0a40605",
   "categories": [
     "finance"
@@ -97,7 +97,7 @@
     "amd64"
   ],
   "created_at": 1792501488971,
-  "updated_at": 1796300513867,
+  "updated_at": 1796732798025,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

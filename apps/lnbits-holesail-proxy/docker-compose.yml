@@ -8,7 +8,7 @@ services:
       - HSM_HOST=0.0.0.0
       - HSM_PORT=3107
       - HSM_TITLE=LNbits Holesail Proxy
-      - HSM_TARGET_ADDRESS=lnbits_web_1
+      - HSM_TARGET_ADDRESS=lnbits
       - HSM_TARGET_PORT=3007
     stop_grace_period: 1m
     x-runtipi:

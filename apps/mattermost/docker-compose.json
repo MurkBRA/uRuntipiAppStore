@@ -69,6 +69,9 @@
       "dependsOn": {
         "mattermost-db": {
           "condition": "service_healthy"
+        },
+        "mattermost-init-permissions": {
+          "condition": "service_completed_successfully"
         }
       }
     },
@@ -107,6 +110,40 @@
         "timeout": "5s",
         "retries": 5
       }
+    },
+    {
+      "name": "mattermost-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ \"$$(stat -c '%u' /target-2 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2) && mkdir -p /target-3 && ([ \"$$(stat -c '%u' /target-3 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-3) && mkdir -p /target-4 && ([ \"$$(stat -c '%u' /target-4 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-4)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/app/mattermost/config",
+          "containerPath": "/target-0"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/app/mattermost/data",
+          "containerPath": "/target-1"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/app/mattermost/logs",
+          "containerPath": "/target-2"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/app/mattermost/plugins",
+          "containerPath": "/target-3"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/app/mattermost/client-plugins",
+          "containerPath": "/target-4"
+        }
+      ]
     }
   ]
 }

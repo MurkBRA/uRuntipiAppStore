@@ -31,6 +31,74 @@
         {
           "key": "KOMODO_JWT_SECRET",
           "value": "${APP_SEED}"
+        },
+        {
+          "key": "KOMODO_HOST",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "KOMODO_TITLE",
+          "value": "Komodo"
+        },
+        {
+          "key": "KOMODO_LOCAL_AUTH",
+          "value": "true"
+        },
+        {
+          "key": "KOMODO_DISABLE_USER_REGISTRATION",
+          "value": "false"
+        },
+        {
+          "key": "KOMODO_ENABLE_NEW_USERS",
+          "value": "false"
+        },
+        {
+          "key": "KOMODO_DISABLE_NON_ADMIN_CREATE",
+          "value": "false"
+        },
+        {
+          "key": "KOMODO_TRANSPARENT_MODE",
+          "value": "false"
+        },
+        {
+          "key": "KOMODO_LOGGING_PRETTY",
+          "value": "false"
+        },
+        {
+          "key": "KOMODO_PRETTY_STARTUP_CONFIG",
+          "value": "false"
+        },
+        {
+          "key": "KOMODO_OIDC_ENABLED",
+          "value": "false"
+        },
+        {
+          "key": "KOMODO_GITHUB_OAUTH_ENABLED",
+          "value": "false"
+        },
+        {
+          "key": "KOMODO_GOOGLE_OAUTH_ENABLED",
+          "value": "false"
+        },
+        {
+          "key": "KOMODO_DISABLE_CONFIRM_DIALOG",
+          "value": "false"
+        },
+        {
+          "key": "KOMODO_MONITORING_INTERVAL",
+          "value": "15-sec"
+        },
+        {
+          "key": "KOMODO_RESOURCE_POLL_INTERVAL",
+          "value": "1-hr"
+        },
+        {
+          "key": "KOMODO_WEBHOOK_SECRET",
+          "value": "${APP_SEED}"
+        },
+        {
+          "key": "KOMODO_JWT_TTL",
+          "value": "1-day"
         }
       ],
       "volumes": [
@@ -43,9 +111,17 @@
           "containerPath": "/config/keys"
         }
       ],
-      "dependsOn": [
-        "komodo-ferretdb"
-      ]
+      "dependsOn": {
+        "komodo-postgres": {
+          "condition": "service_healthy"
+        },
+        "komodo-ferretdb": {
+          "condition": "service_started"
+        },
+        "komodo-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "komodo-docker",
@@ -75,7 +151,6 @@
     {
       "name": "komodo-postgres",
       "image": "ghcr.io/ferretdb/postgres-documentdb:17-0.104.0",
-      "user": "${APP_CONTAINER_USER:-1000:1000}",
       "environment": [
         {
           "key": "POSTGRES_USER",
@@ -95,7 +170,14 @@
           "hostPath": "${APP_DATA_DIR}/data/postgres",
           "containerPath": "/var/lib/postgresql/data"
         }
-      ]
+      ],
+      "healthCheck": {
+        "test": "pg_isready -U admin -d postgres",
+        "interval": "5s",
+        "timeout": "5s",
+        "retries": 20,
+        "startPeriod": "10s"
+      }
     },
     {
       "name": "komodo-ferretdb",
@@ -113,9 +195,14 @@
           "containerPath": "/state"
         }
       ],
-      "dependsOn": [
-        "komodo-postgres"
-      ]
+      "dependsOn": {
+        "komodo-postgres": {
+          "condition": "service_healthy"
+        },
+        "komodo-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "komodo-periphery",
@@ -174,6 +261,32 @@
         {
           "hostPath": "${APP_DATA_DIR}/data/periphery",
           "containerPath": "/etc/komodo"
+        }
+      ]
+    },
+    {
+      "name": "komodo-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ \"$$(stat -c '%u' /target-2 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/core",
+          "containerPath": "/target-0"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/keys",
+          "containerPath": "/target-1"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/ferretdb",
+          "containerPath": "/target-2"
         }
       ]
     }

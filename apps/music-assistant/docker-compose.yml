@@ -8,6 +8,9 @@ services:
     environment:
       - XDG_CACHE_HOME=/data/.cache
       - TORCH_HOME=/data/.cache/torch
+    depends_on:
+      music-assistant-init-permissions:
+        condition: service_completed_successfully
     cap_add:
       - SYS_ADMIN
       - DAC_READ_SEARCH
@@ -16,5 +19,16 @@ services:
     x-runtipi:
       internal_port: 8896
       is_main: true
+  music-assistant-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data:/target-0
+      - ${APP_DATA_DIR}/data/downloads:/target-1
 x-runtipi:
   schema_version: 2

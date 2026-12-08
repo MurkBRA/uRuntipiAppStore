@@ -42,6 +42,14 @@
         {
           "key": "WEB_WORKERS",
           "value": 1
+        },
+        {
+          "key": "FERNET_KEY_FILE",
+          "value": "/secrets/fernet_key"
+        },
+        {
+          "key": "ENDURAIN_HOST",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
         }
       ],
       "volumes": [
@@ -52,11 +60,22 @@
         {
           "hostPath": "${APP_DATA_DIR}/data/logs",
           "containerPath": "/app/backend/logs"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/secrets",
+          "containerPath": "/secrets",
+          "readOnly": true
         }
       ],
       "dependsOn": {
         "endurain-db": {
           "condition": "service_healthy"
+        },
+        "endurain-init-permissions": {
+          "condition": "service_completed_successfully"
+        },
+        "endurain-init-key": {
+          "condition": "service_completed_successfully"
         }
       }
     },
@@ -93,6 +112,46 @@
         "timeout": "5s",
         "retries": 5
       }
+    },
+    {
+      "name": "endurain-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo 1000:1000 | cut -d: -f1)\" ] || chown -R 1000:1000 /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo 1000:1000 | cut -d: -f1)\" ] || chown -R 1000:1000 /target-1)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/app",
+          "containerPath": "/target-0"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/logs",
+          "containerPath": "/target-1"
+        }
+      ]
+    },
+    {
+      "name": "endurain-init-key",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /secrets && if [ ! -s /secrets/fernet_key ]; then head -c 32 /dev/urandom | base64 | tr '+/' '-_' | tr -d '\\n' > /secrets/fernet_key; fi && chown 1000:1000 /secrets /secrets/fernet_key && chmod 600 /secrets/fernet_key"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/secrets",
+          "containerPath": "/secrets"
+        }
+      ]
     }
   ]
 }

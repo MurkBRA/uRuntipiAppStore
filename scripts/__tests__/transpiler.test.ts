@@ -2733,4 +2733,187 @@ export AFTER_IF="top_level_keyword if then fi"
     const zenMain = zenRes.composeJson.services.find((s: any) => s.name === "zennotes");
     expect(zenMain?.environment?.find((e: any) => e.key === "ZENNOTES_TRUSTED_PROXIES")?.value).toBe("172.16.0.0/12");
   });
+
+  it("handles Full Store #12 systemic transpiler fixes (db images, base64 secrets, preserved upstream hostnames, bare host:port, Caddyfile, containerNameMap, baked-in UID 1000 init-permissions)", () => {
+    // 1. postgres-documentdb and non-ha timescaledb detected as DB, timescaledb-ha excluded
+    expect(isDatabaseImage("ghcr.io/ferretdb/postgres-documentdb:17-0.104.0")).toBe(true);
+    expect(isDatabaseImage("timescale/timescaledb:2.8.1-pg14")).toBe(true);
+    expect(isDatabaseImage("timescale/timescaledb-ha:pg17.11-ts2.32.0")).toBe(false);
+
+    // 2. base64 prioritized before derive_entropy/hex in parseUmbrelExports
+    const exp = parseUmbrelExports(
+      `export APP_WEALTHFOLIO_SECRET_KEY="$(derive_entropy "env-key" | head -c32 | base64 | tr -d '\\n')"`,
+      "Wealthfolio",
+    );
+    expect(exp.formFields.find((f) => f.env_variable === "APP_WEALTHFOLIO_SECRET_KEY")).toMatchObject({
+      type: "random",
+      min: 32,
+      encoding: "base64",
+    });
+
+    // 3. Preserved upstream hostnames (bark-wallet, miner-sentinel, nostrudel) + bare host:port & Caddyfile (tdex) + baked-in UID 1000
+    const barkRes = transpileCompose({
+      appId: "bark-wallet",
+      appName: "Bark",
+      manifestPort: 8080,
+      allocatedPort: 8080,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "bark-wallet_web_1", APP_PORT: 8080 } },
+          web: { image: "secondark/bark-web:0.12.0" },
+          api: { image: "secondark/bark-web-api:0.12.0" },
+          barkd: { image: "secondark/bark:0.9.0" },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(barkRes.composeJson.services.map((s: any) => s.name)).toContain("api");
+    expect(barkRes.composeJson.services.map((s: any) => s.name)).toContain("barkd");
+
+    const tdexRes = transpileCompose({
+      appId: "tdex",
+      appName: "TDEX",
+      manifestPort: 8080,
+      allocatedPort: 8080,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "tdex_caddy_1", APP_PORT: 8080 } },
+          caddy: {
+            image: "caddy:2.6.4-alpine",
+            volumes: ["${APP_DATA_DIR}/caddy-data/Caddyfile:/etc/caddy/Caddyfile"],
+          },
+          oceand: {
+            image: "ghcr.io/vulpemventures/oceand:v0.1.17",
+            volumes: ["${APP_DATA_DIR}/ocean-data:/home/ocean/.oceand"],
+          },
+          tdexd: {
+            image: "ghcr.io/tdex-network/tdexd:v1.0.1",
+            volumes: ["${APP_DATA_DIR}/tdexd:/home/tdex/.tdex-daemon"],
+            environment: { TDEX_WALLET_ADDR: "oceand:18000" },
+          },
+          dashboard: { image: "ghcr.io/tdex-network/dashboard:v1.0.2" },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    const tdexdSvc = tdexRes.composeJson.services.find((s: any) => s.name === "tdex-tdexd");
+    const oceandSvc = tdexRes.composeJson.services.find((s: any) => s.name === "tdex-oceand");
+    const tdexInit = tdexRes.composeJson.services.find((s: any) => s.name === "tdex-init-permissions");
+    expect(tdexdSvc?.environment?.find((e: any) => e.key === "TDEX_WALLET_ADDR")?.value).toBe("tdex-oceand:18000");
+    expect(oceandSvc?.healthCheck?.test).toContain("/dev/tcp/127.0.0.1/18000");
+    expect(tdexdSvc?.dependsOn?.["tdex-oceand"]).toEqual({ condition: "service_healthy" });
+    expect(tdexInit).toBeDefined();
+
+    // 4. Caddyfile transformation + containerNameMap in data files + akaunting hooks/pre-start -> data/umbrel-bootstrap
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-smoke12-data-"));
+    try {
+      const tdexSrc = path.join(tmpDir, "tdex-src");
+      const tdexDest = path.join(tmpDir, "tdex-dest");
+      fs.mkdirSync(path.join(tdexSrc, "caddy-data"), { recursive: true });
+      fs.writeFileSync(path.join(tdexSrc, "caddy-data", "Caddyfile"), "reverse_proxy tdex_tdexd_1:9092\n");
+      copyAndPrepareAppDataFiles(tdexSrc, tdexDest, "tdex", tdexRes.serviceRenameMap);
+      expect(fs.readFileSync(path.join(tdexDest, "data", "caddy-data", "Caddyfile"), "utf8")).toContain(
+        "tdex-tdexd:9092",
+      );
+
+      const akaSrc = path.join(tmpDir, "aka-src");
+      const akaDest = path.join(tmpDir, "aka-dest");
+      fs.mkdirSync(path.join(akaSrc, "hooks"), { recursive: true });
+      fs.writeFileSync(path.join(akaSrc, "hooks", "pre-start"), "#!/usr/bin/env bash\necho ok\n");
+      copyAndPrepareAppDataFiles(akaSrc, akaDest, "akaunting", { web: "akaunting" });
+      expect(fs.existsSync(path.join(akaDest, "data", "umbrel-bootstrap"))).toBe(true);
+      expect((fs.statSync(path.join(akaDest, "data", "umbrel-bootstrap")).mode & 0o111) !== 0).toBe(true);
+
+      const planeSrc = path.join(tmpDir, "plane-src");
+      const planeDest = path.join(tmpDir, "plane-dest");
+      fs.mkdirSync(path.join(planeSrc, "config"), { recursive: true });
+      fs.writeFileSync(path.join(planeSrc, "config", "nginx.conf"), "proxy_pass http://plane-minio-1:9000;\n");
+      copyAndPrepareAppDataFiles(
+        planeSrc,
+        planeDest,
+        "plane",
+        { minio: "plane-minio" },
+        { containerNameMap: { "plane-minio-1": "plane-minio" } },
+      );
+      expect(fs.readFileSync(path.join(planeDest, "data", "config", "nginx.conf"), "utf8")).toContain(
+        "http://plane-minio:9000;",
+      );
+
+      const torqSrc = path.join(tmpDir, "torq-src");
+      const torqDest = path.join(tmpDir, "torq-dest");
+      fs.mkdirSync(torqSrc, { recursive: true });
+      fs.writeFileSync(path.join(torqSrc, "passwd"), "user:x:1000:1000:,,,:/tmp:/bin/bash\n");
+      copyAndPrepareAppDataFiles(torqSrc, torqDest, "torq", { torq: "torq", db: "torq-db" });
+      expect(fs.existsSync(path.join(torqDest, "data", "passwd"))).toBe(false);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+
+    // 5. originless STORAGE_MAX normalization, chainforensics nginx rewrite, btcpay-server & torq DB healthchecks
+    const origRes = transpileCompose({
+      appId: "originless",
+      appName: "Originless",
+      manifestPort: 3232,
+      allocatedPort: 3232,
+      umbrelCompose: { services: { web: { image: "ghcr.io/besoeasy/originless:0.1.0" } } },
+      staticExports: {},
+      initialFormFields: [
+        { type: "text", label: "Max Storage", required: false, default: "10G", env_variable: "STORAGE_MAX" },
+      ],
+      hasDependencies: false,
+    });
+    expect(origRes.formFields.find((f) => f.env_variable === "STORAGE_MAX")?.default).toBe("10GB");
+
+    const cfRes = transpileCompose({
+      appId: "chainforensics",
+      appName: "ChainForensics",
+      manifestPort: 80,
+      allocatedPort: 80,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "chainforensics_web_1", APP_PORT: 80 } },
+          web: { image: "dirtmcgrit/chainforensics-web:1.2.0" },
+          api: { image: "dirtmcgrit/chainforensics:1.2.0" },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(cfRes.composeJson.services.find((s: any) => s.name === "chainforensics")?.command?.[0]).toContain(
+      "chainforensics-api:3000",
+    );
+
+    const torqRes = transpileCompose({
+      appId: "torq",
+      appName: "Torq",
+      manifestPort: 7028,
+      allocatedPort: 7028,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "torq_torq_1", APP_PORT: 7028 } },
+          torq: { image: "lncapital/torq:2.2.9" },
+          db: {
+            image: "timescale/timescaledb:2.8.1-pg14",
+            user: "1000:1000",
+            volumes: ["${APP_DATA_DIR}/data/torq:/var/lib/postgresql/data", "${APP_DATA_DIR}/passwd:/etc/passwd:ro"],
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    const torqDb = torqRes.composeJson.services.find((s: any) => s.name === "torq-db");
+    expect(torqDb?.user).toBeUndefined();
+    expect(torqDb?.volumes?.some((v: any) => v.containerPath === "/etc/passwd")).toBe(false);
+    expect(torqDb?.healthCheck?.test).toBe("pg_isready -U postgres");
+    expect(torqRes.composeJson.services.find((s: any) => s.name === "torq")?.dependsOn?.["torq-db"]).toEqual({
+      condition: "service_healthy",
+    });
+  });
 });

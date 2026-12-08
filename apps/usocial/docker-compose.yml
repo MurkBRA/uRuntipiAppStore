@@ -10,6 +10,9 @@ services:
       - LND_IP=${APP_LIGHTNING_NODE_IP}
       - LND_GRPC_PORT=${APP_LIGHTNING_NODE_GRPC_PORT}
       - LND_DIR=/lnd
+    depends_on:
+      usocial-init-permissions:
+        condition: service_completed_successfully
     stop_grace_period: 1m
     x-runtipi:
       internal_port: 5000
@@ -22,9 +25,22 @@ services:
     environment:
       - USOCIAL_JOB=FETCH_FEEDS
     depends_on:
-      - usocial
+      usocial:
+        condition: service_started
+      usocial-init-permissions:
+        condition: service_completed_successfully
     stop_grace_period: 1m
     x-runtipi:
       add_to_main_network: true
+  usocial-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data:/target-0
 x-runtipi:
   schema_version: 2

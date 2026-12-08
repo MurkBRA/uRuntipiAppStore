@@ -10,6 +10,8 @@ services:
     depends_on:
       bassin-init:
         condition: service_completed_successfully
+      bassin-init-permissions:
+        condition: service_completed_successfully
     x-runtipi:
       internal_port: 8080
       add_to_main_network: true
@@ -70,8 +72,22 @@ services:
     depends_on:
       bassin-init:
         condition: service_completed_successfully
+      bassin-init-permissions:
+        condition: service_completed_successfully
     stop_grace_period: 30s
     x-runtipi:
       add_to_main_network: true
+  bassin-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ "$$(stat -c ''%u'' /target-2 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/target-0
+      - ${APP_DATA_DIR}/data/www:/target-1
+      - ${APP_DATA_DIR}/data/sv2:/target-2
 x-runtipi:
   schema_version: 2

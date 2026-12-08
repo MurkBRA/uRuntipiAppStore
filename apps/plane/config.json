@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "plane",
   "description": "Meet Plane, an open-source project management tool to track issues, run sprints cycles, and manage product roadmaps without the chaos of managing the tool itself. 🧘‍♀️",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "1.30.7-alpine",
   "categories": [
     "utilities",
@@ -48,7 +48,7 @@
     "amd64"
   ],
   "created_at": 1794010927640,
-  "updated_at": 1796300516114,
+  "updated_at": 1796732804480,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

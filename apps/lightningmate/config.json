@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "lightningmate",
   "description": "Lightning Mate manages your Lightning node so you don't have to babysit it. It connects automatically to your Runtipi Lightning (LND) node and asks three short questions the first time you open it: what the node is for, how much the app may use, and what that will do.",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "0.9.1",
   "categories": [
     "finance"
@@ -90,7 +90,7 @@
     "amd64"
   ],
   "created_at": 1792501500297,
-  "updated_at": 1794674798882,
+  "updated_at": 1796732802705,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

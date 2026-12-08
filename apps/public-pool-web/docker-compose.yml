@@ -6,7 +6,7 @@ services:
       - RAILS_MASTER_KEY=dbd1d33e19a5e0ca9b28c2c55803afef
       - DATABASE_URL=postgres://public_pool_web:SlyRoundaboutWay@public-pool-web-db:5432/public_pool_web_production
       - REDIS_URL=redis://public-pool-web-redis:6379/0
-      - PUBLIC_POOL_HOST=public-pool_server_1
+      - PUBLIC_POOL_HOST=public-pool-server
       - PUBLIC_POOL_PORT=2019
       - DONATE_BTC_ADDRESS=bc1qsn9x9vr9alx33687dqq9rt4cgfcldsrxz90pn4
       - DONATE_LN_ADDRESS=martinbarilik@getalby.com
@@ -52,7 +52,7 @@ services:
       - RAILS_MASTER_KEY=dbd1d33e19a5e0ca9b28c2c55803afef
       - REDIS_URL=redis://public-pool-web-redis:6379/0
       - DATABASE_URL=postgres://public_pool_web:SlyRoundaboutWay@public-pool-web-db:5432/public_pool_web_production
-      - PUBLIC_POOL_HOST=public-pool_server_1
+      - PUBLIC_POOL_HOST=public-pool-server
       - PUBLIC_POOL_PORT=2019
     depends_on:
       - public-pool-web-redis

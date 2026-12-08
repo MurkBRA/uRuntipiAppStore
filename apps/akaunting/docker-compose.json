@@ -71,7 +71,7 @@
           "containerPath": "/var/www/html/storage/app"
         },
         {
-          "hostPath": "${APP_DATA_DIR}/data/hooks/pre-start",
+          "hostPath": "${APP_DATA_DIR}/data/umbrel-bootstrap",
           "containerPath": "/umbrel-bootstrap",
           "readOnly": true
         }

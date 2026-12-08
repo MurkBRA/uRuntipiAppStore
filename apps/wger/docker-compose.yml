@@ -38,6 +38,8 @@ services:
         condition: service_healthy
       wger-powersync_setup:
         condition: service_completed_successfully
+      wger-init-permissions:
+        condition: service_completed_successfully
     healthcheck:
       test: wget --no-verbose --tries=1 -O /dev/null http://localhost:8000/api/v2/version/
       interval: 10s
@@ -138,6 +140,8 @@ services:
     depends_on:
       wger-web:
         condition: service_healthy
+      wger-init-permissions:
+        condition: service_completed_successfully
   wger-celery_beat:
     image: wger/server:2.7
     command: /start-beat
@@ -159,5 +163,19 @@ services:
     depends_on:
       wger-celery_worker:
         condition: service_started
+      wger-init-permissions:
+        condition: service_completed_successfully
+  wger-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ "$$(stat -c ''%u'' /target-2 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/static:/target-0
+      - ${APP_DATA_DIR}/data/media:/target-1
+      - ${APP_DATA_DIR}/data/celery-beat:/target-2
 x-runtipi:
   schema_version: 2

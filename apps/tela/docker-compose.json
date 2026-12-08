@@ -13,11 +13,11 @@
         },
         {
           "key": "TELA_UPSTREAM_BACKEND",
-          "value": "backend:8080"
+          "value": "tela-backend:8080"
         },
         {
           "key": "TELA_UPSTREAM_FRONTEND",
-          "value": "frontend:80"
+          "value": "tela-frontend:80"
         }
       ],
       "dependsOn": [

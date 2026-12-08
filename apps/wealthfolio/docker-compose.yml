@@ -10,6 +10,9 @@ services:
       - WF_AUTH_REQUIRED=false
       - WF_AUTH_TOKEN_TTL_MINUTES=60
       - WF_SECRET_KEY=${APP_WEALTHFOLIO_SECRET_KEY}
+    depends_on:
+      wealthfolio-init-permissions:
+        condition: service_completed_successfully
     healthcheck:
       test: wget --quiet --tries=1 --spider http://127.0.0.1:8088/api/v1/healthz
       interval: 30s
@@ -22,5 +25,15 @@ services:
     x-runtipi:
       internal_port: 8088
       is_main: true
+  wealthfolio-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data:/target-0
 x-runtipi:
   schema_version: 2

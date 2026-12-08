@@ -12,11 +12,24 @@ services:
       - BTC_RPC_HOST=${APP_BITCOIN_NODE_IP}
       - BTC_RPC_PORT=${APP_BITCOIN_RPC_PORT}
       - BTC_RPC_PROTOCOL=http
+    depends_on:
+      specter-desktop-init-permissions:
+        condition: service_completed_successfully
     stop_signal: SIGINT
     stop_grace_period: 1m
     x-runtipi:
       internal_port: 25441
       add_to_main_network: true
       is_main: true
+  specter-desktop-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data:/target-0
 x-runtipi:
   schema_version: 2

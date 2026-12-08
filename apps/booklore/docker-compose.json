@@ -36,7 +36,7 @@
       ],
       "dependsOn": {
         "booklore-db": {
-          "condition": "service_started"
+          "condition": "service_healthy"
         }
       }
     },
@@ -66,7 +66,14 @@
           "hostPath": "${APP_DATA_DIR}/data/db",
           "containerPath": "/var/lib/mysql"
         }
-      ]
+      ],
+      "healthCheck": {
+        "test": "healthcheck.sh --connect --innodb_initialized",
+        "interval": "5s",
+        "timeout": "5s",
+        "retries": 20,
+        "startPeriod": "15s"
+      }
     }
   ]
 }

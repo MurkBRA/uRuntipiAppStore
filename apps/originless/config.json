@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "originless",
   "description": "One all-in-one storage backend you can drop into anything: your own apps, screenshot tools, pastebin-style pastes, Nostr clients, Reddit posts, forum embeds-anything that needs durable, anonymous file hosting. Built on IPFS with 95% bandwidth reduction compared to previous versions.",
-  "tipi_version": 2,
+  "tipi_version": 4,
   "version": "0.1.0",
   "categories": [
     "utilities",
@@ -33,7 +33,7 @@
       "type": "text",
       "label": "Maximum Storage Size",
       "required": false,
-      "default": "10G",
+      "default": "10GB",
       "env_variable": "STORAGE_MAX"
     }
   ],
@@ -42,7 +42,7 @@
     "amd64"
   ],
   "created_at": 1792501504544,
-  "updated_at": 1794005949482,
+  "updated_at": 1796743056528,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

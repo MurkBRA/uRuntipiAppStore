@@ -13,7 +13,10 @@ services:
       - DEFAULT_UI_PASSWORD=none
       - BITCOIN_S_ORACLE_RPC_PASSWORD=${APP_PASSWORD}
     depends_on:
-      - krystal-bull-oracleserver
+      krystal-bull-oracleserver:
+        condition: service_started
+      krystal-bull-init-permissions:
+        condition: service_completed_successfully
     stop_grace_period: 1m
     x-runtipi:
       internal_port: 3001
@@ -34,5 +37,19 @@ services:
       - BITCOIN_S_ORACLE_RPC_PASSWORD=${APP_PASSWORD}
       - DISABLE_JLINK=1
       - JAVA_OPTS=-Xmx256m
+    depends_on:
+      krystal-bull-init-permissions:
+        condition: service_completed_successfully
+  krystal-bull-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/oracleserver:/target-0
+      - ${APP_DATA_DIR}/data/log:/target-1
 x-runtipi:
   schema_version: 2

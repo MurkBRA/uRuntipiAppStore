@@ -14,7 +14,10 @@ services:
       - DEFAULT_UI_PASSWORD=none
       - BITCOIN_S_SERVER_RPC_PASSWORD=${APP_PASSWORD}
     depends_on:
-      - suredbits-wallet-walletserver
+      suredbits-wallet-walletserver:
+        condition: service_started
+      suredbits-wallet-init-permissions:
+        condition: service_completed_successfully
     stop_grace_period: 1m
     x-runtipi:
       internal_port: 3002
@@ -50,7 +53,21 @@ services:
       - BITCOIN_S_SERVER_RPC_PASSWORD=${APP_PASSWORD}
       - JAVA_OPTS=-Xmx756m
       - DISABLE_JLINK=1
+    depends_on:
+      suredbits-wallet-init-permissions:
+        condition: service_completed_successfully
     x-runtipi:
       add_to_main_network: true
+  suredbits-wallet-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/wallet:/target-0
+      - ${APP_DATA_DIR}/data/log:/target-1
 x-runtipi:
   schema_version: 2

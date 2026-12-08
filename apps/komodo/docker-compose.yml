@@ -12,8 +12,30 @@ services:
       - KOMODO_PASSKEY=${APP_PASSWORD}
       - KOMODO_FIRST_SERVER=https://komodo-periphery:8120
       - KOMODO_JWT_SECRET=${APP_SEED}
+      - KOMODO_HOST=${APP_PROTOCOL:-http}://${APP_DOMAIN}
+      - KOMODO_TITLE=Komodo
+      - KOMODO_LOCAL_AUTH=true
+      - KOMODO_DISABLE_USER_REGISTRATION=false
+      - KOMODO_ENABLE_NEW_USERS=false
+      - KOMODO_DISABLE_NON_ADMIN_CREATE=false
+      - KOMODO_TRANSPARENT_MODE=false
+      - KOMODO_LOGGING_PRETTY=false
+      - KOMODO_PRETTY_STARTUP_CONFIG=false
+      - KOMODO_OIDC_ENABLED=false
+      - KOMODO_GITHUB_OAUTH_ENABLED=false
+      - KOMODO_GOOGLE_OAUTH_ENABLED=false
+      - KOMODO_DISABLE_CONFIRM_DIALOG=false
+      - KOMODO_MONITORING_INTERVAL=15-sec
+      - KOMODO_RESOURCE_POLL_INTERVAL=1-hr
+      - KOMODO_WEBHOOK_SECRET=${APP_SEED}
+      - KOMODO_JWT_TTL=1-day
     depends_on:
-      - komodo-ferretdb
+      komodo-postgres:
+        condition: service_healthy
+      komodo-ferretdb:
+        condition: service_started
+      komodo-init-permissions:
+        condition: service_completed_successfully
     x-runtipi:
       internal_port: 9120
       is_main: true
@@ -37,13 +59,18 @@ services:
     stop_grace_period: 1m
   komodo-postgres:
     image: ghcr.io/ferretdb/postgres-documentdb:17-0.104.0
-    user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data/postgres:/var/lib/postgresql/data
     environment:
       - POSTGRES_USER=admin
       - POSTGRES_PASSWORD=admin
       - POSTGRES_DB=postgres
+    healthcheck:
+      test: pg_isready -U admin -d postgres
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
   komodo-ferretdb:
     image: ghcr.io/ferretdb/ferretdb:2.3.1
     user: ${APP_CONTAINER_USER:-1000:1000}
@@ -52,7 +79,10 @@ services:
     environment:
       - FERRETDB_POSTGRESQL_URL=postgres://admin:admin@komodo-postgres:5432/postgres
     depends_on:
-      - komodo-postgres
+      komodo-postgres:
+        condition: service_healthy
+      komodo-init-permissions:
+        condition: service_completed_successfully
   komodo-periphery:
     image: ghcr.io/moghtech/komodo-periphery:2.3.4
     volumes:
@@ -70,5 +100,17 @@ services:
       - PERIPHERY_INCLUDE_DISK_MOUNTS=/etc/hostname
       - PERIPHERY_LOGGING_PRETTY=false
       - PERIPHERY_PRETTY_STARTUP_CONFIG=false
+  komodo-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ "$$(stat -c ''%u'' /target-2 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/core:/target-0
+      - ${APP_DATA_DIR}/data/keys:/target-1
+      - ${APP_DATA_DIR}/data/ferretdb:/target-2
 x-runtipi:
   schema_version: 2

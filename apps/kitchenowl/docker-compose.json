@@ -39,9 +39,14 @@
           "containerPath": "/data"
         }
       ],
-      "dependsOn": [
-        "kitchenowl-db"
-      ]
+      "dependsOn": {
+        "kitchenowl-db": {
+          "condition": "service_started"
+        },
+        "kitchenowl-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "kitchenowl-db",
@@ -73,6 +78,24 @@
         "retries": 5,
         "startPeriod": "80s"
       }
+    },
+    {
+      "name": "kitchenowl-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/kitchenowl_files",
+          "containerPath": "/target-0"
+        }
+      ]
     }
   ]
 }

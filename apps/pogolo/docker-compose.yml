@@ -9,6 +9,9 @@ services:
       - POGOLO_LOG=/data/pogolo.log
       - POGOLO_DIR=/data
       - DEVICE_DOMAIN_NAME=${APP_DOMAIN}
+    depends_on:
+      pogolo-init-permissions:
+        condition: service_completed_successfully
     x-runtipi:
       internal_port: 5663
       add_to_main_network: true
@@ -33,8 +36,21 @@ services:
       - POGOLO_BACKEND_RPCAUTH=${APP_BITCOIN_RPC_USER}:${APP_BITCOIN_RPC_PASS}
       - POGOLO_BACKEND_ZMQHOST=tcp://${APP_BITCOIN_NODE_IP}:${APP_BITCOIN_ZMQ_HASHBLOCK_PORT}
       - FORCE_COLOR=1
+    depends_on:
+      pogolo-init-permissions:
+        condition: service_completed_successfully
     stop_grace_period: 30s
     x-runtipi:
       add_to_main_network: true
+  pogolo-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data:/target-0
 x-runtipi:
   schema_version: 2

@@ -5,6 +5,9 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/lunalytics_data:/app/data
       - ${APP_DATA_DIR}/data/logs:/app/logs
+    depends_on:
+      lunalytics-init-permissions:
+        condition: service_completed_successfully
     healthcheck:
       test: nc -z 127.0.0.1 2308 || exit 1
       interval: 10s
@@ -14,5 +17,16 @@ services:
     x-runtipi:
       internal_port: 2308
       is_main: true
+  lunalytics-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/lunalytics_data:/target-0
+      - ${APP_DATA_DIR}/data/logs:/target-1
 x-runtipi:
   schema_version: 2

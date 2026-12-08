@@ -4,12 +4,12 @@ services:
     environment:
       - REQUEST_PROXY=cors:8080
     depends_on:
-      - nostrudel-cors
+      - cors
     stop_grace_period: 1m
     x-runtipi:
       internal_port: 80
       is_main: true
-  nostrudel-cors:
+  cors:
     image: ghcr.io/hzrd149/docker-cors-anywhere:0.4.5
     environment:
       - CORSANYWHERE_REQUIRE_HEADERS=host

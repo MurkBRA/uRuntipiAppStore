@@ -745,4 +745,27 @@ describe("Automation Scripts Unit & Regression Tests", () => {
       fs.rmSync(tmpRoot, { recursive: true, force: true });
     }
   });
+
+  it("buildAppEnv generates byte-sized base64 strings when form field encoding is base64", () => {
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-smoke-base64-"));
+    try {
+      fs.mkdirSync(path.join(tmpRoot, "apps", "b64-app"), { recursive: true });
+      fs.writeFileSync(
+        path.join(tmpRoot, "apps", "b64-app", "config.json"),
+        JSON.stringify({
+          id: "b64-app",
+          port: 8080,
+          form_fields: [
+            { type: "random", label: "B64 Key", min: 32, encoding: "base64", env_variable: "APP_B64_KEY" },
+            { type: "random", label: "Hex Key", min: 32, encoding: "hex", env_variable: "APP_HEX_KEY" },
+          ],
+        }),
+      );
+      const env = buildAppEnv("b64-app", { rootDir: tmpRoot, dataBaseDir: path.join(tmpRoot, "smoke-data") });
+      expect(Buffer.from(env.APP_B64_KEY, "base64").length).toBe(32);
+      expect(env.APP_HEX_KEY).toMatch(/^[0-9a-f]{32}$/);
+    } finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
 });

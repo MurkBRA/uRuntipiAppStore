@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "wealthfolio",
   "description": "Wealthfolio is an open source investment portfolio tracker for monitoring holdings, accounts, performance, and market activity from your own server. It is designed for private wealth tracking, with a browser-based dashboard and local SQLite storage for portfolio data.",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "3.13.1",
   "categories": [
     "finance"
@@ -22,7 +22,7 @@
       "type": "random",
       "label": "Wealthfolio secret key",
       "min": 32,
-      "encoding": "hex",
+      "encoding": "base64",
       "env_variable": "APP_WEALTHFOLIO_SECRET_KEY"
     },
     {
@@ -41,7 +41,7 @@
     "amd64"
   ],
   "created_at": 1792501512621,
-  "updated_at": 1795458554234,
+  "updated_at": 1796732807017,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

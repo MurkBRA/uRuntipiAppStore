@@ -562,6 +562,7 @@ export async function runSync(options: SyncRunOptions = {}) {
             keepTor: transpiled.keepTor,
             referencedTemplates: transpiled.referencedTemplates,
             knownExternalAppIds,
+            containerNameMap: transpiled.containerNameMap,
           });
 
           const hasExistingApp = !isNew && fs.existsSync(existingConfigPath) && fs.existsSync(existingLogoPath);

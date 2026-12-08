@@ -8,12 +8,12 @@
       "internalPort": 8080,
       "stopGracePeriod": "1m",
       "dependsOn": [
-        "bark-wallet-api",
-        "bark-wallet-barkd"
+        "api",
+        "barkd"
       ]
     },
     {
-      "name": "bark-wallet-api",
+      "name": "api",
       "image": "secondark/bark-web-api:0.12.0",
       "stopGracePeriod": "1m",
       "command": "sh -c \"umask 077 && mkdir -p /tmp/auth && printf '%s' \\\"$$APP_PASSWORD\\\" > /tmp/auth/ui_password && printf '%s' \\\"$$SESSION_SECRET\\\" > /tmp/auth/ui_session_secret && unset APP_PASSWORD SESSION_SECRET && exec node dist/index.js\"",
@@ -52,7 +52,7 @@
         },
         {
           "key": "BARKD_URL",
-          "value": "http://bark-wallet-barkd:4000"
+          "value": "http://barkd:4000"
         },
         {
           "key": "ARK_SERVER",
@@ -75,11 +75,11 @@
         }
       ],
       "dependsOn": [
-        "bark-wallet-barkd"
+        "barkd"
       ]
     },
     {
-      "name": "bark-wallet-barkd",
+      "name": "barkd",
       "image": "secondark/bark:0.9.0",
       "user": "0:0",
       "stopGracePeriod": "1m",

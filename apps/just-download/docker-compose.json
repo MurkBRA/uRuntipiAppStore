@@ -19,7 +19,7 @@
         },
         {
           "key": "CONFIG",
-          "value": "{\"indexers\": [], \"transmission\": {\"host\": \"transmission_server_1\", \"port\": 9091}}"
+          "value": "{\"indexers\": [], \"transmission\": {\"host\": \"transmission\", \"port\": 9091}}"
         }
       ],
       "volumes": [

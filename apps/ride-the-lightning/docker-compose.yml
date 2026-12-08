@@ -18,10 +18,23 @@ services:
       - LN_SERVER_URL=https://${APP_LIGHTNING_NODE_IP}:${APP_LIGHTNING_NODE_REST_PORT}
       - MACAROON_PATH=/lnd/data/chain/bitcoin/${APP_BITCOIN_NETWORK}
       - CONFIG_PATH=/lnd/umbrel-lnd.conf
+    depends_on:
+      ride-the-lightning-init-permissions:
+        condition: service_completed_successfully
     stop_grace_period: 1m
     x-runtipi:
       internal_port: 3001
       add_to_main_network: true
       is_main: true
+  ride-the-lightning-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/rtl:/target-0
 x-runtipi:
   schema_version: 2

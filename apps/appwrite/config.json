@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "appwrite",
   "description": "Appwrite is an open-source backend platform for developers who want to build modern web, mobile, and server applications without setting up every backend component from scratch.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "1.30.8-alpine",
   "categories": [
     "development"
@@ -71,7 +71,7 @@
     "amd64"
   ],
   "created_at": 1796300453730,
-  "updated_at": 1796300513730,
+  "updated_at": 1796732797853,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

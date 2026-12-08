@@ -9,7 +9,10 @@ services:
       - INFLUXDB_USERNAME=admin
       - INFLUXDB_PASSWORD=${APP_PASSWORD}
     depends_on:
-      - influxdb-influxdb-sidecar
+      influxdb-influxdb-sidecar:
+        condition: service_started
+      influxdb-init-permissions:
+        condition: service_completed_successfully
     x-runtipi:
       internal_port: 8888
       is_main: true
@@ -22,6 +25,20 @@ services:
       - INFLUXDB_ADMIN_USER=admin
       - INFLUXDB_ADMIN_PASSWORD=${APP_PASSWORD}
       - INFLUXDB_HTTP_AUTH_ENABLED=true
+    depends_on:
+      influxdb-init-permissions:
+        condition: service_completed_successfully
     stop_grace_period: 1m
+  influxdb-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/chronograf:/target-0
+      - ${APP_DATA_DIR}/data/influxdb:/target-1
 x-runtipi:
   schema_version: 2

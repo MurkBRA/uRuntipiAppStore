@@ -16,7 +16,7 @@ An enterprise-class, open-source distributed monitoring solution that's designed
 
 ⚙️ Configuration:
 
-The Zabbix Agent listens on port 10050. To monitor the Zabbix server itself, navigate to Monitoring > Hosts within Zabbix, and modify the "Zabbix server" host by adding the DNS name "zabbix_zabbix-agent_1" and toggling the "Connect to DNS" option.
+The Zabbix Agent listens on port 10050. To monitor the Zabbix server itself, navigate to Monitoring > Hosts within Zabbix, and modify the "Zabbix server" host by adding the DNS name "zabbix-zabbix-agent" and toggling the "Connect to DNS" option.
 
 ## Default Credentials
 - **Username**: `Admin`

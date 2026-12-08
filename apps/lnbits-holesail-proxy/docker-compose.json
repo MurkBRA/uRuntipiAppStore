@@ -27,7 +27,7 @@
         },
         {
           "key": "HSM_TARGET_ADDRESS",
-          "value": "lnbits_web_1"
+          "value": "lnbits"
         },
         {
           "key": "HSM_TARGET_PORT",

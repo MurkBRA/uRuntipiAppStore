@@ -1,6 +1,11 @@
 services:
   solidtime:
     image: solidtime/solidtime:0.23.0
+    command:
+      - set -a && . /var/www/html/storage/.keys.env && set +a && exec start-container
+    entrypoint:
+      - /bin/sh
+      - '-c'
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data/app:/var/www/html/storage
@@ -36,6 +41,10 @@ services:
     depends_on:
       solidtime-db:
         condition: service_healthy
+      solidtime-init-permissions:
+        condition: service_completed_successfully
+      solidtime-init-keys:
+        condition: service_completed_successfully
     healthcheck:
       test: curl --fail http://localhost:8000/health-check/up || exit 1
     x-runtipi:
@@ -43,6 +52,11 @@ services:
       is_main: true
   solidtime-scheduler:
     image: solidtime/solidtime:0.23.0
+    command:
+      - set -a && . /var/www/html/storage/.keys.env && set +a && exec start-container
+    entrypoint:
+      - /bin/sh
+      - '-c'
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data/app:/var/www/html/storage
@@ -77,10 +91,19 @@ services:
     depends_on:
       solidtime-db:
         condition: service_healthy
+      solidtime-init-permissions:
+        condition: service_completed_successfully
+      solidtime-init-keys:
+        condition: service_completed_successfully
     healthcheck:
       test: healthcheck
   solidtime-queue:
     image: solidtime/solidtime:0.23.0
+    command:
+      - set -a && . /var/www/html/storage/.keys.env && set +a && exec start-container
+    entrypoint:
+      - /bin/sh
+      - '-c'
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data/app:/var/www/html/storage
@@ -116,6 +139,10 @@ services:
     depends_on:
       solidtime-db:
         condition: service_healthy
+      solidtime-init-permissions:
+        condition: service_completed_successfully
+      solidtime-init-keys:
+        condition: service_completed_successfully
     healthcheck:
       test: healthcheck
   solidtime-db:
@@ -136,5 +163,25 @@ services:
     user: ${APP_CONTAINER_USER:-1000:1000}
     healthcheck:
       test: curl --silent --fail http://localhost:3000/health
+  solidtime-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/app:/target-0
+  solidtime-init-keys:
+    image: solidtime/solidtime:0.23.0
+    command:
+      - mkdir -p /var/www/html/storage/app/public /var/www/html/storage/framework/cache/data /var/www/html/storage/framework/sessions /var/www/html/storage/framework/testing /var/www/html/storage/framework/views /var/www/html/storage/logs && if [ ! -s /var/www/html/storage/.keys.env ]; then php /var/www/html/artisan self-host:generate-keys | grep -E '^(APP_KEY|PASSPORT_)' > /var/www/html/storage/.keys.env; fi && chown -R ${APP_CONTAINER_USER:-1000:1000} /var/www/html/storage && chmod 600 /var/www/html/storage/.keys.env
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/app:/var/www/html/storage
 x-runtipi:
   schema_version: 2

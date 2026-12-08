@@ -13,6 +13,9 @@ services:
       - TRUST_PROXY=172.16.0.0/12
       - RP_ORIGIN=${APP_PROTOCOL:-http}://${APP_DOMAIN}
       - EMAIL_VERIFICATION=false
+    depends_on:
+      hermitstash-init-permissions:
+        condition: service_completed_successfully
     healthcheck:
       test: node -e require('http').get('http://localhost:3000/health',function(r){process.exit(r.statusCode===200?0:1)}).on('error',function(){process.exit(1)})
       interval: 30s
@@ -28,5 +31,17 @@ services:
     x-runtipi:
       internal_port: 3000
       is_main: true
+  hermitstash-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ "$$(stat -c ''%u'' /target-2 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/db:/target-0
+      - ${APP_DATA_DIR}/data/uploads:/target-1
+      - ${APP_DATA_DIR}/data/custom:/target-2
 x-runtipi:
   schema_version: 2

@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "home-assistant-fusion-ui",
   "description": "HA-Fusion (Home Assistant Fusion UI) is an alternative frontend for the Home Assistant dashboard, inspired by the sleek and intuitive design of the iOS Home app. While it does not manage integrations, HA-Fusion aims to provide a highly customizable and visually appealing interface for users looking to enhance their Home Assistant experience.",
-  "tipi_version": 2,
+  "tipi_version": 3,
   "version": "2024.10.1",
   "categories": [
     "automation"
@@ -42,7 +42,7 @@
     "amd64"
   ],
   "created_at": 1792501497827,
-  "updated_at": 1794005949291,
+  "updated_at": 1796732801625,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -18,7 +18,7 @@
         },
         {
           "key": "NEXTCLOUD_INTERNAL_ADDRESS",
-          "value": "http://nextcloud_web_1"
+          "value": "http://nextcloud"
         },
         {
           "key": "NEXTCLOUD_WEB_URL",

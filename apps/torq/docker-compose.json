@@ -33,13 +33,17 @@
           "containerPath": "/lnd",
           "readOnly": true
         }
-      ]
+      ],
+      "dependsOn": {
+        "torq-db": {
+          "condition": "service_healthy"
+        }
+      }
     },
     {
       "name": "torq-db",
       "image": "timescale/timescaledb:2.8.1-pg14",
       "addToMainNetwork": true,
-      "user": "${APP_CONTAINER_USER:-1000:1000}",
       "stopGracePeriod": "1m",
       "environment": [
         {
@@ -51,13 +55,15 @@
         {
           "hostPath": "${APP_DATA_DIR}/data/torq",
           "containerPath": "/var/lib/postgresql/data"
-        },
-        {
-          "hostPath": "${APP_DATA_DIR}/data/passwd",
-          "containerPath": "/etc/passwd",
-          "readOnly": true
         }
-      ]
+      ],
+      "healthCheck": {
+        "test": "pg_isready -U postgres",
+        "interval": "5s",
+        "timeout": "5s",
+        "retries": 20,
+        "startPeriod": "10s"
+      }
     }
   ]
 }
