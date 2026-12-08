@@ -118,11 +118,76 @@ jobs:
             cat summary-shard-${{ matrix.shard }}.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
-  smoke-test-custom:
-    name: Custom Smoke Test
+  plan-custom:
+    name: Plan Custom Smoke Shards
     if: inputs.mode == 'custom'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      has_smoke_work: ${{ steps.plan.outputs.has_smoke_work }}
+      total_shards: ${{ steps.plan.outputs.total_shards }}
+      shard_matrix: ${{ steps.plan.outputs.shard_matrix }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Compute custom smoke test shard plan (up to 20 shards)
+        id: plan
+        env:
+          APPS_INPUT: ${{ inputs.apps }}
+        run: |
+          node - <<'EOF'
+          const { execFileSync } = require("node:child_process");
+          const fs = require("node:fs");
+
+          const appsInput = process.env.APPS_INPUT || "";
+          const raw = execFileSync(
+            "node",
+            ["--experimental-strip-types", "scripts/smoke-test.ts", `--apps=${appsInput}`, "--list-plan-json"],
+            { encoding: "utf8" },
+          );
+          const lines = raw.trim().split(/\r?\n/).filter(Boolean);
+          const plan = JSON.parse(lines[lines.length - 1]);
+
+          const MAX_FREE_PLAN_SHARDS = 20;
+          const runtimeCount = Number(plan.runtimeCount || 0);
+          const totalShards = Number(plan.totalShards || Math.min(MAX_FREE_PLAN_SHARDS, runtimeCount));
+          const hasSmokeWork = totalShards > 0;
+          const shards =
+            Array.isArray(plan.shardMatrix) && plan.shardMatrix.length === totalShards
+              ? plan.shardMatrix
+              : Array.from({ length: totalShards }, (_, i) => i + 1);
+
+          const out = [
+            `has_smoke_work=${hasSmokeWork}`,
+            `total_shards=${totalShards}`,
+            `shard_matrix=${JSON.stringify(shards)}`,
+          ].join("\n") + "\n";
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, out);
+          console.log(`Custom smoke plan: apps=${runtimeCount}, totalShards=${totalShards}, matrix=${JSON.stringify(shards)}`);
+          EOF
+
+  smoke-test-custom:
+    name: Custom Shard ${{ matrix.shard }}/${{ needs.plan-custom.outputs.total_shards }}
+    needs: plan-custom
+    if: inputs.mode == 'custom' && needs.plan-custom.outputs.has_smoke_work == 'true'
+    runs-on: ubuntu-latest
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.plan-custom.outputs.shard_matrix) }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -157,7 +222,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Run Custom Smoke Test
+      - name: Run Custom Shard ${{ matrix.shard }}/${{ needs.plan-custom.outputs.total_shards }} Smoke Test (Weight-Balanced)
         env:
           APPS_INPUT: ${{ inputs.apps }}
           WAIT_SECONDS: ${{ inputs.wait_seconds || '12' }}
@@ -168,35 +233,36 @@ jobs:
           fi
           npm run test:smoke -- \
             --apps="$APPS_INPUT" \
-            --logs-dir=logs/custom \
+            --shard=${{ matrix.shard }}/${{ needs.plan-custom.outputs.total_shards }} \
+            --logs-dir=logs/custom-shard-${{ matrix.shard }} \
             --wait="$WAIT_SECONDS" \
-            --report-json=report-custom.json \
-            --report-md=summary-custom.md \
+            --report-json=report-custom-shard-${{ matrix.shard }}.json \
+            --report-md=summary-custom-shard-${{ matrix.shard }}.md \
             $PRUNE_FLAG
 
-      - name: Upload Custom Logs
+      - name: Upload Custom Shard Logs
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: container-logs-custom
-          path: logs/custom/
+          name: container-logs-custom-shard-${{ matrix.shard }}
+          path: logs/custom-shard-${{ matrix.shard }}/
           if-no-files-found: ignore
           retention-days: 14
 
-      - name: Upload Custom Report
+      - name: Upload Custom Shard Report
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: report-custom
-          path: report-custom.json
+          name: report-custom-shard-${{ matrix.shard }}
+          path: report-custom-shard-${{ matrix.shard }}.json
           if-no-files-found: ignore
           retention-days: 14
 
       - name: Append to Job Step Summary
         if: always()
         run: |
-          if [ -f summary-custom.md ]; then
-            cat summary-custom.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f summary-custom-shard-${{ matrix.shard }}.md ]; then
+            cat summary-custom-shard-${{ matrix.shard }}.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
   aggregate-logs-and-report:

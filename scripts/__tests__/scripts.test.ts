@@ -5,10 +5,12 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { formatQuarantineIssueContent, quarantineFailures } from "../quarantine-failures.ts";
 import {
+  MAX_FREE_PLAN_SHARDS,
   applySharding,
   buildAppEnv,
   classifyAppChangeFiles,
   classifyChangedApps,
+  computeSmokeShardCount,
   getChangedApps,
   hasRuntimeRelevantConfigChange,
   parseCliArgs,
@@ -53,6 +55,29 @@ describe("Automation Scripts Unit & Regression Tests", () => {
       ...applySharding(apps, "3/3"),
     ].sort();
     expect(sharded).toEqual([...apps].sort());
+  });
+
+  it("computeSmokeShardCount maximizes shards up to the GitHub Free plan cap (20) without empty shards", () => {
+    expect(MAX_FREE_PLAN_SHARDS).toBe(20);
+    expect(computeSmokeShardCount(0, 0)).toBe(0);
+    expect(computeSmokeShardCount(0, 4)).toBe(1);
+    expect(computeSmokeShardCount(1, 0)).toBe(1);
+    expect(computeSmokeShardCount(5, 0)).toBe(5);
+    expect(computeSmokeShardCount(15, 2)).toBe(15);
+    expect(computeSmokeShardCount(20, 0)).toBe(20);
+    expect(computeSmokeShardCount(33, 0)).toBe(20);
+    expect(computeSmokeShardCount(272, 0)).toBe(20);
+
+    const apps33 = Array.from({ length: 33 }, (_, i) => `app-${String(i + 1).padStart(2, "0")}`);
+    const shardCount = computeSmokeShardCount(apps33.length, 0);
+    expect(shardCount).toBe(20);
+    const seen: string[] = [];
+    for (let s = 1; s <= shardCount; s++) {
+      const slice = applySharding(apps33, `${s}/${shardCount}`);
+      expect(slice.length).toBeGreaterThanOrEqual(1);
+      seen.push(...slice);
+    }
+    expect(seen.sort()).toEqual(apps33);
   });
 
   it("buildAppEnv pre-creates host directories/files for both ${APP_DATA_DIR} and $APP_DATA_DIR", () => {

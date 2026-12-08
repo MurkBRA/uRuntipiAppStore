@@ -155,16 +155,22 @@ jobs:
           const lines = raw.trim().split(/\r?\n/).filter(Boolean);
           const plan = JSON.parse(lines[lines.length - 1]);
 
+          const MAX_FREE_PLAN_SHARDS = 20;
           const runtimeCount = Number(plan.runtimeCount || 0);
           const syntaxCount = Number(plan.syntaxOnlyCount || 0);
           const hasSmokeWork = runtimeCount + syntaxCount > 0;
-          let totalShards = 0;
-          if (runtimeCount > 0) {
-            totalShards = Math.min(6, Math.max(1, Math.ceil(runtimeCount / 8)));
-          } else if (syntaxCount > 0) {
-            totalShards = 1;
+          let totalShards = Number(plan.totalShards || 0);
+          if (!totalShards) {
+            if (runtimeCount > 0) {
+              totalShards = Math.min(MAX_FREE_PLAN_SHARDS, runtimeCount);
+            } else if (syntaxCount > 0) {
+              totalShards = 1;
+            }
           }
-          const shards = Array.from({ length: totalShards }, (_, i) => i + 1);
+          const shards =
+            Array.isArray(plan.shardMatrix) && plan.shardMatrix.length === totalShards
+              ? plan.shardMatrix
+              : Array.from({ length: totalShards }, (_, i) => i + 1);
 
           const out = [
             `runtime_count=${runtimeCount}`,
