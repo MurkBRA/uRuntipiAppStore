@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "campfire",
-      "image": "ghcr.io/basecamp/once-campfire:1.6.0",
+      "image": "ghcr.io/basecamp/once-campfire:1.7.0",
       "isMain": true,
       "internalPort": 80,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
@@ -43,9 +43,14 @@
           "containerPath": "/rails/storage"
         }
       ],
-      "dependsOn": [
-        "campfire-redis"
-      ]
+      "dependsOn": {
+        "campfire-redis": {
+          "condition": "service_started"
+        },
+        "campfire-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
     },
     {
       "name": "campfire-redis",
@@ -55,6 +60,24 @@
         {
           "hostPath": "${APP_DATA_DIR}/data/redis",
           "containerPath": "/data"
+        }
+      ]
+    },
+    {
+      "name": "campfire-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/app",
+          "containerPath": "/target-0"
         }
       ]
     }

@@ -514,6 +514,7 @@ export async function runSync(options: SyncRunOptions = {}) {
           dependencyContracts,
           knownExternalAppIds,
           externalServiceDnsMap: upstreamContractCatalog.serviceDnsMap,
+          umbrelAppDir: srcAppDir,
         });
 
         const tipiVersion = isNew ? 1 : prev.tipi_version + 1;

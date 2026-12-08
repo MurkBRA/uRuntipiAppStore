@@ -1,13 +1,16 @@
 services:
   docuseal:
-    image: docuseal/docuseal:3.4.1
+    image: docuseal/docuseal:3.4.2
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data/app:/data/docuseal
     environment:
       - DATABASE_URL=postgresql://docusealuser:docusealpass@docuseal-db:5432/docuseal?sslmode=disable
     depends_on:
-      - docuseal-db
+      docuseal-db:
+        condition: service_started
+      docuseal-init-permissions:
+        condition: service_completed_successfully
     stop_grace_period: 1m
     x-runtipi:
       internal_port: 3000
@@ -20,5 +23,15 @@ services:
       - POSTGRES_DB=docuseal
       - POSTGRES_USER=docusealuser
       - POSTGRES_PASSWORD=docusealpass
+  docuseal-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/app:/target-0
 x-runtipi:
   schema_version: 2

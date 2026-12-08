@@ -19,6 +19,25 @@ services:
       is_main: true
   electrumx-electrumx-sidecar:
     image: lukechilds/electrumx:v1.16.0
+    entrypoint:
+      - sh
+      - '-c'
+      - |
+        flush_count() {
+          # Opening a missing database creates an empty hist folder that
+          # ElectrumX then refuses to open, so skip fresh installs.
+          [ -f /data/hist/CURRENT ] || { echo 0; return; }
+          python3 -c "import ast, plyvel; print(ast.literal_eval(plyvel.DB('/data/hist').get(b'state\0\0').decode())['flush_count'])" 2>/dev/null || echo 0
+        }
+        if [ "$$(flush_count)" -ge 65000 ]; then
+          echo "ElectrumX: history flush counter is near its limit. Compacting history before starting; this can take several hours."
+          /electrumx/electrumx_compact_history
+          if [ "$$(flush_count)" -ge 65000 ]; then
+            echo "ElectrumX: history compaction did not complete. Retrying."
+            exit 1
+          fi
+        fi
+        exec init
     ports:
       - 50003:50001/tcp
     volumes:

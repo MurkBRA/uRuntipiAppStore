@@ -1,0 +1,56 @@
+{
+  "name": "Tududi",
+  "available": true,
+  "port": 3382,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "tududi",
+  "description": "✔ Tududi is a minimalist task and project management application designed to help users organize their work and personal life with a strong focus on privacy and flexibility. It offers a clean and intuitive interface that works smoothly across desktop, tablet, and mobile devices, enabling productivity anytime and anywhere. The application features intelligent recurring task management, allowing users to create tasks that repeat on daily, weekly, monthly, or more complex schedules, with support for parent-child task relationships to enhance organization and workflow.",
+  "tipi_version": 1,
+  "version": "2.1.6",
+  "categories": [
+    "utilities",
+    "data"
+  ],
+  "short_desc": "A thoughtful way to manage everything",
+  "author": "Chris Veleris",
+  "source": "https://github.com/chrisvel/tududi",
+  "website": "https://tududi.com/",
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Tududi db password",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_TUDUDI_DB_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Tududi session secret",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_TUDUDI_SESSION_SECRET"
+    },
+    {
+      "type": "text",
+      "label": "Tududi Admin Email",
+      "required": false,
+      "default": "admin@tipi.local",
+      "env_variable": "TUDUDI_USER_EMAIL"
+    },
+    {
+      "type": "random",
+      "label": "Tududi password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796728945041,
+  "updated_at": 1796729005041,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

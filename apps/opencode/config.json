@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "opencode",
   "description": "OpenCode is an open source AI coding agent designed to enhance your development workflow across terminal, IDE, and desktop environments. Use it to chat about code, generate changes, and execute sophisticated multi-session workflows across your projects.",
-  "tipi_version": 4,
-  "version": "2.4.4",
+  "tipi_version": 5,
+  "version": "2.4.5",
   "categories": [
     "ai"
   ],
@@ -40,7 +40,7 @@
     "amd64"
   ],
   "created_at": 1792501503951,
-  "updated_at": 1796300515948,
+  "updated_at": 1796729004678,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "canary",
   "description": "A canary in the cold mine. When your bitcoins are in cold storage, you seldom check on them.",
-  "tipi_version": 4,
-  "version": "1.7.3",
+  "tipi_version": 5,
+  "version": "1.7.4",
   "categories": [
     "finance"
   ],
@@ -75,7 +75,7 @@
     "amd64"
   ],
   "created_at": 1792501492074,
-  "updated_at": 1796300514134,
+  "updated_at": 1796729002580,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

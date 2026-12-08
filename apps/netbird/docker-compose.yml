@@ -7,17 +7,20 @@ services:
       internal_port: 80
       is_main: true
   netbird-app:
-    image: ghcr.io/netbirdio/netbird:0.84.1-rootless
+    image: ghcr.io/netbirdio/netbird:0.85.0-rootless
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data/app_data:/var/lib/netbird
+    depends_on:
+      netbird-init-permissions:
+        condition: service_completed_successfully
     network_mode: host
     cap_add:
       - NET_ADMIN
       - SYS_ADMIN
       - SYS_RESOURCE
   netbird-status:
-    image: ghcr.io/netbirdio/netbird:0.84.1-rootless
+    image: ghcr.io/netbirdio/netbird:0.85.0-rootless
     command:
       - |
         trap 'exit 0' TERM INT
@@ -36,5 +39,19 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/app_data:/var/lib/netbird:ro
       - ${APP_DATA_DIR}/data/www:/www
+    depends_on:
+      netbird-init-permissions:
+        condition: service_completed_successfully
+  netbird-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/app_data:/target-0
+      - ${APP_DATA_DIR}/data/www:/target-1
 x-runtipi:
   schema_version: 2

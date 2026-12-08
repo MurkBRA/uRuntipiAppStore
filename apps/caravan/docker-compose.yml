@@ -1,0 +1,8 @@
+services:
+  caravan:
+    image: caravanbitcoin/coordinator:1.19.2
+    x-runtipi:
+      internal_port: 80
+      is_main: true
+x-runtipi:
+  schema_version: 2

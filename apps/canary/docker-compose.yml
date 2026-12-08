@@ -1,6 +1,6 @@
 services:
   canary:
-    image: schjonhaug/canary-frontend:v1.7.3
+    image: schjonhaug/canary-frontend:v1.7.4
     user: ${APP_CONTAINER_USER:-1000:1000}
     environment:
       - API_URL=http://canary-backend:3001
@@ -12,7 +12,7 @@ services:
       add_to_main_network: true
       is_main: true
   canary-backend:
-    image: schjonhaug/canary-backend:v1.7.3
+    image: schjonhaug/canary-backend:v1.7.4
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data:/app/data
@@ -29,8 +29,21 @@ services:
       - CANARY_UMBREL_NTFY_URL=${APP_CANARY_UMBREL_NTFY_URL}
       - CANARY_SELF_HOSTED_ADMIN_PASSWORD=${APP_PASSWORD}
       - JWT_SECRET=${APP_SEED}
+    depends_on:
+      canary-init-permissions:
+        condition: service_completed_successfully
     stop_grace_period: 1m
     x-runtipi:
       add_to_main_network: true
+  canary-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data:/target-0
 x-runtipi:
   schema_version: 2

@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { convertLegacyToYaml, parseComposeJson } from "@runtipi/common/schemas";
 import {
   type ContractCatalog,
@@ -160,6 +162,77 @@ function parseEnvToMap(envInput: any): Array<{ key: string; value: string | numb
     }
   }
   return result;
+}
+
+export function loadEnvFileTemplateEntries(
+  envFileInput: any,
+  umbrelAppDir?: string,
+): Array<{ key: string; value: string }> {
+  if (!umbrelAppDir || !envFileInput) return [];
+
+  const refs: string[] = [];
+  if (typeof envFileInput === "string") {
+    refs.push(envFileInput);
+  } else if (Array.isArray(envFileInput)) {
+    for (const item of envFileInput) {
+      if (typeof item === "string") {
+        refs.push(item);
+      } else if (item && typeof item === "object" && typeof item.path === "string") {
+        refs.push(item.path);
+      }
+    }
+  }
+
+  const rootResolved = path.resolve(umbrelAppDir);
+  const byKey = new Map<string, string>();
+
+  for (const rawRef of refs) {
+    const cleaned = rawRef
+      .trim()
+      .replace(/^\$\{APP_DATA_DIR\}\/?/, "")
+      .replace(/^\$APP_DATA_DIR\/?/, "")
+      .replace(/^\.\//, "")
+      .replace(/^\/+/, "");
+    if (!cleaned || cleaned.includes("..")) continue;
+
+    // Only inline declarative *.template env_files rendered via envsubst on Umbrel
+    // (skip mutable settings.env/.env placeholder files rewritten at runtime by hooks/pre-start)
+    const candidates = cleaned.endsWith(".template")
+      ? [path.resolve(rootResolved, cleaned)]
+      : [path.resolve(rootResolved, `${cleaned}.template`), path.resolve(rootResolved, "data", `${cleaned}.template`)];
+
+    const templatePath = candidates.find(
+      (candidate) =>
+        (candidate === rootResolved || candidate.startsWith(`${rootResolved}${path.sep}`)) &&
+        fs.existsSync(candidate) &&
+        fs.statSync(candidate).isFile(),
+    );
+    if (!templatePath) continue;
+
+    const rawContent = fs.readFileSync(templatePath, "utf8");
+    for (const rawLine of rawContent.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith("#")) continue;
+      const stripped = line.startsWith("export ") ? line.slice("export ".length).trim() : line;
+      const match = stripped.match(/^([A-Za-z_][A-Za-z0-9_]*)=(.*)$/);
+      if (!match) continue;
+
+      const key = match[1];
+      let val = match[2].trim();
+      if (val.length >= 2 && val.startsWith('"') && val.endsWith('"')) {
+        val = val.slice(1, -1).replace(/\\"/g, '"');
+      } else if (val.length >= 2 && val.startsWith("'") && val.endsWith("'")) {
+        val = val.slice(1, -1);
+      } else {
+        val = val.replace(/\s+#.*$/, "").trim();
+      }
+
+      if (!val || /^changeme$/i.test(val)) continue;
+      byKey.set(key, val);
+    }
+  }
+
+  return Array.from(byKey.entries()).map(([key, value]) => ({ key, value }));
 }
 
 function replaceEnvExpressions(input: string, resolveVar: (varName: string, fallback?: string) => string): string {
@@ -432,6 +505,7 @@ export function transpileCompose(params: {
   dependencyContracts?: ContractCatalog;
   knownExternalAppIds?: Set<string>;
   externalServiceDnsMap?: Record<string, string>;
+  umbrelAppDir?: string;
 }): TranspiledComposeResult {
   const {
     appId,
@@ -445,6 +519,7 @@ export function transpileCompose(params: {
     dependencyContracts,
     knownExternalAppIds,
     externalServiceDnsMap,
+    umbrelAppDir,
   } = params;
 
   const rawServices: Record<string, any> = umbrelCompose?.services || {};
@@ -883,8 +958,14 @@ export function transpileCompose(params: {
       svc.entrypoint = raw.entrypoint.map((e: any) => transformString(String(e)));
     }
 
-    // Environment (including merging any env_file if present in Umbrel package)
-    const envEntries = parseEnvToMap(raw.environment);
+    // Environment (including merging any declarative *.template env_file if present in Umbrel package)
+    const envFileEntries = loadEnvFileTemplateEntries(raw.env_file, umbrelAppDir);
+    const rawEnvEntries = parseEnvToMap(raw.environment);
+    const explicitEnvKeys = new Set(rawEnvEntries.map((e) => e.key));
+    const envEntries: Array<{ key: string; value: string | number | boolean }> = [
+      ...envFileEntries.filter((e) => !explicitEnvKeys.has(e.key)),
+      ...rawEnvEntries,
+    ];
     let transformedEnv: Array<{ key: string; value: string | number | boolean }> = [];
     for (const entry of envEntries) {
       if (typeof entry.value === "number" || typeof entry.value === "boolean") {

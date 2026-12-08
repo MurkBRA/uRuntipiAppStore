@@ -118,7 +118,7 @@
         },
         {
           "key": "DATABASE_PASSWORD",
-          "value": "explorer"
+          "value": "${APP_BCH_EXPLORER_DB_PASS}"
         },
         {
           "key": "STATISTICS_ENABLED",
@@ -134,6 +134,9 @@
       "dependsOn": {
         "bch-explorer-db": {
           "condition": "service_started"
+        },
+        "bch-explorer-db-login": {
+          "condition": "service_completed_successfully"
         },
         "bch-explorer-init-permissions": {
           "condition": "service_completed_successfully"
@@ -162,11 +165,11 @@
         },
         {
           "key": "MYSQL_PASSWORD",
-          "value": "explorer"
+          "value": "${APP_BCH_EXPLORER_DB_PASS}"
         },
         {
           "key": "MYSQL_ROOT_PASSWORD",
-          "value": "explorer_root_local_pw"
+          "value": "${APP_BCH_EXPLORER_DB_ROOT_PASS}"
         },
         {
           "key": "MARIADB_AUTO_UPGRADE",
@@ -185,6 +188,43 @@
           "hard": 500000
         }
       }
+    },
+    {
+      "name": "bch-explorer-db-login",
+      "image": "mariadb:11.8.2",
+      "addToMainNetwork": true,
+      "command": [
+        "try() { mariadb --connect-timeout=5 -h \"$$DB_HOST\" -P \"$${DB_PORT:-3306}\" -u \"$$1\" -p\"$$2\" -N -e \"$${3:-SELECT 1}\" 2>&1; }\nset_user=\"ALTER USER IF EXISTS 'explorer'@'%' IDENTIFIED BY '$$NEW_PASS'\"\nset_root=\"ALTER USER IF EXISTS 'root'@'%' IDENTIFIED BY '$$NEW_ROOT_PASS'; ALTER USER IF EXISTS 'root'@'localhost' IDENTIFIED BY '$$NEW_ROOT_PASS'\"\ndenied=0\nfor i in $$(seq 1 900); do\n  if out=$$(try root \"$$NEW_ROOT_PASS\"); then\n    try root \"$$NEW_ROOT_PASS\" \"$$set_user\" >/dev/null && { echo \"[db-login] this Umbrel's own database passwords are in place\"; exit 0; }\n  elif try root \"$$OLD_ROOT_PASS\" >/dev/null; then\n    try root \"$$OLD_ROOT_PASS\" \"$$set_user; $$set_root\" >/dev/null && { echo \"[db-login] replaced the published database passwords with this Umbrel's own\"; exit 0; }\n  elif try explorer \"$$NEW_PASS\" >/dev/null; then\n    echo \"[db-login] the database user already has this Umbrel's password\"; exit 0\n  elif try explorer \"$$OLD_PASS\" >/dev/null; then\n    try explorer \"$$OLD_PASS\" \"SET PASSWORD = PASSWORD('$$NEW_PASS')\" >/dev/null && { echo \"[db-login] replaced the published database password with this Umbrel's own\"; exit 0; }\n  fi\n  case \"$$out\" in *\"Access denied\"*) denied=$$((denied+1)) ;; *) denied=0 ;; esac\n  if [ \"$$denied\" -ge 30 ]; then echo \"[db-login] the database refuses every known login\" >&2; exit 1; fi\n  sleep 2\ndone\necho \"[db-login] the database did not come up in 30 minutes\" >&2; exit 1\n"
+      ],
+      "entrypoint": [
+        "bash",
+        "-c"
+      ],
+      "environment": [
+        {
+          "key": "DB_HOST",
+          "value": "bch-explorer-db"
+        },
+        {
+          "key": "NEW_PASS",
+          "value": "${APP_BCH_EXPLORER_DB_PASS}"
+        },
+        {
+          "key": "NEW_ROOT_PASS",
+          "value": "${APP_BCH_EXPLORER_DB_ROOT_PASS}"
+        },
+        {
+          "key": "OLD_PASS",
+          "value": "explorer"
+        },
+        {
+          "key": "OLD_ROOT_PASS",
+          "value": "explorer_root_local_pw"
+        }
+      ],
+      "dependsOn": [
+        "bch-explorer-db"
+      ]
     },
     {
       "name": "bch-explorer-init-permissions",

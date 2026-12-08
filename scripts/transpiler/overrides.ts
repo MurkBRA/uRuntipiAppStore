@@ -169,13 +169,22 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
   albyhub: {
     modifyFormFields: (fields) => {
       return fields.map((f) => {
+        if (f.env_variable === "APP_ALBYHUB_LN_BACKEND") {
+          return {
+            ...f,
+            type: "text",
+            required: false,
+            default: f.default || "LDK",
+            hint: "Lightning backend type: LDK (built-in default) or LND (requires LND address, cert, and macaroon below).",
+          };
+        }
         if (f.env_variable === "APP_ALBYHUB_LND_ADDRESS") {
           return {
             ...f,
             type: "text",
             required: false,
-            default: "lightning:10009",
-            hint: "gRPC host:port when using an LND backend (e.g. lightning:10009)",
+            default: "",
+            hint: "Optional gRPC host:port when using an LND backend (e.g. lightning:10009). Leave empty for default LDK backend.",
           };
         }
         if (f.env_variable === "APP_ALBYHUB_LND_CERT_FILE") {
@@ -183,7 +192,8 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
             ...f,
             type: "text",
             required: false,
-            default: "/lnd/tls.cert",
+            default: "",
+            hint: "Optional LND TLS cert path when using an LND backend (e.g. /lnd/tls.cert). Leave empty for default LDK backend.",
           };
         }
         if (f.env_variable === "APP_ALBYHUB_LND_MACAROON_FILE") {
@@ -191,7 +201,8 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
             ...f,
             type: "text",
             required: false,
-            default: "/lnd/data/chain/bitcoin/mainnet/admin.macaroon",
+            default: "",
+            hint: "Optional LND macaroon path when using an LND backend (e.g. /lnd/data/chain/bitcoin/mainnet/admin.macaroon). Leave empty for default LDK backend.",
           };
         }
         return f;
@@ -417,6 +428,84 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
         service.command = [
           "mkdir -p /tmp/nginx-templates && sed 's|proxy_pass http://$${APP_MEMPOOL_IP}:$${APP_MEMPOOL_PORT}/api/;|resolver $${NGINX_LOCAL_RESOLVERS} valid=30s ipv6=off; set $$mempool_upstream \"http://$${APP_MEMPOOL_IP}:$${APP_MEMPOOL_PORT}\"; proxy_pass $$mempool_upstream;|g' /etc/nginx/templates/default.conf.template > /tmp/nginx-templates/default.conf.template && exec /docker-entrypoint.sh nginx -g 'daemon off;'",
         ];
+      }
+    },
+  },
+  etherpad: {
+    modifyService: (serviceName, service, origKey) => {
+      if (origKey === "postgres" || serviceName === "etherpad-postgres") {
+        service.healthCheck = {
+          test: "pg_isready -U admin -d etherpad",
+          interval: "5s",
+          timeout: "5s",
+          retries: 10,
+          startPeriod: "10s",
+        };
+      }
+      if (serviceName === "etherpad") {
+        service.dependsOn = {
+          "etherpad-postgres": { condition: "service_healthy" },
+        };
+      }
+    },
+  },
+  "manifold-fedimint-guardian": {
+    modifyFormFields: (fields) => {
+      if (fields.some((f) => f.env_variable === "APP_PASSWORD")) {
+        return fields;
+      }
+      return [
+        ...fields,
+        {
+          type: "random",
+          label: "Manifold Fedimint Guardian admin password",
+          min: 32,
+          env_variable: "APP_PASSWORD",
+        },
+      ];
+    },
+    modifyService: (serviceName, service) => {
+      if (serviceName === "manifold-fedimint-guardian") {
+        if (Array.isArray(service.environment)) {
+          for (const entry of service.environment) {
+            if (entry.key === "FLEET_MANAGER_ADMIN_HTTP_PASSWORD_FILE") {
+              entry.value = "/data/.admin-password";
+            }
+          }
+        }
+        if (Array.isArray(service.volumes)) {
+          service.volumes = service.volumes.filter((v: any) => v?.containerPath !== "/admin-password");
+        }
+        service.dependsOn = {
+          ...(service.dependsOn && !Array.isArray(service.dependsOn) ? service.dependsOn : {}),
+          "manifold-fedimint-guardian-init-password": { condition: "service_completed_successfully" },
+        };
+      }
+    },
+    modifyServicesList: (services) => {
+      if (!services.some((s) => s.name === "manifold-fedimint-guardian-init-password")) {
+        services.push({
+          name: "manifold-fedimint-guardian-init-password",
+          image: "busybox:1.37",
+          user: "0:0",
+          environment: [{ key: "ADMIN_PASSWORD", value: "${APP_PASSWORD}" }],
+          entrypoint: ["/bin/sh", "-c"],
+          command: [
+            "umask 077 && printf '%s\\n' \"$$ADMIN_PASSWORD\" > /data/.admin-password && chmod 600 /data/.admin-password",
+          ],
+          volumes: [{ hostPath: "${APP_DATA_DIR}/data", containerPath: "/data" }],
+        });
+      }
+    },
+  },
+  zennotes: {
+    modifyService: (serviceName, service) => {
+      if (serviceName === "zennotes" && Array.isArray(service.environment)) {
+        for (const entry of service.environment) {
+          if (entry.key === "ZENNOTES_TRUSTED_PROXIES" && entry.value === "10.21.0.1/32") {
+            entry.value = "172.16.0.0/12";
+          }
+        }
       }
     },
   },

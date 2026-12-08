@@ -33,7 +33,7 @@ Dojo follows the network your Bitcoin Node is on. If you switch networks later, 
 This package integrates with **bitcoin, electrs, mempool** on the Runtipi shared network (`tipi_main_network`). You can customize the target hostnames, ports, and RPC credentials in the install form fields.
 
 ## Links
-- **Upstream Version**: `1.29.3`
+- **Upstream Version**: `1.30.0`
 - **Website**: https://github.com/Dojo-Open-Source-Project
 - **Source Repository**: https://github.com/Dojo-Open-Source-Project/samourai-dojo
 - **Support**: https://github.com/Dojo-Open-Source-Project/samourai-dojo/issues

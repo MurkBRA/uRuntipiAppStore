@@ -403,6 +403,27 @@ export function applySharding(apps: string[], shardStr: string, rootDir = ROOT_D
   return selected.sort((a, b) => a.localeCompare(b));
 }
 
+function isExecutableScript(filePath: string): boolean {
+  if (/\.sh$/i.test(filePath)) return true;
+  let fd: number | undefined;
+  try {
+    fd = fs.openSync(filePath, "r");
+    const buf = Buffer.alloc(2);
+    const bytesRead = fs.readSync(fd, buf, 0, 2, 0);
+    return bytesRead === 2 && buf[0] === 0x23 && buf[1] === 0x21;
+  } catch {
+    return false;
+  } finally {
+    if (fd !== undefined) {
+      try {
+        fs.closeSync(fd);
+      } catch {
+        // ignore
+      }
+    }
+  }
+}
+
 function makeScriptsExecutable(dir: string): void {
   if (!fs.existsSync(dir)) return;
   let entries: fs.Dirent[];
@@ -415,7 +436,7 @@ function makeScriptsExecutable(dir: string): void {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       makeScriptsExecutable(full);
-    } else if (entry.isFile()) {
+    } else if (entry.isFile() && isExecutableScript(full)) {
       try {
         fs.chmodSync(full, 0o755);
       } catch {
