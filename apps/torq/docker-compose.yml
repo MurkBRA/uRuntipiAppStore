@@ -21,6 +21,9 @@ services:
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_LIGHTNING_NODE_DATA_DIR}:/lnd:ro
+    depends_on:
+      torq-db:
+        condition: service_healthy
     stop_grace_period: 1m
     x-runtipi:
       internal_port: 7028
@@ -30,9 +33,14 @@ services:
     image: timescale/timescaledb:2.8.1-pg14
     volumes:
       - ${APP_DATA_DIR}/data/torq:/var/lib/postgresql/data
-      - ${APP_DATA_DIR}/data/passwd:/etc/passwd:ro
     environment:
       - POSTGRES_PASSWORD=moneyprintergobrrr
+    healthcheck:
+      test: pg_isready -U postgres
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
     stop_grace_period: 1m
     x-runtipi:
       add_to_main_network: true

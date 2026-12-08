@@ -33,7 +33,12 @@
           "containerPath": "/lnd",
           "readOnly": true
         }
-      ]
+      ],
+      "dependsOn": {
+        "torq-db": {
+          "condition": "service_healthy"
+        }
+      }
     },
     {
       "name": "torq-db",
@@ -50,13 +55,15 @@
         {
           "hostPath": "${APP_DATA_DIR}/data/torq",
           "containerPath": "/var/lib/postgresql/data"
-        },
-        {
-          "hostPath": "${APP_DATA_DIR}/data/passwd",
-          "containerPath": "/etc/passwd",
-          "readOnly": true
         }
-      ]
+      ],
+      "healthCheck": {
+        "test": "pg_isready -U postgres",
+        "interval": "5s",
+        "timeout": "5s",
+        "retries": 20,
+        "startPeriod": "10s"
+      }
     }
   ]
 }

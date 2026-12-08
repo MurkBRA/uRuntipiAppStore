@@ -36,6 +36,7 @@ const SKIP_CONTAINER_STARTUP = new Set([
   "nextcloud", // Multi-container complex bootstrap
   // Apps that strictly exit on startup without live external bitcoind / lnd / electrs daemons:
   "agora",
+  "bleskomat-server",
   "bluewallet",
   "circuitbreaker",
   "elements",
@@ -50,6 +51,7 @@ const SKIP_CONTAINER_STARTUP = new Set([
   "pogolo",
   "saifa",
   "satwatch",
+  "sparkkiosk",
   "sphinx-relay",
   "squeaknode",
   // Sidecar qoomon/docker-host requires host /lib/modules via modprobe (unavailable in CI runners)

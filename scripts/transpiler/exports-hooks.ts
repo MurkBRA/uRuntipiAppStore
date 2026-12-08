@@ -896,6 +896,7 @@ export function copyAndPrepareAppDataFiles(
       if (!relDir && IGNORED_PACKAGE_ROOT_FILES.has(entry.name)) continue;
       if (!relDir && !keepTor && TOR_ROOT_FILES.has(entry.name)) continue;
       if (!relDir && appId === "manifold-fedimint-guardian" && entry.name === "admin-password.template") continue;
+      if (appId === "torq" && (normRel === "passwd" || normRel === "data/passwd")) continue;
       if (entry.name === ".gitkeep") continue;
 
       if (entry.isDirectory()) {

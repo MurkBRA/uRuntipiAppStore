@@ -1,6 +1,11 @@
 services:
   chainforensics:
     image: dirtmcgrit/chainforensics-web:1.2.0
+    command:
+      - sed -i 's|http://api:3000|http://chainforensics-api:3000|g' /etc/nginx/conf.d/*.conf && exec /docker-entrypoint.sh nginx -g 'daemon off;'
+    entrypoint:
+      - /bin/sh
+      - '-c'
     depends_on:
       - chainforensics-api
     stop_grace_period: 1m

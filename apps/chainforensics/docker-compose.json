@@ -10,6 +10,13 @@
       "stopGracePeriod": "1m",
       "dependsOn": [
         "chainforensics-api"
+      ],
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "sed -i 's|http://api:3000|http://chainforensics-api:3000|g' /etc/nginx/conf.d/*.conf && exec /docker-entrypoint.sh nginx -g 'daemon off;'"
       ]
     },
     {

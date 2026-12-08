@@ -2842,8 +2842,78 @@ export AFTER_IF="top_level_keyword if then fi"
       expect(fs.readFileSync(path.join(planeDest, "data", "config", "nginx.conf"), "utf8")).toContain(
         "http://plane-minio:9000;",
       );
+
+      const torqSrc = path.join(tmpDir, "torq-src");
+      const torqDest = path.join(tmpDir, "torq-dest");
+      fs.mkdirSync(torqSrc, { recursive: true });
+      fs.writeFileSync(path.join(torqSrc, "passwd"), "user:x:1000:1000:,,,:/tmp:/bin/bash\n");
+      copyAndPrepareAppDataFiles(torqSrc, torqDest, "torq", { torq: "torq", db: "torq-db" });
+      expect(fs.existsSync(path.join(torqDest, "data", "passwd"))).toBe(false);
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
+
+    // 5. originless STORAGE_MAX normalization, chainforensics nginx rewrite, btcpay-server & torq DB healthchecks
+    const origRes = transpileCompose({
+      appId: "originless",
+      appName: "Originless",
+      manifestPort: 3232,
+      allocatedPort: 3232,
+      umbrelCompose: { services: { web: { image: "ghcr.io/besoeasy/originless:0.1.0" } } },
+      staticExports: {},
+      initialFormFields: [
+        { type: "text", label: "Max Storage", required: false, default: "10G", env_variable: "STORAGE_MAX" },
+      ],
+      hasDependencies: false,
+    });
+    expect(origRes.formFields.find((f) => f.env_variable === "STORAGE_MAX")?.default).toBe("10GB");
+
+    const cfRes = transpileCompose({
+      appId: "chainforensics",
+      appName: "ChainForensics",
+      manifestPort: 80,
+      allocatedPort: 80,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "chainforensics_web_1", APP_PORT: 80 } },
+          web: { image: "dirtmcgrit/chainforensics-web:1.2.0" },
+          api: { image: "dirtmcgrit/chainforensics:1.2.0" },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(cfRes.composeJson.services.find((s: any) => s.name === "chainforensics")?.command?.[0]).toContain(
+      "chainforensics-api:3000",
+    );
+
+    const torqRes = transpileCompose({
+      appId: "torq",
+      appName: "Torq",
+      manifestPort: 7028,
+      allocatedPort: 7028,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "torq_torq_1", APP_PORT: 7028 } },
+          torq: { image: "lncapital/torq:2.2.9" },
+          db: {
+            image: "timescale/timescaledb:2.8.1-pg14",
+            user: "1000:1000",
+            volumes: ["${APP_DATA_DIR}/data/torq:/var/lib/postgresql/data", "${APP_DATA_DIR}/passwd:/etc/passwd:ro"],
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    const torqDb = torqRes.composeJson.services.find((s: any) => s.name === "torq-db");
+    expect(torqDb?.user).toBeUndefined();
+    expect(torqDb?.volumes?.some((v: any) => v.containerPath === "/etc/passwd")).toBe(false);
+    expect(torqDb?.healthCheck?.test).toBe("pg_isready -U postgres");
+    expect(torqRes.composeJson.services.find((s: any) => s.name === "torq")?.dependsOn?.["torq-db"]).toEqual({
+      condition: "service_healthy",
+    });
   });
 });

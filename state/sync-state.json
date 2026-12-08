@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026-12-08T13:34:41.858Z",
+  "last_synced_at": "2026-12-08T15:17:47.810Z",
   "apps": {
     "adventurelog": {
       "tipi_version": 4,
@@ -242,11 +242,11 @@
       "upstream_hash": "b121f1ff114b5049cf159b9a3f3030127df729722c3151833ab7e625556d906d"
     },
     "btcpay-server": {
-      "tipi_version": 3,
+      "tipi_version": 4,
       "version": "2.4.7",
       "port": 3003,
       "created_at": 1792501491490,
-      "updated_at": 1796732798890,
+      "updated_at": 1796743054344,
       "upstream_hash": "fb144032af48bc991dece8bb57319c39785d4ab5aa31143bdfe9a17354a6828a"
     },
     "btctracker": {
@@ -282,11 +282,11 @@
       "upstream_hash": "238e2e288d77f8a5efd2f82432ceb9cec8d41972afdcc1d42655c3c2d00f2459"
     },
     "chainforensics": {
-      "tipi_version": 3,
+      "tipi_version": 4,
       "version": "1.2.0",
       "port": 3016,
       "created_at": 1792501492295,
-      "updated_at": 1796732799352,
+      "updated_at": 1796743055112,
       "upstream_hash": "07b94501ebd5d0c7d6d76acd1a612a7853624e1e80b5294491f297d97aced8f1"
     },
     "chantools": {
@@ -1162,11 +1162,11 @@
       "upstream_hash": "8dec6c46b05f0e0dc13d0dc7229f8bab01799394b5327b31acfb4ff51f617ebf"
     },
     "originless": {
-      "tipi_version": 3,
+      "tipi_version": 4,
       "version": "0.1.0",
       "port": 3232,
       "created_at": 1792501504544,
-      "updated_at": 1796732804149,
+      "updated_at": 1796743056528,
       "upstream_hash": "13fdf3730cb8fd6b3ff6875feeb4c65d338c1379b1714320cfeb140260fce79a"
     },
     "paperclip": {
@@ -1698,11 +1698,11 @@
       "upstream_hash": "e802ec79600cca76a34dd971aa38eb6e044ce3bc70f09dbf05f91891fcae479f"
     },
     "torq": {
-      "tipi_version": 3,
+      "tipi_version": 4,
       "version": "2.2.9",
       "port": 7028,
       "created_at": 1792501511508,
-      "updated_at": 1796732806619,
+      "updated_at": 1796743057396,
       "upstream_hash": "4d55faaa1867f573ec0a4d503d2efbede90dc22e32f8d79cf80f4393587693af"
     },
     "toshi-moto": {

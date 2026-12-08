@@ -24,10 +24,8 @@ services:
       - BTCPAY_EXPLORERPOSTGRES=User ID=postgres;Host=btcpay-server-postgres;Port=5432;Application Name=nbxplorer;MaxPoolSize=20;Database=nbxplorer${APP_BITCOIN_NETWORK}
       - BTCPAY_TORSERVICES=btcpayserver:${APP_DOMAIN}
     depends_on:
-      btcpay-server-nbxplorer:
-        condition: service_started
       btcpay-server-postgres:
-        condition: service_started
+        condition: service_healthy
       btcpay-server-init-permissions:
         condition: service_completed_successfully
     stop_grace_period: 1m
@@ -54,7 +52,7 @@ services:
       - NBXPLORER_BTCHASTXINDEX=1
     depends_on:
       btcpay-server-postgres:
-        condition: service_started
+        condition: service_healthy
       btcpay-server-init-permissions:
         condition: service_completed_successfully
     stop_grace_period: 1m
@@ -71,6 +69,12 @@ services:
       - ${APP_DATA_DIR}/data/postgres:/var/lib/postgresql/data
     environment:
       - POSTGRES_HOST_AUTH_METHOD=trust
+    healthcheck:
+      test: pg_isready -U postgres
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
     stop_grace_period: 1m
     x-runtipi:
       add_to_main_network: true

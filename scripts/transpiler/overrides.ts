@@ -787,4 +787,73 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
       }
     },
   },
+  originless: {
+    modifyFormFields: (fields) =>
+      fields.map((f) => {
+        if (f.env_variable === "STORAGE_MAX" && typeof f.default === "string") {
+          const m = f.default.trim().match(/^(\d+(?:\.\d+)?)\s*([KMGT])$/i);
+          if (m) return { ...f, default: `${m[1]}${m[2].toUpperCase()}B` };
+        }
+        return f;
+      }),
+  },
+  chainforensics: {
+    modifyService: (serviceName, service) => {
+      if (serviceName === "chainforensics") {
+        service.entrypoint = ["/bin/sh", "-c"];
+        service.command = [
+          "sed -i 's|http://api:3000|http://chainforensics-api:3000|g' /etc/nginx/conf.d/*.conf && exec /docker-entrypoint.sh nginx -g 'daemon off;'",
+        ];
+      }
+    },
+  },
+  "btcpay-server": {
+    modifyService: (serviceName, service) => {
+      if (serviceName === "btcpay-server-postgres") {
+        service.healthCheck = {
+          test: "pg_isready -U postgres",
+          interval: "5s",
+          timeout: "5s",
+          retries: 20,
+          startPeriod: "10s",
+        };
+      }
+      if (serviceName === "btcpay-server-nbxplorer" || serviceName === "btcpay-server") {
+        const prevDeps =
+          service.dependsOn && typeof service.dependsOn === "object" && !Array.isArray(service.dependsOn)
+            ? service.dependsOn
+            : {};
+        service.dependsOn = {
+          ...prevDeps,
+          "btcpay-server-postgres": { condition: "service_healthy" },
+        };
+      }
+    },
+  },
+  torq: {
+    modifyService: (serviceName, service) => {
+      if (serviceName === "torq-db") {
+        if (Array.isArray(service.volumes)) {
+          service.volumes = service.volumes.filter((v: any) => v?.containerPath !== "/etc/passwd");
+        }
+        service.healthCheck = {
+          test: "pg_isready -U postgres",
+          interval: "5s",
+          timeout: "5s",
+          retries: 20,
+          startPeriod: "10s",
+        };
+      }
+      if (serviceName === "torq") {
+        const prevDeps =
+          service.dependsOn && typeof service.dependsOn === "object" && !Array.isArray(service.dependsOn)
+            ? service.dependsOn
+            : {};
+        service.dependsOn = {
+          ...prevDeps,
+          "torq-db": { condition: "service_healthy" },
+        };
+      }
+    },
+  },
 };
