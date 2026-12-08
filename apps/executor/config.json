@@ -1,0 +1,48 @@
+{
+  "name": "Executor",
+  "available": true,
+  "port": 4788,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "executor",
+  "description": "Executor is an open-source integration layer for AI agents. Configure MCP servers, OpenAPI specifications, GraphQL APIs, authentication, and per-tool policies once, then share the resulting tool catalog with any MCP-compatible agent.",
+  "tipi_version": 1,
+  "version": "1.6.11",
+  "categories": [
+    "development"
+  ],
+  "short_desc": "Connect any AI agent to every tool",
+  "author": "Useful Software Co",
+  "source": "https://github.com/UsefulSoftwareCo/executor",
+  "website": "https://executor.sh",
+  "uid": 1000,
+  "gid": 1000,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Executor trusted origins",
+      "hint": "Optional comma-separated trusted browser origins override (leave empty for Runtipi defaults).",
+      "required": false,
+      "default": "",
+      "env_variable": "APP_EXECUTOR_TRUSTED_ORIGINS"
+    },
+    {
+      "type": "text",
+      "label": "Container User (UID:GID)",
+      "hint": "Process user and group ID (UID:GID). Keep 1000:1000 unless custom host permissions are required.",
+      "required": false,
+      "default": "1000:1000",
+      "regex": "^[0-9]+(:[0-9]+)?$",
+      "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
+      "env_variable": "APP_CONTAINER_USER"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796725488360,
+  "updated_at": 1796725548360,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

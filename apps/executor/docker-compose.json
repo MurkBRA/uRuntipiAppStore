@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "executor",
+      "image": "ghcr.io/usefulsoftwareco/executor-selfhost:v1.6.11",
+      "isMain": true,
+      "internalPort": 4788,
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "stopGracePeriod": "1m",
+      "environment": [
+        {
+          "key": "EXECUTOR_WEB_BASE_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "EXECUTOR_TRUSTED_ORIGINS",
+          "value": "${APP_EXECUTOR_TRUSTED_ORIGINS:-https://${APP_DOMAIN},http://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT},https://${LOCAL_DOMAIN}:${APP_PORT},http://${INTERNAL_IP}:${APP_PORT}}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data",
+          "containerPath": "/data"
+        }
+      ],
+      "dependsOn": {
+        "executor-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
+    },
+    {
+      "name": "executor-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data",
+          "containerPath": "/target-0"
+        }
+      ]
+    }
+  ]
+}

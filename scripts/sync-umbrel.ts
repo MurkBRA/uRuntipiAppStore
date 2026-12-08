@@ -512,6 +512,8 @@ export async function runSync(options: SyncRunOptions = {}) {
           initialFormFields,
           hasDependencies: hasDeps,
           dependencyContracts,
+          knownExternalAppIds,
+          externalServiceDnsMap: upstreamContractCatalog.serviceDnsMap,
         });
 
         const tipiVersion = isNew ? 1 : prev.tipi_version + 1;
@@ -529,6 +531,9 @@ export async function runSync(options: SyncRunOptions = {}) {
           updatedAt,
           uid: transpiled.uid,
           gid: transpiled.gid,
+          serviceRenameMap: transpiled.serviceRenameMap,
+          knownExternalAppIds,
+          externalServiceDnsMap: upstreamContractCatalog.serviceDnsMap,
         });
 
         const stagingDir = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-stage-"));

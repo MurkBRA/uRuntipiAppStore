@@ -1,11 +1,12 @@
 services:
   rocketchat:
-    image: rocketchat/rocket.chat:9.0.0
+    image: rocketchat/rocket.chat:9.1.0
     environment:
       - MONGO_URL=mongodb://rocketchat-db:27017/rocketchat?replicaSet=rs0
       - ROOT_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
       - PORT=3000
       - DEPLOY_METHOD=docker
+      - MOLECULER_ENCRYPTION_SECRET=${APP_SEED}
     depends_on:
       rocketchat-db:
         condition: service_healthy

@@ -1,6 +1,6 @@
 services:
   passky-server:
-    image: rabbitcompany/passky-server:10.0.0
+    image: rabbitcompany/passky-server:10.1.0
     volumes:
       - ${APP_DATA_DIR}/data/passky:/app/databases
     environment:

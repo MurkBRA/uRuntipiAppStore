@@ -430,6 +430,8 @@ export function transpileCompose(params: {
   initialFormFields: FormFieldInput[];
   hasDependencies: boolean;
   dependencyContracts?: ContractCatalog;
+  knownExternalAppIds?: Set<string>;
+  externalServiceDnsMap?: Record<string, string>;
 }): TranspiledComposeResult {
   const {
     appId,
@@ -441,6 +443,8 @@ export function transpileCompose(params: {
     initialFormFields,
     hasDependencies,
     dependencyContracts,
+    knownExternalAppIds,
+    externalServiceDnsMap,
   } = params;
 
   const rawServices: Record<string, any> = umbrelCompose?.services || {};
@@ -596,6 +600,25 @@ export function transpileCompose(params: {
         "g",
       );
       out = out.replace(urlHostRegex, `$1${finalKey}$2`);
+    }
+
+    // 2b. Rewrite cross-app Umbrel container DNS names (<otherAppId>_<service>_1 -> Runtipi service name)
+    if (externalServiceDnsMap || knownExternalAppIds) {
+      out = out.replace(/\b([a-z0-9][a-z0-9-]*)_([a-z0-9][a-z0-9_-]*)_1\b/g, (full, targetAppId, targetSvc) => {
+        if (targetAppId === appId) return full;
+        if (externalServiceDnsMap && Object.prototype.hasOwnProperty.call(externalServiceDnsMap, full)) {
+          usesExternalContract = true;
+          return externalServiceDnsMap[full];
+        }
+        if (
+          knownExternalAppIds?.has(targetAppId) &&
+          (targetSvc === "server" || targetSvc === "web" || targetSvc === "app" || targetSvc === "main")
+        ) {
+          usesExternalContract = true;
+          return targetAppId;
+        }
+        return full;
+      });
     }
 
     // 3. Replace Umbrel URL patterns (handles DEVICE_DOMAIN_NAME and DEVICE_HOSTNAME with ports)

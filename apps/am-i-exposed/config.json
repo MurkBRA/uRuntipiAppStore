@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "am-i-exposed",
   "description": "Paste a Bitcoin address, transaction ID, xpub or descriptor, or an unsigned PSBT and get a privacy score from 0 to 100 with clear findings and fixes. The engine runs 34 heuristics and 10 chain analysis modules covering address reuse, change detection, CoinJoin detection (Whirlpool, WabiSabi, JoinMarket), script types, timing, wallet fingerprinting and entity proximity, plus Boltzmann entropy computed on-device and an interactive transaction graph explorer.",
-  "tipi_version": 4,
-  "version": "0.43.3",
+  "tipi_version": 5,
+  "version": "0.44.0",
   "categories": [
     "finance"
   ],
@@ -29,8 +29,9 @@
       "type": "number",
       "label": "Mempool HTTP Port",
       "required": false,
-      "default": 3006,
-      "env_variable": "APP_MEMPOOL_PORT"
+      "default": 8080,
+      "env_variable": "APP_MEMPOOL_PORT",
+      "hint": "Internal HTTP port of your Mempool container on tipi_main_network (8080 for official Runtipi Mempool, 3006 for Umbrel)."
     },
     {
       "type": "text",
@@ -69,7 +70,7 @@
     "amd64"
   ],
   "created_at": 1792501488311,
-  "updated_at": 1795458552113,
+  "updated_at": 1796725551563,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

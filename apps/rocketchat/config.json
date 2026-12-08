@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "rocketchat",
   "description": "Rocket.Chat is an open source team chat platform. It brings direct messages, group conversations, channels and threads together in one workspace, so conversations stay organized even when many people are involved.",
-  "tipi_version": 1,
-  "version": "9.0.0",
+  "tipi_version": 2,
+  "version": "9.1.0",
   "categories": [
     "social"
   ],
@@ -16,12 +16,21 @@
   "source": "https://github.com/RocketChat/Rocket.Chat",
   "website": "https://www.rocket.chat",
   "https": true,
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Rocket.Chat seed",
+      "min": 64,
+      "encoding": "hex",
+      "env_variable": "APP_SEED"
+    }
+  ],
   "supported_architectures": [
     "arm64",
     "amd64"
   ],
   "created_at": 1796300456255,
-  "updated_at": 1796300516255,
+  "updated_at": 1796725588932,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

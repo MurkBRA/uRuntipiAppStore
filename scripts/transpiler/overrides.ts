@@ -366,4 +366,58 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
       }
     },
   },
+  executor: {
+    modifyFormFields: (fields) => {
+      return fields.map((f) => {
+        if (f.env_variable === "APP_EXECUTOR_TRUSTED_ORIGINS") {
+          return {
+            type: "text",
+            label: f.label || "Executor trusted origins",
+            hint: "Optional comma-separated trusted browser origins override (leave empty for Runtipi defaults).",
+            required: false,
+            default: "",
+            env_variable: "APP_EXECUTOR_TRUSTED_ORIGINS",
+          };
+        }
+        return f;
+      });
+    },
+    modifyService: (serviceName, service) => {
+      if (serviceName === "executor" && Array.isArray(service.environment)) {
+        const entry = service.environment.find((e: any) => e.key === "EXECUTOR_TRUSTED_ORIGINS");
+        if (entry) {
+          entry.value =
+            "${APP_EXECUTOR_TRUSTED_ORIGINS:-https://${APP_DOMAIN},http://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT},https://${LOCAL_DOMAIN}:${APP_PORT},http://${INTERNAL_IP}:${APP_PORT}}";
+        }
+      }
+    },
+  },
+  "am-i-exposed": {
+    modifyFormFields: (fields) => {
+      return fields.map((f) => {
+        if (f.env_variable === "APP_MEMPOOL_PORT") {
+          return {
+            ...f,
+            default: 8080,
+            hint: "Internal HTTP port of your Mempool container on tipi_main_network (8080 for official Runtipi Mempool, 3006 for Umbrel).",
+          };
+        }
+        return f;
+      });
+    },
+    modifyService: (serviceName, service) => {
+      if (serviceName === "am-i-exposed") {
+        const env = Array.isArray(service.environment) ? [...service.environment] : [];
+        env.push(
+          { key: "NGINX_ENTRYPOINT_LOCAL_RESOLVERS", value: "1" },
+          { key: "NGINX_ENVSUBST_TEMPLATE_DIR", value: "/tmp/nginx-templates" },
+        );
+        service.environment = env;
+        service.entrypoint = ["/bin/sh", "-c"];
+        service.command = [
+          "mkdir -p /tmp/nginx-templates && sed 's|proxy_pass http://$${APP_MEMPOOL_IP}:$${APP_MEMPOOL_PORT}/api/;|resolver $${NGINX_LOCAL_RESOLVERS} valid=30s ipv6=off; set $$mempool_upstream \"http://$${APP_MEMPOOL_IP}:$${APP_MEMPOOL_PORT}\"; proxy_pass $$mempool_upstream;|g' /etc/nginx/templates/default.conf.template > /tmp/nginx-templates/default.conf.template && exec /docker-entrypoint.sh nginx -g 'daemon off;'",
+        ];
+      }
+    },
+  },
 };

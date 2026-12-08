@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "bitcoin-cash-node",
-      "image": "ghcr.io/danhaus93-ops/bchn-dashboard:8bb17f3689d837dbd370ac0d35e4a158ea12b75a",
+      "image": "ghcr.io/danhaus93-ops/bchn-dashboard:65a3ba959034ed9d0aa9d68dcbbb461fda785bd4",
       "isMain": true,
       "internalPort": 3000,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
@@ -14,7 +14,15 @@
         },
         {
           "key": "APP_VERSION",
-          "value": "v29.1.37"
+          "value": "v29.1.43"
+        },
+        {
+          "key": "STORAGE_MODE_SWITCH",
+          "value": "on"
+        },
+        {
+          "key": "FULL_NODE_APPS",
+          "value": "Fulcrum=fulcrum-bch-fulcrum,Bitcoin Cash Explorer=bch-explorer-api"
         },
         {
           "key": "TOR_IP",
@@ -37,6 +45,10 @@
           "value": "${APP_BITCOIN_CASH_NODE_RPC_PASS}"
         },
         {
+          "key": "APP_PASSWORD",
+          "value": "${APP_PASSWORD}"
+        },
+        {
           "key": "PUBLIC_HOST",
           "value": "${APP_DOMAIN}"
         }
@@ -54,11 +66,12 @@
         "bitcoin-cash-node-init-permissions": {
           "condition": "service_completed_successfully"
         }
-      }
+      },
+      "addToMainNetwork": true
     },
     {
       "name": "bitcoin-cash-node-bitcoind",
-      "image": "mainnet/bitcoin-cash-node:v29.0.0",
+      "image": "ghcr.io/danhaus93-ops/bitcoin-cash-node:v29.2.0",
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "stopGracePeriod": "1m",
       "command": [
@@ -75,13 +88,16 @@
         "-rpcthreads=64",
         "-dbcache=512",
         "-maxmempool=300",
-        "-txindex=1",
         "-disablewallet=1",
         "-maxconnections=64",
-        "-zmqpubhashblock=tcp://0.0.0.0:28332"
+        "-zmqpubhashblock=tcp://0.0.0.0:28332",
+        "-torpassword=${APP_BITCOIN_CASH_NODE_TOR_CONTROL_PASS}"
       ],
       "entrypoint": [
-        "bitcoind"
+        "/bin/sh",
+        "-c",
+        "set -eu\nd=/data\nnet=\nfor a in \"$$@\"; do\n  case \"$$a\" in\n    -regtest|-regtest=1) net=regtest ;;\n    -testnet|-testnet=1) net=testnet3 ;;\n    -testnet4|-testnet4=1) net=testnet4 ;;\n    -scalenet|-scalenet=1) net=scalenet ;;\n    -chipnet|-chipnet=1) net=chipnet ;;\n  esac\ndone\nchain=$$d$${net:+/$$net}\nmode=$$( (head -n 1 \"$$d/node-mode\" 2>/dev/null || true) | tr -d '\\r')\ncase \"$$mode\" in\n  pruned*)\n    mib=$$(printf '%s' \"$${mode#pruned}\" | tr -d ' \\t')\n    case \"$$mib\" in ''|*[!0-9]*) mib=10000 ;; esac\n    [ \"$${#mib}\" -le 9 ] || mib=10000\n    mib=$${mib#\"$${mib%%[!0]*}\"}\n    [ -n \"$$mib\" ] && [ \"$$mib\" -ge 550 ] || mib=550\n    rm -rf \"$$chain/indexes/txindex\"\n    touch \"$$d/.pruned\"\n    echo \"node-start: pruned mode, keeping the newest $$mib MiB of blocks\" >&2\n    exec bitcoind \"$$@\" -txindex=0 \"-prune=$$mib\"\n    ;;\n  *)\n    if [ -e \"$$d/.pruned\" ]; then\n      echo \"node-start: pruned -> full: deleting the pruned chain to download it again in full\" >&2\n      rm -rf \"$$chain/blocks\" \"$$chain/chainstate\" \"$$chain/indexes\" \"$$chain/mempool.dat\"\n      rm -f \"$$d/.pruned\"\n    fi\n    exec bitcoind \"$$@\" -txindex=1\n    ;;\nesac\n",
+        "node-start"
       ],
       "volumes": [
         {

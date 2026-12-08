@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "am-i-exposed",
-      "image": "ghcr.io/copexit/am-i-exposed-umbrel:v0.43.3",
+      "image": "ghcr.io/copexit/am-i-exposed-umbrel:v0.44.0",
       "isMain": true,
       "internalPort": 8080,
       "addToMainNetwork": true,
@@ -29,6 +29,14 @@
         {
           "key": "APP_TOR_PROXY_PORT",
           "value": "3001"
+        },
+        {
+          "key": "NGINX_ENTRYPOINT_LOCAL_RESOLVERS",
+          "value": "1"
+        },
+        {
+          "key": "NGINX_ENVSUBST_TEMPLATE_DIR",
+          "value": "/tmp/nginx-templates"
         }
       ],
       "healthCheck": {
@@ -38,11 +46,18 @@
       },
       "dependsOn": [
         "am-i-exposed-tor-proxy"
+      ],
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /tmp/nginx-templates && sed 's|proxy_pass http://$${APP_MEMPOOL_IP}:$${APP_MEMPOOL_PORT}/api/;|resolver $${NGINX_LOCAL_RESOLVERS} valid=30s ipv6=off; set $$mempool_upstream \"http://$${APP_MEMPOOL_IP}:$${APP_MEMPOOL_PORT}\"; proxy_pass $$mempool_upstream;|g' /etc/nginx/templates/default.conf.template > /tmp/nginx-templates/default.conf.template && exec /docker-entrypoint.sh nginx -g 'daemon off;'"
       ]
     },
     {
       "name": "am-i-exposed-tor-proxy",
-      "image": "ghcr.io/copexit/am-i-exposed-tor-proxy:v0.43.3",
+      "image": "ghcr.io/copexit/am-i-exposed-tor-proxy:v0.44.0",
       "addToMainNetwork": true,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "stopGracePeriod": "10s",
