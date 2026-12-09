@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "passky-client",
-      "image": "rabbitcompany/passky-client:10.2.0",
+      "image": "rabbitcompany/passky-client:10.3.0",
       "isMain": true,
       "internalPort": 80,
       "stopGracePeriod": "1m"

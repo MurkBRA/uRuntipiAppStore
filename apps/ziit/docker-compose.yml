@@ -1,6 +1,6 @@
 services:
   ziit:
-    image: ghcr.io/0pandadev/ziit:v1.3.4
+    image: ghcr.io/0pandadev/ziit:v1.3.5
     environment:
       - ZIIT_DATABASE_URL=postgresql://postgres:${APP_ZIIT_POSTGRES_PASSWORD}@ziit-postgres:5432/ziit
       - ZIIT_PASETO_KEY=${APP_ZIIT_PASETO_KEY}

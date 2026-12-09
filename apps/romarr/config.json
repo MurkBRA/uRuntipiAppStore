@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "romarr",
   "description": "Request a title and ROMarr searches your indexers through Prowlarr, hands the winner to your download client, verifies what arrived and files the game into your library where it can actually be played. If you run Radarr for films and Sonarr for TV, this is the missing one.",
-  "tipi_version": 1,
-  "version": "1.24.0",
+  "tipi_version": 2,
+  "version": "1.24.2",
   "categories": [
     "media"
   ],
@@ -28,7 +28,7 @@
     "amd64"
   ],
   "created_at": 1796725498194,
-  "updated_at": 1796725558194,
+  "updated_at": 1796851380178,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

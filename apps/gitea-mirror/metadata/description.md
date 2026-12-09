@@ -23,7 +23,7 @@ The **Gitea Access Token** should have the following permissions:
   - write:organization (optional)
 
 ## Links
-- **Upstream Version**: `3.69.0`
+- **Upstream Version**: `3.70.0`
 - **Website**: https://github.com/raylabshq/gitea-mirror
 - **Source Repository**: https://github.com/raylabshq/gitea-mirror
 - **Support**: https://github.com/raylabshq/gitea-mirror/issues

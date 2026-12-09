@@ -1,11 +1,12 @@
 services:
   passky-server:
-    image: rabbitcompany/passky-server:10.1.0
+    image: rabbitcompany/passky-server:10.2.0
     volumes:
       - ${APP_DATA_DIR}/data/passky:/app/databases
     environment:
       - SERVER_LOCATION=US
       - SERVER_CORES=1
+      - SERVER_SECRET=${APP_SEED}
       - ADMIN_USERNAME=admin
       - ADMIN_PASSWORD=${APP_PASSWORD}
       - CF_TURNSTILE_SITE_KEY=1x00000000000000000000AA

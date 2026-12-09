@@ -16,7 +16,7 @@ Donations are never expected. If LoneStrike Labs apps are useful to you, contrib
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
 
 ## Links
-- **Upstream Version**: `29.1.43`
+- **Upstream Version**: `29.1.45`
 - **Website**: https://bitcoincashnode.org
 - **Source Repository**: https://github.com/danhaus93-ops/umbrel-bch-apps
 - **Support**: https://github.com/danhaus93-ops/umbrel-bch-apps/issues

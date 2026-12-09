@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "mytube",
   "description": "Download, organize, and watch videos from YouTube, Bilibili, Twitch, and other yt-dlp-supported sites on your Runtipi.",
-  "tipi_version": 1,
-  "version": "1.11.29",
+  "tipi_version": 2,
+  "version": "1.11.30",
   "categories": [
     "media"
   ],
@@ -20,7 +20,7 @@
     "amd64"
   ],
   "created_at": 1796725494917,
-  "updated_at": 1796725554917,
+  "updated_at": 1796851380036,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

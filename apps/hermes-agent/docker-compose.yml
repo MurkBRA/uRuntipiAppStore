@@ -1,6 +1,6 @@
 services:
   hermes-agent:
-    image: ghcr.io/getumbrel/hermes-agent-umbrel:v0.23.6-1
+    image: ghcr.io/getumbrel/hermes-agent-umbrel:v1.0.0-2
     command:
       - gateway
       - run

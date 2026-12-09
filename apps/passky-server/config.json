@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "passky-server",
   "description": "With Passky, you can easily and securely store all of your passwords in one place.",
-  "tipi_version": 5,
-  "version": "10.1.0",
+  "tipi_version": 6,
+  "version": "10.2.0",
   "categories": [
     "utilities",
     "data"
@@ -17,6 +17,13 @@
   "source": "https://github.com/Rabbit-Company/Passky-Server",
   "website": "https://passky.org",
   "form_fields": [
+    {
+      "type": "random",
+      "label": "Passky Server seed",
+      "min": 64,
+      "encoding": "hex",
+      "env_variable": "APP_SEED"
+    },
     {
       "type": "random",
       "label": "Passky Server password",
@@ -29,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1792501504858,
-  "updated_at": 1796725582074,
+  "updated_at": 1796851380119,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

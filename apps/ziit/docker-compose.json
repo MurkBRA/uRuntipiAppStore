@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "ziit",
-      "image": "ghcr.io/0pandadev/ziit:v1.3.4",
+      "image": "ghcr.io/0pandadev/ziit:v1.3.5",
       "isMain": true,
       "internalPort": 3000,
       "environment": [

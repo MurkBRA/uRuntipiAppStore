@@ -1,6 +1,6 @@
 services:
   passky-client:
-    image: rabbitcompany/passky-client:10.2.0
+    image: rabbitcompany/passky-client:10.3.0
     stop_grace_period: 1m
     x-runtipi:
       internal_port: 80

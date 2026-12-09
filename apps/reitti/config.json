@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "reitti",
   "description": "🗺️ Reitti is an application designed to monitor and record your movements in a comprehensive and automated way. It continuously tracks your location throughout the day and identifies the places you visit, creating a detailed log of your daily activities. By analyzing your movements, it can detect the mode of transportation you use, whether you are walking, cycling, or driving, and provides insights into how you travel between different locations.",
-  "tipi_version": 8,
-  "version": "5.13.3",
+  "tipi_version": 9,
+  "version": "5.13.4",
   "categories": [
     "photography",
     "utilities",
@@ -22,7 +22,7 @@
     "amd64"
   ],
   "created_at": 1792501506577,
-  "updated_at": 1796300516202,
+  "updated_at": 1796851380158,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

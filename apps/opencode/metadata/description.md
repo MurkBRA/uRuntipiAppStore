@@ -13,7 +13,7 @@ With its flexible architecture, you can use your preferred AI models while maint
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
 
 ## Links
-- **Upstream Version**: `2.4.5`
+- **Upstream Version**: `2.5.0`
 - **Website**: https://opencode.ai/
 - **Source Repository**: https://github.com/anomalyco/opencode
 - **Support**: https://github.com/anomalyco/opencode/issues

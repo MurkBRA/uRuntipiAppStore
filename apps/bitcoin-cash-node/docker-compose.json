@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "bitcoin-cash-node",
-      "image": "ghcr.io/danhaus93-ops/bchn-dashboard:65a3ba959034ed9d0aa9d68dcbbb461fda785bd4",
+      "image": "ghcr.io/danhaus93-ops/bchn-dashboard:d9364a3129bd560c1a18611454425869fd994c03",
       "isMain": true,
       "internalPort": 3000,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
@@ -14,7 +14,7 @@
         },
         {
           "key": "APP_VERSION",
-          "value": "v29.1.43"
+          "value": "v29.1.45"
         },
         {
           "key": "STORAGE_MODE_SWITCH",

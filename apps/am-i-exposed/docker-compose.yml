@@ -1,6 +1,6 @@
 services:
   am-i-exposed:
-    image: ghcr.io/copexit/am-i-exposed-umbrel:v0.44.0
+    image: ghcr.io/copexit/am-i-exposed-umbrel:v0.45.0
     command:
       - mkdir -p /tmp/nginx-templates && sed 's|proxy_pass http://$${APP_MEMPOOL_IP}:$${APP_MEMPOOL_PORT}/api/;|resolver $${NGINX_LOCAL_RESOLVERS} valid=30s ipv6=off; set $$mempool_upstream "http://$${APP_MEMPOOL_IP}:$${APP_MEMPOOL_PORT}"; proxy_pass $$mempool_upstream;|g' /etc/nginx/templates/default.conf.template > /tmp/nginx-templates/default.conf.template && exec /docker-entrypoint.sh nginx -g 'daemon off;'
     entrypoint:
@@ -27,7 +27,7 @@ services:
       add_to_main_network: true
       is_main: true
   am-i-exposed-tor-proxy:
-    image: ghcr.io/copexit/am-i-exposed-tor-proxy:v0.44.0
+    image: ghcr.io/copexit/am-i-exposed-tor-proxy:v0.45.0
     user: ${APP_CONTAINER_USER:-1000:1000}
     environment:
       - PORT=3001

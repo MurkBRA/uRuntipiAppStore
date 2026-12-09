@@ -3,11 +3,14 @@
   "services": [
     {
       "name": "synapse",
-      "image": "matrixdotorg/synapse:v1.166.0",
+      "image": "matrixdotorg/synapse:v1.167.0",
       "isMain": true,
       "internalPort": 8008,
       "stopGracePeriod": "1m",
-      "command": "-c './start.py generate && ./start.py migrate_config && echo -e \"\nenable_registration_without_verification: true\" >> /data/homeserver.yaml && exec ./start.py'",
+      "command": [
+        "-c",
+        "# A Matrix server name can't change once accounts exist, so keep the one already in the database.\nexisting=$$(python -c 'import sqlite3; r = sqlite3.connect(\"file:/data/homeserver.db?mode=ro\", uri=True).execute(\"SELECT name FROM users LIMIT 1\").fetchone(); print(r[0].split(\":\", 1)[1] if r else \"\")' 2>/dev/null)\n[ -n \"$$existing\" ] && export SYNAPSE_SERVER_NAME=\"$$existing\"\n./start.py generate && ./start.py migrate_config && echo -e \"\\nenable_registration_without_verification: true\" >> /data/homeserver.yaml && exec ./start.py\n"
+      ],
       "entrypoint": "bash",
       "environment": [
         {
@@ -24,7 +27,7 @@
         },
         {
           "key": "SYNAPSE_SERVER_NAME",
-          "value": "${APP_DOMAIN}"
+          "value": "${LOCAL_DOMAIN}"
         },
         {
           "key": "SYNAPSE_REPORT_STATS",
