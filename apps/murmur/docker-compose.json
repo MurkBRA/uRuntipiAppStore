@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "murmur",
-      "image": "ghcr.io/getumbrel/murmur:v0.18.0",
+      "image": "ghcr.io/getumbrel/murmur:v0.19.0",
       "isMain": true,
       "internalPort": 3000,
       "user": "${APP_CONTAINER_USER:-1000:1000}",

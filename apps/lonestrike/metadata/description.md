@@ -9,6 +9,7 @@ Point your ASICs, Bitaxes or rented hashrate at the stratum address shown in the
 - **32223** for low-hashrate hobby miners such as Bitaxe and NerdQaxe++
 - **32225** for high-difficulty rented hashrate such as NiceHash
 - **32224** for stratum over TLS
+- **32227** for Stratum V2 miners (encrypted; the app shows the pool key)
 
 The dashboard shows live and historical hashrate, every worker with its best share, block odds and strike forecasts, network blocks and fees, and power-cost estimates. It detects common miner models and reads their temperatures and fans from your local network. You can also change a miner's pool and tuning settings from the app, which asks you to confirm first. CSV export, webhooks and a Prometheus /metrics endpoint are included.
 
@@ -22,7 +23,7 @@ The dashboard shows live and historical hashrate, every worker with its best sha
 This package integrates with **bitcoin** on the Runtipi shared network (`tipi_main_network`). You can customize the target hostnames, ports, and RPC credentials in the install form fields.
 
 ## Links
-- **Upstream Version**: `3.7.10`
+- **Upstream Version**: `3.8.5`
 - **Website**: https://github.com/danhaus93-ops/solostrike-umbrel
 - **Source Repository**: https://github.com/danhaus93-ops/solostrike-umbrel
 - **Support**: https://github.com/danhaus93-ops/solostrike-umbrel/issues

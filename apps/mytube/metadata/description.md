@@ -9,7 +9,7 @@ MyTube supports individual and batch downloads, channel subscriptions, local upl
 MyTube is protected by your Runtipi login. It also has its own optional login protection with passkey support in Settings. Set your own admin password when enabling it. Turn it on before enabling MyTube's built-in Cloudflare Tunnel, since the tunnel bypasses your Runtipi login.
 
 ## Links
-- **Upstream Version**: `1.11.30`
+- **Upstream Version**: `1.11.31`
 - **Website**: https://franklioxygen.github.io/mytube/
 - **Source Repository**: https://github.com/franklioxygen/MyTube
 - **Support**: https://github.com/franklioxygen/MyTube/issues

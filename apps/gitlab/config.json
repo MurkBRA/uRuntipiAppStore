@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "gitlab",
   "description": "⚠️ This app is RAM-intensive (+6GB recommended) and can take 15-20 minutes to start after installation on low-powered devices.",
-  "tipi_version": 7,
-  "version": "19.6.2",
+  "tipi_version": 8,
+  "version": "19.6.3",
   "categories": [
     "development"
   ],
@@ -28,7 +28,7 @@
     "amd64"
   ],
   "created_at": 1792501496766,
-  "updated_at": 1796300514784,
+  "updated_at": 1796944046160,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

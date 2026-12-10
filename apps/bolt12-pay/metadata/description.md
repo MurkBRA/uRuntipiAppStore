@@ -2,18 +2,21 @@
 
 > Self-hosted Lightning payments, on-chain management and Nostr identity
 
-BOLT12 Pay is a self-hosted Lightning payment and identity platform
-with BOLT12, BIP353, LNURL, Nostr identities, Zaps and Nostr Wallet Connect.
+Self-host everything.
+Your Lightning addresses.
+Your Nostr identity.
+Your wallets.
+Your server.
+Your level of privacy.
+Your choice.
 
-NEW IN 0.4.2
+BOLT12 Pay is a self-hosted Bitcoin and Lightning payment and identity platform supporting LND + LNDK, Phoenixd, or both.
 
-• Independent LND, Phoenixd and dual-backend operation.
-• On-chain management of existing LND and Phoenixd wallets, including fee acceleration.
-• Unified Pay and Receive interface supporting Bitcoin and Lightning.
-• Transaction history, historical fiat values and CSV exports.
-• Android Companion 1.2.1 with on-chain push notifications.
-• Backend lifecycle management and optional privacy cleanup.
-• Improved payment security and persistent NWC budget accounting.
+Create and manage your own Lightning addresses using BOLT12, BIP353, LNURL and BOLT11. Manage your Nostr identity, receive Zaps and connect compatible applications through Nostr Wallet Connect.
+
+Send and receive Bitcoin and Lightning payments, manage your existing backend wallets, inspect channel liquidity and transaction history, and export your activity with fiat valuations.
+
+The Android Companion supports encrypted payment notifications, payment handoff, native QR scanning and independent fiat settings.
 
 BEFORE YOU INSTALL
 
@@ -94,7 +97,7 @@ Made for sovereign Bitcoin users.
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
 
 ## Links
-- **Upstream Version**: `0.4.2`
+- **Upstream Version**: `0.4.3`
 - **Website**: https://github.com/Alex71btc
 - **Source Repository**: https://github.com/Alex71btc/lndk-pay
 - **Support**: https://github.com/Alex71btc/lndk-pay/issues

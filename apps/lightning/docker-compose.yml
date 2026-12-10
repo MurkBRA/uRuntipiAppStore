@@ -1,6 +1,6 @@
 services:
   lightning:
-    image: getumbrel/umbrel-lightning:v1.3.3
+    image: getumbrel/umbrel-lightning:v1.3.4
     volumes:
       - ${APP_DATA_DIR}/data/data/lnd:/data/.lnd
       - ${APP_DATA_DIR}/data/lightning:/data

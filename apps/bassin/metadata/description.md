@@ -23,7 +23,7 @@ For academic and research purposes only.
 This package integrates with **bitcoin** on the Runtipi shared network (`tipi_main_network`). You can customize the target hostnames, ports, and RPC credentials in the install form fields.
 
 ## Links
-- **Upstream Version**: `2.1.21`
+- **Upstream Version**: `2.2.0`
 - **Website**: https://github.com/blockdyor
 - **Source Repository**: https://github.com/blockdyor/bassin
 - **Support**: https://github.com/blockdyor/bassin/issues

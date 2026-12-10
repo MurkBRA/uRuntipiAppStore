@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "mytube",
-      "image": "ghcr.io/franklioxygen/mytube:v1.11.30",
+      "image": "ghcr.io/franklioxygen/mytube:v1.11.31",
       "isMain": true,
       "internalPort": 5551,
       "volumes": [

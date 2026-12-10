@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "romarr",
-      "image": "ghcr.io/blizzhacker/romarr:1.24.2",
+      "image": "ghcr.io/blizzhacker/romarr:1.24.5",
       "isMain": true,
       "internalPort": 6868,
       "addToMainNetwork": true,

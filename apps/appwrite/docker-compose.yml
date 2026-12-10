@@ -52,7 +52,7 @@ services:
       internal_port: 80
       is_main: true
   appwrite-appwrite-sidecar:
-    image: appwrite/appwrite:2.7.5
+    image: appwrite/appwrite:2.8.0
     volumes:
       - ${APP_DATA_DIR}/data/uploads:/storage/uploads
       - ${APP_DATA_DIR}/data/imports:/storage/imports
@@ -111,13 +111,13 @@ services:
       - appwrite-appwrite-geo
       - appwrite-appwrite-exiftool
   appwrite-appwrite-console:
-    image: appwrite/new:1.2.181-self-hosted
+    image: appwrite/new:1.2.401-self-hosted
     environment:
       - VITE_CONSOLE_PROFILE=self-hosted
-      - VITE_APPWRITE_VERSION=2.7.5
+      - VITE_APPWRITE_VERSION=2.8.0
       - APPWRITE_ENDPOINT_SAME_ORIGIN=true
   appwrite-appwrite-realtime:
-    image: appwrite/appwrite:2.7.5
+    image: appwrite/appwrite:2.8.0
     entrypoint: realtime
     environment:
       - _APP_ENV=production
@@ -165,7 +165,7 @@ services:
       - appwrite-redis
       - appwrite-postgresql
   appwrite-appwrite-worker:
-    image: appwrite/appwrite:2.7.5
+    image: appwrite/appwrite:2.8.0
     entrypoint: worker
     volumes:
       - ${APP_DATA_DIR}/data/uploads:/storage/uploads
@@ -221,8 +221,32 @@ services:
     depends_on:
       - appwrite-redis
       - appwrite-postgresql
+  appwrite-appwrite-worker-mails:
+    image: appwrite/appwrite:2.8.0-worker-mails
+    environment:
+      - _APP_ENV=production
+      - _APP_VERSION=2.8.0
+      - _APP_CONSOLE_DOMAIN=${APP_DOMAIN}
+      - _APP_OPTIONS_FORCE_HTTPS=disabled
+      - _APP_REDIS_HOST=appwrite-redis
+      - _APP_REDIS_PORT=6379
+      - _APP_WORKER_MAX_COROUTINES=6
+    depends_on:
+      - appwrite-redis
+  appwrite-appwrite-worker-executions:
+    image: appwrite/appwrite:2.8.0-worker-executions
+    environment:
+      - _APP_ENV=production
+      - _APP_VERSION=2.8.0
+      - _APP_REDIS_HOST=appwrite-redis
+      - _APP_REDIS_PORT=6379
+      - _APP_CONNECTIONS_DB_USAGE=http://appwrite:${APP_APPWRITE_CLICKHOUSE_PASSWORD}@appwrite-clickhouse:8123/appwrite
+      - _APP_CONNECTIONS_DB_EXECUTIONS=http://appwrite:${APP_APPWRITE_CLICKHOUSE_PASSWORD}@appwrite-clickhouse:8123/appwrite
+    depends_on:
+      - appwrite-redis
+      - appwrite-clickhouse
   appwrite-appwrite-task-scheduler:
-    image: appwrite/appwrite:2.7.5
+    image: appwrite/appwrite:2.8.0
     entrypoint: schedule
     environment:
       - _APP_ENV=production
@@ -270,7 +294,7 @@ services:
       - appwrite-redis
       - appwrite-postgresql
   appwrite-appwrite-task-maintenance:
-    image: appwrite/appwrite:2.7.5
+    image: appwrite/appwrite:2.8.0
     entrypoint: maintenance
     environment:
       - _APP_ENV=production
@@ -318,7 +342,7 @@ services:
       - appwrite-redis
       - appwrite-postgresql
   appwrite-appwrite-task-interval:
-    image: appwrite/appwrite:2.7.5
+    image: appwrite/appwrite:2.8.0
     entrypoint: interval
     environment:
       - _APP_ENV=production
@@ -421,7 +445,7 @@ services:
       - ${APP_DATA_DIR}/data/docker-run:/run/dind
     environment:
       - DOCKER_HOST=unix:///run/dind/docker.sock
-      - IMAGE=openruntimes/executor:1.3.7
+      - IMAGE=openruntimes/executor:1.3.10
       - OPR_EXECUTOR_ENV=production
       - OPR_EXECUTOR_SECRET=${APP_APPWRITE_EXECUTOR_SECRET}
       - OPR_EXECUTOR_NETWORK=runtimes

@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "lonestrike",
-      "image": "ghcr.io/danhaus93-ops/solostrike-ui:v3.7.10",
+      "image": "ghcr.io/danhaus93-ops/solostrike-ui:v3.8.5",
       "isMain": true,
       "internalPort": 8080,
       "addToMainNetwork": true,
@@ -28,7 +28,7 @@
       "command": [
         "sh",
         "-c",
-        "set -e\necho \"[init-permissions] starting\"\n\n# Step 1: ensure data dirs exist and are owned by the correct UIDs.\n# ckpool + api run as UID 1000; stunnel runs as UID 65534 (nobody) and\n# must own /data/stunnel to write its TLS cert. A blanket\n# chown -R 1000:1000 /data (v1.11.55-57) broke stunnel's cert\n# generation → TLS port 4333 down. Chown per-service instead.\nmkdir -p /data/ckpool/config /data/ckpool/logs /data/config /data/stunnel\n# Fresh installs start with the Pulse relays and alias registry off; users can turn them on under Settings > Privacy.\n[ -f /data/config/config.json ] || printf '{\"privacy\":{\"pulse\":false,\"registry\":false}}\\n' > /data/config/config.json\nchown 1000:1000 /data\nchown -R 1000:1000 /data/ckpool /data/config\nchown -R 65534:65534 /data/stunnel\necho \"[init-permissions] chowned: ckpool+config=1000, stunnel=65534\"\n\n# Step 2: render ckpool.conf FRESH from the committed template every run.\n# Rationale: the Bitcoin RPC host/port/credentials and ZMQ endpoint are\n# Umbrel-provided exports that can change across updates or node\n# reconfiguration. The previous \"generate once, preserve forever\"\n# approach left ckpool pinned to stale connection details if those\n# exports ever changed. We now regenerate the connection fields each\n# init from the live env, and preserve ONLY btcaddress (install state).\n#\n# btcaddress precedence: (1) api's saved config.json payoutAddress, else\n# (2) the btcaddress already inside an existing ckpool.conf, else\n# (3) the unspendable genesis placeholder. In --btcsolo mode the real\n# payout comes from each miner's stratum username, so the placeholder is\n# never used for real payouts.\nCONF=/data/ckpool/config/ckpool.conf\nTPL=/data/ckpool/config/ckpool.conf.template\n\nBTC_ADDR=\"\"\nif [ -f /data/config/config.json ]; then\n  BTC_ADDR=$$(grep -oE '\"payoutAddress\"[[:space:]]*:[[:space:]]*\"[^\"]+\"' /data/config/config.json 2>/dev/null | sed -E 's/.*\"payoutAddress\"[[:space:]]*:[[:space:]]*\"([^\"]+)\".*/\\1/' || true)\nfi\nif [ -z \"$$BTC_ADDR\" ] && [ -f \"$$CONF\" ]; then\n  BTC_ADDR=$$(grep -oE '\"btcaddress\"[[:space:]]*:[[:space:]]*\"[^\"]+\"' \"$$CONF\" 2>/dev/null | sed -E 's/.*\"btcaddress\"[[:space:]]*:[[:space:]]*\"([^\"]+)\".*/\\1/' || true)\nfi\nif [ -z \"$$BTC_ADDR\" ]; then\n  BTC_ADDR=\"1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa\"\nfi\n\nif [ ! -f \"$$TPL\" ]; then\n  echo \"[init-permissions] template missing in /data — writing bundled default\" >&2\n  printf '{\\n  \"btcd\" : [\\n    {\\n      \"url\" : \"__BITCOIN_RPC_HOST__:__BITCOIN_RPC_PORT__\",\\n      \"auth\" : \"__BITCOIN_RPC_USER__\",\\n      \"pass\" : \"__BITCOIN_RPC_PASS__\"\\n    }\\n  ],\\n  \"btcaddress\" : \"__BTC_ADDR__\",\\n  \"btcsig\" : \"LoneStrike on Umbrel/\",\\n  \"blockpoll\" : 50,\\n  \"update_interval\" : 20,\\n  \"serverurl\" : [\\n    \"0.0.0.0:3333\",\\n    \"0.0.0.0:3334\",\\n    \"0.0.0.0:4334\"\\n  ],\\n  \"mindiff\" : 1,\\n  \"startdiff\" : 10000,\\n  \"maxdiff\" : 0,\\n  \"highdiff\" : 500000,\\n  \"logdir\" : \"/var/log/ckpool\",\\n  \"zmqblock\" : \"__BITCOIN_ZMQ_HASHBLOCK__\"\\n}\\n' > \"$$TPL\"\nfi\n\n# Substitute placeholders with live values using awk index()/substr()\n# LITERAL splicing (NOT sed or gsub): the RPC password is Umbrel\n# auto-generated and may contain | & / \\ which corrupt regex-based\n# replacers. index()/substr() treats the replacement as an opaque\n# literal. Tmp file + atomic mv so ckpool never reads a half-written conf.\nTMP=$$(mktemp)\n  awk \\\n  -v rpc_host=\"$${BITCOIN_RPC_HOST}\" \\\n  -v rpc_port=\"$${BITCOIN_RPC_PORT}\" \\\n  -v rpc_user=\"$${BITCOIN_RPC_USER}\" \\\n  -v rpc_pass=\"$${BITCOIN_RPC_PASS}\" \\\n  -v zmq=\"$${BITCOIN_ZMQ_HASHBLOCK}\" \\\n  -v addr=\"$${BTC_ADDR}\" \\\n  'function repl(line, ph, val,   p) {\n     p = index(line, ph);\n     if (p == 0) return line;\n     return substr(line, 1, p-1) val substr(line, p+length(ph));\n   }\n   {\n     $$0 = repl($$0, \"__BITCOIN_RPC_HOST__\", rpc_host);\n     $$0 = repl($$0, \"__BITCOIN_RPC_PORT__\", rpc_port);\n     $$0 = repl($$0, \"__BITCOIN_RPC_USER__\", rpc_user);\n     $$0 = repl($$0, \"__BITCOIN_RPC_PASS__\", rpc_pass);\n     $$0 = repl($$0, \"__BITCOIN_ZMQ_HASHBLOCK__\", zmq);\n     $$0 = repl($$0, \"__BTC_ADDR__\", addr);\n     print;\n   }' \"$$TPL\" > \"$$TMP\"\nmv \"$$TMP\" \"$$CONF\"\nchown 1000:1000 \"$$CONF\"\nchmod 640 \"$$CONF\"\necho \"[init-permissions] rendered ckpool.conf from template (btcaddress=$$BTC_ADDR)\"\n\necho \"[init-permissions] complete\"\n"
+        "set -e\necho \"[init-permissions] starting\"\n\n# Step 1: ensure data dirs exist and are owned by the correct UIDs.\n# ckpool + api run as UID 1000; stunnel runs as UID 65534 (nobody) and\n# must own /data/stunnel to write its TLS cert. A blanket\n# chown -R 1000:1000 /data (v1.11.55-57) broke stunnel's cert\n# generation → TLS port 4333 down. Chown per-service instead.\nmkdir -p /data/ckpool/config /data/ckpool/logs /data/config /data/stunnel\n# Fresh installs start with the Pulse relays and alias registry off; users can turn them on under Settings > Privacy.\n[ -f /data/config/config.json ] || printf '{\"privacy\":{\"pulse\":false,\"registry\":false}}\\n' > /data/config/config.json\nchown 1000:1000 /data\nchown -R 1000:1000 /data/ckpool /data/config\nchown -R 65534:65534 /data/stunnel\necho \"[init-permissions] chowned: ckpool+config=1000, stunnel=65534\"\n\n# Step 2: render ckpool.conf FRESH from the committed template every run.\n# Rationale: the Bitcoin RPC host/port/credentials and ZMQ endpoint are\n# Umbrel-provided exports that can change across updates or node\n# reconfiguration. The previous \"generate once, preserve forever\"\n# approach left ckpool pinned to stale connection details if those\n# exports ever changed. We now regenerate the connection fields each\n# init from the live env, and preserve ONLY btcaddress (install state).\n#\n# btcaddress precedence: (1) api's saved config.json payoutAddress, else\n# (2) the btcaddress already inside an existing ckpool.conf, else\n# (3) the unspendable genesis placeholder. In --btcsolo mode the real\n# payout comes from each miner's stratum username, so the placeholder is\n# never used for real payouts.\nCONF=/data/ckpool/config/ckpool.conf\nTPL=/data/ckpool/config/ckpool.conf.template\n\nBTC_ADDR=\"\"\nif [ -f /data/config/config.json ]; then\n  BTC_ADDR=$$(grep -oE '\"payoutAddress\"[[:space:]]*:[[:space:]]*\"[^\"]+\"' /data/config/config.json 2>/dev/null | sed -E 's/.*\"payoutAddress\"[[:space:]]*:[[:space:]]*\"([^\"]+)\".*/\\1/' || true)\nfi\nif [ -z \"$$BTC_ADDR\" ] && [ -f \"$$CONF\" ]; then\n  BTC_ADDR=$$(grep -oE '\"btcaddress\"[[:space:]]*:[[:space:]]*\"[^\"]+\"' \"$$CONF\" 2>/dev/null | sed -E 's/.*\"btcaddress\"[[:space:]]*:[[:space:]]*\"([^\"]+)\".*/\\1/' || true)\nfi\nif [ -z \"$$BTC_ADDR\" ]; then\n  BTC_ADDR=\"1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa\"\nfi\n\n# 3.8.0: template v3 (SV2 listener and keys, 30 s template refresh).\n# The template only holds placeholders and fixed values (the API owns\n# the payout address), so replacing an older one loses nothing.\nif [ ! -f \"$$TPL\" ] || ! grep -q '\"_lonestrike_tpl_version\" : 3' \"$$TPL\"; then\n  echo \"[init-permissions] seeding/upgrading template (v3: SV2, 30 s refresh)\" >&2\n  printf '{\\n  \"_lonestrike_tpl_version\" : 3,\\n  \"btcd\" : [\\n    {\\n      \"url\" : \"__BITCOIN_RPC_HOST__:__BITCOIN_RPC_PORT__\",\\n      \"auth\" : \"__BITCOIN_RPC_USER__\",\\n      \"pass\" : \"__BITCOIN_RPC_PASS__\"\\n    }\\n  ],\\n  \"btcaddress\" : \"__BTC_ADDR__\",\\n  \"btcsig\" : \"LoneStrike on Umbrel/\",\\n  \"blockpoll\" : 50,\\n  \"update_interval\" : 30,\\n  \"serverurl\" : [\\n    \"0.0.0.0:3333\",\\n    \"0.0.0.0:3334\",\\n    \"0.0.0.0:4334\"\\n  ],\\n  \"sv2url\" : [\\n    \"0.0.0.0:3336\"\\n  ],\\n  \"sv2_authority_key\" : \"/etc/ckpool/sv2_authority.key\",\\n  \"sv2_static_key\" : \"/etc/ckpool/sv2_static.key\",\\n  \"mindiff\" : 1,\\n  \"startdiff\" : 10000,\\n  \"maxdiff\" : 0,\\n  \"highdiff\" : 500000,\\n  \"logdir\" : \"/var/log/ckpool\",\\n  \"zmqblock\" : \"__BITCOIN_ZMQ_HASHBLOCK__\"\\n}\\n' > \"$$TPL\"\nfi\n\n# Substitute placeholders with live values using awk index()/substr()\n# LITERAL splicing (NOT sed or gsub): the RPC password is Umbrel\n# auto-generated and may contain | & / \\ which corrupt regex-based\n# replacers. index()/substr() treats the replacement as an opaque\n# literal. Tmp file + atomic mv so ckpool never reads a half-written conf.\nTMP=$$(mktemp)\n  awk \\\n  -v rpc_host=\"$${BITCOIN_RPC_HOST}\" \\\n  -v rpc_port=\"$${BITCOIN_RPC_PORT}\" \\\n  -v rpc_user=\"$${BITCOIN_RPC_USER}\" \\\n  -v rpc_pass=\"$${BITCOIN_RPC_PASS}\" \\\n  -v zmq=\"$${BITCOIN_ZMQ_HASHBLOCK}\" \\\n  -v addr=\"$${BTC_ADDR}\" \\\n  'function repl(line, ph, val,   p) {\n     p = index(line, ph);\n     if (p == 0) return line;\n     return substr(line, 1, p-1) val substr(line, p+length(ph));\n   }\n   {\n     $$0 = repl($$0, \"__BITCOIN_RPC_HOST__\", rpc_host);\n     $$0 = repl($$0, \"__BITCOIN_RPC_PORT__\", rpc_port);\n     $$0 = repl($$0, \"__BITCOIN_RPC_USER__\", rpc_user);\n     $$0 = repl($$0, \"__BITCOIN_RPC_PASS__\", rpc_pass);\n     $$0 = repl($$0, \"__BITCOIN_ZMQ_HASHBLOCK__\", zmq);\n     $$0 = repl($$0, \"__BTC_ADDR__\", addr);\n     print;\n   }' \"$$TPL\" > \"$$TMP\"\nmv \"$$TMP\" \"$$CONF\"\nchown 1000:1000 \"$$CONF\"\nchmod 640 \"$$CONF\"\necho \"[init-permissions] rendered ckpool.conf from template (btcaddress=$$BTC_ADDR)\"\n\necho \"[init-permissions] complete\"\n"
       ],
       "environment": [
         {
@@ -61,7 +61,7 @@
     },
     {
       "name": "lonestrike-ckpool",
-      "image": "ghcr.io/danhaus93-ops/lonestrike-ckpool:v1.2.0-216-c6650dd-r2",
+      "image": "ghcr.io/danhaus93-ops/lonestrike-ckpool:v1.2.0-216-c6650dd-r5",
       "addToMainNetwork": true,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "stopGracePeriod": "1m",
@@ -96,6 +96,11 @@
           "hostPort": 32225,
           "containerPort": 4334,
           "tcp": true
+        },
+        {
+          "hostPort": 32227,
+          "containerPort": 3336,
+          "tcp": true
         }
       ],
       "healthCheck": {
@@ -115,8 +120,43 @@
       ]
     },
     {
+      "name": "lonestrike-janitor",
+      "image": "alpine:3.25.0",
+      "addToMainNetwork": true,
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "command": [
+        "sh",
+        "-c",
+        "trap 'exit 0' TERM INT\nL=/var/log/ckpool\nB='[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]'\necho \"[janitor] keeping $$KEEP_DAYS days of share logs, an hour of workinfo files, ckpool.log up to $$LOG_MAX_MB MB\"\nwhile :; do\n  w=$$(find \"$$L\" -mindepth 2 -maxdepth 2 -path \"$$L/$$B/*\" -type f -name '*.workinfo' -mmin +60 -print -exec rm -f {} + | wc -l)\n  [ \"$$w\" -gt 0 ] && echo \"[janitor] removed $$w workinfo files older than an hour\"\n  n=0\n  for d in $$(find \"$$L\" -mindepth 1 -maxdepth 1 -type d -name \"$$B\" -mtime +\"$$KEEP_DAYS\"); do\n    find \"$$d\" -type f -exec rm -f {} + && rmdir \"$$d\" && n=$$((n + 1))\n  done\n  [ \"$$n\" -gt 0 ] && echo \"[janitor] removed $$n block folders older than $$KEEP_DAYS days\"\n  if [ -f \"$$L/ckpool.log\" ] && [ \"$$(stat -c %s \"$$L/ckpool.log\")\" -gt $$((LOG_MAX_MB * 1048576)) ]; then\n    : > \"$$L/ckpool.log\"\n    echo \"[janitor] ckpool.log passed $$LOG_MAX_MB MB, emptied it\"\n  fi\n  sleep 3600 & wait $$!\ndone\n"
+      ],
+      "environment": [
+        {
+          "key": "KEEP_DAYS",
+          "value": "7"
+        },
+        {
+          "key": "LOG_MAX_MB",
+          "value": "50"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/ckpool/logs",
+          "containerPath": "/var/log/ckpool"
+        }
+      ],
+      "dependsOn": {
+        "lonestrike-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "securityOpt": [
+        "no-new-privileges:true"
+      ]
+    },
+    {
       "name": "lonestrike-stunnel",
-      "image": "ghcr.io/danhaus93-ops/solostrike-stunnel:v3.7.10",
+      "image": "ghcr.io/danhaus93-ops/solostrike-stunnel:v3.8.5",
       "addToMainNetwork": true,
       "environment": [
         {
@@ -148,7 +188,7 @@
     },
     {
       "name": "lonestrike-api",
-      "image": "ghcr.io/danhaus93-ops/solostrike-api:v3.7.10",
+      "image": "ghcr.io/danhaus93-ops/solostrike-api:v3.8.5",
       "addToMainNetwork": true,
       "stopGracePeriod": "30s",
       "environment": [
@@ -218,7 +258,7 @@
         },
         {
           "key": "UPDATE_INTERVAL",
-          "value": "20"
+          "value": "30"
         },
         {
           "key": "STRATUM_PORT",
@@ -239,6 +279,10 @@
         {
           "key": "STRATUM_PORT_TLS",
           "value": "32224"
+        },
+        {
+          "key": "STRATUM_PORT_SV2",
+          "value": "32227"
         }
       ],
       "volumes": [

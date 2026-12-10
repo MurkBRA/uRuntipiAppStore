@@ -24,7 +24,7 @@ Finished games are filed into the "roms" folder inside your Downloads storage, s
 This package integrates with **prowlarr** on the Runtipi shared network (`tipi_main_network`). You can customize the target hostnames, ports, and RPC credentials in the install form fields.
 
 ## Links
-- **Upstream Version**: `1.24.2`
+- **Upstream Version**: `1.24.5`
 - **Website**: https://romarr.app
 - **Source Repository**: https://github.com/BlizzHacker/romarr
 - **Support**: https://github.com/BlizzHacker/romarr/issues

@@ -21,7 +21,7 @@
     },
     {
       "name": "appwrite-appwrite-sidecar",
-      "image": "appwrite/appwrite:2.7.5",
+      "image": "appwrite/appwrite:2.8.0",
       "environment": [
         {
           "key": "_APP_ENV",
@@ -232,7 +232,7 @@
     },
     {
       "name": "appwrite-appwrite-console",
-      "image": "appwrite/new:1.2.181-self-hosted",
+      "image": "appwrite/new:1.2.401-self-hosted",
       "environment": [
         {
           "key": "VITE_CONSOLE_PROFILE",
@@ -240,7 +240,7 @@
         },
         {
           "key": "VITE_APPWRITE_VERSION",
-          "value": "2.7.5"
+          "value": "2.8.0"
         },
         {
           "key": "APPWRITE_ENDPOINT_SAME_ORIGIN",
@@ -250,7 +250,7 @@
     },
     {
       "name": "appwrite-appwrite-realtime",
-      "image": "appwrite/appwrite:2.7.5",
+      "image": "appwrite/appwrite:2.8.0",
       "entrypoint": "realtime",
       "environment": [
         {
@@ -425,7 +425,7 @@
     },
     {
       "name": "appwrite-appwrite-worker",
-      "image": "appwrite/appwrite:2.7.5",
+      "image": "appwrite/appwrite:2.8.0",
       "entrypoint": "worker",
       "environment": [
         {
@@ -633,8 +633,79 @@
       ]
     },
     {
+      "name": "appwrite-appwrite-worker-mails",
+      "image": "appwrite/appwrite:2.8.0-worker-mails",
+      "environment": [
+        {
+          "key": "_APP_ENV",
+          "value": "production"
+        },
+        {
+          "key": "_APP_VERSION",
+          "value": "2.8.0"
+        },
+        {
+          "key": "_APP_CONSOLE_DOMAIN",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "_APP_OPTIONS_FORCE_HTTPS",
+          "value": "disabled"
+        },
+        {
+          "key": "_APP_REDIS_HOST",
+          "value": "appwrite-redis"
+        },
+        {
+          "key": "_APP_REDIS_PORT",
+          "value": "6379"
+        },
+        {
+          "key": "_APP_WORKER_MAX_COROUTINES",
+          "value": "6"
+        }
+      ],
+      "dependsOn": [
+        "appwrite-redis"
+      ]
+    },
+    {
+      "name": "appwrite-appwrite-worker-executions",
+      "image": "appwrite/appwrite:2.8.0-worker-executions",
+      "environment": [
+        {
+          "key": "_APP_ENV",
+          "value": "production"
+        },
+        {
+          "key": "_APP_VERSION",
+          "value": "2.8.0"
+        },
+        {
+          "key": "_APP_REDIS_HOST",
+          "value": "appwrite-redis"
+        },
+        {
+          "key": "_APP_REDIS_PORT",
+          "value": "6379"
+        },
+        {
+          "key": "_APP_CONNECTIONS_DB_USAGE",
+          "value": "http://appwrite:${APP_APPWRITE_CLICKHOUSE_PASSWORD}@appwrite-clickhouse:8123/appwrite"
+        },
+        {
+          "key": "_APP_CONNECTIONS_DB_EXECUTIONS",
+          "value": "http://appwrite:${APP_APPWRITE_CLICKHOUSE_PASSWORD}@appwrite-clickhouse:8123/appwrite"
+        }
+      ],
+      "dependsOn": [
+        "appwrite-redis",
+        "appwrite-clickhouse"
+      ]
+    },
+    {
       "name": "appwrite-appwrite-task-scheduler",
-      "image": "appwrite/appwrite:2.7.5",
+      "image": "appwrite/appwrite:2.8.0",
       "entrypoint": "schedule",
       "environment": [
         {
@@ -809,7 +880,7 @@
     },
     {
       "name": "appwrite-appwrite-task-maintenance",
-      "image": "appwrite/appwrite:2.7.5",
+      "image": "appwrite/appwrite:2.8.0",
       "entrypoint": "maintenance",
       "environment": [
         {
@@ -984,7 +1055,7 @@
     },
     {
       "name": "appwrite-appwrite-task-interval",
-      "image": "appwrite/appwrite:2.7.5",
+      "image": "appwrite/appwrite:2.8.0",
       "entrypoint": "interval",
       "environment": [
         {
@@ -1241,7 +1312,7 @@
         },
         {
           "key": "IMAGE",
-          "value": "openruntimes/executor:1.3.7"
+          "value": "openruntimes/executor:1.3.10"
         },
         {
           "key": "OPR_EXECUTOR_ENV",

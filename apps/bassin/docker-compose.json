@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "bassin",
-      "image": "ghcr.io/blockdyor/bassin-ui:0a40605",
+      "image": "ghcr.io/blockdyor/bassin-ui:4eaec46",
       "isMain": true,
       "internalPort": 8080,
       "addToMainNetwork": true,
@@ -40,7 +40,7 @@
       "entrypoint": [
         "/bin/sh",
         "-ec",
-        "mkdir -p /sv2\nchmod 700 /sv2\nchown 1000:1000 /config /sv2\nif [ -f /config/ckpool.conf ]; then\n  chown 1000:1000 /config/ckpool.conf\n  exit 0\nfi\napk add --no-cache envsubst\ntmp=$$(mktemp /config/.ckpool.conf.XXXXXX)\ntrap 'rm -f \"$$tmp\"' EXIT\nenvsubst < /config/ckpool.conf.template > \"$$tmp\"\nchown 1000:1000 \"$$tmp\"\nchmod 600 \"$$tmp\"\nln -T \"$$tmp\" /config/ckpool.conf\n"
+        "mkdir -p /sv2\nchmod 700 /sv2\nchown 1000:1000 /config /sv2\nfor key in /sv2/*.key; do\n  if [ -f \"$$key\" ] && [ ! -L \"$$key\" ]; then\n    chown 1000:1000 \"$$key\"\n    chmod 600 \"$$key\"\n  fi\ndone\nif [ -f /config/ckpool.conf ]; then\n  chown 1000:1000 /config/ckpool.conf\n  exit 0\nfi\napk add --no-cache envsubst\ntmp=$$(mktemp /config/.ckpool.conf.XXXXXX)\ntrap 'rm -f \"$$tmp\"' EXIT\nenvsubst < /config/ckpool.conf.template > \"$$tmp\"\nchown 1000:1000 \"$$tmp\"\nchmod 600 \"$$tmp\"\nln -T \"$$tmp\" /config/ckpool.conf\n"
       ],
       "environment": [
         {
@@ -81,7 +81,7 @@
     },
     {
       "name": "bassin-ckpool",
-      "image": "ghcr.io/blockdyor/docker-ckpool-solo:v1.2.0-5",
+      "image": "ghcr.io/blockdyor/docker-ckpool-solo:v1.9.0-1",
       "addToMainNetwork": true,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "stopGracePeriod": "30s",

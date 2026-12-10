@@ -1,6 +1,6 @@
 services:
   bassin:
-    image: ghcr.io/blockdyor/bassin-ui:0a40605
+    image: ghcr.io/blockdyor/bassin-ui:4eaec46
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data/config:/config
@@ -25,6 +25,12 @@ services:
         mkdir -p /sv2
         chmod 700 /sv2
         chown 1000:1000 /config /sv2
+        for key in /sv2/*.key; do
+          if [ -f "$$key" ] && [ ! -L "$$key" ]; then
+            chown 1000:1000 "$$key"
+            chmod 600 "$$key"
+          fi
+        done
         if [ -f /config/ckpool.conf ]; then
           chown 1000:1000 /config/ckpool.conf
           exit 0
@@ -49,7 +55,7 @@ services:
     x-runtipi:
       add_to_main_network: true
   bassin-ckpool:
-    image: ghcr.io/blockdyor/docker-ckpool-solo:v1.2.0-5
+    image: ghcr.io/blockdyor/docker-ckpool-solo:v1.9.0-1
     command:
       - '-k'
       - '-B'

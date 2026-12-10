@@ -1,6 +1,6 @@
 services:
   sure:
-    image: ghcr.io/we-promise/sure:2026.11.30
+    image: ghcr.io/we-promise/sure:2026.12.9
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data/rails:/rails/storage
@@ -27,7 +27,7 @@ services:
       internal_port: 3000
       is_main: true
   sure-worker:
-    image: ghcr.io/we-promise/sure:2026.11.30
+    image: ghcr.io/we-promise/sure:2026.12.9
     command: bundle exec sidekiq
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:

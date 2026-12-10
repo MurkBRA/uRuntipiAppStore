@@ -5,9 +5,9 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "bolt12-pay",
-  "description": "BOLT12 Pay is a self-hosted Lightning payment and identity platform with BOLT12, BIP353, LNURL, Nostr identities, Zaps and Nostr Wallet Connect.",
-  "tipi_version": 7,
-  "version": "0.4.2",
+  "description": "Self-host everything. Your Lightning addresses. Your Nostr identity. Your wallets. Your server. Your level of privacy. Your choice.",
+  "tipi_version": 8,
+  "version": "0.4.3",
   "categories": [
     "finance"
   ],
@@ -56,7 +56,7 @@
     "amd64"
   ],
   "created_at": 1792501490959,
-  "updated_at": 1796300513963,
+  "updated_at": 1796944045952,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

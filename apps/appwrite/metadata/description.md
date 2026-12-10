@@ -15,7 +15,7 @@ After installation, you can open the Appwrite console, create your first project
 ⚠️ Please note: Appwrite is primarily a developer platform, not a traditional end-user application. It is intended for users who want to build, host, or manage the backend of their own apps and services.
 
 ## Links
-- **Upstream Version**: `2.7.5`
+- **Upstream Version**: `2.8.0`
 - **Website**: https://appwrite.io/
 - **Source Repository**: https://github.com/appwrite/appwrite
 - **Support**: https://github.com/appwrite/appwrite/issues

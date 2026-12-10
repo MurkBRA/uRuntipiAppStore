@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "kan",
   "description": "Kan is a modern, open-source alternative to Trello designed for seamless project and task management. It offers a clean, intuitive interface and a wide range of powerful features.",
-  "tipi_version": 3,
-  "version": "0.8.0",
+  "tipi_version": 4,
+  "version": "0.9.0",
   "categories": [
     "utilities",
     "data"
@@ -30,7 +30,7 @@
     "amd64"
   ],
   "created_at": 1792501498981,
-  "updated_at": 1796300515083,
+  "updated_at": 1796944046208,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

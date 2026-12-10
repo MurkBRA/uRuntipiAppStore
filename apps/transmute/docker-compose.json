@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "transmute",
-      "image": "ghcr.io/transmute-app/transmute:2.2.1",
+      "image": "ghcr.io/transmute-app/transmute:2.3.0",
       "isMain": true,
       "internalPort": 3313,
       "environment": [

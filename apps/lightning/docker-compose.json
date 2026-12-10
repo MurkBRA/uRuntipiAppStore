@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "lightning",
-      "image": "getumbrel/umbrel-lightning:v1.3.3",
+      "image": "getumbrel/umbrel-lightning:v1.3.4",
       "isMain": true,
       "internalPort": 3006,
       "addToMainNetwork": true,
