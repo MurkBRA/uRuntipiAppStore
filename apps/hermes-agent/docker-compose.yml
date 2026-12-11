@@ -1,6 +1,6 @@
 services:
   hermes-agent:
-    image: ghcr.io/getumbrel/hermes-agent-umbrel:v1.0.0-2
+    image: ghcr.io/getumbrel/hermes-agent-umbrel:v1.0.0-3
     command:
       - gateway
       - run
@@ -9,15 +9,16 @@ services:
     environment:
       - HERMES_UID=1000
       - HERMES_GID=1000
+      - HERMES_UMBREL_WEBAPP_PORT=9120
+      - HERMES_UMBREL_SIGNIN=1
+      - HERMES_DASHBOARD_SESSION_TOKEN=${APP_HERMES_AGENT_WEBAPP_KEY}
       - HERMES_DASHBOARD=1
       - HERMES_DASHBOARD_PORT=18789
       - HERMES_UMBREL_APP_PROXY_AUTH=1
-      - HERMES_TUI_DIR=/app/umbrel-tui
-      - HERMES_UPSTREAM_TUI_ENTRY=/opt/hermes/ui-tui/dist/entry.js
       - HERMES_GATEWAY_BOOTSTRAP_STATE=running
     stop_grace_period: 1m
     x-runtipi:
-      internal_port: 18789
+      internal_port: 9120
       is_main: true
 x-runtipi:
   schema_version: 2

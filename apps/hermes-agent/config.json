@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "hermes-agent",
   "description": "Hermes Agent is an AI agent that gets better the more you use it by creating its own skills, storing user preferences, and updating its memory.",
-  "tipi_version": 10,
-  "version": "1.0.0",
+  "tipi_version": 11,
+  "version": "v1.0.0-3",
   "categories": [
     "ai"
   ],
@@ -15,13 +15,21 @@
   "author": "Nous Research",
   "source": "https://github.com/NousResearch/hermes-agent",
   "website": "https://hermes-agent.nousresearch.com",
-  "url_suffix": "/chat",
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Hermes Agent webapp key",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_HERMES_AGENT_WEBAPP_KEY"
+    }
+  ],
   "supported_architectures": [
     "arm64",
     "amd64"
   ],
   "created_at": 1792501497466,
-  "updated_at": 1796851379836,
+  "updated_at": 1797032673955,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

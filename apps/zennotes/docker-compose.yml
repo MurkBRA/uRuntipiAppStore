@@ -14,6 +14,7 @@ services:
       - ZENNOTES_ALLOW_INSECURE_NOAUTH=0
       - ZENNOTES_PERSIST_SESSIONS=1
       - ZENNOTES_TRUSTED_PROXIES=172.16.0.0/12
+      - ZENNOTES_MCP_ACCESS=read
     depends_on:
       zennotes-init-permissions:
         condition: service_completed_successfully

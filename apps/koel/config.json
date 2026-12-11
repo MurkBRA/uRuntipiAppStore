@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "koel",
   "description": "🎵 Koel is a personal music streaming application for organizing, browsing, searching, and playing a private music collection through a modern web interface. Music can be explored by artist, album, genre, or song, while playlists and favorites make it easy to create and revisit personal collections.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "10.0.0",
   "categories": [
     "media",
@@ -43,7 +43,7 @@
     "amd64"
   ],
   "created_at": 1796728943800,
-  "updated_at": 1796729003800,
+  "updated_at": 1797032673998,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

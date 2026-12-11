@@ -54,7 +54,7 @@
     },
     {
       "name": "tududi-db",
-      "image": "postgres:16-alpine",
+      "image": "postgres:16.16-alpine",
       "environment": [
         {
           "key": "POSTGRES_DB",

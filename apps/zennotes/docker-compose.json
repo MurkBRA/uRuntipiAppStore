@@ -40,6 +40,10 @@
         {
           "key": "ZENNOTES_TRUSTED_PROXIES",
           "value": "172.16.0.0/12"
+        },
+        {
+          "key": "ZENNOTES_MCP_ACCESS",
+          "value": "read"
         }
       ],
       "volumes": [

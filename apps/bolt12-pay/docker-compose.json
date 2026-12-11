@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "bolt12-pay",
-      "image": "alex71btc/bolt12-pay:0.4.3",
+      "image": "alex71btc/bolt12-pay:0.4.4",
       "isMain": true,
       "internalPort": 8081,
       "environment": [

@@ -12,13 +12,13 @@ The application supports mathematical formulas, diagrams, and graphical visualiz
 
 An integrated preview renders formatted text, tables, task lists, formulas, and diagrams directly within the application. Existing Markdown collections and Obsidian vaults can also be used, preserving current folder structures, Wikilinks, and connected notes.
 
-ZenNotes also includes a command-line tool for searching, opening, creating, and processing notes. Its integrated MCP server allows compatible AI assistants to search, summarize, connect, and help edit information stored within the note collection.
+ZenNotes also includes an MCP server that allows compatible AI assistants to search, summarize, connect, and help edit information stored within the note collection. It is off by default: to turn it on, right-click ZenNotes on your home screen and open Settings > Advanced > Environment variables.
 
 ## Default Credentials
 - **Password**: `${APP_PASSWORD}`
 
 ## Links
-- **Upstream Version**: `2.97.0`
+- **Upstream Version**: `2.97.0-patch.1`
 - **Website**: https://zennotes.org/
 - **Source Repository**: https://github.com/ZenNotes/zennotes
 - **Support**: https://github.com/ZenNotes/zennotes/issues

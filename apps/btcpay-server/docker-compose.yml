@@ -1,6 +1,6 @@
 services:
   btcpay-server:
-    image: btcpayserver/btcpayserver:2.4.7
+    image: btcpayserver/btcpayserver:2.5.0
     entrypoint:
       - dotnet
       - BTCPayServer.dll
@@ -13,6 +13,7 @@ services:
       - HOME=/data
       - BTCPAY_DATADIR=/data
       - BTCPAY_PLUGINDIR=/data/plugins
+      - SSL_CERT_FILE=/lnd/tls.cert
       - BTCPAY_DOCKERDEPLOYMENT=false
       - BTCPAY_POSTGRES=User ID=postgres;Host=btcpay-server-postgres;Port=5432;Database=btcpayserver${APP_BITCOIN_NETWORK}
       - BTCPAY_NETWORK=${APP_BITCOIN_NETWORK}
@@ -34,7 +35,7 @@ services:
       add_to_main_network: true
       is_main: true
   btcpay-server-nbxplorer:
-    image: nicolasdorier/nbxplorer:2.6.21
+    image: nicolasdorier/nbxplorer:2.6.25
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data/nbxplorer:/data

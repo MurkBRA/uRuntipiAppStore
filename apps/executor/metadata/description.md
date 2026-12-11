@@ -9,7 +9,7 @@ Open Executor after installation and create the owner account. The first account
 Executor runs as a single container with an embedded SQLite database and QuickJS sandbox. Sandboxed tools cannot access loopback or private network addresses by default. All application data, credentials, encryption keys, and policies remain on your Runtipi.
 
 ## Links
-- **Upstream Version**: `1.6.11`
+- **Upstream Version**: `1.6.11-patch.1`
 - **Website**: https://executor.sh
 - **Source Repository**: https://github.com/UsefulSoftwareCo/executor
 - **Support**: https://github.com/UsefulSoftwareCo/executor/issues

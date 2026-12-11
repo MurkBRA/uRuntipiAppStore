@@ -1,6 +1,6 @@
 services:
   solidtime:
-    image: solidtime/solidtime:0.23.0
+    image: solidtime/solidtime:0.24.0
     command:
       - set -a && . /var/www/html/storage/.keys.env && set +a && exec start-container
     entrypoint:
@@ -51,7 +51,7 @@ services:
       internal_port: 8000
       is_main: true
   solidtime-scheduler:
-    image: solidtime/solidtime:0.23.0
+    image: solidtime/solidtime:0.24.0
     command:
       - set -a && . /var/www/html/storage/.keys.env && set +a && exec start-container
     entrypoint:
@@ -98,7 +98,7 @@ services:
     healthcheck:
       test: healthcheck
   solidtime-queue:
-    image: solidtime/solidtime:0.23.0
+    image: solidtime/solidtime:0.24.0
     command:
       - set -a && . /var/www/html/storage/.keys.env && set +a && exec start-container
     entrypoint:

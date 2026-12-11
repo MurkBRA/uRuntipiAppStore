@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "zennotes",
   "description": "📝 ZenNotes is a powerful note-taking application for creating, editing, and organizing Markdown notes. It helps users build structured knowledge collections, connect related ideas, and quickly find information through full-text search.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "2.97.0",
   "categories": [
     "utilities",
@@ -41,7 +41,7 @@
     "amd64"
   ],
   "created_at": 1796728945207,
-  "updated_at": 1796729005207,
+  "updated_at": 1797032674399,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }
