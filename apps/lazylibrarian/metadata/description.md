@@ -10,7 +10,7 @@ LazyLibrarian is a self-hosted collection manager for ebooks, audiobooks, magazi
 
 Install Transmission, qBittorrent, or SABnzbd from the Runtipi App Store. LazyLibrarian comes with their connection details pre-filled.
 
-If you have one torrent client installed, it is selected automatically. If you have both Transmission and qBittorrent installed, choose your preferred client in LazyLibrarian's Downloaders settings.
+Turn on the client you want in LazyLibrarian's Downloaders settings. If you install SABnzbd after LazyLibrarian, restart LazyLibrarian once so it picks up SABnzbd's API key.
 
 **2. Add providers**
 

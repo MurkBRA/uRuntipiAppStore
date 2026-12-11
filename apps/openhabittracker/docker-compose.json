@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "openhabittracker",
-      "image": "jinjinov/openhabittracker:1.2.6",
+      "image": "jinjinov/openhabittracker:1.2.7",
       "isMain": true,
       "internalPort": 8080,
       "stopGracePeriod": "1m",

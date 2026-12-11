@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "passky-client",
   "description": "Passky keeps your logins, passkeys, SSH keys, PGP keys, secure notes and payment cards in one vault. Everything is encrypted on your device before it leaves it, so not even the server can read your data.",
-  "tipi_version": 4,
-  "version": "10.3.0",
+  "tipi_version": 5,
+  "version": "10.4.0",
   "categories": [
     "utilities",
     "data"
@@ -21,7 +21,7 @@
     "amd64"
   ],
   "created_at": 1792501504772,
-  "updated_at": 1796851380095,
+  "updated_at": 1797032674232,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "executor",
   "description": "Executor is an open-source integration layer for AI agents. Configure MCP servers, OpenAPI specifications, GraphQL APIs, authentication, and per-tool policies once, then share the resulting tool catalog with any MCP-compatible agent.",
-  "tipi_version": 1,
-  "version": "1.6.11",
+  "tipi_version": 2,
+  "version": "v1.6.11",
   "categories": [
     "development"
   ],
@@ -42,7 +42,7 @@
     "amd64"
   ],
   "created_at": 1796725488360,
-  "updated_at": 1796725548360,
+  "updated_at": 1797032673900,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

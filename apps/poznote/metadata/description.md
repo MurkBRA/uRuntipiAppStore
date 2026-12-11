@@ -17,7 +17,7 @@ Notes can be edited, restored from the trash, exported for safekeeping, or dupli
 - **Password**: `admin`
 
 ## Links
-- **Upstream Version**: `7.2.1`
+- **Upstream Version**: `7.2.2`
 - **Website**: https://poznote.com/
 - **Source Repository**: https://github.com/timothepoznanski/poznote
 - **Support**: https://github.com/timothepoznanski/poznote/issues

@@ -13,7 +13,7 @@ Tududi also supports project documentation by allowing users to add notes, meeti
 - **Password**: `${APP_PASSWORD}`
 
 ## Links
-- **Upstream Version**: `2.1.6`
+- **Upstream Version**: `2.1.6-patch.1`
 - **Website**: https://tududi.com/
 - **Source Repository**: https://github.com/chrisvel/tududi
 - **Support**: https://github.com/chrisvel/tududi/issues

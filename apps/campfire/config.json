@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "campfire",
   "description": "Campfire is a web-based chat application for teams. Run your own private chat server with all the features you need.",
-  "tipi_version": 8,
-  "version": "1.7.0",
+  "tipi_version": 9,
+  "version": "1.8.0",
   "categories": [
     "social"
   ],
@@ -62,7 +62,7 @@
     "amd64"
   ],
   "created_at": 1792501491867,
-  "updated_at": 1796729002494,
+  "updated_at": 1797032673816,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

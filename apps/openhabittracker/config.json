@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "openhabittracker",
   "description": "OpenHabitTracker is a free, ad-free, open source app for Markdown notes, tasks and habits - with no third-party account and no telemetry. This app is the self-hosted sync server: native OpenHabitTracker apps for Windows, Linux, Android, iOS and macOS log into it and keep all devices in sync, with all data on your Runtipi.",
-  "tipi_version": 2,
-  "version": "1.2.6",
+  "tipi_version": 3,
+  "version": "1.2.7",
   "categories": [
     "utilities",
     "data"
@@ -36,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1796300455963,
-  "updated_at": 1796732803989,
+  "updated_at": 1797032674207,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

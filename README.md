@@ -1,6 +1,6 @@
 # uRuntipiAppStore — UmbrelOS App Store Port for Runtipi
 
-Automated, tested port of **278** non-duplicate apps from [`getumbrel/umbrel-apps`](https://github.com/getumbrel/umbrel-apps) to the [Runtipi](https://runtipi.io) App Store format (`schema_version: 2` YAML + Dynamic Compose JSON v2).
+Automated, tested port of **279** non-duplicate apps from [`getumbrel/umbrel-apps`](https://github.com/getumbrel/umbrel-apps) to the [Runtipi](https://runtipi.io) App Store format (`schema_version: 2` YAML + Dynamic Compose JSON v2).
 
 - **Architecture & Engineering Plan**: [`PLANO_PORT_UMBREL_RUNTIPI.md`](./PLANO_PORT_UMBREL_RUNTIPI.md)
 - **Official Runtipi & Disabled Apps Blacklist**: [`blacklist.json`](./blacklist.json)
@@ -8,10 +8,10 @@ Automated, tested port of **278** non-duplicate apps from [`getumbrel/umbrel-app
 
 ## Summary Statistics
 
-- **Ported Active Apps**: **278**
+- **Ported Active Apps**: **279**
 - **Blacklisted Duplicates / Disabled Apps**: **165**
 
-## Ported Apps Catalog (278 Apps)
+## Ported Apps Catalog (279 Apps)
 
 | # | App ID | Name | Version | Port | Categories |
 | :---: | :--- | :--- | :---: | :---: | :--- |
@@ -20,10 +20,10 @@ Automated, tested port of **278** non-duplicate apps from [`getumbrel/umbrel-app
 | 3 | `agora` | **Agora** | `1.30.7-alpine` | `12080` | `utilities, data` |
 | 4 | `airtrail` | **AirTrail** | `3.14.0` | `3256` | `utilities, data` |
 | 5 | `akaunting` | **Akaunting** | `3.3.1` | `8773` | `finance` |
-| 6 | `albyhub` | **Alby Hub ✨** | `1.24.9` | `59000` | `finance` |
-| 7 | `am-i-exposed` | **am-i.exposed** | `0.45.0` | `4080` | `finance` |
+| 6 | `albyhub` | **Alby Hub ✨** | `1.24.10` | `59000` | `finance` |
+| 7 | `am-i-exposed` | **am-i.exposed** | `0.46.0` | `4080` | `finance` |
 | 8 | `anything-llm` | **AnythingLLM** | `1.20.0` | `3031` | `ai` |
-| 9 | `appsmith` | **Appsmith** | `v2.7.3` | `25946` | `development` |
+| 9 | `appsmith` | **Appsmith** | `v2.8.0` | `25946` | `development` |
 | 10 | `appwrite` | **Appwrite** | `1.30.8-alpine` | `8197` | `development` |
 | 11 | `arcane` | **Arcane** | `v2.17.3` | `3552` | `development` |
 | 12 | `artcraft` | **ArtCraft** | `0.24.3` | `8277` | `media` |
@@ -48,15 +48,15 @@ Automated, tested port of **278** non-duplicate apps from [`getumbrel/umbrel-app
 | 31 | `blockstream-blind-oracle` | **Blockstream Blind Oracle** | `v0.0.36` | `3344` | `finance` |
 | 32 | `bloglite` | **bloglite** | `3.1.0` | `8232` | `social` |
 | 33 | `bluewallet` | **BlueWallet Lightning** | `v1.4.1` | `3008` | `finance` |
-| 34 | `bolt12-pay` | **BOLT12 Pay** | `0.4.3` | `8367` | `finance` |
+| 34 | `bolt12-pay` | **BOLT12 Pay** | `0.4.4` | `8367` | `finance` |
 | 35 | `booklore` | **BookLore** | `v2.4.0` | `6060` | `books, utilities, data` |
 | 36 | `brave` | **Brave** | `1.100.62` | `3436` | `network` |
 | 37 | `btc-rpc-explorer` | **BTC RPC Explorer** | `3.5.1` | `3002` | `finance` |
-| 38 | `btcpay-server` | **BTCPay Server** | `2.4.7` | `3003` | `finance` |
+| 38 | `btcpay-server` | **BTCPay Server** | `2.5.0` | `3003` | `finance` |
 | 39 | `btctracker` | **BTC Tracker** | `0.8.0` | `3947` | `finance` |
 | 40 | `buzz` | **Buzz Relay** | `1.1.0` | `3025` | `social` |
 | 41 | `calibre-web-automated` | **Calibre-Web Automated** | `v4.0.8` | `24060` | `books, utilities, data` |
-| 42 | `campfire` | **Campfire** | `1.7.0` | `8004` | `social` |
+| 42 | `campfire` | **Campfire** | `1.8.0` | `8004` | `social` |
 | 43 | `canary` | **Canary Wallet** | `1.7.4` | `3005` | `finance` |
 | 44 | `caravan` | **Caravan** | `1.19.2` | `8376` | `finance` |
 | 45 | `cashu-me` | **Cashu.me Wallet** | `0.1.1` | `3194` | `finance` |
@@ -89,8 +89,8 @@ Automated, tested port of **278** non-duplicate apps from [`getumbrel/umbrel-app
 | 72 | `enclosed` | **Enclosed** | `1.16.1` | `8788` | `utilities, data` |
 | 73 | `endurain` | **Endurain** | `0.21.2` | `8865` | `social` |
 | 74 | `ersatztv-legacy` | **ErsatzTV Legacy** | `26.15.0` | `8409` | `media` |
-| 75 | `etherpad` | **Etherpad** | `3.3.24` | `9002` | `utilities, data` |
-| 76 | `executor` | **Executor** | `1.6.11` | `4788` | `development` |
+| 75 | `etherpad` | **Etherpad** | `3.3.25` | `9002` | `utilities, data` |
+| 76 | `executor` | **Executor** | `v1.6.11` | `4788` | `development` |
 | 77 | `fedimint-gateway` | **Fedimint Lightning Gateway** | `v0.13.1` | `21335` | `finance` |
 | 78 | `fedimintd` | **Fedimint** | `v0.13.1` | `28099` | `finance` |
 | 79 | `fizzy` | **Fizzy** | `5f45e54` | `8005` | `social` |
@@ -100,7 +100,7 @@ Automated, tested port of **278** non-duplicate apps from [`getumbrel/umbrel-app
 | 83 | `frigate` | **Frigate** | `0.18.4` | `5004` | `automation` |
 | 84 | `fulcrum` | **Fulcrum** | `1.0.2` | `2109` | `finance` |
 | 85 | `fulcrum-bch` | **Fulcrum (BCH)** | `de5bab336c06fddf5c5a4acd71f303c865c46413` | `3024` | `finance` |
-| 86 | `gitea-mirror` | **Gitea Mirror** | `3.72.0` | `4322` | `development` |
+| 86 | `gitea-mirror` | **Gitea Mirror** | `3.75.0` | `4322` | `development` |
 | 87 | `gitingest` | **Gitingest** | `0.3.1` | `8895` | `development` |
 | 88 | `gitlab` | **GitLab** | `19.6.3` | `8929` | `development` |
 | 89 | `glasshome` | **GlassHome** | `1.5.1` | `3123` | `automation` |
@@ -109,7 +109,7 @@ Automated, tested port of **278** non-duplicate apps from [`getumbrel/umbrel-app
 | 92 | `habitica` | **Habitica** | `5.53.1` | `3944` | `utilities, data` |
 | 93 | `hashrate-autopilot` | **Hashrate Autopilot** | `1.18.4` | `3018` | `finance` |
 | 94 | `helipad` | **Helipad** | `0.2.2` | `2112` | `finance` |
-| 95 | `hermes-agent` | **Hermes Agent** | `1.0.0` | `18790` | `ai` |
+| 95 | `hermes-agent` | **Hermes Agent** | `v1.0.0-3` | `18790` | `ai` |
 | 96 | `hermitstash` | **HermitStash** | `1.16.2` | `3081` | `utilities, data` |
 | 97 | `hestiacp` | **Hestia Control Panel** | `1.8.0.0` | `9083` | `network, security` |
 | 98 | `holesail-switchboard` | **Holesail Switchboard** | `v2.0.8` | `3160` | `network, security` |
@@ -162,8 +162,8 @@ Automated, tested port of **278** non-duplicate apps from [`getumbrel/umbrel-app
 | 145 | `miner-sentinel` | **MinerSentinel** | `v1.2.0` | `3082` | `finance` |
 | 146 | `monetr` | **Monetr** | `1.22.4` | `8379` | `finance` |
 | 147 | `morphos` | **Morphos server** | `0.6.0` | `3778` | `photography, utilities, data` |
-| 148 | `murmur` | **Murmur** | `0.19.0` | `18793` | `ai` |
-| 149 | `music-assistant` | **Music Assistant** | `2.10.15` | `8896` | `media, music` |
+| 148 | `murmur` | **Murmur** | `0.20.0` | `18793` | `ai` |
+| 149 | `music-assistant` | **Music Assistant** | `2.10.16` | `8896` | `media, music` |
 | 150 | `myspeed` | **MySpeed** | `1.0.9` | `5216` | `network` |
 | 151 | `mytube` | **MyTube** | `1.11.31` | `5551` | `media` |
 | 152 | `namecoin` | **Namecoin Core** | `32.1` | `18082` | `finance` |
@@ -181,118 +181,119 @@ Automated, tested port of **278** non-duplicate apps from [`getumbrel/umbrel-app
 | 164 | `octoprint` | **OctoPrint** | `2.0.2` | `5003` | `utilities, data` |
 | 165 | `omada-controller` | **Omada Controller** | `2.11.9-alpine` | `8074` | `network` |
 | 166 | `omnitools` | **OmniTools** | `0.7.0` | `22424` | `photography, utilities, data` |
-| 167 | `onlyoffice-nextcloud` | **ONLYOFFICE Docs** | `1.0.4` | `3014` | `utilities, data` |
-| 168 | `opencode` | **OpenCode** | `2.5.1` | `4096` | `ai` |
-| 169 | `opengist` | **Opengist** | `1.16.0` | `6157` | `development` |
-| 170 | `openhabittracker` | **OpenHabitTracker** | `1.2.6` | `8425` | `utilities, data` |
-| 171 | `openhands` | **OpenHands** | `1.10.0` | `3993` | `ai` |
-| 172 | `openreader` | **OpenReader** | `1.30.7-alpine` | `3391` | `ai` |
-| 173 | `openresty-manager` | **OpenResty Manager** | `2.4.8` | `34567` | `network, security` |
-| 174 | `openthread-border-router` | **OpenThread Border Router** | `0.5.0` | `7586` | `automation` |
-| 175 | `ordinals` | **Ordinals** | `0.29.1` | `4000` | `finance` |
-| 176 | `originless` | **Originless** | `0.1.0` | `3232` | `utilities, data` |
-| 177 | `paperclip` | **Paperclip** | `2026.1106.0` | `8860` | `ai` |
-| 178 | `papra` | **Papra** | `26.7.1` | `23892` | `utilities, data` |
-| 179 | `passky-client` | **Passky Client** | `10.3.0` | `5052` | `utilities, data` |
-| 180 | `passky-server` | **Passky Server** | `10.2.0` | `5050` | `utilities, data` |
-| 181 | `pastefy` | **Pastefy** | `7.1.6` | `9900` | `development` |
-| 182 | `pearcircle-seeder` | **PearCircle Seeder** | `1.1.4` | `8731` | `network` |
-| 183 | `peerswap` | **PeerSwap** | `7.0.2` | `1984` | `finance` |
-| 184 | `perplexica` | **Vane** | `v1.12.2` | `3444` | `ai` |
-| 185 | `picoclaw` | **PicoClaw** | `v0.3.1-launcher` | `18800` | `ai` |
-| 186 | `picsur` | **Picsur** | `0.5.6` | `8286` | `photography, utilities, data` |
-| 187 | `plane` | **Plane** | `1.30.7-alpine` | `8762` | `utilities, data` |
-| 188 | `pocketbase` | **PocketBase** | `0.40.6` | `5400` | `development` |
-| 189 | `pogolo` | **pogolo** | `v1.x` | `5663` | `finance` |
-| 190 | `portainer-business` | **Portainer Business** | `2.45.4` | `9015` | `development` |
-| 191 | `poznote` | **Poznote** | `7.2.1` | `8389` | `utilities, data` |
-| 192 | `public-pool` | **Public Pool** | `1.30.7-alpine` | `2019` | `finance` |
-| 193 | `public-pool-web` | **Public Pool's Web** | `0.2.0` | `2021` | `finance` |
-| 194 | `pyload-ng` | **pyload-ng** | `0.5.0` | `26317` | `utilities, data` |
-| 195 | `readeck` | **Readeck** | `0.23.6` | `20887` | `books, utilities, data` |
-| 196 | `readur` | **Readur** | `3.1.5` | `19289` | `photography, utilities, data` |
-| 197 | `reitti` | **Reitti** | `5.13.4` | `20684` | `photography, utilities, data` |
-| 198 | `remmina` | **Remmina** | `1.4.43` | `8764` | `network` |
-| 199 | `restreamer` | **Restreamer** | `2.12.0` | `20264` | `utilities, data` |
-| 200 | `ride-the-lightning` | **Ride The Lightning** | `v0.15.18` | `3001` | `finance` |
-| 201 | `robosats` | **RoboSats** | `v0.8.9-alpha` | `12596` | `finance` |
-| 202 | `rocketchat` | **Rocket.Chat** | `9.1.0` | `3112` | `social` |
-| 203 | `romarr` | **ROMarr** | `1.24.5` | `6868` | `media` |
-| 204 | `rotki` | **rotki** | `1.44.3` | `23617` | `finance` |
-| 205 | `route96` | **Route96** | `0.8.1` | `25904` | `social` |
-| 206 | `rustdesk-server` | **RustDesk Server** | `1.30.7-alpine` | `21080` | `network, security` |
-| 207 | `rusty-kaspad` | **Rusty Kaspad** | `v0.4.1` | `4321` | `finance` |
-| 208 | `saifa` | **Saifa** | `v1.3.2` | `9989` | `finance` |
-| 209 | `satoshi-dashboard` | **Satoshi Dashboard** | `v1.1.0` | `8410` | `finance` |
-| 210 | `satsale` | **SatSale** | `0.1.13` | `22702` | `finance` |
-| 211 | `satsbook` | **Satsbook** | `2.1.0` | `3017` | `finance` |
-| 212 | `satwatch` | **sat.watch** | `1.1.8` | `3883` | `finance` |
-| 213 | `scanservjs` | **scanservjs** | `v3.3.0` | `2903` | `utilities, data` |
-| 214 | `seafile` | **Seafile** | `14.0.9` | `8920` | `books, utilities, data` |
-| 215 | `seedtool` | **Bitcoin Seed Tool** | `2.3.0` | `8147` | `finance` |
-| 216 | `shopstr` | **Shopstr** | `0.7.5` | `30402` | `finance` |
-| 217 | `skybro` | **SkyBro** | `1.6.2` | `7437` | `network` |
-| 218 | `slink` | **Slink** | `1.14.7` | `8811` | `photography, utilities, data` |
-| 219 | `snapdrop` | **Snapdrop** | `version-b8b78cc2` | `22763` | `utilities, data` |
-| 220 | `snort` | **Snort** | `v0.5.6` | `52027` | `social` |
-| 221 | `snowflake` | **Tor Snowflake Proxy** | `v1.6.0` | `3800` | `network, security` |
-| 222 | `solidtime` | **Solidtime** | `0.23.0` | `8770` | `utilities, data` |
-| 223 | `spacebot` | **Spacebot** | `v0.5.0` | `19898` | `ai` |
-| 224 | `sparkkiosk` | **Sparkkiosk** | `v1.0.0` | `21214` | `finance` |
-| 225 | `specter-desktop` | **Specter Desktop** | `2.4.0` | `25441` | `finance` |
-| 226 | `sphinx-relay` | **Sphinx Relay** | `v2.5.2` | `3300` | `social` |
-| 227 | `sportarr` | **Sportarr** | `4.1.13.1123` | `1867` | `media` |
-| 228 | `sqlitebrowser` | **SQLite Browser** | `3.13.1` | `8887` | `development` |
-| 229 | `squeaknode` | **Squeaknode** | `v0.3.4` | `12994` | `social` |
-| 230 | `squeakroad` | **Squeak Road** | `v0.1.14` | `18200` | `finance` |
-| 231 | `stash` | **Stash** | `1.0.1` | `5173` | `ai` |
-| 232 | `strix` | **Strix** | `2.2.0` | `24438` | `automation` |
-| 233 | `super-productivity` | **Super Productivity** | `20.3.2` | `8020` | `utilities, data` |
-| 234 | `sure` | **Sure** | `2026.12.9` | `3064` | `finance` |
-| 235 | `suredbits-wallet` | **Suredbits Wallet** | `1.9.7` | `3020` | `finance` |
-| 236 | `sv2-ui` | **Stratum V2 UI** | `v0.8.2` | `8077` | `finance` |
-| 237 | `swingmusic` | **Swing Music** | `v3.0.0` | `1970` | `media, music` |
-| 238 | `synapse` | **Synapse** | `v1.167.0` | `20060` | `social` |
-| 239 | `syslog-ng` | **Syslog-ng** | `0.17.1` | `5142` | `network` |
-| 240 | `tdex` | **TDEX Provider** | `2.6.4-alpine` | `9094` | `finance` |
-| 241 | `technitium-dns` | **Technitium DNS Server** | `15.6.2` | `5380` | `network, security` |
-| 242 | `tela` | **tela** | `0.12.2` | `8780` | `utilities, data` |
-| 243 | `telegrapho` | **Telegrapho** | `1.0.1` | `3712` | `network` |
-| 244 | `termix` | **Termix** | `2.9.2` | `6444` | `development` |
-| 245 | `thinkdashboard` | **ThinkDashboard** | `v0.7.6` | `8229` | `utilities, data` |
-| 246 | `threema` | **Threema Web** | `2.6.5` | `8855` | `utilities, data` |
-| 247 | `thunderhub` | **ThunderHub** | `0.19.1` | `24188` | `finance` |
-| 248 | `titra` | **Titra** | `1.2.1` | `3471` | `utilities, data` |
-| 249 | `torbrowser` | **Tor Browser** | `15.0.17` | `5832` | `network` |
-| 250 | `torq` | **Torq** | `2.2.9` | `7028` | `finance` |
-| 251 | `toshi-moto` | **Toshi Moto** | `1.37.3` | `8021` | `finance` |
-| 252 | `transmute` | **Transmute** | `2.3.0` | `3313` | `utilities, data` |
-| 253 | `trip` | **Trip** | `1.50.1` | `8980` | `utilities, data` |
-| 254 | `tududi` | **Tududi** | `2.1.6` | `3382` | `utilities, data` |
-| 255 | `tunnelsats` | **TunnelSats** | `3.6.5` | `9739` | `finance` |
-| 256 | `twenty` | **Twenty** | `2.71.0` | `2020` | `utilities, data` |
-| 257 | `urbit` | **Urbit** | `v4.6` | `21955` | `network` |
-| 258 | `urbit-bitcoin-connector` | **Urbit Bitcoin Connector** | `latest` | `9090` | `finance` |
-| 259 | `usocial` | **usocial** | `v0.1.5-buster` | `8448` | `social` |
-| 260 | `valorgrid` | **ValorGrid** | `3.36.4` | `1325` | `finance` |
-| 261 | `vert` | **VERT** | `9d2c9d8` | `3884` | `utilities, data` |
-| 262 | `wanderer` | **Wanderer** | `0.21.2` | `3111` | `utilities, data` |
-| 263 | `wavelog` | **Wavelog** | `3.2.6` | `22784` | `social` |
-| 264 | `wazuh` | **Wazuh** | `4.14.11` | `8402` | `network, security` |
-| 265 | `wealthfolio` | **Wealthfolio** | `3.13.1` | `19334` | `finance` |
-| 266 | `webcheck` | **WebCheck** | `2.4.0` | `3093` | `network, security` |
-| 267 | `wger` | **wger** | `1.30.7-alpine` | `8450` | `utilities, data` |
-| 268 | `wingfit` | **Wingfit** | `5.3.1` | `8950` | `utilities, data` |
-| 269 | `woofbot` | **WoofBot (without Lightning)** | `0.9.8` | `22182` | `finance` |
-| 270 | `woofbot-lnd` | **WoofBot (LND)** | `v0.9.8` | `21412` | `finance` |
-| 271 | `yamtrack` | **Yamtrack** | `0.26.3` | `8742` | `media` |
-| 272 | `yucca` | **Yucca** | `0.13.4` | `9910` | `automation` |
-| 273 | `yuvomi` | **Yuvomi** | `2.99.0` | `26765` | `utilities, data` |
-| 274 | `zabbix` | **Zabbix** | `8.0.0` | `10052` | `network, security` |
-| 275 | `zen` | **Zen** | `2.0.0` | `8894` | `utilities, data` |
-| 276 | `zennotes` | **ZenNotes** | `2.97.0` | `7879` | `utilities, data` |
-| 277 | `ziit` | **Ziit** | `1.3.5` | `3029` | `development` |
-| 278 | `zoraxy` | **Zoraxy** | `3.3.5` | `8400` | `network, security` |
+| 167 | `oniondrop` | **OnionDrop** | `0.2.0` | `8397` | `utilities, data` |
+| 168 | `onlyoffice-nextcloud` | **ONLYOFFICE Docs** | `1.0.4` | `3014` | `utilities, data` |
+| 169 | `opencode` | **OpenCode** | `2.5.1` | `4096` | `ai` |
+| 170 | `opengist` | **Opengist** | `1.16.0` | `6157` | `development` |
+| 171 | `openhabittracker` | **OpenHabitTracker** | `1.2.7` | `8425` | `utilities, data` |
+| 172 | `openhands` | **OpenHands** | `1.10.0` | `3993` | `ai` |
+| 173 | `openreader` | **OpenReader** | `1.30.7-alpine` | `3391` | `ai` |
+| 174 | `openresty-manager` | **OpenResty Manager** | `2.4.8` | `34567` | `network, security` |
+| 175 | `openthread-border-router` | **OpenThread Border Router** | `0.5.0` | `7586` | `automation` |
+| 176 | `ordinals` | **Ordinals** | `0.29.1` | `4000` | `finance` |
+| 177 | `originless` | **Originless** | `0.1.0` | `3232` | `utilities, data` |
+| 178 | `paperclip` | **Paperclip** | `2026.1106.0` | `8860` | `ai` |
+| 179 | `papra` | **Papra** | `26.7.1` | `23892` | `utilities, data` |
+| 180 | `passky-client` | **Passky Client** | `10.4.0` | `5052` | `utilities, data` |
+| 181 | `passky-server` | **Passky Server** | `10.2.0` | `5050` | `utilities, data` |
+| 182 | `pastefy` | **Pastefy** | `7.1.6` | `9900` | `development` |
+| 183 | `pearcircle-seeder` | **PearCircle Seeder** | `1.1.4` | `8731` | `network` |
+| 184 | `peerswap` | **PeerSwap** | `7.0.2` | `1984` | `finance` |
+| 185 | `perplexica` | **Vane** | `v1.12.2` | `3444` | `ai` |
+| 186 | `picoclaw` | **PicoClaw** | `v0.3.1-launcher` | `18800` | `ai` |
+| 187 | `picsur` | **Picsur** | `0.5.6` | `8286` | `photography, utilities, data` |
+| 188 | `plane` | **Plane** | `1.30.7-alpine` | `8762` | `utilities, data` |
+| 189 | `pocketbase` | **PocketBase** | `0.40.6` | `5400` | `development` |
+| 190 | `pogolo` | **pogolo** | `v1.x` | `5663` | `finance` |
+| 191 | `portainer-business` | **Portainer Business** | `2.45.5` | `9015` | `development` |
+| 192 | `poznote` | **Poznote** | `7.2.2` | `8389` | `utilities, data` |
+| 193 | `public-pool` | **Public Pool** | `1.30.7-alpine` | `2019` | `finance` |
+| 194 | `public-pool-web` | **Public Pool's Web** | `0.2.0` | `2021` | `finance` |
+| 195 | `pyload-ng` | **pyload-ng** | `0.5.0` | `26317` | `utilities, data` |
+| 196 | `readeck` | **Readeck** | `0.23.6` | `20887` | `books, utilities, data` |
+| 197 | `readur` | **Readur** | `3.1.5` | `19289` | `photography, utilities, data` |
+| 198 | `reitti` | **Reitti** | `5.13.4` | `20684` | `photography, utilities, data` |
+| 199 | `remmina` | **Remmina** | `1.4.43` | `8764` | `network` |
+| 200 | `restreamer` | **Restreamer** | `2.12.0` | `20264` | `utilities, data` |
+| 201 | `ride-the-lightning` | **Ride The Lightning** | `v0.15.18` | `3001` | `finance` |
+| 202 | `robosats` | **RoboSats** | `v0.8.9-alpha` | `12596` | `finance` |
+| 203 | `rocketchat` | **Rocket.Chat** | `9.1.0` | `3112` | `social` |
+| 204 | `romarr` | **ROMarr** | `1.24.5` | `6868` | `media` |
+| 205 | `rotki` | **rotki** | `1.44.3` | `23617` | `finance` |
+| 206 | `route96` | **Route96** | `0.8.1` | `25904` | `social` |
+| 207 | `rustdesk-server` | **RustDesk Server** | `1.30.7-alpine` | `21080` | `network, security` |
+| 208 | `rusty-kaspad` | **Rusty Kaspad** | `v0.4.1` | `4321` | `finance` |
+| 209 | `saifa` | **Saifa** | `v1.3.2` | `9989` | `finance` |
+| 210 | `satoshi-dashboard` | **Satoshi Dashboard** | `v1.1.0` | `8410` | `finance` |
+| 211 | `satsale` | **SatSale** | `0.1.13` | `22702` | `finance` |
+| 212 | `satsbook` | **Satsbook** | `2.1.0` | `3017` | `finance` |
+| 213 | `satwatch` | **sat.watch** | `1.1.8` | `3883` | `finance` |
+| 214 | `scanservjs` | **scanservjs** | `v3.3.0` | `2903` | `utilities, data` |
+| 215 | `seafile` | **Seafile** | `14.0.9` | `8920` | `books, utilities, data` |
+| 216 | `seedtool` | **Bitcoin Seed Tool** | `2.3.0` | `8147` | `finance` |
+| 217 | `shopstr` | **Shopstr** | `0.7.5` | `30402` | `finance` |
+| 218 | `skybro` | **SkyBro** | `1.6.2` | `7437` | `network` |
+| 219 | `slink` | **Slink** | `1.14.7` | `8811` | `photography, utilities, data` |
+| 220 | `snapdrop` | **Snapdrop** | `version-b8b78cc2` | `22763` | `utilities, data` |
+| 221 | `snort` | **Snort** | `v0.5.6` | `52027` | `social` |
+| 222 | `snowflake` | **Tor Snowflake Proxy** | `v1.6.0` | `3800` | `network, security` |
+| 223 | `solidtime` | **Solidtime** | `0.24.0` | `8770` | `utilities, data` |
+| 224 | `spacebot` | **Spacebot** | `v0.5.0` | `19898` | `ai` |
+| 225 | `sparkkiosk` | **Sparkkiosk** | `v1.0.0` | `21214` | `finance` |
+| 226 | `specter-desktop` | **Specter Desktop** | `2.4.0` | `25441` | `finance` |
+| 227 | `sphinx-relay` | **Sphinx Relay** | `v2.5.2` | `3300` | `social` |
+| 228 | `sportarr` | **Sportarr** | `4.1.13.1123` | `1867` | `media` |
+| 229 | `sqlitebrowser` | **SQLite Browser** | `3.13.1` | `8887` | `development` |
+| 230 | `squeaknode` | **Squeaknode** | `v0.3.4` | `12994` | `social` |
+| 231 | `squeakroad` | **Squeak Road** | `v0.1.14` | `18200` | `finance` |
+| 232 | `stash` | **Stash** | `1.0.1` | `5173` | `ai` |
+| 233 | `strix` | **Strix** | `2.2.0` | `24438` | `automation` |
+| 234 | `super-productivity` | **Super Productivity** | `20.3.2` | `8020` | `utilities, data` |
+| 235 | `sure` | **Sure** | `2026.12.9` | `3064` | `finance` |
+| 236 | `suredbits-wallet` | **Suredbits Wallet** | `1.9.7` | `3020` | `finance` |
+| 237 | `sv2-ui` | **Stratum V2 UI** | `v0.8.2` | `8077` | `finance` |
+| 238 | `swingmusic` | **Swing Music** | `v3.0.0` | `1970` | `media, music` |
+| 239 | `synapse` | **Synapse** | `v1.167.0` | `20060` | `social` |
+| 240 | `syslog-ng` | **Syslog-ng** | `0.17.1` | `5142` | `network` |
+| 241 | `tdex` | **TDEX Provider** | `2.6.4-alpine` | `9094` | `finance` |
+| 242 | `technitium-dns` | **Technitium DNS Server** | `15.6.2` | `5380` | `network, security` |
+| 243 | `tela` | **tela** | `0.12.2` | `8780` | `utilities, data` |
+| 244 | `telegrapho` | **Telegrapho** | `1.0.1` | `3712` | `network` |
+| 245 | `termix` | **Termix** | `2.9.2` | `6444` | `development` |
+| 246 | `thinkdashboard` | **ThinkDashboard** | `v0.7.6` | `8229` | `utilities, data` |
+| 247 | `threema` | **Threema Web** | `2.6.5` | `8855` | `utilities, data` |
+| 248 | `thunderhub` | **ThunderHub** | `0.19.1` | `24188` | `finance` |
+| 249 | `titra` | **Titra** | `1.2.1` | `3471` | `utilities, data` |
+| 250 | `torbrowser` | **Tor Browser** | `15.0.17` | `5832` | `network` |
+| 251 | `torq` | **Torq** | `2.2.9` | `7028` | `finance` |
+| 252 | `toshi-moto` | **Toshi Moto** | `1.37.3` | `8021` | `finance` |
+| 253 | `transmute` | **Transmute** | `2.3.0` | `3313` | `utilities, data` |
+| 254 | `trip` | **Trip** | `1.50.1` | `8980` | `utilities, data` |
+| 255 | `tududi` | **Tududi** | `2.1.6` | `3382` | `utilities, data` |
+| 256 | `tunnelsats` | **TunnelSats** | `3.6.5` | `9739` | `finance` |
+| 257 | `twenty` | **Twenty** | `2.71.0` | `2020` | `utilities, data` |
+| 258 | `urbit` | **Urbit** | `v4.6` | `21955` | `network` |
+| 259 | `urbit-bitcoin-connector` | **Urbit Bitcoin Connector** | `latest` | `9090` | `finance` |
+| 260 | `usocial` | **usocial** | `v0.1.5-buster` | `8448` | `social` |
+| 261 | `valorgrid` | **ValorGrid** | `3.36.4` | `1325` | `finance` |
+| 262 | `vert` | **VERT** | `9d2c9d8` | `3884` | `utilities, data` |
+| 263 | `wanderer` | **Wanderer** | `0.21.2` | `3111` | `utilities, data` |
+| 264 | `wavelog` | **Wavelog** | `3.2.6` | `22784` | `social` |
+| 265 | `wazuh` | **Wazuh** | `4.14.11` | `8402` | `network, security` |
+| 266 | `wealthfolio` | **Wealthfolio** | `3.13.1` | `19334` | `finance` |
+| 267 | `webcheck` | **WebCheck** | `2.4.0` | `3093` | `network, security` |
+| 268 | `wger` | **wger** | `1.30.7-alpine` | `8450` | `utilities, data` |
+| 269 | `wingfit` | **Wingfit** | `5.3.1` | `8950` | `utilities, data` |
+| 270 | `woofbot` | **WoofBot (without Lightning)** | `0.9.8` | `22182` | `finance` |
+| 271 | `woofbot-lnd` | **WoofBot (LND)** | `v0.9.8` | `21412` | `finance` |
+| 272 | `yamtrack` | **Yamtrack** | `0.26.3` | `8742` | `media` |
+| 273 | `yucca` | **Yucca** | `0.13.4` | `9910` | `automation` |
+| 274 | `yuvomi` | **Yuvomi** | `2.99.0` | `26765` | `utilities, data` |
+| 275 | `zabbix` | **Zabbix** | `8.0.0` | `10052` | `network, security` |
+| 276 | `zen` | **Zen** | `2.0.0` | `8894` | `utilities, data` |
+| 277 | `zennotes` | **ZenNotes** | `2.97.0` | `7879` | `utilities, data` |
+| 278 | `ziit` | **Ziit** | `1.3.5` | `3029` | `development` |
+| 279 | `zoraxy` | **Zoraxy** | `3.3.5` | `8400` | `network, security` |
 
 ## License & Third-Party Notices
 

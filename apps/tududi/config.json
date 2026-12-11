@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "tududi",
   "description": "✔ Tududi is a minimalist task and project management application designed to help users organize their work and personal life with a strong focus on privacy and flexibility. It offers a clean and intuitive interface that works smoothly across desktop, tablet, and mobile devices, enabling productivity anytime and anywhere. The application features intelligent recurring task management, allowing users to create tasks that repeat on daily, weekly, monthly, or more complex schedules, with support for parent-child task relationships to enhance organization and workflow.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "2.1.6",
   "categories": [
     "utilities",
@@ -50,7 +50,7 @@
     "amd64"
   ],
   "created_at": 1796728945041,
-  "updated_at": 1796729005041,
+  "updated_at": 1797032674372,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

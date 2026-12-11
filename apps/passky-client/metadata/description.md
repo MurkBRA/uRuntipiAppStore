@@ -11,7 +11,7 @@ Passky can also find weak, reused and old passwords, keep the two factor codes o
 Passky is also available for Windows, macOS, Linux, Android and as a browser extension. All of them work with your Passky Server on Runtipi.
 
 ## Links
-- **Upstream Version**: `10.3.0`
+- **Upstream Version**: `10.4.0`
 - **Website**: https://passky.org
 - **Source Repository**: https://github.com/Rabbit-Company/Passky-Client
 - **Support**: https://passky.org/contact

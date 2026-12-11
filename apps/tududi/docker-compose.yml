@@ -19,7 +19,7 @@ services:
       internal_port: 3002
       is_main: true
   tududi-db:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine
     volumes:
       - ${APP_DATA_DIR}/data/db:/var/lib/postgresql/data
     environment:

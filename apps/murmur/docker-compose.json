@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "murmur",
-      "image": "ghcr.io/getumbrel/murmur:v0.19.0",
+      "image": "ghcr.io/getumbrel/murmur:v0.20.0",
       "isMain": true,
       "internalPort": 3000,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
@@ -22,7 +22,15 @@
         },
         {
           "key": "MURMUR_FIND_HERMES",
-          "value": "Hermes Agent=http://hermes-agent:18789"
+          "value": "Hermes Agent=http://hermes-agent:9120,Hermes Agent=http://hermes-agent:18789"
+        },
+        {
+          "key": "MURMUR_HERMES_KEY_URL",
+          "value": "http://hermes-agent:9120"
+        },
+        {
+          "key": "MURMUR_HERMES_KEY",
+          "value": "${APP_HERMES_AGENT_WEBAPP_KEY}"
         },
         {
           "key": "MURMUR_ALLOWED_HOSTS",
@@ -44,7 +52,7 @@
     },
     {
       "name": "murmur-hermes",
-      "image": "ghcr.io/getumbrel/hermes-agent-umbrel:v1.0.0-2",
+      "image": "ghcr.io/getumbrel/hermes-agent-umbrel:v1.0.0-3",
       "addToMainNetwork": true,
       "stopGracePeriod": "1m",
       "command": [

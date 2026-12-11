@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "btcpay-server",
-      "image": "btcpayserver/btcpayserver:2.4.7",
+      "image": "btcpayserver/btcpayserver:2.5.0",
       "isMain": true,
       "internalPort": 3003,
       "addToMainNetwork": true,
@@ -25,6 +25,10 @@
         {
           "key": "BTCPAY_PLUGINDIR",
           "value": "/data/plugins"
+        },
+        {
+          "key": "SSL_CERT_FILE",
+          "value": "/lnd/tls.cert"
         },
         {
           "key": "BTCPAY_DOCKERDEPLOYMENT",
@@ -93,7 +97,7 @@
     },
     {
       "name": "btcpay-server-nbxplorer",
-      "image": "nicolasdorier/nbxplorer:2.6.21",
+      "image": "nicolasdorier/nbxplorer:2.6.25",
       "addToMainNetwork": true,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "stopGracePeriod": "1m",

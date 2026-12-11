@@ -1,0 +1,11 @@
+services:
+  oniondrop:
+    image: dennysubke/oniondrop:0.2.0
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    stop_grace_period: 30s
+    x-runtipi:
+      internal_port: 8080
+      is_main: true
+x-runtipi:
+  schema_version: 2
