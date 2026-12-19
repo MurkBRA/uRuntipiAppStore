@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "titra",
   "description": "⏱️ Titra is a modern, open-source time tracking application designed for freelancers, small businesses, and teams that need a simple way to record and manage working hours. Its project-based approach allows you to quickly assign tracked time to customers, projects, tasks, or internal activities without complicated configuration or unnecessary distractions.",
-  "tipi_version": 1,
-  "version": "1.2.1",
+  "tipi_version": 2,
+  "version": "1.2.2",
   "categories": [
     "utilities",
     "data"
@@ -30,7 +30,7 @@
     "amd64"
   ],
   "created_at": 1796300456444,
-  "updated_at": 1796300516444,
+  "updated_at": 1797683510307,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

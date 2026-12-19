@@ -20,12 +20,14 @@ Portainer Business Edition is the commercial edition of Portainer. It adds featu
 
 4. Web access to containers: Access your custom containers in your browser at <IP-DO-SERVIDOR>:PORT_NUMBER. For example, for a container with a web UI running on port 4545, navigate to <IP-DO-SERVIDOR>:4545 to access it.
 
+5. To use external API clients or incoming webhooks, first set a strong, unique Portainer admin password. Then turn off “Require Runtipi login” in the app’s settings on Runtipi.
+
 ## Default Credentials
 - **Username**: `admin`
 - **Password**: `changeme`
 
 ## Links
-- **Upstream Version**: `2.45.4`
+- **Upstream Version**: `2.45.6`
 - **Website**: https://www.portainer.io
 - **Source Repository**: https://www.portainer.io
 - **Support**: https://www.portainer.io/resources/get-support

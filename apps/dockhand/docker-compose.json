@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "dockhand",
+      "image": "fnsys/dockhand:v1.0.61",
+      "isMain": true,
+      "internalPort": 3000,
+      "environment": [
+        {
+          "key": "PUID",
+          "value": 1000
+        },
+        {
+          "key": "PGID",
+          "value": 1000
+        },
+        {
+          "key": "HOST_DATA_DIR",
+          "value": "/app/data"
+        },
+        {
+          "key": "HOST_DOCKER_SOCKET",
+          "value": "/data/docker.sock"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/dockhand",
+          "containerPath": "/app/data"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/docker",
+          "containerPath": "/var/run"
+        }
+      ],
+      "dependsOn": {
+        "dockhand-docker": {
+          "condition": "service_healthy"
+        },
+        "dockhand-login-setup": {
+          "condition": "service_completed_successfully"
+        }
+      }
+    },
+    {
+      "name": "dockhand-docker",
+      "image": "docker:27.2.0-dind",
+      "networkMode": "host",
+      "privileged": true,
+      "stopGracePeriod": "1m",
+      "command": "dockerd\n  --bridge dind2\n  --data-root /data/data\n  --exec-root /data/exec\n  --host unix:///data/docker.sock\n  --pidfile /data/docker.pid\n  --group 1000",
+      "entrypoint": "/entrypoint.sh",
+      "environment": [
+        {
+          "key": "DOCKER_ENSURE_BRIDGE",
+          "value": "dind2:10.34.0.1/16"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/entrypoint.sh",
+          "containerPath": "/entrypoint.sh"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/docker",
+          "containerPath": "/data"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/dockhand",
+          "containerPath": "/app/data"
+        }
+      ],
+      "healthCheck": {
+        "test": "docker --host unix:///data/docker.sock version",
+        "interval": "5m",
+        "timeout": "10s",
+        "retries": 3,
+        "startPeriod": "5m",
+        "startInterval": "5s"
+      }
+    },
+    {
+      "name": "dockhand-login-setup",
+      "image": "fnsys/dockhand:v1.0.61",
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "entrypoint": [
+        "sh",
+        "-ec",
+        "[ -f /app/data/.umbrel-login-setup ] && exit 0\nnode /app/server.js &\napi=http://127.0.0.1:3000/api\nsession=$$(curl -fsS --retry 60 --retry-delay 2 --retry-connrefused $$api/auth/session)\n# Skip only if the login is already on. The first two calls fail\n# when an interrupted run already made the user or the environment, so\n# only the last one has to succeed. It fails while there is no user.\ncase $$session in *'\"authEnabled\":true'*) ;; *)\n  curl -sS -o /dev/null -H 'Content-Type: application/json' -d '{\"username\":\"umbrel\",\"password\":\"${APP_PASSWORD}\"}' $$api/users\n  curl -sS -o /dev/null -H 'Content-Type: application/json' -d '{\"name\":\"Umbrel\",\"connectionType\":\"socket\",\"socketPath\":\"/var/run/docker.sock\"}' $$api/environments\n  curl -fsS -o /dev/null -X PUT -H 'Content-Type: application/json' -d '{\"authEnabled\":true}' $$api/auth/settings\nesac\nkill $$!\nwait $$! || true\ntouch /app/data/.umbrel-login-setup\n"
+      ],
+      "environment": [
+        {
+          "key": "HOST",
+          "value": "127.0.0.1"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/dockhand",
+          "containerPath": "/app/data"
+        }
+      ],
+      "dependsOn": {
+        "dockhand-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
+    },
+    {
+      "name": "dockhand-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/dockhand",
+          "containerPath": "/target-0"
+        }
+      ]
+    }
+  ]
+}

@@ -22,7 +22,7 @@ Features:
 - **Session Secret Key**: Configured automatically via the `APP_SECRET_KEY` field in your Runtipi app configuration.
 
 ## Links
-- **Upstream Version**: `0.21.2`
+- **Upstream Version**: `0.22.3`
 - **Website**: https://docs.endurain.com/
 - **Source Repository**: https://github.com/endurain-project/endurain
 - **Support**: https://github.com/endurain-project/endurain/issues

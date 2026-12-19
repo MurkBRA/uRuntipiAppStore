@@ -20,7 +20,7 @@ Habits work without streak guilt: instead of a streak that resets to zero, each 
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
 
 ## Links
-- **Upstream Version**: `1.2.6`
+- **Upstream Version**: `1.2.7-patch.1`
 - **Website**: https://openhabittracker.net
 - **Source Repository**: https://github.com/Jinjinov/OpenHabitTracker
 - **Support**: https://github.com/Jinjinov/OpenHabitTracker/issues

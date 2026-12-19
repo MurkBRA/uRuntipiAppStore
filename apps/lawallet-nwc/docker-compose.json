@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "lawallet-nwc",
-      "image": "masize/lawallet-nwc:2.11.0",
+      "image": "masize/lawallet-nwc:2.12.0",
       "isMain": true,
       "internalPort": 2288,
       "stopGracePeriod": "1m",
@@ -64,7 +64,7 @@
     },
     {
       "name": "lawallet-nwc-listener",
-      "image": "masize/lawallet-nwc-listener:2.11.0",
+      "image": "masize/lawallet-nwc-listener:2.12.0",
       "stopGracePeriod": "1m",
       "environment": [
         {

@@ -11,7 +11,7 @@ Caravan can work with supported hardware wallets and with manually imported or e
 Wallet configuration files and recovery information must be backed up independently. Caravan is intentionally stateless and does not store the information required to reconstruct a multisig wallet on the Runtipi device.
 
 ## Links
-- **Upstream Version**: `1.19.2`
+- **Upstream Version**: `1.20.1`
 - **Website**: https://www.caravanmultisig.com
 - **Source Repository**: https://github.com/caravan-bitcoin/caravan
 - **Support**: https://github.com/caravan-bitcoin/caravan/issues

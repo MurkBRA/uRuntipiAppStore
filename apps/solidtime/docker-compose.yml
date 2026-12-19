@@ -1,6 +1,6 @@
 services:
   solidtime:
-    image: solidtime/solidtime:0.23.0
+    image: solidtime/solidtime:0.25.0
     command:
       - set -a && . /var/www/html/storage/.keys.env && set +a && exec start-container
     entrypoint:
@@ -13,7 +13,6 @@ services:
       - CONTAINER_MODE=http
       - AUTO_DB_MIGRATE=true
       - APP_NAME=solidtime
-      - VITE_APP_NAME=solidtime
       - APP_ENV=production
       - APP_DEBUG=false
       - APP_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
@@ -31,7 +30,6 @@ services:
       - DB_USERNAME=solidtime
       - DB_PASSWORD=solidtime
       - MAIL_MAILER=smtp
-      - MAIL_ENCRYPTION=tls
       - MAIL_FROM_ADDRESS=no-reply@your-domain.com
       - MAIL_FROM_NAME=solidtime
       - QUEUE_CONNECTION=database
@@ -51,7 +49,7 @@ services:
       internal_port: 8000
       is_main: true
   solidtime-scheduler:
-    image: solidtime/solidtime:0.23.0
+    image: solidtime/solidtime:0.25.0
     command:
       - set -a && . /var/www/html/storage/.keys.env && set +a && exec start-container
     entrypoint:
@@ -63,7 +61,6 @@ services:
     environment:
       - CONTAINER_MODE=scheduler
       - APP_NAME=solidtime
-      - VITE_APP_NAME=solidtime
       - APP_ENV=production
       - APP_DEBUG=false
       - APP_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
@@ -81,7 +78,6 @@ services:
       - DB_USERNAME=solidtime
       - DB_PASSWORD=solidtime
       - MAIL_MAILER=smtp
-      - MAIL_ENCRYPTION=tls
       - MAIL_FROM_ADDRESS=no-reply@your-domain.com
       - MAIL_FROM_NAME=solidtime
       - QUEUE_CONNECTION=database
@@ -98,7 +94,7 @@ services:
     healthcheck:
       test: healthcheck
   solidtime-queue:
-    image: solidtime/solidtime:0.23.0
+    image: solidtime/solidtime:0.25.0
     command:
       - set -a && . /var/www/html/storage/.keys.env && set +a && exec start-container
     entrypoint:
@@ -111,7 +107,6 @@ services:
       - CONTAINER_MODE=worker
       - WORKER_COMMAND=php /var/www/html/artisan queue:work
       - APP_NAME=solidtime
-      - VITE_APP_NAME=solidtime
       - APP_ENV=production
       - APP_DEBUG=false
       - APP_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
@@ -129,7 +124,6 @@ services:
       - DB_USERNAME=solidtime
       - DB_PASSWORD=solidtime
       - MAIL_MAILER=smtp
-      - MAIL_ENCRYPTION=tls
       - MAIL_FROM_ADDRESS=no-reply@your-domain.com
       - MAIL_FROM_NAME=solidtime
       - QUEUE_CONNECTION=database

@@ -1,0 +1,26 @@
+{
+  "name": "Questarr",
+  "available": true,
+  "port": 5099,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "questarr",
+  "description": "Questarr is a video game manager inspired by the *Arr apps (Sonarr, Radarr, Prowlarr). Track your collection, discover new releases through IGDB, RSS feeds and xREL, sync your Steam wishlist, search your Torznab and Newznab indexers, and send releases straight to your download client.",
+  "tipi_version": 1,
+  "version": "1.7.1",
+  "categories": [
+    "media"
+  ],
+  "short_desc": "Discover, track and download your video games",
+  "author": "Doezer",
+  "source": "https://github.com/Doezer/Questarr",
+  "website": "https://github.com/Doezer/Questarr",
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1797683449853,
+  "updated_at": 1797683509853,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

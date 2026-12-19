@@ -24,7 +24,7 @@ Lightning Mate signs in with the per-app password Runtipi generates for it (show
 This package integrates with **lightning** on the Runtipi shared network (`tipi_main_network`). You can customize the target hostnames, ports, and RPC credentials in the install form fields.
 
 ## Links
-- **Upstream Version**: `0.9.1`
+- **Upstream Version**: `0.10.1`
 - **Website**: https://opensourceminers.de
 - **Source Repository**: https://github.com/opensourceminers/lightningmate
 - **Support**: https://github.com/opensourceminers/lightningmate/issues

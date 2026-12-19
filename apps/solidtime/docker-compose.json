@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "solidtime",
-      "image": "solidtime/solidtime:0.23.0",
+      "image": "solidtime/solidtime:0.25.0",
       "isMain": true,
       "internalPort": 8000,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
@@ -18,10 +18,6 @@
         },
         {
           "key": "APP_NAME",
-          "value": "solidtime"
-        },
-        {
-          "key": "VITE_APP_NAME",
           "value": "solidtime"
         },
         {
@@ -91,10 +87,6 @@
         {
           "key": "MAIL_MAILER",
           "value": "smtp"
-        },
-        {
-          "key": "MAIL_ENCRYPTION",
-          "value": "tls"
         },
         {
           "key": "MAIL_FROM_ADDRESS",
@@ -151,7 +143,7 @@
     },
     {
       "name": "solidtime-scheduler",
-      "image": "solidtime/solidtime:0.23.0",
+      "image": "solidtime/solidtime:0.25.0",
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "environment": [
         {
@@ -160,10 +152,6 @@
         },
         {
           "key": "APP_NAME",
-          "value": "solidtime"
-        },
-        {
-          "key": "VITE_APP_NAME",
           "value": "solidtime"
         },
         {
@@ -233,10 +221,6 @@
         {
           "key": "MAIL_MAILER",
           "value": "smtp"
-        },
-        {
-          "key": "MAIL_ENCRYPTION",
-          "value": "tls"
         },
         {
           "key": "MAIL_FROM_ADDRESS",
@@ -293,7 +277,7 @@
     },
     {
       "name": "solidtime-queue",
-      "image": "solidtime/solidtime:0.23.0",
+      "image": "solidtime/solidtime:0.25.0",
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "environment": [
         {
@@ -306,10 +290,6 @@
         },
         {
           "key": "APP_NAME",
-          "value": "solidtime"
-        },
-        {
-          "key": "VITE_APP_NAME",
           "value": "solidtime"
         },
         {
@@ -379,10 +359,6 @@
         {
           "key": "MAIL_MAILER",
           "value": "smtp"
-        },
-        {
-          "key": "MAIL_ENCRYPTION",
-          "value": "tls"
         },
         {
           "key": "MAIL_FROM_ADDRESS",

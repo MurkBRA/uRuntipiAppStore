@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "komodo",
-      "image": "ghcr.io/moghtech/komodo-core:2.3.4",
+      "image": "ghcr.io/moghtech/komodo-core:2.4.0",
       "isMain": true,
       "internalPort": 9120,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
@@ -206,7 +206,7 @@
     },
     {
       "name": "komodo-periphery",
-      "image": "ghcr.io/moghtech/komodo-periphery:2.3.4",
+      "image": "ghcr.io/moghtech/komodo-periphery:2.4.0",
       "environment": [
         {
           "key": "COMPOSE_KOMODO_IMAGE_TAG",
@@ -223,6 +223,10 @@
         {
           "key": "PERIPHERY_ROOT_DIRECTORY",
           "value": "/etc/komodo"
+        },
+        {
+          "key": "PERIPHERY_PRIVATE_KEY",
+          "value": "file:/etc/komodo/keys/periphery.key"
         },
         {
           "key": "PERIPHERY_PASSKEYS",

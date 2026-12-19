@@ -1,6 +1,6 @@
 services:
   brave:
-    image: ghcr.io/linuxserver/brave:1.100.62-ls149
+    image: ghcr.io/linuxserver/brave:1.101.66-ls152
     volumes:
       - ${APP_DATA_DIR}/data/config:/config
     environment:

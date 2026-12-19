@@ -1,6 +1,6 @@
 services:
   komodo:
-    image: ghcr.io/moghtech/komodo-core:2.3.4
+    image: ghcr.io/moghtech/komodo-core:2.4.0
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data/core:/backups
@@ -84,7 +84,7 @@ services:
       komodo-init-permissions:
         condition: service_completed_successfully
   komodo-periphery:
-    image: ghcr.io/moghtech/komodo-periphery:2.3.4
+    image: ghcr.io/moghtech/komodo-periphery:2.4.0
     volumes:
       - ${APP_DATA_DIR}/data/docker:/var/run
       - /proc:/proc
@@ -94,6 +94,7 @@ services:
       - KOMODO_PASSKEY=${APP_PASSWORD}
       - TZ=Europe/Berlin
       - PERIPHERY_ROOT_DIRECTORY=/etc/komodo
+      - PERIPHERY_PRIVATE_KEY=file:/etc/komodo/keys/periphery.key
       - PERIPHERY_PASSKEYS=${APP_PASSWORD}
       - PERIPHERY_DISABLE_TERMINALS=false
       - PERIPHERY_SSL_ENABLED=true
