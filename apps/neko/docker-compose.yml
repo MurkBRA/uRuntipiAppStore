@@ -1,13 +1,24 @@
 services:
   neko:
     image: ghcr.io/m1k1o/neko/firefox:3.2.0
+    command:
+      - /bin/sh
+      - '-ec'
+      - |
+        case "$${NEKO_MEMBER_MULTIUSER_USER_PASSWORD:-}" in
+          ""|neko)
+            export NEKO_MEMBER_MULTIUSER_USER_PROFILE='{"can_login":false,"can_connect":false}'
+            read -r NEKO_MEMBER_MULTIUSER_USER_PASSWORD < /proc/sys/kernel/random/uuid
+            export NEKO_MEMBER_MULTIUSER_USER_PASSWORD
+            ;;
+        esac
+        exec /usr/bin/supervisord -c /etc/neko/supervisord.conf
     ports:
       - 52000:52000/udp
     environment:
       - PUID=1000
       - PGID=1000
       - NEKO_DESKTOP_SCREEN=1920x1080@30
-      - NEKO_MEMBER_MULTIUSER_USER_PASSWORD=neko
       - NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD=${APP_PASSWORD}
       - NEKO_WEBRTC_EPR=52000-52100
       - NEKO_WEBRTC_ICELITE=0

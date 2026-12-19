@@ -11,7 +11,7 @@ Browse websites, manage bookmarks, install Chrome-compatible extensions, and kee
 Use the file manager in the remote session's sidebar to access downloaded files. All users with access to this app share the same browser profile and session.
 
 ## Links
-- **Upstream Version**: `1.100.62`
+- **Upstream Version**: `1.101.66`
 - **Website**: https://brave.com
 - **Source Repository**: https://github.com/brave/brave-browser
 - **Support**: https://github.com/linuxserver/docker-brave/issues

@@ -1,0 +1,87 @@
+services:
+  dockhand:
+    image: fnsys/dockhand:v1.0.61
+    volumes:
+      - ${APP_DATA_DIR}/data/dockhand:/app/data
+      - ${APP_DATA_DIR}/data/docker:/var/run
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - HOST_DATA_DIR=/app/data
+      - HOST_DOCKER_SOCKET=/data/docker.sock
+    depends_on:
+      dockhand-docker:
+        condition: service_healthy
+      dockhand-login-setup:
+        condition: service_completed_successfully
+    x-runtipi:
+      internal_port: 3000
+      is_main: true
+  dockhand-docker:
+    image: docker:27.2.0-dind
+    command: |-
+      dockerd
+        --bridge dind2
+        --data-root /data/data
+        --exec-root /data/exec
+        --host unix:///data/docker.sock
+        --pidfile /data/docker.pid
+        --group 1000
+    entrypoint: /entrypoint.sh
+    volumes:
+      - ${APP_DATA_DIR}/data/entrypoint.sh:/entrypoint.sh
+      - ${APP_DATA_DIR}/data/docker:/data
+      - ${APP_DATA_DIR}/data/dockhand:/app/data
+    environment:
+      - DOCKER_ENSURE_BRIDGE=dind2:10.34.0.1/16
+    network_mode: host
+    healthcheck:
+      test: docker --host unix:///data/docker.sock version
+      interval: 5m
+      timeout: 10s
+      retries: 3
+      start_period: 5m
+      start_interval: 5s
+    privileged: true
+    stop_grace_period: 1m
+  dockhand-login-setup:
+    image: fnsys/dockhand:v1.0.61
+    entrypoint:
+      - sh
+      - '-ec'
+      - |
+        [ -f /app/data/.umbrel-login-setup ] && exit 0
+        node /app/server.js &
+        api=http://127.0.0.1:3000/api
+        session=$$(curl -fsS --retry 60 --retry-delay 2 --retry-connrefused $$api/auth/session)
+        # Skip only if the login is already on. The first two calls fail
+        # when an interrupted run already made the user or the environment, so
+        # only the last one has to succeed. It fails while there is no user.
+        case $$session in *'"authEnabled":true'*) ;; *)
+          curl -sS -o /dev/null -H 'Content-Type: application/json' -d '{"username":"umbrel","password":"${APP_PASSWORD}"}' $$api/users
+          curl -sS -o /dev/null -H 'Content-Type: application/json' -d '{"name":"Umbrel","connectionType":"socket","socketPath":"/var/run/docker.sock"}' $$api/environments
+          curl -fsS -o /dev/null -X PUT -H 'Content-Type: application/json' -d '{"authEnabled":true}' $$api/auth/settings
+        esac
+        kill $$!
+        wait $$! || true
+        touch /app/data/.umbrel-login-setup
+    user: ${APP_CONTAINER_USER:-1000:1000}
+    volumes:
+      - ${APP_DATA_DIR}/data/dockhand:/app/data
+    environment:
+      - HOST=127.0.0.1
+    depends_on:
+      dockhand-init-permissions:
+        condition: service_completed_successfully
+  dockhand-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0)'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/dockhand:/target-0
+x-runtipi:
+  schema_version: 2

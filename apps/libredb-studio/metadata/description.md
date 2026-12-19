@@ -15,7 +15,7 @@ AI features are optional and work with Gemini, OpenAI, the Ollama app on your Ru
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
 
 ## Links
-- **Upstream Version**: `1.3.0`
+- **Upstream Version**: `2.3.0`
 - **Website**: https://libredb.org
 - **Source Repository**: https://github.com/libredb/libredb-studio
 - **Support**: https://github.com/libredb/libredb-studio/issues

@@ -1,6 +1,6 @@
 services:
   twenty:
-    image: twentycrm/twenty:v2.71.0
+    image: twentycrm/twenty:v2.73.0
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data/server-local-data:/app/packages/twenty-server/.local-storage
@@ -11,7 +11,8 @@ services:
       - SERVER_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
       - FRONT_AUTO_BASE_URL=true
       - REDIS_URL=redis://twenty-redis:6379
-      - APP_SECRET=2Gn5puuVCH0SI386E9RqOqHm0hGIAyrB
+      - APP_SECRET=${APP_SEED}
+      - ENCRYPTION_KEY=${APP_TWENTY_ENCRYPTION_KEY}
     depends_on:
       twenty-db:
         condition: service_healthy
@@ -29,7 +30,7 @@ services:
       internal_port: 3000
       is_main: true
   twenty-worker:
-    image: twentycrm/twenty:v2.71.0
+    image: twentycrm/twenty:v2.73.0
     command:
       - yarn
       - worker:prod
@@ -42,7 +43,8 @@ services:
       - REDIS_URL=redis://twenty-redis:6379
       - DISABLE_DB_MIGRATIONS=true
       - DISABLE_CRON_JOBS_REGISTRATION=true
-      - APP_SECRET=2Gn5puuVCH0SI386E9RqOqHm0hGIAyrB
+      - APP_SECRET=${APP_SEED}
+      - ENCRYPTION_KEY=${APP_TWENTY_ENCRYPTION_KEY}
     depends_on:
       twenty-db:
         condition: service_healthy

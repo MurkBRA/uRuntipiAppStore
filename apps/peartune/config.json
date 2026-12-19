@@ -1,0 +1,35 @@
+{
+  "name": "PearTune",
+  "available": true,
+  "port": 8741,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "peartune",
+  "description": "Play the music on your Runtipi from anywhere, without exposing your server to the internet.",
+  "tipi_version": 1,
+  "version": "0.2.61",
+  "categories": [
+    "media",
+    "music"
+  ],
+  "short_desc": "Your music, playable anywhere and shareable with friends",
+  "author": "PeerLoom",
+  "source": "https://github.com/peerloomllc/peartune",
+  "website": "https://peerloomllc.com/peartune/",
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "PearTune password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1797683449599,
+  "updated_at": 1797683509599,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

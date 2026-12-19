@@ -63,7 +63,7 @@ This open-source dashboard monitors Ocean.xyz pool miners in real time. It prese
 (This community project is not affiliated with OCEAN)
 
 ## Links
-- **Upstream Version**: `2.0.4-patch.1`
+- **Upstream Version**: `2.2.1`
 - **Website**: https://github.com/Djobleezy/DeepSea-Dashboard
 - **Source Repository**: https://github.com/Djobleezy/DeepSea-Dashboard
 - **Support**: https://github.com/Djobleezy/DeepSea-Dashboard/issues

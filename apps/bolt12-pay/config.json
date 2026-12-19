@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "bolt12-pay",
-  "description": "Self-host everything. Your Lightning addresses. Your Nostr identity. Your wallets. Your server. Your level of privacy. Your choice.",
-  "tipi_version": 8,
-  "version": "0.4.3",
+  "description": "Self-hosted Lightning addresses with BOLT12 & LNURL, powerful browser wallet with Lightning & on-chain payments, contacts and transaction history, NIP-05, Zaps, NWC, LND & Phoenixd backends and Cloudflare automation.",
+  "tipi_version": 9,
+  "version": "0.4.5.1",
   "categories": [
     "finance"
   ],
-  "short_desc": "Self-hosted Lightning payments, on-chain management and Nostr identity",
+  "short_desc": "Self-hosted Lightning addresses (BOLT12/LNURL), powerful browser wallet, NIP-05, Zaps, NWC",
   "author": "Alex71btc",
   "source": "https://github.com/Alex71btc/lndk-pay",
   "website": "https://github.com/Alex71btc",
@@ -56,7 +56,7 @@
     "amd64"
   ],
   "created_at": 1792501490959,
-  "updated_at": 1796944045952,
+  "updated_at": 1797683507032,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

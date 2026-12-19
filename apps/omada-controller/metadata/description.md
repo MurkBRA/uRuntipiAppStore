@@ -19,7 +19,7 @@ Features:
 - Multi-site management from a single controller
 
 ## Links
-- **Upstream Version**: `6.3.0.112`
+- **Upstream Version**: `6.4.0.53`
 - **Website**: https://www.omadanetworks.com
 - **Source Repository**: https://github.com/mbentley/docker-omada-controller
 - **Support**: https://community.tp-link.com/en/business/forum/582

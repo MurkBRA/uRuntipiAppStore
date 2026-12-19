@@ -9,7 +9,7 @@ Give your community members a Lightning Address on your own domain, an integrate
 LaWallet NWC is pre-alpha software. Do not use it with real funds until you are comfortable with the risks.
 
 ## Links
-- **Upstream Version**: `2.11.0`
+- **Upstream Version**: `2.12.0`
 - **Website**: https://lawallet.io
 - **Source Repository**: https://github.com/lawalletio/lawallet-nwc
 - **Support**: https://t.me/lacryptaok

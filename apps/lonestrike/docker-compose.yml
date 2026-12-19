@@ -1,6 +1,6 @@
 services:
   lonestrike:
-    image: ghcr.io/danhaus93-ops/solostrike-ui:v3.8.5
+    image: ghcr.io/danhaus93-ops/solostrike-ui:v3.9.3
     environment:
       - API_HOST=lonestrike-api
     depends_on:
@@ -113,7 +113,7 @@ services:
     x-runtipi:
       add_to_main_network: true
   lonestrike-ckpool:
-    image: ghcr.io/danhaus93-ops/lonestrike-ckpool:v1.2.0-216-c6650dd-r5
+    image: ghcr.io/danhaus93-ops/lonestrike-ckpool:v1.2.0-216-c6650dd-r6
     command:
       - '--btcsolo'
       - '--log-shares'
@@ -180,7 +180,7 @@ services:
     x-runtipi:
       add_to_main_network: true
   lonestrike-stunnel:
-    image: ghcr.io/danhaus93-ops/solostrike-stunnel:v3.8.5
+    image: ghcr.io/danhaus93-ops/solostrike-stunnel:v3.9.3
     ports:
       - 32224:4333/tcp
     volumes:
@@ -195,7 +195,7 @@ services:
     x-runtipi:
       add_to_main_network: true
   lonestrike-api:
-    image: ghcr.io/danhaus93-ops/solostrike-api:v3.8.5
+    image: ghcr.io/danhaus93-ops/solostrike-api:v3.9.3
     volumes:
       - ${APP_DATA_DIR}/data/ckpool/logs:/var/log/ckpool:ro
       - ${APP_DATA_DIR}/data/ckpool/config:/etc/ckpool

@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "twenty",
-      "image": "twentycrm/twenty:v2.71.0",
+      "image": "twentycrm/twenty:v2.73.0",
       "isMain": true,
       "internalPort": 3000,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
@@ -30,7 +30,11 @@
         },
         {
           "key": "APP_SECRET",
-          "value": "2Gn5puuVCH0SI386E9RqOqHm0hGIAyrB"
+          "value": "${APP_SEED}"
+        },
+        {
+          "key": "ENCRYPTION_KEY",
+          "value": "${APP_TWENTY_ENCRYPTION_KEY}"
         }
       ],
       "volumes": [
@@ -64,7 +68,7 @@
     },
     {
       "name": "twenty-worker",
-      "image": "twentycrm/twenty:v2.71.0",
+      "image": "twentycrm/twenty:v2.73.0",
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "command": [
         "yarn",
@@ -93,7 +97,11 @@
         },
         {
           "key": "APP_SECRET",
-          "value": "2Gn5puuVCH0SI386E9RqOqHm0hGIAyrB"
+          "value": "${APP_SEED}"
+        },
+        {
+          "key": "ENCRYPTION_KEY",
+          "value": "${APP_TWENTY_ENCRYPTION_KEY}"
         }
       ],
       "volumes": [

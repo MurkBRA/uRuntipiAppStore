@@ -6,10 +6,11 @@
   "dynamic_config": true,
   "id": "neko",
   "description": "🐈 Neko is a self-hosted virtual browser that streams a fully interactive web browsing experience directly to the user's device using WebRTC. It provides access to a secure, sandboxed browser environment that runs independently of the user's local system, ensuring privacy and isolation. The browser is rendered remotely, and all interactions are transmitted in real time, resulting in a smooth and low-latency experience.",
-  "tipi_version": 2,
+  "tipi_version": 3,
   "version": "3.2.0",
   "categories": [
-    "network"
+    "network",
+    "security"
   ],
   "short_desc": "A self-hosted virtual browser powered by WebRTC",
   "author": "m1k1o",
@@ -28,7 +29,7 @@
     "amd64"
   ],
   "created_at": 1792501502737,
-  "updated_at": 1794005949432,
+  "updated_at": 1797683509039,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

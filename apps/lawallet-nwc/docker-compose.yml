@@ -1,6 +1,6 @@
 services:
   lawallet-nwc:
-    image: masize/lawallet-nwc:2.11.0
+    image: masize/lawallet-nwc:2.12.0
     environment:
       - NODE_ENV=production
       - PORT=2288
@@ -26,7 +26,7 @@ services:
       internal_port: 2288
       is_main: true
   lawallet-nwc-listener:
-    image: masize/lawallet-nwc-listener:2.11.0
+    image: masize/lawallet-nwc-listener:2.12.0
     environment:
       - DATABASE_URL=postgresql://lawallet:${APP_PASSWORD}@lawallet-nwc-postgres:5432/lawallet
       - LISTENER_PORT=4100

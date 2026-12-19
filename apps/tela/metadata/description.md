@@ -21,7 +21,7 @@ All data stays on your server in PostgreSQL. tela is open source (AGPL-3.0).
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
 
 ## Links
-- **Upstream Version**: `0.12.2`
+- **Upstream Version**: `0.12.4`
 - **Website**: https://telawiki.com
 - **Source Repository**: https://github.com/zcag/tela
 - **Support**: https://github.com/zcag/tela

@@ -13,7 +13,7 @@ By running Titra on your Runtipi, your time-tracking data remains stored on infr
 Whether you are tracking billable client work, managing several internal projects, or simply want a better overview of your daily working time, Titra provides a focused and straightforward solution without unnecessary complexity.
 
 ## Links
-- **Upstream Version**: `1.2.1`
+- **Upstream Version**: `1.2.2`
 - **Website**: https://titra.io/
 - **Source Repository**: https://github.com/titraio/titra
 - **Support**: https://github.com/titraio/titra/issues

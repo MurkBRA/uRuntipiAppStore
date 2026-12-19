@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Blacklist oficial da uRuntipiAppStore para impedir duplicação com a runtipi/runtipi-appstore e filtrar pacotes desativados no getumbrel/umbrel-apps.",
-  "generated_at": "2026-12-08T10:25:44.790Z",
+  "generated_at": "2026-12-19T12:31:43.186Z",
   "stats": {
     "runtipi_official_total": 267,
     "umbrel_total_packages": 396,
@@ -1611,7 +1611,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "activepieces/activepieces:0.94.0",
+        "activepieces/activepieces:0.95.0",
         "postgres:14",
         "redis:7"
       ]
@@ -1644,7 +1644,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "adguard/adguardhome:v1.0.1"
+        "adguard/adguardhome:v1.0.2"
       ]
     },
     {
@@ -1660,7 +1660,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/bakito/adguardhome-sync:v0.10.2"
+        "ghcr.io/bakito/adguardhome-sync:v0.10.3"
       ]
     },
     {
@@ -1723,7 +1723,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/atuinsh/atuin:18.26.0",
+        "ghcr.io/atuinsh/atuin:18.29.0",
         "postgres:14"
       ]
     },
@@ -1740,7 +1740,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/advplyr/audiobookshelf:2.38.0"
+        "ghcr.io/advplyr/audiobookshelf:2.39.0"
       ]
     },
     {
@@ -1755,8 +1755,8 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/goauthentik/server:2026.11.0",
-        "ghcr.io/goauthentik/server:2026.11.0",
+        "ghcr.io/goauthentik/server:2026.11.1",
+        "ghcr.io/goauthentik/server:2026.11.1",
         "postgres:18-alpine"
       ]
     },
@@ -1772,7 +1772,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/autobrr/autobrr:v1.92.0"
+        "ghcr.io/autobrr/autobrr:v1.93.0"
       ]
     },
     {
@@ -1788,7 +1788,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/aalmenar/baikal:0.13.0"
+        "ghcr.io/aalmenar/baikal:0.13.1"
       ]
     },
     {
@@ -1819,7 +1819,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "lscr.io/linuxserver/bazarr:1.6.2"
+        "lscr.io/linuxserver/bazarr:1.6.3"
       ]
     },
     {
@@ -1928,7 +1928,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "lscr.io/linuxserver/bookstack:26.09.20260929",
+        "lscr.io/linuxserver/bookstack:26.12.20261215",
         "lscr.io/linuxserver/mariadb"
       ]
     },
@@ -1975,7 +1975,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "lscr.io/linuxserver/calibre-web:0.6.27"
+        "lscr.io/linuxserver/calibre-web:0.6.28"
       ]
     },
     {
@@ -1990,7 +1990,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/dgtlmoon/changedetection.io:0.71.1"
+        "ghcr.io/dgtlmoon/changedetection.io:0.71.4"
       ]
     },
     {
@@ -2068,7 +2068,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "wisdomsky/cloudflared-web:2026.12.0"
+        "wisdomsky/cloudflared-web:2026.12.1"
       ]
     },
     {
@@ -2083,7 +2083,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "lscr.io/linuxserver/code-server:4.146.0"
+        "lscr.io/linuxserver/code-server:4.151.0"
       ]
     },
     {
@@ -2114,7 +2114,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "registry.gitlab.com/crafty-controller/crafty-4:4.11.1"
+        "registry.gitlab.com/crafty-controller/crafty-4:4.11.2"
       ]
     },
     {
@@ -2130,7 +2130,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/cross-seed/cross-seed:6.13.9"
+        "ghcr.io/cross-seed/cross-seed:6.13.10"
       ]
     },
     {
@@ -2146,7 +2146,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "crowdsecurity/crowdsec:v1.7.8",
+        "crowdsecurity/crowdsec:v1.8.3",
         "fbonalair/traefik-crowdsec-bouncer:v1.6.8",
         "metabase/metabase"
       ]
@@ -2196,7 +2196,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/gchq/cyberchef:11.6.0"
+        "ghcr.io/gchq/cyberchef:11.7.0"
       ]
     },
     {
@@ -2211,7 +2211,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "phitux/dailytxt:2.7.2"
+        "phitux/dailytxt:2.7.3"
       ]
     },
     {
@@ -2365,7 +2365,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "amir20/dozzle:v11.6.0"
+        "amir20/dozzle:v11.6.3"
       ]
     },
     {
@@ -2380,7 +2380,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "jgraph/drawio:32.8.0"
+        "jgraph/drawio:32.8.8"
       ]
     },
     {
@@ -2521,7 +2521,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/esphome/esphome:2026.11.2"
+        "ghcr.io/esphome/esphome:2026.12.1"
       ]
     },
     {
@@ -2615,7 +2615,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "shaneisrael/fireshare:1.9.8"
+        "shaneisrael/fireshare:1.10.2"
       ]
     },
     {
@@ -2694,7 +2694,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "codeberg.org/forgejo/forgejo:17.0.2",
+        "codeberg.org/forgejo/forgejo:17.0.4",
         "postgres:14"
       ]
     },
@@ -2773,7 +2773,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghostfolio/ghostfolio:3.102.0",
+        "ghostfolio/ghostfolio:3.105.0",
         "postgres:15.4-alpine",
         "redis:7-alpine"
       ]
@@ -2790,7 +2790,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "gitea/gitea:28.4.0",
+        "gitea/gitea:28.5.0",
         "postgres:14"
       ]
     },
@@ -2866,7 +2866,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "superseriousbusiness/gotosocial:0.22.3",
+        "superseriousbusiness/gotosocial:0.22.6",
         "postgres:14"
       ]
     },
@@ -2898,7 +2898,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/gramps-project/grampsweb:26.11.3"
+        "ghcr.io/gramps-project/grampsweb:26.12.0"
       ]
     },
     {
@@ -2914,7 +2914,7 @@
       "available": true,
       "deprecated": true,
       "images": [
-        "lscr.io/linuxserver/grav:2.2.40"
+        "lscr.io/linuxserver/grav:2.2.47"
       ]
     },
     {
@@ -2930,7 +2930,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "lscr.io/linuxserver/grav:2.2.40"
+        "lscr.io/linuxserver/grav:2.2.47"
       ]
     },
     {
@@ -2994,7 +2994,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "halohub/halo:2.27.4",
+        "halohub/halo:2.28.0",
         "postgres:15.4"
       ]
     },
@@ -3088,9 +3088,9 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/hoarder-app/hoarder:0.35.0",
+        "ghcr.io/hoarder-app/hoarder:0.36.0",
         "ghcr.io/karakeep-app/karakeep-chrome:release",
-        "getmeili/meilisearch:v1.59"
+        "getmeili/meilisearch:v1.60"
       ]
     },
     {
@@ -3120,7 +3120,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/home-assistant/home-assistant:2026.12.0"
+        "ghcr.io/home-assistant/home-assistant:2026.12.2"
       ]
     },
     {
@@ -3165,7 +3165,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/gethomepage/homepage:v2.9.1"
+        "ghcr.io/gethomepage/homepage:v2.10.0"
       ]
     },
     {
@@ -3180,7 +3180,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "b4bz/homer:v26.11.4"
+        "b4bz/homer:v26.12.1"
       ]
     },
     {
@@ -3196,7 +3196,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/immich-app/immich-server:v3.4.2",
+        "ghcr.io/immich-app/immich-server:v3.4.3",
         "ghcr.io/immich-app/immich-machine-learning:v3.4.2",
         "redis:6.2",
         "ghcr.io/immich-app/postgres:14-vectorchord0.3.0-pgvectors0.2.0"
@@ -3342,7 +3342,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "kanboard/kanboard:v1.2.58"
+        "kanboard/kanboard:v1.2.59"
       ]
     },
     {
@@ -3467,7 +3467,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/gotson/komga:1.30.2"
+        "ghcr.io/gotson/komga:1.30.3"
       ]
     },
     {
@@ -3502,7 +3502,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "lscr.io/linuxserver/librespeed:6.3.1"
+        "lscr.io/linuxserver/librespeed:6.3.3"
       ]
     },
     {
@@ -3517,7 +3517,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "libretranslate/libretranslate:v1.10.0"
+        "libretranslate/libretranslate:v1.11.0"
       ]
     },
     {
@@ -3624,7 +3624,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "svhd/logto:1.46.0",
+        "svhd/logto:1.47.0",
         "postgres:14"
       ]
     },
@@ -3657,7 +3657,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/maintainerr/maintainerr:3.33.0"
+        "ghcr.io/maintainerr/maintainerr:3.34.0"
       ]
     },
     {
@@ -3672,7 +3672,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "lscr.io/linuxserver/mastodon:4.7.6",
+        "lscr.io/linuxserver/mastodon:5.0.1",
         "postgres:14-alpine",
         "redis:7-alpine"
       ]
@@ -3734,7 +3734,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/mealie-recipes/mealie:v3.32.0"
+        "ghcr.io/mealie-recipes/mealie:v3.33.0"
       ]
     },
     {
@@ -3782,7 +3782,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "metabase/metabase:v0.65.8"
+        "metabase/metabase:v0.66.1"
       ]
     },
     {
@@ -3923,7 +3923,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "mongo:7.0.48"
+        "mongo:7.0.50"
       ]
     },
     {
@@ -4049,7 +4049,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "n8nio/n8n:2.50.7",
+        "n8nio/n8n:2.50.16",
         "postgres:18",
         "bash:5.3.20"
       ]
@@ -4097,7 +4097,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "netdata/netdata:v2.13.0"
+        "netdata/netdata:v2.13.1"
       ]
     },
     {
@@ -4112,10 +4112,10 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "nextcloud:35.0.3",
+        "nextcloud:35.0.4",
         "postgres:14.2",
         "redis:6.2.6",
-        "nextcloud:35.0.3"
+        "nextcloud:35.0.4"
       ]
     },
     {
@@ -4130,7 +4130,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "nextcloud:35.0.3",
+        "nextcloud:35.0.4",
         "postgres:16"
       ]
     },
@@ -4161,7 +4161,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "nginx:1.31.10"
+        "nginx:1.31.11"
       ]
     },
     {
@@ -4192,7 +4192,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "nocodb/nocodb:2026.11.0",
+        "nocodb/nocodb:2026.12.0",
         "postgres:16",
         "redis:alpine"
       ]
@@ -4209,7 +4209,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "nodered/node-red:5.0.10"
+        "nodered/node-red:5.0.12"
       ]
     },
     {
@@ -4241,7 +4241,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "binwiederhier/ntfy:v2.38.3"
+        "binwiederhier/ntfy:v2.38.4"
       ]
     },
     {
@@ -4256,7 +4256,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "couchdb:3.5.3"
+        "couchdb:3.5.4"
       ]
     },
     {
@@ -4319,7 +4319,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ollama/ollama:0.40.19"
+        "ollama/ollama:0.40.22"
       ]
     },
     {
@@ -4334,7 +4334,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ollama/ollama:0.40.19"
+        "ollama/ollama:0.40.22"
       ]
     },
     {
@@ -4349,7 +4349,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ollama/ollama:0.40.19"
+        "ollama/ollama:0.40.22"
       ]
     },
     {
@@ -4364,7 +4364,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "1dev/server:17.2.8",
+        "1dev/server:17.2.12",
         "postgres:14"
       ]
     },
@@ -4380,7 +4380,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/open-webui/open-webui:v0.13.5"
+        "ghcr.io/open-webui/open-webui:v0.14.3"
       ]
     },
     {
@@ -4494,7 +4494,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/paperless-ngx/paperless-ngx:3.5.1",
+        "ghcr.io/paperless-ngx/paperless-ngx:3.6.2",
         "redis:7",
         "postgres:17",
         "gotenberg/gotenberg:8.40",
@@ -4596,7 +4596,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/smp46/pingvin-share-x:v2.2.0"
+        "ghcr.io/smp46/pingvin-share-x:v2.3.0"
       ]
     },
     {
@@ -4644,7 +4644,7 @@
       "images": [
         "ghcr.io/plausible/community-edition:v2.1.5",
         "postgres:16-alpine",
-        "clickhouse/clickhouse-server:26.11.10.7"
+        "clickhouse/clickhouse-server:26.11.24.18"
       ]
     },
     {
@@ -4689,7 +4689,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "portainer/portainer-ce:2.45.4"
+        "portainer/portainer-ce:2.45.6"
       ]
     },
     {
@@ -4796,7 +4796,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "lukevella/rallly:4.17.3",
+        "lukevella/rallly:4.18.0",
         "postgres:14"
       ]
     },
@@ -4860,7 +4860,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/rommapp/romm:5.4.1",
+        "ghcr.io/rommapp/romm:5.5.2",
         "lscr.io/linuxserver/mariadb:11.4.5"
       ]
     },
@@ -4877,7 +4877,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "codeberg.org/danb/rss:v2.2.5"
+        "codeberg.org/danb/rss:v2.2.6"
       ]
     },
     {
@@ -4911,7 +4911,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "lscr.io/linuxserver/sabnzbd:5.1.3"
+        "lscr.io/linuxserver/sabnzbd:5.2.0"
       ]
     },
     {
@@ -4987,7 +4987,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "semaphoreui/semaphore:v2.20.24",
+        "semaphoreui/semaphore:v2.20.26",
         "postgres:14"
       ]
     },
@@ -5034,7 +5034,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "drakkan/sftpgo:v2.7.6",
+        "drakkan/sftpgo:v2.8.0",
         "postgres:17.2-alpine"
       ]
     },
@@ -5096,7 +5096,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "b3log/siyuan:v3.8.12"
+        "b3log/siyuan:v3.9.0"
       ]
     },
     {
@@ -5204,7 +5204,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "niruix/sshwifty:0.4.13"
+        "niruix/sshwifty:0.4.15"
       ]
     },
     {
@@ -5237,7 +5237,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "stirlingtools/stirling-pdf:3.5.0"
+        "stirlingtools/stirling-pdf:3.6.2"
       ]
     },
     {
@@ -5269,7 +5269,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "syncthing/syncthing:2.1.7"
+        "syncthing/syncthing:2.2.0"
       ]
     },
     {
@@ -5285,7 +5285,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "tailscale/tailscale:v1.106.4"
+        "tailscale/tailscale:v1.106.6"
       ]
     },
     {
@@ -5332,7 +5332,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "lscr.io/linuxserver/tautulli:2.19.1"
+        "lscr.io/linuxserver/tautulli:2.19.2"
       ]
     },
     {
@@ -5395,7 +5395,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "lscr.io/linuxserver/transmission:4.1.4"
+        "lscr.io/linuxserver/transmission:4.1.5"
       ]
     },
     {
@@ -5426,7 +5426,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/triliumnext/trilium:v0.108.0"
+        "ghcr.io/triliumnext/trilium:v0.108.1"
       ]
     },
     {
@@ -5443,7 +5443,7 @@
       "images": [
         "bbilly1/tubearchivist:v0.6.1",
         "redislabs/rejson:latest",
-        "elasticsearch:9.5.7"
+        "elasticsearch:9.6.0"
       ]
     },
     {
@@ -5554,7 +5554,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "bellamy/wallos:5.13.1"
+        "bellamy/wallos:6.2.0"
       ]
     },
     {
@@ -5585,7 +5585,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/wekan/wekan:v13.46",
+        "ghcr.io/wekan/wekan:v13.72",
         "mongo:6"
       ]
     },
@@ -5647,7 +5647,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/requarks/wiki:3.8.1",
+        "ghcr.io/requarks/wiki:3.10.1",
         "postgres:18-alpine"
       ]
     },
@@ -5663,7 +5663,7 @@
       "available": true,
       "deprecated": true,
       "images": [
-        "ghcr.io/requarks/wiki:3.8.1",
+        "ghcr.io/requarks/wiki:3.10.1",
         "postgres:11-alpine"
       ]
     },
@@ -5709,7 +5709,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "wordpress:7.1.5",
+        "wordpress:7.2.0",
         "mariadb:11.1.3"
       ]
     },

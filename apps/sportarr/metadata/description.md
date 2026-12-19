@@ -23,7 +23,7 @@ Add indexers directly within Sportarr, or install Prowlarr from the Runtipi App 
 Sportarr sends anonymous usage data to sportarr.net by default to improve its shared sports metadata. You can turn this off under Settings > General.
 
 ## Links
-- **Upstream Version**: `4.1.13.1123`
+- **Upstream Version**: `4.1.14.1124`
 - **Website**: https://sportarr.net
 - **Source Repository**: https://github.com/Sportarr/Sportarr
 - **Support**: https://github.com/Sportarr/Sportarr/issues

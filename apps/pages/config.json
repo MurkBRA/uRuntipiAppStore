@@ -1,0 +1,34 @@
+{
+  "name": "Pages",
+  "available": true,
+  "port": 8377,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "pages",
+  "description": "Pages turns your Runtipi into a private, beautifully designed platform for publishing static websites. Start with a professionally crafted template, import an existing project as a ZIP archive, or build a site from scratch by uploading and editing HTML, CSS, JavaScript, JSON, Markdown, and other text-based files directly in your browser. Every change can be reviewed instantly through the integrated live preview.",
+  "tipi_version": 1,
+  "version": "0.1.3",
+  "categories": [
+    "development"
+  ],
+  "short_desc": "A beautiful home for static websites",
+  "author": "dennysubke",
+  "source": "https://github.com/dennysubke/pages",
+  "website": "https://github.com/dennysubke/pages",
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Pages password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1797683449481,
+  "updated_at": 1797683509481,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

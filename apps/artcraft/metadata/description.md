@@ -9,7 +9,7 @@ Edit images with PhotoCraft, draw illustrations with VectorCraft, develop RAW ph
 Save projects in the desktop home folder to keep them across restarts. To work on files from Runtipi Files, choose a folder in the app settings and open /projects in an editor. You can also transfer files through the browser sidebar.
 
 ## Links
-- **Upstream Version**: `0.24.3`
+- **Upstream Version**: `0.24.6`
 - **Website**: https://getartcraft.com/apps
 - **Source Repository**: https://github.com/orgs/storytold/repositories
 - **Support**: https://github.com/linuxserver/docker-craft-apps/issues

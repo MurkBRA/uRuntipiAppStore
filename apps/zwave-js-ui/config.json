@@ -1,0 +1,26 @@
+{
+  "name": "Z-Wave JS UI",
+  "available": true,
+  "port": 8291,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "zwave-js-ui",
+  "description": "Z-Wave JS UI connects your Runtipi to Z-Wave devices such as locks, sensors, switches and thermostats through a Z-Wave USB stick. It runs the Z-Wave JS server that Home Assistant's Z-Wave integration connects to, and gives you a control panel for your Z-Wave network: add and remove devices, change their settings, see how they are connected, update their firmware and troubleshoot problems.",
+  "tipi_version": 1,
+  "version": "11.28.0",
+  "categories": [
+    "automation"
+  ],
+  "short_desc": "Use Z-Wave devices with Home Assistant",
+  "author": "Z-Wave JS",
+  "source": "https://github.com/zwave-js/zwave-js-ui",
+  "website": "https://zwave-js.github.io/zwave-js-ui",
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1797683450535,
+  "updated_at": 1797683510535,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

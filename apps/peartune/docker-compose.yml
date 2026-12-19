@@ -1,0 +1,17 @@
+services:
+  peartune:
+    image: ghcr.io/peerloomllc/peartune-host:0.2.61
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+      - ${APP_DATA_DIR}/data/downloads/music:/music:ro
+    environment:
+      - PEARTUNE_PASSWORD=${APP_PASSWORD}
+      - PEARTUNE_CAST_PORT=8743
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 1m
+    x-runtipi:
+      internal_port: 8741
+      is_main: true
+x-runtipi:
+  schema_version: 2

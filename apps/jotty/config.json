@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "jotty",
   "description": "Tired of bloated, cloud-based to-do apps? Jotty is a lightweight alternative for managing your personal checklists and notes.",
-  "tipi_version": 4,
-  "version": "1.30.0",
+  "tipi_version": 5,
+  "version": "1.32.0",
   "categories": [
     "utilities",
     "data"
@@ -35,7 +35,7 @@
     "amd64"
   ],
   "created_at": 1792501498767,
-  "updated_at": 1796732802055,
+  "updated_at": 1797683508305,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }
