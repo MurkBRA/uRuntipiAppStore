@@ -32,5 +32,6 @@ services:
       - ${APP_DATA_DIR}/data:/data
     environment:
       - ADMIN_PASSWORD=${APP_PASSWORD}
+    restart: 'no'
 x-runtipi:
   schema_version: 2

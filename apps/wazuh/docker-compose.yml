@@ -36,6 +36,7 @@ services:
       - ${APP_DATA_DIR}/data/dashboard:/dashboard-data
     environment:
       - CERT_TOOL_VERSION=4.14
+    restart: 'no'
   wazuh-wazuh.indexer:
     image: wazuh/wazuh-indexer:4.14.11
     hostname: wazuh.indexer
@@ -90,6 +91,7 @@ services:
     depends_on:
       wazuh-wazuh.indexer:
         condition: service_healthy
+    restart: 'no'
   wazuh-wazuh.manager:
     image: wazuh/wazuh-manager:4.14.11
     entrypoint:

@@ -57,6 +57,7 @@ services:
     depends_on:
       wger-db:
         condition: service_healthy
+    restart: 'no'
   wger-powersync:
     image: journeyapps/powersync-service:1.22.0
     command:
@@ -177,5 +178,6 @@ services:
       - ${APP_DATA_DIR}/data/static:/target-0
       - ${APP_DATA_DIR}/data/media:/target-1
       - ${APP_DATA_DIR}/data/celery-beat:/target-2
+    restart: 'no'
 x-runtipi:
   schema_version: 2

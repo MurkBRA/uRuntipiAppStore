@@ -59,5 +59,6 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/plugins:/target-0
       - ${APP_DATA_DIR}/data/etherpad-var:/target-1
+    restart: 'no'
 x-runtipi:
   schema_version: 2

@@ -363,6 +363,30 @@ describe("Umbrel -> Runtipi Port Integrity & Security Suite", () => {
                   `${id}/${svc.name} waits for service_healthy on "${dep}", which lacks healthCheck`,
                 ).toBeDefined();
               }
+              if ((cfg as any)?.condition === "service_completed_successfully") {
+                const targetYml = ymlServices[dep];
+                expect(
+                  typeof targetYml?.restart === "string" && ["no", "on-failure"].includes(targetYml.restart),
+                  `${id}/${svc.name} waits for service_completed_successfully on "${dep}", whose docker-compose.yml must set restart: 'no' (or 'on-failure') because Runtipi injects restart: unless-stopped otherwise (got ${JSON.stringify(targetYml?.restart)})`,
+                ).toBe(true);
+              }
+            }
+          }
+          // Also check docker-compose.yml directly in case postProcessCompose added service_completed_successfully
+          const ymlDeps = ySvc?.depends_on;
+          if (ymlDeps && typeof ymlDeps === "object" && !Array.isArray(ymlDeps)) {
+            for (const [dep, cfg] of Object.entries(ymlDeps)) {
+              if ((cfg as any)?.condition === "service_completed_successfully") {
+                const targetYml = ymlServices[dep];
+                expect(
+                  targetYml,
+                  `${id}/${svc.name} depends_on missing service "${dep}" in docker-compose.yml`,
+                ).toBeDefined();
+                expect(
+                  typeof targetYml?.restart === "string" && ["no", "on-failure"].includes(targetYml.restart),
+                  `${id}/${svc.name} waits for service_completed_successfully on "${dep}", whose docker-compose.yml must set restart: 'no' (or 'on-failure') because Runtipi injects restart: unless-stopped otherwise (got ${JSON.stringify(targetYml?.restart)})`,
+                ).toBe(true);
+              }
             }
           }
         }

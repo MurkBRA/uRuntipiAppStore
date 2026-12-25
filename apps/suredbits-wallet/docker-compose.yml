@@ -69,5 +69,6 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/wallet:/target-0
       - ${APP_DATA_DIR}/data/log:/target-1
+    restart: 'no'
 x-runtipi:
   schema_version: 2

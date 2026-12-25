@@ -44,5 +44,6 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/relay/db:/target-0
       - ${APP_DATA_DIR}/data/relay-proxy:/target-1
+    restart: 'no'
 x-runtipi:
   schema_version: 2

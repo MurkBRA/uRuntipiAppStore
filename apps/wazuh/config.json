@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "wazuh",
   "description": "Wazuh is a free and open source security platform that unifies XDR and SIEM protection for endpoints and cloud workloads.",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "4.14.11",
   "categories": [
     "network",
@@ -43,7 +43,7 @@
     "amd64"
   ],
   "created_at": 1796304574464,
-  "updated_at": 1796306380489,
+  "updated_at": 1798226631042,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

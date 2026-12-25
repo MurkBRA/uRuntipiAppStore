@@ -38,5 +38,6 @@ services:
       - ${APP_DATA_DIR}/data/server-storage:/target-0
       - ${APP_DATA_DIR}/data/collector-hotdir:/target-1
       - ${APP_DATA_DIR}/data/collector-outputs:/target-2
+    restart: 'no'
 x-runtipi:
   schema_version: 2

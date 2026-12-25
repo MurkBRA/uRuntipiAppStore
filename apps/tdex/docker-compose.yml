@@ -65,5 +65,6 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/ocean-data:/target-0
       - ${APP_DATA_DIR}/data/tdexd:/target-1
+    restart: 'no'
 x-runtipi:
   schema_version: 2

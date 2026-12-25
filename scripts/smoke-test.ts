@@ -5,6 +5,7 @@ import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import jsyaml from "js-yaml";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -671,6 +672,27 @@ function probePort(containerIp: string, port: number, timeoutMs = 2000): Promise
   });
 }
 
+/**
+ * Mirrors Runtipi's DockerComposeBuilder default (`restart: service.restart || 'unless-stopped'`)
+ * so CI reproduces deadlocks when one-shot init/migration containers omit `restart: 'no'`.
+ */
+export function buildRuntipiRestartOverride(composeYamlRaw: string): string | null {
+  const doc = jsyaml.load(composeYamlRaw) as Record<string, any> | null;
+  const services = doc?.services;
+  if (!services || typeof services !== "object") return null;
+
+  const overrideServices: Record<string, { restart: string }> = {};
+  for (const [svcName, svc] of Object.entries(services) as Array<[string, Record<string, any>]>) {
+    if (!svc || typeof svc !== "object") continue;
+    if (svc.restart === undefined || svc.restart === null || svc.restart === "") {
+      overrideServices[svcName] = { restart: "unless-stopped" };
+    }
+  }
+
+  if (Object.keys(overrideServices).length === 0) return null;
+  return jsyaml.dump({ services: overrideServices }, { lineWidth: -1, noRefs: true, sortKeys: false, indent: 2 });
+}
+
 export async function runSmokeTests() {
   const cli = parseCliArgs(process.argv);
   if (cli.help) {
@@ -906,6 +928,7 @@ export async function runSmokeTests() {
       const startTime = Date.now();
       let startedContainer = false;
       let env: Record<string, string> | null = null;
+      let restartOverridePath: string | null = null;
 
       function log(msg: string) {
         console.log(msg);
@@ -1053,7 +1076,15 @@ export async function runSmokeTests() {
         // Heavy multi-container or migration-dependent stacks require more headroom during cold boot
         const upTimeoutMs = count > 4 || hasCondition ? 300000 : 120000;
 
-        const upRes = spawnSync("docker", ["compose", "-p", projectName, "-f", composePath, "up", "-d"], {
+        const restartOverride = buildRuntipiRestartOverride(rawCompose);
+        const composeFilesArgs = ["-f", composePath];
+        if (restartOverride) {
+          restartOverridePath = path.join(runDataDir, `${appId}.runtipi-restart-override.yml`);
+          fs.writeFileSync(restartOverridePath, restartOverride, "utf8");
+          composeFilesArgs.push("-f", restartOverridePath);
+        }
+
+        const upRes = spawnSync("docker", ["compose", "-p", projectName, ...composeFilesArgs, "up", "-d"], {
           env,
           encoding: "utf8",
           timeout: upTimeoutMs,
@@ -1234,6 +1265,9 @@ export async function runSmokeTests() {
               stdio: "ignore",
             },
           );
+        }
+        if (restartOverridePath) {
+          fs.rmSync(restartOverridePath, { force: true });
         }
 
         const postAppFreeGb = getAvailableDiskSpaceGb();

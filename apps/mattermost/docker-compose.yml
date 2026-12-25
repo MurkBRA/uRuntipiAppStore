@@ -55,5 +55,6 @@ services:
       - ${APP_DATA_DIR}/data/app/mattermost/logs:/target-2
       - ${APP_DATA_DIR}/data/app/mattermost/plugins:/target-3
       - ${APP_DATA_DIR}/data/app/mattermost/client-plugins:/target-4
+    restart: 'no'
 x-runtipi:
   schema_version: 2

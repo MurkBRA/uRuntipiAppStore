@@ -39,5 +39,6 @@ services:
     user: '0:0'
     volumes:
       - ${APP_DATA_DIR}/data/sentry:/target-0
+    restart: 'no'
 x-runtipi:
   schema_version: 2

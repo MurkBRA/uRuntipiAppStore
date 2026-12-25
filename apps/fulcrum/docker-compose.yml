@@ -53,5 +53,6 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/fulcrum:/target-0
       - ${APP_DATA_DIR}/data/fulcrum-logs:/target-1
+    restart: 'no'
 x-runtipi:
   schema_version: 2

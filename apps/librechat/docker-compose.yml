@@ -88,5 +88,6 @@ services:
       - ${APP_DATA_DIR}/data/api/uploads:/target-1
       - ${APP_DATA_DIR}/data/api/logs:/target-2
       - ${APP_DATA_DIR}/data/meilisearch:/target-3
+    restart: 'no'
 x-runtipi:
   schema_version: 2
