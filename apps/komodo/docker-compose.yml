@@ -112,5 +112,6 @@ services:
       - ${APP_DATA_DIR}/data/core:/target-0
       - ${APP_DATA_DIR}/data/keys:/target-1
       - ${APP_DATA_DIR}/data/ferretdb:/target-2
+    restart: 'no'
 x-runtipi:
   schema_version: 2

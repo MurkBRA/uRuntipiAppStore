@@ -78,5 +78,6 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/server-local-data:/target-0
       - ${APP_DATA_DIR}/data/docker-data:/target-1
+    restart: 'no'
 x-runtipi:
   schema_version: 2

@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "namecoin",
   "description": "Namecoin is a decentralized, open source information registration and transfer system based on the Bitcoin cryptocurrency. It was the first fork of Bitcoin and the first to implement merged mining and a decentralized DNS.",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "32.1",
   "categories": [
     "finance"
@@ -62,7 +62,7 @@
     "amd64"
   ],
   "created_at": 1796300455728,
-  "updated_at": 1796305694291,
+  "updated_at": 1798226631042,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

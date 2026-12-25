@@ -173,6 +173,7 @@ services:
     user: '0:0'
     volumes:
       - ${APP_DATA_DIR}/data/app:/target-0
+    restart: 'no'
   solidtime-init-keys:
     image: solidtime/solidtime:0.23.0
     command:
@@ -183,5 +184,6 @@ services:
     user: '0:0'
     volumes:
       - ${APP_DATA_DIR}/data/app:/var/www/html/storage
+    restart: 'no'
 x-runtipi:
   schema_version: 2

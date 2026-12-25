@@ -19,6 +19,7 @@ services:
     depends_on:
       kan-db:
         condition: service_healthy
+    restart: 'no'
   kan-db:
     image: postgres:17.3
     volumes:

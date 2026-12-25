@@ -89,5 +89,6 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/btcpay:/target-0
       - ${APP_DATA_DIR}/data/nbxplorer:/target-1
+    restart: 'no'
 x-runtipi:
   schema_version: 2

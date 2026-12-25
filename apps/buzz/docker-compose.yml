@@ -434,6 +434,7 @@ services:
     depends_on:
       buzz-silo:
         condition: service_healthy
+    restart: 'no'
   buzz-init-permissions:
     image: busybox:1.37
     command:
@@ -450,5 +451,6 @@ services:
       - ${APP_DATA_DIR}/data/secrets:/target-4
       - ${APP_DATA_DIR}/data/cloudflare:/target-5
       - ${APP_DATA_DIR}/data/silo:/target-6
+    restart: 'no'
 x-runtipi:
   schema_version: 2

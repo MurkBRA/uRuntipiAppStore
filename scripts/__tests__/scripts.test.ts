@@ -2,12 +2,14 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import jsyaml from "js-yaml";
 import { describe, expect, it } from "vitest";
 import { formatQuarantineIssueContent, quarantineFailures } from "../quarantine-failures.ts";
 import {
   MAX_FREE_PLAN_SHARDS,
   applySharding,
   buildAppEnv,
+  buildRuntipiRestartOverride,
   classifyAppChangeFiles,
   classifyChangedApps,
   computeSmokeShardCount,
@@ -767,5 +769,33 @@ describe("Automation Scripts Unit & Regression Tests", () => {
     } finally {
       fs.rmSync(tmpRoot, { recursive: true, force: true });
     }
+  });
+
+  it("buildRuntipiRestartOverride mirrors Runtipi default restart policy without overriding explicit restart", () => {
+    const composeRaw = [
+      "services:",
+      "  app:",
+      "    image: alpine:latest",
+      "    depends_on:",
+      "      init:",
+      "        condition: service_completed_successfully",
+      "  init:",
+      "    image: busybox:1.37",
+      "    restart: 'no'",
+      "  migrator:",
+      "    image: busybox:1.37",
+      "    restart: on-failure",
+    ].join("\n");
+
+    const overrideYaml = buildRuntipiRestartOverride(composeRaw);
+    expect(overrideYaml).not.toBeNull();
+    expect(jsyaml.load(overrideYaml!)).toEqual({
+      services: {
+        app: { restart: "unless-stopped" },
+      },
+    });
+
+    const allExplicit = ["services:", "  app:", "    image: alpine", "    restart: 'no'"].join("\n");
+    expect(buildRuntipiRestartOverride(allExplicit)).toBeNull();
   });
 });

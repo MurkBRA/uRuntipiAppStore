@@ -54,6 +54,7 @@ services:
       - APP_BITCOIN_IPC_SOCKET_RELATIVE_PATH=${APP_BITCOIN_IPC_SOCKET_RELATIVE_PATH}
     x-runtipi:
       add_to_main_network: true
+    restart: 'no'
   bassin-ckpool:
     image: ghcr.io/blockdyor/docker-ckpool-solo:v1.9.0-1
     command:
@@ -95,5 +96,6 @@ services:
       - ${APP_DATA_DIR}/data/config:/target-0
       - ${APP_DATA_DIR}/data/www:/target-1
       - ${APP_DATA_DIR}/data/sv2:/target-2
+    restart: 'no'
 x-runtipi:
   schema_version: 2

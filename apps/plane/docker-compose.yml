@@ -363,6 +363,7 @@ services:
     depends_on:
       plane-db:
         condition: service_healthy
+    restart: 'no'
   plane-web:
     image: makeplane/plane-frontend:v1.5.1
     command:
@@ -563,5 +564,6 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/rabbitmq:/target-0
       - ${APP_DATA_DIR}/data/uploads:/target-1
+    restart: 'no'
 x-runtipi:
   schema_version: 2

@@ -40,5 +40,6 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/chronograf:/target-0
       - ${APP_DATA_DIR}/data/influxdb:/target-1
+    restart: 'no'
 x-runtipi:
   schema_version: 2

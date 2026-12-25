@@ -22,5 +22,6 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/app:/target-0
       - ${APP_DATA_DIR}/data/images:/target-1
+    restart: 'no'
 x-runtipi:
   schema_version: 2

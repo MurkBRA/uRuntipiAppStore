@@ -52,6 +52,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/app:/target-0
       - ${APP_DATA_DIR}/data/logs:/target-1
+    restart: 'no'
   endurain-init-key:
     image: busybox:1.37
     command:
@@ -62,5 +63,6 @@ services:
     user: '0:0'
     volumes:
       - ${APP_DATA_DIR}/data/secrets:/secrets
+    restart: 'no'
 x-runtipi:
   schema_version: 2

@@ -44,6 +44,7 @@ services:
       - RPC_PASS=${APP_BITCOIN_CASH_NODE_RPC_PASS}
     x-runtipi:
       add_to_main_network: true
+    restart: 'no'
   fulcrum-bch-fulcrum:
     image: cculianu/fulcrum:v2.1.4
     command:

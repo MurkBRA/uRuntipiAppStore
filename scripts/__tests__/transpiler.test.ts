@@ -1,9 +1,11 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import jsyaml from "js-yaml";
 import { describe, expect, it } from "vitest";
 import { areRenderedAppsSemanticallyEqual, generateReadme, normalizeConfigForDiff } from "../sync-umbrel.ts";
 import {
+  enforceOneShotRestartPolicies,
   isDatabaseImage,
   loadEnvFileTemplateEntries,
   shouldKeepTorSidecar,
@@ -2915,5 +2917,103 @@ export AFTER_IF="top_level_keyword if then fi"
     expect(torqRes.composeJson.services.find((s: any) => s.name === "torq")?.dependsOn?.["torq-db"]).toEqual({
       condition: "service_healthy",
     });
+  });
+
+  it("sets restart: 'no' on all service_completed_successfully targets so Runtipi cannot deadlock them", () => {
+    const bitaxeRes = transpileCompose({
+      appId: "bitaxe-sentry",
+      appName: "Bitaxe Sentry",
+      manifestPort: 7070,
+      allocatedPort: 7070,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "bitaxe-sentry_web_1", APP_PORT: 7070 } },
+          sentry: {
+            image: "zachprice105/bitaxe-sentry:v0.8.0",
+            user: "1000:1000",
+            volumes: ["${APP_DATA_DIR}/data/sentry:/var/lib/bitaxe"],
+            environment: {
+              DB_PATH: "/var/lib/bitaxe/bitaxe_sentry.db",
+              DB_DATA_DIR: "/var/lib/bitaxe",
+            },
+          },
+          web: {
+            image: "zachprice105/bitaxe-sentry:v0.8.0",
+            user: "1000:1000",
+            command: "uvicorn bitaxe_sentry.sentry.webapp:app --host 0.0.0.0 --port 7070",
+            volumes: ["${APP_DATA_DIR}/data/sentry:/var/lib/bitaxe"],
+            depends_on: ["sentry"],
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+
+    const ymlSvcs = bitaxeRes.composeYamlObj.services;
+    expect(ymlSvcs["bitaxe-sentry-init-permissions"]?.restart).toBe("no");
+    expect(ymlSvcs["bitaxe-sentry"]?.restart).toBeUndefined();
+    expect(ymlSvcs["bitaxe-sentry-sentry"]?.restart).toBeUndefined();
+
+    const dumped = jsyaml.dump(bitaxeRes.composeYamlObj, {
+      lineWidth: -1,
+      noRefs: true,
+      sortKeys: false,
+      indent: 2,
+    });
+    expect(dumped).toContain("restart: 'no'");
+
+    // Also verify APP_OVERRIDES one-shot init containers (e.g. endurain-init-key)
+    const endurainRes = transpileCompose({
+      appId: "endurain",
+      appName: "Endurain",
+      manifestPort: 8080,
+      allocatedPort: 8080,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "endurain_app_1", APP_PORT: 8080 } },
+          app: {
+            image: "ghcr.io/endurain-project/endurain:v0.10.0",
+            volumes: ["${APP_DATA_DIR}/data/app:/data"],
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(endurainRes.composeYamlObj.services["endurain-init-key"]?.restart).toBe("no");
+
+    // Verify enforceOneShotRestartPolicies overrides unsafe policies and preserves on-failure
+    const sample: Record<string, any> = {
+      services: {
+        app: {
+          image: "alpine",
+          depends_on: {
+            "init-missing": { condition: "service_completed_successfully" },
+            "init-always": { condition: "service_completed_successfully" },
+            "init-unless": { condition: "service_completed_successfully" },
+            "init-bool": { condition: "service_completed_successfully" },
+            "init-on-failure": { condition: "service_completed_successfully" },
+            db: { condition: "service_healthy" },
+          },
+        },
+        "init-missing": { image: "busybox" },
+        "init-always": { image: "busybox", restart: "always" },
+        "init-unless": { image: "busybox", restart: "unless-stopped" },
+        "init-bool": { image: "busybox", restart: false },
+        "init-on-failure": { image: "busybox", restart: "on-failure" },
+        db: { image: "postgres" },
+      },
+    };
+    enforceOneShotRestartPolicies(sample);
+    expect(sample.services["init-missing"].restart).toBe("no");
+    expect(sample.services["init-always"].restart).toBe("no");
+    expect(sample.services["init-unless"].restart).toBe("no");
+    expect(sample.services["init-bool"].restart).toBe("no");
+    expect(sample.services["init-on-failure"].restart).toBe("on-failure");
+    expect(sample.services.db.restart).toBeUndefined();
+    expect(sample.services.app.restart).toBeUndefined();
   });
 });

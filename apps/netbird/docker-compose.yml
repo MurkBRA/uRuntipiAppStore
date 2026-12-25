@@ -53,5 +53,6 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/app_data:/target-0
       - ${APP_DATA_DIR}/data/www:/target-1
+    restart: 'no'
 x-runtipi:
   schema_version: 2

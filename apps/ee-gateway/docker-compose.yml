@@ -22,6 +22,7 @@ services:
     user: '0:0'
     volumes:
       - ${APP_DATA_DIR}/data:/data
+    restart: 'no'
   ee-gateway-worker:
     image: encryptedenergy/ee-gateway-worker:0.8.1
     volumes:

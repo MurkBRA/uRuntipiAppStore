@@ -498,6 +498,43 @@ export function resolveServiceLayout(params: {
   };
 }
 
+/**
+ * Runtipi injects `restart: unless-stopped` on any service without an explicit
+ * `restart` field. Docker then restarts one-shot init/migration containers even
+ * after exit code 0, deadlocking dependents using `service_completed_successfully`.
+ */
+export function enforceOneShotRestartPolicies(composeYamlObj: Record<string, any>): void {
+  const services = composeYamlObj?.services;
+  if (!services || typeof services !== "object") return;
+
+  const oneShotTargets = new Set<string>();
+  for (const svc of Object.values(services) as Array<Record<string, any>>) {
+    const dependsOn = svc?.depends_on;
+    if (!dependsOn || typeof dependsOn !== "object" || Array.isArray(dependsOn)) continue;
+    for (const [targetName, cfg] of Object.entries(dependsOn) as Array<[string, any]>) {
+      if (cfg?.condition === "service_completed_successfully") {
+        oneShotTargets.add(targetName);
+      }
+    }
+  }
+
+  for (const targetName of oneShotTargets) {
+    const targetSvc = services[targetName];
+    if (!targetSvc || typeof targetSvc !== "object") continue;
+    const current = targetSvc.restart;
+    if (
+      current === undefined ||
+      current === null ||
+      current === "" ||
+      current === false ||
+      current === "always" ||
+      current === "unless-stopped"
+    ) {
+      targetSvc.restart = "no";
+    }
+  }
+}
+
 export function transpileCompose(params: {
   appId: string;
   appName: string;
@@ -1623,6 +1660,8 @@ export function transpileCompose(params: {
   if (appOverride?.postProcessCompose) {
     appOverride.postProcessCompose(composeYamlObj);
   }
+
+  enforceOneShotRestartPolicies(composeYamlObj);
 
   let finalFormFields = formFields;
   if (appOverride?.modifyFormFields) {
