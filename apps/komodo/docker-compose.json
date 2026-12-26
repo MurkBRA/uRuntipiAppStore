@@ -119,7 +119,7 @@
           "condition": "service_started"
         },
         "komodo-init-permissions": {
-          "condition": "service_completed_successfully"
+          "condition": "service_healthy"
         }
       }
     },
@@ -200,7 +200,7 @@
           "condition": "service_healthy"
         },
         "komodo-init-permissions": {
-          "condition": "service_completed_successfully"
+          "condition": "service_healthy"
         }
       }
     },
@@ -273,7 +273,7 @@
         "-c"
       ],
       "command": [
-        "mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ \"$$(stat -c '%u' /target-2 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2)"
+        "rm -f /tmp/.init-done && mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ \"$$(stat -c '%u' /target-2 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2) && touch /tmp/.init-done || exit 1; trap 'exit 0' TERM INT; while :; do sleep 3600 & wait $$!; done"
       ],
       "volumes": [
         {
@@ -288,7 +288,15 @@
           "hostPath": "${APP_DATA_DIR}/data/ferretdb",
           "containerPath": "/target-2"
         }
-      ]
+      ],
+      "healthCheck": {
+        "test": "test -f /tmp/.init-done",
+        "interval": "30s",
+        "timeout": "5s",
+        "retries": 3,
+        "startPeriod": "1s",
+        "startInterval": "1s"
+      }
     }
   ]
 }

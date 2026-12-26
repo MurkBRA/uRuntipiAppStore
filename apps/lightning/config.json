@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "lightning",
   "description": "Run your personal Lightning Network node, and join the future of Bitcoin today.",
-  "tipi_version": 6,
+  "tipi_version": 7,
   "version": "v1.3.4",
   "categories": [
     "finance"
@@ -134,7 +134,7 @@
     "amd64"
   ],
   "created_at": 1792501500084,
-  "updated_at": 1798226631042,
+  "updated_at": 1798256791882,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

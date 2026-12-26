@@ -2235,8 +2235,10 @@ export AFTER_IF="top_level_keyword if then fi"
     expect(buzzInit?.image).toBe("busybox:1.37");
     expect(buzzInit?.user).toBe("0:0");
     expect(buzzInit?.command?.[0]).toContain("chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0");
+    expect(buzzInit?.command?.[0]).toContain("touch /tmp/.init-done || exit 1");
+    expect(buzzInit?.healthCheck?.test).toBe("test -f /tmp/.init-done");
     const buzzSilo = buzzRes.composeJson.services.find((s: any) => s.name === "buzz-silo");
-    expect(buzzSilo?.dependsOn?.["buzz-init-permissions"]).toEqual({ condition: "service_completed_successfully" });
+    expect(buzzSilo?.dependsOn?.["buzz-init-permissions"]).toEqual({ condition: "service_healthy" });
 
     const ziitRes = transpileCompose({
       appId: "ziit",
@@ -2262,8 +2264,9 @@ export AFTER_IF="top_level_keyword if then fi"
     const ziitInit = ziitRes.composeJson.services.find((s: any) => s.name === "ziit-init-permissions");
     expect(ziitInit?.user).toBe("0:0");
     expect(ziitInit?.command?.[0]).toContain("chown -R 1000:1000 /target-0");
+    expect(ziitInit?.healthCheck?.test).toBe("test -f /tmp/.init-done");
     const ziitPg = ziitRes.composeJson.services.find((s: any) => s.name === "ziit-postgres");
-    expect(ziitPg?.dependsOn?.["ziit-init-permissions"]).toEqual({ condition: "service_completed_successfully" });
+    expect(ziitPg?.dependsOn?.["ziit-init-permissions"]).toEqual({ condition: "service_healthy" });
 
     const wazuhRes = transpileCompose({
       appId: "wazuh",
@@ -2398,7 +2401,7 @@ export AFTER_IF="top_level_keyword if then fi"
     expect(initSvc?.command?.[0]).toContain("chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1");
     const electrumSvc = res.composeJson.services.find((s: any) => s.name === "namecoin-electrumx-electrumx");
     expect(electrumSvc?.dependsOn?.["namecoin-electrumx-init-permissions"]).toEqual({
-      condition: "service_completed_successfully",
+      condition: "service_healthy",
     });
   });
 
@@ -2653,7 +2656,7 @@ export AFTER_IF="top_level_keyword if then fi"
     const epMain = etherpadRes.composeJson.services.find((s: any) => s.name === "etherpad");
     expect(epMain?.dependsOn).toEqual({
       "etherpad-postgres": { condition: "service_healthy" },
-      "etherpad-init-permissions": { condition: "service_completed_successfully" },
+      "etherpad-init-permissions": { condition: "service_healthy" },
     });
 
     // 2. Manifold Fedimint Guardian
@@ -2919,7 +2922,7 @@ export AFTER_IF="top_level_keyword if then fi"
     });
   });
 
-  it("sets restart: 'no' on all service_completed_successfully targets so Runtipi cannot deadlock them", () => {
+  it("keeps init-permissions alive with service_healthy and sets restart: 'no' on remaining service_completed_successfully targets", () => {
     const bitaxeRes = transpileCompose({
       appId: "bitaxe-sentry",
       appName: "Bitaxe Sentry",
@@ -2952,7 +2955,25 @@ export AFTER_IF="top_level_keyword if then fi"
     });
 
     const ymlSvcs = bitaxeRes.composeYamlObj.services;
-    expect(ymlSvcs["bitaxe-sentry-init-permissions"]?.restart).toBe("no");
+    const initYml = ymlSvcs["bitaxe-sentry-init-permissions"];
+    expect(initYml?.restart).toBeUndefined();
+    expect(initYml?.command?.[0]).toContain("rm -f /tmp/.init-done &&");
+    expect(initYml?.command?.[0]).toContain("touch /tmp/.init-done || exit 1");
+    expect(initYml?.command?.[0]).toContain("trap 'exit 0' TERM INT; while :; do sleep 3600 & wait $$!; done");
+    expect(initYml?.healthcheck).toEqual({
+      test: "test -f /tmp/.init-done",
+      interval: "30s",
+      timeout: "5s",
+      retries: 3,
+      start_period: "1s",
+      start_interval: "1s",
+    });
+    expect(ymlSvcs["bitaxe-sentry"]?.depends_on?.["bitaxe-sentry-init-permissions"]).toEqual({
+      condition: "service_healthy",
+    });
+    expect(ymlSvcs["bitaxe-sentry-sentry"]?.depends_on?.["bitaxe-sentry-init-permissions"]).toEqual({
+      condition: "service_healthy",
+    });
     expect(ymlSvcs["bitaxe-sentry"]?.restart).toBeUndefined();
     expect(ymlSvcs["bitaxe-sentry-sentry"]?.restart).toBeUndefined();
 
@@ -2962,7 +2983,8 @@ export AFTER_IF="top_level_keyword if then fi"
       sortKeys: false,
       indent: 2,
     });
-    expect(dumped).toContain("restart: 'no'");
+    expect(dumped).not.toContain("restart: 'no'");
+    expect(dumped).toContain("condition: service_healthy");
 
     // Also verify APP_OVERRIDES one-shot init containers (e.g. endurain-init-key)
     const endurainRes = transpileCompose({
@@ -2984,6 +3006,13 @@ export AFTER_IF="top_level_keyword if then fi"
       hasDependencies: false,
     });
     expect(endurainRes.composeYamlObj.services["endurain-init-key"]?.restart).toBe("no");
+    const endurainDumped = jsyaml.dump(endurainRes.composeYamlObj, {
+      lineWidth: -1,
+      noRefs: true,
+      sortKeys: false,
+      indent: 2,
+    });
+    expect(endurainDumped).toContain("restart: 'no'");
 
     // Verify enforceOneShotRestartPolicies overrides unsafe policies and preserves on-failure
     const sample: Record<string, any> = {

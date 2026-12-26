@@ -11,7 +11,7 @@ services:
       - SETUP_SESSION_SECRET=${APP_BUZZ_SETUP_SECRET}
     depends_on:
       buzz-init-permissions:
-        condition: service_completed_successfully
+        condition: service_healthy
     x-runtipi:
       internal_port: 8080
       is_main: true
@@ -137,7 +137,7 @@ services:
       buzz-silo-init:
         condition: service_completed_successfully
       buzz-init-permissions:
-        condition: service_completed_successfully
+        condition: service_healthy
     healthcheck:
       test: 'bash -c [ -s /data/settings/relay.env ] || exit 0; exec 3<>/dev/tcp/127.0.0.1/8080; printf ''GET /_readiness HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n'' >&3; head -n 1 <&3 | grep -q '' 200 '''
       interval: 10s
@@ -359,7 +359,7 @@ services:
       - HOME=/cloudflare
     depends_on:
       buzz-init-permissions:
-        condition: service_completed_successfully
+        condition: service_healthy
   buzz-pair:
     image: ghcr.io/block/buzz:0.3.0
     entrypoint:
@@ -412,7 +412,7 @@ services:
       - MINIO_ROOT_PASSWORD=${APP_BUZZ_S3_SECRET_KEY}
     depends_on:
       buzz-init-permissions:
-        condition: service_completed_successfully
+        condition: service_healthy
     healthcheck:
       test: curl -f http://127.0.0.1:9000/minio/health/live
       interval: 5s
@@ -438,7 +438,7 @@ services:
   buzz-init-permissions:
     image: busybox:1.37
     command:
-      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ "$$(stat -c ''%u'' /target-2 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2) && mkdir -p /target-3 && ([ "$$(stat -c ''%u'' /target-3 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-3) && mkdir -p /target-4 && ([ "$$(stat -c ''%u'' /target-4 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-4) && mkdir -p /target-5 && ([ "$$(stat -c ''%u'' /target-5 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-5) && mkdir -p /target-6 && ([ "$$(stat -c ''%u'' /target-6 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-6)'
+      - 'rm -f /tmp/.init-done && mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ "$$(stat -c ''%u'' /target-2 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2) && mkdir -p /target-3 && ([ "$$(stat -c ''%u'' /target-3 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-3) && mkdir -p /target-4 && ([ "$$(stat -c ''%u'' /target-4 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-4) && mkdir -p /target-5 && ([ "$$(stat -c ''%u'' /target-5 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-5) && mkdir -p /target-6 && ([ "$$(stat -c ''%u'' /target-6 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-6) && touch /tmp/.init-done || exit 1; trap ''exit 0'' TERM INT; while :; do sleep 3600 & wait $$!; done'
     entrypoint:
       - /bin/sh
       - '-c'
@@ -451,6 +451,12 @@ services:
       - ${APP_DATA_DIR}/data/secrets:/target-4
       - ${APP_DATA_DIR}/data/cloudflare:/target-5
       - ${APP_DATA_DIR}/data/silo:/target-6
-    restart: 'no'
+    healthcheck:
+      test: test -f /tmp/.init-done
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 1s
+      start_interval: 1s
 x-runtipi:
   schema_version: 2
