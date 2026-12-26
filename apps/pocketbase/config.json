@@ -5,30 +5,30 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "pocketbase",
-  "description": "PocketBase is an open source backend consisting of embedded database (SQLite) with realtime subscriptions, built-in auth management, convenient dashboard UI and simple REST-ish API.",
-  "tipi_version": 2,
+  "description": "PocketBase gives the app you're building everything it needs behind the scenes: a database, user sign-in, file storage and a ready-made API. It's all one small program with one dashboard, so there is very little to set up or look after.",
+  "tipi_version": 3,
   "version": "0.40.6",
   "categories": [
     "development"
   ],
-  "short_desc": "Open Source backend for your next SaaS and Mobile app in 1 file",
+  "short_desc": "Open source backend for your next web or mobile app",
   "author": "PocketBase",
   "source": "https://github.com/pocketbase/pocketbase",
   "website": "https://pocketbase.io/",
   "url_suffix": "/_/",
   "form_fields": [
     {
+      "type": "random",
+      "label": "PocketBase password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
+    },
+    {
       "type": "text",
       "label": "PocketBase Admin Email",
       "required": false,
       "default": "admin@tipi.local",
       "env_variable": "PB_ADMIN_EMAIL"
-    },
-    {
-      "type": "random",
-      "label": "PocketBase password",
-      "min": 32,
-      "env_variable": "APP_PASSWORD"
     }
   ],
   "supported_architectures": [
@@ -36,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1792501505593,
-  "updated_at": 1794005949525,
+  "updated_at": 1798291655262,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

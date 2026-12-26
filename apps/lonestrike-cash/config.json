@@ -1,0 +1,71 @@
+{
+  "name": "LoneStrike Cash",
+  "available": true,
+  "port": 3023,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "lonestrike-cash",
+  "description": "LoneStrike Cash is a zero-fee solo mining pool for Bitcoin Cash that runs on your Runtipi. It mines against your own Bitcoin Cash Node, so if one of your miners finds a block, the whole reward goes to your address.",
+  "tipi_version": 1,
+  "version": "v3.9.30",
+  "categories": [
+    "finance"
+  ],
+  "short_desc": "Solo mine Bitcoin Cash with your own node",
+  "author": "LoneStrike Labs",
+  "source": "https://github.com/danhaus93-ops/umbrel-bch-apps",
+  "website": "https://github.com/danhaus93-ops/umbrel-bch-apps",
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "LoneStrike Cash password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "text",
+      "label": "Bitcoin Cash Node Node Ip",
+      "required": false,
+      "default": "bitcoin-cash-node-bitcoind",
+      "hint": "Hostname or IP of Bitcoin Cash Node on the Runtipi network (service bitcoin-cash-node-bitcoind)",
+      "env_variable": "APP_BITCOIN_CASH_NODE_NODE_IP"
+    },
+    {
+      "type": "number",
+      "label": "Bitcoin Cash Node Rpc Port",
+      "required": false,
+      "default": 8332,
+      "env_variable": "APP_BITCOIN_CASH_NODE_RPC_PORT"
+    },
+    {
+      "type": "text",
+      "label": "Bitcoin Cash Node Rpc User",
+      "required": false,
+      "default": "umbrel",
+      "env_variable": "APP_BITCOIN_CASH_NODE_RPC_USER"
+    },
+    {
+      "type": "password",
+      "label": "Bitcoin Cash Node rpc pass",
+      "required": false,
+      "default": "changeme",
+      "hint": "Match the credential configured in your Bitcoin Cash Node app",
+      "env_variable": "APP_BITCOIN_CASH_NODE_RPC_PASS"
+    },
+    {
+      "type": "number",
+      "label": "Bitcoin Cash Node Zmq Hashblock Port",
+      "required": false,
+      "default": 28332,
+      "env_variable": "APP_BITCOIN_CASH_NODE_ZMQ_HASHBLOCK_PORT"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1798291593041,
+  "updated_at": 1798291653041,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

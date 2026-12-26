@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "bffless",
-  "description": "BFFless is a self-hosted platform for hosting static websites and build artifacts from CI/CD pipelines.",
-  "tipi_version": 2,
+  "description": "BFFless is web hosting for websites and apps you build, on your own domain. Push from GitHub or drop in a folder, and the site is live.",
+  "tipi_version": 3,
   "version": "umbrel",
   "categories": [
     "development"
   ],
-  "short_desc": "Self-hosted static site hosting platform",
+  "short_desc": "Static site hosting, backend included",
   "author": "BFFless",
   "source": "https://github.com/bffless/ce",
   "website": "https://docs.bffless.app/deployment/umbrel/",
@@ -29,7 +29,7 @@
     "amd64"
   ],
   "created_at": 1792501489208,
-  "updated_at": 1794005949045,
+  "updated_at": 1798291648647,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

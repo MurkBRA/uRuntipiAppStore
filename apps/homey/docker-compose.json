@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "homey",
-      "image": "ghcr.io/athombv/homey-shs:13.6.0",
+      "image": "ghcr.io/athombv/homey-shs:13.6.1",
       "isMain": true,
       "internalPort": 4859,
       "privileged": true,

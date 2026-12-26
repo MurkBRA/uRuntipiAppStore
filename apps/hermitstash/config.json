@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "hermitstash",
-  "description": "HermitStash is a self-hosted file upload server with post-quantum encryption. Every file and database field is sealed with an ML-KEM-1024 + ECDH P-384 hybrid envelope and XChaCha20-Poly1305 before touching disk; passwords use Argon2id. Nothing is stored in plaintext, including database fields the operator never thinks of as sensitive.",
-  "tipi_version": 7,
+  "description": "HermitStash is encrypted file sharing, for sending files and collecting them. Upload files or whole folders, get a share link, and add a password or an expiry date. Every file is encrypted before it is written to disk.",
+  "tipi_version": 8,
   "version": "1.16.2",
   "categories": [
     "utilities",
     "data"
   ],
-  "short_desc": "Post-quantum encrypted self-hosted file sharing",
+  "short_desc": "Send and collect files with post-quantum encryption",
   "author": "dotCooCoo",
   "source": "https://github.com/dotCooCoo/hermitstash",
   "website": "https://hermitstash.com",
@@ -35,7 +35,7 @@
     "amd64"
   ],
   "created_at": 1792501497562,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291651793,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

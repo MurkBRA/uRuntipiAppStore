@@ -1,6 +1,6 @@
 services:
   akaunting:
-    image: akaunting/akaunting:3.3.1
+    image: akaunting/akaunting:3.3.3
     entrypoint:
       - bash
       - /umbrel-bootstrap

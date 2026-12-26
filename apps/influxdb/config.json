@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "influxdb",
-  "description": "InfluxDB is an open-source, high-performance time series database packaged with Chronograf, the official web-based visualization tool. Built specifically for handling high-frequency data, InfluxDB excels at managing and analyzing large volumes of timestamped information.",
-  "tipi_version": 5,
+  "description": "InfluxDB is a time series database, made for numbers that change over time, such as room temperatures, solar output, power use or server load. It saves every reading with its time, so you can look back on a day or a year. Chronograf, its official web interface, is included and already connected.",
+  "tipi_version": 6,
   "version": "1.11.4",
   "categories": [
     "development"
   ],
-  "short_desc": "High performance time series database",
+  "short_desc": "Save readings over time and query them like SQL",
   "author": "InfluxData",
   "source": "https://github.com/influxdata/influxdb",
   "website": "https://www.influxdata.com/",
@@ -40,7 +40,7 @@
     "amd64"
   ],
   "created_at": 1792501498202,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291651988,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

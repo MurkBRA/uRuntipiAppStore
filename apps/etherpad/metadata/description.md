@@ -1,25 +1,31 @@
 # Etherpad
 
-> An intuitive tool for real-time collaborative writing
+> Write documents together in real time
 
-⚙️ The admin panel for Etherpad is accessible at "http://<IP-DO-SERVIDOR>:9002/admin/". You can find your unique credentials by right-clicking on the Etherpad app icon on the Runtipi homescreen and selecting "Show default credentials".
+Etherpad is a collaborative text editor that everyone can type in at the same time.
 
-📝 Etherpad is an open-source, web-based collaborative real-time editor that enables multiple users to simultaneously edit a document from different locations. It's particularly valuable for teamwork, group projects, or situations where many people need to contribute to the same document at once. One of Etherpad's standout features is its live collaboration functionality - as users make changes, those changes appear in real-time for all participants, with each user's contributions color-coded to distinguish them.
+To let people without your Runtipi password join in or open a read-only link, right-click Etherpad on your Runtipi home screen, open Settings and turn off "Require Runtipi login". Etherpad has no accounts of its own, so anyone who can reach it can then create documents, and open and edit any document whose name they know or guess. The admin panel still asks for its own password.
 
-The platform is designed to be simple and intuitive, with a clean and straightforward interface that emphasizes writing and editing. Etherpad doesn't require users to sign up or install any software, making it easy for anyone to start collaborating quickly.
+Each person picks a color, and everything they write is highlighted in it, so you can always see who wrote what. It works well for meeting notes, plans, shopping lists, agendas and first drafts.
 
-Another key feature of Etherpad is its version history system, which allows users to view and revert to previous versions of the document. This ensures that changes can be tracked and recovered if necessary, making it a useful tool for managing long-term collaborative projects.
+Etherpad keeps the whole history of every document. Press play to watch it being written from the first word, drag the slider to any moment, and star the versions you want to find again.
 
-As an open-source tool, Etherpad offers flexibility in how it's used. Users can run it on their own servers for greater control and customization or simply use a public instance hosted by various service providers. The platform is highly extensible, with plugins available for additional features like embedding images, adding task lists, or even integrating with other tools.
+What you can do:
+- Write together live, on a computer or a phone
+- Chat right next to the text
+- Share a read-only link when people should read but not edit
+- Import text and HTML files, and export to Word, HTML or plain text
+- Switch to dark mode, and change the language or font
+- Install plugins from the admin panel to add things like headings
 
-Etherpad has gained popularity in academic, business, and development environments for its simple yet effective collaboration features. Whether you're writing meeting notes, drafting a report, or brainstorming ideas with a team, Etherpad offers a powerful and user-friendly solution for collaborative writing.
+The admin panel is at http://<IP-DO-SERVIDOR>:9002/admin/. To see its login, right-click Etherpad on your Runtipi home screen, open Settings and find "Default credentials".
 
 ## Default Credentials
 - **Username**: `admin`
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
 
 ## Links
-- **Upstream Version**: `3.3.24`
+- **Upstream Version**: `3.4.0`
 - **Website**: https://etherpad.org/
 - **Source Repository**: https://github.com/ether/etherpad
 - **Support**: https://github.com/ether/etherpad/issues

@@ -1,10 +1,22 @@
 # Just. Download.
 
-> Download torrents. Just. Download.
+> Search and download torrents from one page
 
-Just Download allows you to easily download movies, books, games, etc. from your favourite indexers. It acts as a bridge between a Torznab feed (Jackett is recommended for making these) and transmission.
+Just. Download. is a torrent search box. Type a name and it searches every torrent source you've added, then lists what it finds with the size and the number of seeders and peers. Press Download, and Transmission saves it to your Runtipi. You can follow the progress on the same page.
 
-You just search, press download and you're done!
+It's a simpler choice than Sonarr or Radarr when you just want to find something and download it. There's no library to set up and there are no rules to learn.
+
+To set it up with Jackett:
+
+1. Install Jackett from the Runtipi App Store and add the torrent sites you want to search.
+
+2. In Just. Download., press Configure, then Add.
+
+3. Paste this as the Torznab URL, including the last slash: http://jackett:9117/api/v2.0/indexers/all/results/torznab/
+
+4. Paste the API key shown at the top of Jackett's page, then press Save.
+
+Transmission is already connected.
 
 ## Inter-App Connections
 

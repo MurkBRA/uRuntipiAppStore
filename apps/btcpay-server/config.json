@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "btcpay-server",
-  "description": "BTCPay Server is a payment processor that allows you to receive payments in Bitcoin (and altcoins) directly, with no fees, transaction cost or a middleman. It is a non-custodial invoicing system which eliminates the involvement of a third-party.",
-  "tipi_version": 6,
-  "version": "2.4.7",
+  "description": "BTCPay Server is a free, open-source payment processor for Bitcoin and Lightning. Customers scan a QR code and the payment goes straight to your own wallet. No processor holds your money, takes a cut or has to approve your account. Bitcoin and Lightning network fees still apply.",
+  "tipi_version": 7,
+  "version": "2.5.1",
   "categories": [
     "finance"
   ],
-  "short_desc": "Accept Bitcoin payments with 0 fees & no 3rd party",
+  "short_desc": "Accept Bitcoin with no processing fees or middleman",
   "author": "BTCPay Server Foundation",
   "source": "https://github.com/btcpayserver/btcpayserver",
   "website": "https://btcpayserver.org",
@@ -113,7 +113,7 @@
     "amd64"
   ],
   "created_at": 1792501491490,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291649325,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

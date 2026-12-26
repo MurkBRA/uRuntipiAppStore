@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "pearcircle-seeder",
-  "description": "Run a blind seeder for your PearCircle circles on your Runtipi so their history stays in sync even when every phone is offline.",
-  "tipi_version": 2,
+  "description": "PearCircle shares your location with family and friends straight from phone to phone, so a circle only catches up when two phones are awake at the same time. PearCircle Seeder fills that gap. Your Runtipi holds each circle's latest encrypted updates, and any phone that wakes up can catch up from it, even while everyone else's is asleep.",
+  "tipi_version": 3,
   "version": "1.1.4",
   "categories": [
     "network"
@@ -20,7 +20,7 @@
     "amd64"
   ],
   "created_at": 1792501505044,
-  "updated_at": 1794005949497,
+  "updated_at": 1798291654991,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

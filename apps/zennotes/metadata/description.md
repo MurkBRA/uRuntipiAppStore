@@ -2,23 +2,23 @@
 
 > A keyboard-first Markdown workspace for notes
 
-📝 ZenNotes is a powerful note-taking application for creating, editing, and organizing Markdown notes. It helps users build structured knowledge collections, connect related ideas, and quickly find information through full-text search.
+ZenNotes is a Markdown notes app you can drive entirely from the keyboard. Every note is a plain .md file in its vault, so your notes stay readable by any other Markdown tool, and existing Obsidian vaults open as they are, with their folders and wikilinks intact.
 
-Notes can be organized with tags, task lists, Wikilinks, and backlinks. Links in the [[Note Name]] format connect related notes, while backlinks show which other notes reference the currently opened page. Daily and weekly notes make it easy to record tasks, events, ideas, and recurring information.
+Find any note with Ctrl+P, run any command from the command palette, and edit with a full Vim mode with motions, macros and registers. Open notes side by side in split views, or switch to Zen mode to hide everything but the page.
 
-ZenNotes provides extensive keyboard navigation with Vim commands, customizable shortcuts, macros, and registers. Multiple notes can be opened side by side in split views, while frequently used notes can be pinned and kept visible for quick reference.
+Link notes with [[Note Name]] wikilinks, see which notes point back to the one you have open, and explore how everything connects on Atlas, a map of all your notes grouped by folder. Daily and weekly notes give journals, plans and recurring entries a home.
 
-The application supports mathematical formulas, diagrams, and graphical visualizations. KaTeX can be used to display equations, while Mermaid, TikZ, JSXGraph, and function plots allow users to create flowcharts, technical drawings, mathematical illustrations, and interactive graphics.
+Every checkbox in every note feeds one Tasks view, with a list, a calendar and a Kanban board. Add a due date or a priority right in the line and the task lands in the right place.
 
-An integrated preview renders formatted text, tables, task lists, formulas, and diagrams directly within the application. Existing Markdown collections and Obsidian vaults can also be used, preserving current folder structures, Wikilinks, and connected notes.
+Notes render as you write: tables, callouts, task lists, KaTeX maths, and Mermaid, TikZ, JSXGraph and function plot diagrams.
 
-ZenNotes also includes a command-line tool for searching, opening, creating, and processing notes. Its integrated MCP server allows compatible AI assistants to search, summarize, connect, and help edit information stored within the note collection.
+ZenNotes also includes an MCP server that lets compatible AI assistants search your notes and, if you allow it, comment on or edit them. It is off by default: to turn it on, right-click ZenNotes on your home screen and open Settings > Advanced > Environment variables.
 
 ## Default Credentials
 - **Password**: `${APP_PASSWORD}`
 
 ## Links
-- **Upstream Version**: `2.97.0`
+- **Upstream Version**: `2.102.1`
 - **Website**: https://zennotes.org/
 - **Source Repository**: https://github.com/ZenNotes/zennotes
 - **Support**: https://github.com/ZenNotes/zennotes/issues

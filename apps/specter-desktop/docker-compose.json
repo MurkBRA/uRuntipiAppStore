@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "specter-desktop",
-      "image": "ghcr.io/cryptoadvance/specter-desktop:v2.4.0",
+      "image": "ghcr.io/cryptoadvance/specter-desktop:v2.5.0",
       "isMain": true,
       "internalPort": 25441,
       "addToMainNetwork": true,
@@ -12,6 +12,11 @@
       "command": [
         "--host=0.0.0.0",
         "--specter-data-folder=/data"
+      ],
+      "entrypoint": [
+        "python3",
+        "-c",
+        "import json, os, sys\nconfig = \"/data/config.json\"\ntry:\n    if os.path.exists(config) and os.path.exists(\"/data/nodes/bitcoin_core.json\"):\n        with open(config) as f:\n            data = json.load(f)\n        if data.get(\"active_node_alias\") is None:\n            data[\"active_node_alias\"] = \"bitcoin_core\"\n            with open(config + \".tmp\", \"w\") as f:\n                json.dump(data, f, indent=4)\n            os.replace(config + \".tmp\", config)\nexcept Exception as error:\n    print(\"Could not save the active node:\", error, flush=True)\nos.execvp(\"python3\", [\"python3\", \"-m\", \"cryptoadvance.specter\", \"server\"] + sys.argv[1:])\n"
       ],
       "environment": [
         {

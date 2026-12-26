@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "specter-desktop",
-  "description": "Specter Desktop can be used to connect to the Bitcoin Core running on your Runtipi or an Electrum Server. It functions as a watch-only coordinator for multi-signature and single-key Bitcoin wallets. At the moment Specter Desktop is working with all major hardware wallets including:",
-  "tipi_version": 7,
-  "version": "2.4.0",
+  "description": "Specter Desktop is a bitcoin wallet that can need more than one hardware wallet to spend. This is called multisig. With a 2 out of 3 wallet, a stolen device can't move your coins, and losing one doesn't lock you out as long as you have the wallet's backup.",
+  "tipi_version": 8,
+  "version": "v2.5.0",
   "categories": [
     "finance"
   ],
-  "short_desc": "Multisig with hardware wallets made easy",
+  "short_desc": "Bitcoin multisig with the hardware wallets you own",
   "author": "Crypto Advance",
   "source": "https://github.com/cryptoadvance/specter-desktop",
   "website": "https://specter.solutions",
@@ -51,7 +51,7 @@
     "amd64"
   ],
   "created_at": 1792501509650,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291656637,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

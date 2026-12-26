@@ -1,18 +1,23 @@
 # Public Pool's Web
 
-> Modern web interface for managing your Public Pool's data
+> Miner hashrate charts and temperatures for Public Pool
 
-Public Pool's Web provides a sleek, user-friendly interface for managing and monitoring your Public Pool's data. 
+Public Pool's Web is a second mining dashboard for the Public Pool app on your Runtipi. It checks your pool every minute and charts how your miners are doing.
 
-Built with Rails 8.1 and modern web technologies, it offers real-time updates, detailed analytics, and comprehensive pool management features.
+See your total hashrate, or open one miner to see its own chart. Switch between the last hour, 4 hours, day and 7 days. Each miner also shows its best difficulty, when it started and when it was last seen.
 
-Features:
-  - Add user
-  - Add worker
-  - Change theme
-  - Sidekiq web interface ( to check background jobs, usually you do not mess with it )
+Give a miner's IP address and its temperature appears next to its hashrate. This works with Bitaxe and other miners that run AxeOS or software based on it.
 
-This is a hobby project!
+Keep several Bitcoin addresses on one page, for example yours and a friend's who mines on your pool. There are light, dark and black themes.
+
+To set it up:
+  - Add user: enter the Bitcoin address you mine to
+  - Add worker: enter the miner's name exactly as it appears in Public Pool
+
+
+Charts keep up to 7 days of history when you have two or more miners. With only one miner, this version clears its chart every night.
+
+This is a hobby project.
 
 ## Inter-App Connections
 

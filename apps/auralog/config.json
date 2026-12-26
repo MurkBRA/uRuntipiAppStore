@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "auralog",
-  "description": "AuraLog is a privacy-first journaling app that runs entirely on your Runtipi. Your entries are stored on your device and never leave your local network — except when you explicitly trigger an AI feature.",
-  "tipi_version": 1,
+  "description": "AuraLog is a private journal that can read your entries back to you. Each entry gets a journey (Personal, Work, Reading, Creative, Learning or Health), a mood and an energy level, and everything is saved on your Runtipi.",
+  "tipi_version": 2,
   "version": "1.1.3",
   "categories": [
     "ai"
@@ -20,7 +20,7 @@
     "amd64"
   ],
   "created_at": 1796300453769,
-  "updated_at": 1796300513769,
+  "updated_at": 1798291648439,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

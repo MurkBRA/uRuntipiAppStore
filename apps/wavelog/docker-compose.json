@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "wavelog",
-      "image": "ghcr.io/wavelog/wavelog:3.2.6",
+      "image": "ghcr.io/wavelog/wavelog:3.2.7",
       "isMain": true,
       "internalPort": 80,
       "environment": [

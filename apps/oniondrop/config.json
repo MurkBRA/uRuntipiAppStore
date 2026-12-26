@@ -1,0 +1,27 @@
+{
+  "name": "OnionDrop",
+  "available": true,
+  "port": 8397,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "oniondrop",
+  "description": "OnionDrop lets people send you files and messages privately over Tor. It uses the official OnionShare engine to give each inbox its own onion address, which senders open in Tor Browser. They don't need an account, their IP address stays hidden, and nothing passes through a third-party cloud service.",
+  "tipi_version": 1,
+  "version": "0.2.0",
+  "categories": [
+    "utilities",
+    "data"
+  ],
+  "short_desc": "A private file drop powered by OnionShare",
+  "author": "dennysubke",
+  "source": "https://github.com/dennysubke/oniondrop",
+  "website": "https://github.com/dennysubke/oniondrop",
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1798291594201,
+  "updated_at": 1798291654201,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

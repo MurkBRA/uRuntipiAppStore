@@ -5,14 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "threema",
-  "description": "📱 Threema Web is a secure and convenient way to use the Threema messaging app directly from a web browser while maintaining full end-to-end encryption. By scanning a QR code with the Threema app, users establish a direct connection between their smartphone and computer, ensuring that no messages or metadata are stored on external servers. The communication is handled via WebRTC, which enables a private and encrypted peer-to-peer connection.",
-  "tipi_version": 2,
+  "description": "Threema Web brings the Threema chats on your phone to your browser, so you can write on a real keyboard and see everything on a bigger screen. Open it, scan the QR code with the Threema app, and your chats appear.",
+  "tipi_version": 3,
   "version": "2.6.5",
   "categories": [
-    "utilities",
-    "data"
+    "social"
   ],
-  "short_desc": "An intuitive and secure web client for Threema users",
+  "short_desc": "The Threema messenger in your browser",
   "author": "Threema GmbH",
   "source": "https://github.com/threema-ch/threema-web",
   "website": "https://threema.ch/",
@@ -21,7 +20,7 @@
     "amd64"
   ],
   "created_at": 1792501511286,
-  "updated_at": 1794005949687,
+  "updated_at": 1798291657180,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "core-lightning-rtl",
-      "image": "shahanafarooqui/rtl:v0.15.18",
+      "image": "shahanafarooqui/rtl:v0.15.19",
       "isMain": true,
       "internalPort": 3000,
       "addToMainNetwork": true,

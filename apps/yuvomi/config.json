@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "yuvomi",
-  "description": "Yuvomi is a self-hosted, privacy-focused family planner that bundles everything a household needs into a single fast PWA — no cloud, no tracking, no ads.",
-  "tipi_version": 11,
-  "version": "2.99.0",
+  "description": "Yuvomi is one place for everything a household has to keep track of. Each person gets their own account and color, and the overview shows who has to be where today.",
+  "tipi_version": 12,
+  "version": "2.101.1",
   "categories": [
     "utilities",
     "data"
   ],
-  "short_desc": "Self-hosted family planner — calendar, tasks, shopping, meals & budget",
+  "short_desc": "A shared calendar, chores, meals and budget for the family",
   "author": "Ulas Kalayci",
   "source": "https://github.com/ulsklyc/yuvomi",
   "website": "https://github.com/ulsklyc/yuvomi",
@@ -30,7 +30,7 @@
     "amd64"
   ],
   "created_at": 1792501513448,
-  "updated_at": 1796729005164,
+  "updated_at": 1798291658062,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

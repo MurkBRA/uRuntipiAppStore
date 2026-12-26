@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "sv2-ui",
-  "description": "Stratum V2 UI is a setup wizard and monitoring dashboard for running a Stratum V2 mining stack on Runtipi. It guides you through pool mining, solo mining, and Job Declaration flows where your Bitcoin node can provide custom block templates.",
-  "tipi_version": 5,
+  "description": "Stratum V2 UI moves the miners you already own to Stratum V2, the newer and more secure way for miners and pools to talk. Your miners keep their current firmware and connect to your Runtipi, which translates for them and speaks encrypted Stratum V2 to your pool.",
+  "tipi_version": 6,
   "version": "v0.8.2",
   "categories": [
     "finance"
   ],
-  "short_desc": "Setup and monitor Stratum V2 mining",
+  "short_desc": "Set up and monitor Stratum V2 mining",
   "author": "The Stratum V2 Developers",
   "source": "https://github.com/stratum-mining/sv2-ui",
   "website": "https://stratumprotocol.org/",
@@ -29,7 +29,7 @@
     "amd64"
   ],
   "created_at": 1792501510463,
-  "updated_at": 1795458554129,
+  "updated_at": 1798291656963,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

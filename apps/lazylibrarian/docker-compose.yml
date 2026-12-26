@@ -1,6 +1,6 @@
 services:
   lazylibrarian:
-    image: ghcr.io/linuxserver/lazylibrarian:dea688c7-ls414
+    image: ghcr.io/linuxserver/lazylibrarian:0079ba73-ls429
     volumes:
       - ${APP_DATA_DIR}/data/config:/config
       - ${APP_DATA_DIR}/data/downloads:/downloads

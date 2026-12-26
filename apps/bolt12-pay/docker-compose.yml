@@ -1,6 +1,6 @@
 services:
   bolt12-pay:
-    image: alex71btc/bolt12-pay:0.4.3
+    image: alex71btc/bolt12-pay:0.4.5.1
     volumes:
       - ${APP_DATA_DIR}/data:/data
       - ${APP_DATA_DIR}/data/data/lnd-unavailable:/lnd:ro
@@ -12,6 +12,10 @@ services:
       - SECRETS_JSON_PATH=/data/config/secrets.json
       - PAY_UI_SESSION_TTL=1800
       - CORS_ORIGINS=*
+      - BOLT12_PAY_RELAY_NETWORK=1
+      - BOLT12_PAY_RELAY_CLIENT_BIND=0.0.0.0
+      - BOLT12_PAY_RELAY_CLIENT_PORT=18476
+      - BOLT12_PAY_RELAY_PROXY_TARGET=bolt12-pay:18476
       - BOLT12_PAY_MANAGE_LNDK=true
       - BOLT12_PAY_STATIC_LND_MOUNT=${BOLT12_PAY_STATIC_LND_MOUNT}
       - LNDK_CLI=/usr/local/bin/lndk-cli

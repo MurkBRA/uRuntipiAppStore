@@ -1,14 +1,16 @@
 # Mazanoke
 
-> A self-hosted local image optimizer
+> Compress and convert photos without uploading them
 
-Mazanoke is a privacy focused image optimizer that runs entirely in the browser without relying on external servers. Developed as a Progressive Web App (PWA), it offers a seamless offline experience and can be installed directly on your device for quick access.
+Mazanoke is an image optimizer that makes your photos smaller, so they fit in an email, an upload form or a web page. The work happens in your own browser: your photos are never sent to an online converter, or even to your Runtipi.
 
-The app lets users optimize and convert images without compromising their privacy. All tasks such as adjusting quality, resizing to specific dimensions, converting formats, and compressing files are performed locally on the device. Supported formats include JPEG, PNG, WebP, as well as SVG and GIF which are converted to optimized PNGs.
+Drop, browse or paste in one image or a whole batch. Set the quality, or aim for a file size and limit the width and height. Then download the results one by one, or all together as a ZIP.
 
-Mazanoke features a responsive and intuitive interface that works smoothly across desktops, tablets, and smartphones. It automatically adapts to the system’s dark or light mode for a comfortable user experience.
+It converts too. Open HEIC photos from an iPhone, along with JPG, PNG, WebP, AVIF, TIFF, GIF, SVG and ICO, and save them as JPG, PNG, WebP or ICO.
 
-Released under the GPL 3.0 license, Mazanoke is open source and made for people who want powerful image tools while keeping full control over their data.
+Every copy comes out without the hidden details a photo carries, such as where and when it was taken and with which camera.
+
+Works on phones and tablets as well as computers, in a dark or light theme.
 
 ## Links
 - **Upstream Version**: `1.1.7`

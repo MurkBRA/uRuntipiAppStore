@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "jotty",
-  "description": "Tired of bloated, cloud-based to-do apps? Jotty is a lightweight alternative for managing your personal checklists and notes.",
-  "tipi_version": 6,
-  "version": "1.30.0",
+  "description": "Jotty keeps your checklists and notes together in one simple app, from tonight's groceries to a whole house move. Everything you write is saved as a plain Markdown file, so you can open it in any text editor and take it with you.",
+  "tipi_version": 7,
+  "version": "1.32.0",
   "categories": [
     "utilities",
     "data"
   ],
-  "short_desc": "A simple app, for your checklists and notes",
+  "short_desc": "Your to-do lists and notes in one simple app",
   "author": "fccview",
   "source": "https://github.com/fccview/jotty",
   "website": "https://jotty.page",
@@ -35,7 +35,7 @@
     "amd64"
   ],
   "created_at": 1792501498767,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291652252,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

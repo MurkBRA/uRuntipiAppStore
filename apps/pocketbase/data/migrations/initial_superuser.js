@@ -6,10 +6,9 @@ migrate((app) => {
 
   let record = new Record(superusers)
 
-  // note: the values can be eventually loaded via $os.getenv(key)
-  // or from a special local config file
   record.set("email", $os.getenv("PB_ADMIN_EMAIL") || "admin@tipi.local")
-  record.set("password", $os.getenv("APP_PASSWORD") || "tipi-pocketbase")
+  // Older packages restoring data from a newer template lack the variable.
+  record.set("password", $os.getenv("UMBREL_INITIAL_PASSWORD") || "umbrel-pocketbase")
 
   app.save(record)
 }, (app) => { // optional revert operation

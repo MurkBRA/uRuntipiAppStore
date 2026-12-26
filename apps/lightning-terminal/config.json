@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "lightning-terminal",
-  "description": "Lightning Terminal is the easiest way to manage inbound and outbound liquidity on the Lightning Network. Keep your channels open and the funds flowing. It provides a visual interface for interacting with your channels and balances using Loop.",
-  "tipi_version": 7,
-  "version": "0.17.11",
+  "description": "Lightning Terminal shows how much each of your Lightning channels can send and receive, and gives you the tools to fix the ones that are out of balance. It's made by Lightning Labs, the team behind LND.",
+  "tipi_version": 8,
+  "version": "0.18.0",
   "categories": [
     "finance"
   ],
-  "short_desc": "The easiest way to manage channel liquidity",
+  "short_desc": "Balance liquidity across your Lightning channels",
   "author": "Lightning Labs",
   "source": "https://github.com/lightninglabs/lightning-terminal",
   "website": "https://lightning.engineering",
@@ -69,7 +69,7 @@
     "amd64"
   ],
   "created_at": 1792501500228,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291652805,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -1,21 +1,23 @@
 # BFFless
 
-> Self-hosted static site hosting platform
+> Static site hosting, backend included
 
-BFFless is a self-hosted platform for hosting static websites and build artifacts from CI/CD pipelines.
+BFFless is web hosting for websites and apps you build, on your own domain. Push from GitHub or drop in a folder, and the site is live.
 
-Key Features:
-  - Upload static sites via CLI, API, or GitHub Actions
-  - Instant deployments with unique URLs per commit
-  - Deployment aliases for staging, production, and custom environments
-  - Custom domain support with subdomain routing
-  - Built-in admin dashboard for managing deployments
-  - Privacy-focused: All data stays on your Runtipi
+It also gives a simple site the parts that normally need a server, set up from a dashboard instead of in code:
+  - Forms that save what people send
+  - Logins, with users and groups
+  - Stored data you can search, edit and export
+  - File uploads, emails and scheduled jobs
+  - Connections to outside APIs, with your keys kept off the page
+  - AI chat using your own OpenAI, Anthropic or Google key
 
 
-Perfect for developers who want full control over their static site hosting without relying on external services.
+Every version you publish gets its own link, so you can check it before it goes live. If something breaks, point your live address back at an earlier version. You can also split visitors between two designs, or keep a site private and open it only to people with a login or a share link.
 
-Note: This app requires a Cloudflare Tunnel for external domain access. Internal access shows setup instructions.
+Ready-made apps can be installed from inside BFFless too, such as Handoff for sharing files and Rivulet for reading RSS feeds.
+
+You'll need a domain on Cloudflare and the Cloudflare Tunnel app. After installing, open BFFless to see the setup steps, which include running one command over SSH.
 
 ## Inter-App Connections
 

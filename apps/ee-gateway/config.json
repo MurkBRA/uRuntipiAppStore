@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "ee-gateway",
-  "description": "EE Gateway turns your Runtipi into a self-hosted Bluetooth gateway for open BLE networks.",
-  "tipi_version": 3,
+  "description": "EE Gateway lets your Runtipi listen for small Bluetooth tags nearby, the kind fitted to parcels, pallets, tools and sensors, and pass their messages on so their owners know where they are.",
+  "tipi_version": 4,
   "version": "0.6.5",
   "categories": [
     "network"
@@ -20,7 +20,7 @@
     "amd64"
   ],
   "created_at": 1792501494848,
-  "updated_at": 1798226631042,
+  "updated_at": 1798291650529,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

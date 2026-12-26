@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "trek",
+      "image": "mauriceboe/trek:5.3.0",
+      "isMain": true,
+      "internalPort": 3000,
+      "environment": [
+        {
+          "key": "ENCRYPTION_KEY",
+          "value": "${APP_SEED}"
+        },
+        {
+          "key": "ADMIN_EMAIL",
+          "value": "${ADMIN_EMAIL}"
+        },
+        {
+          "key": "ADMIN_PASSWORD",
+          "value": "${APP_PASSWORD}"
+        },
+        {
+          "key": "APP_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "COOKIE_SECURE",
+          "value": "false"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/app",
+          "containerPath": "/app/data"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/uploads",
+          "containerPath": "/app/uploads"
+        }
+      ]
+    }
+  ]
+}

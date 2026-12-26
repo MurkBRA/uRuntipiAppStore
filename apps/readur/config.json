@@ -5,15 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "readur",
-  "description": "📄 Readur is a powerful and modern document management system designed to help individuals and teams efficiently organize, process, and access their digital documents. It combines a high-performance backend with a sleek and intuitive web interface to deliver a smooth and reliable user experience.",
-  "tipi_version": 8,
-  "version": "3.1.5",
+  "description": "Readur is an OCR document manager. It reads your scans, photos and PDFs, then lets you find any of them by the words inside. Search for \"hallway paint\" and up comes the receipt, the paint card and the decorator's invoice, with the matching words highlighted.",
+  "tipi_version": 9,
+  "version": "3.2.0",
   "categories": [
-    "photography",
     "utilities",
     "data"
   ],
-  "short_desc": "An intuitive OCR platform for documents",
+  "short_desc": "Search the words inside your scans, photos and PDFs",
   "author": "Jon Fuller",
   "source": "https://github.com/readur/readur",
   "website": "https://github.com/readur/readur",
@@ -43,7 +42,7 @@
     "amd64"
   ],
   "created_at": 1792501506499,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291655752,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

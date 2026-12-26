@@ -1,6 +1,6 @@
 services:
   bassin:
-    image: ghcr.io/blockdyor/bassin-ui:4eaec46
+    image: ghcr.io/blockdyor/bassin-ui:5cfae74
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data/config:/config
@@ -56,7 +56,7 @@ services:
       add_to_main_network: true
     restart: 'no'
   bassin-ckpool:
-    image: ghcr.io/blockdyor/docker-ckpool-solo:v1.9.0-1
+    image: ghcr.io/blockdyor/docker-ckpool-solo:v1.9.0-2
     command:
       - '-k'
       - '-B'

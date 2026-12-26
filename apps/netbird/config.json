@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "netbird",
-  "description": "NetBird is a secure networking platform that creates private, peer-to-peer connections between devices using encrypted communication channels. It builds a trusted network layer that allows seamless and direct communication without exposing data to intermediaries. Every connection is protected with modern encryption standards and managed automatically through a zero trust security model that authenticates identities rather than networks.",
-  "tipi_version": 10,
+  "description": "NetBird puts your Runtipi, phone, laptop and other devices on one private network, so you can open Runtipi and your apps from anywhere as if you were at home. There are no ports to open on your router, and nothing is put on the public internet.",
+  "tipi_version": 11,
   "version": "1.30.7-alpine",
   "categories": [
     "network",
     "security"
   ],
-  "short_desc": "An adaptive client for Zero Trust Networking",
+  "short_desc": "Reach your Runtipi from anywhere on a private network",
   "author": "NetBird",
   "source": "https://github.com/netbirdio/netbird",
   "website": "https://netbird.io/",
@@ -35,7 +35,7 @@
     "amd64"
   ],
   "created_at": 1792501502864,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291653832,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

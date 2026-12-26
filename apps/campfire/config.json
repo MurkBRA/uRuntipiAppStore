@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "campfire",
-  "description": "Campfire is a web-based chat application for teams. Run your own private chat server with all the features you need.",
-  "tipi_version": 10,
-  "version": "1.7.0",
+  "description": "Campfire is group chat with the basics done right: rooms, direct messages, mentions, file sharing and search. It is free and open source, with no per-user fees, and your messages and files are stored on your Runtipi.",
+  "tipi_version": 11,
+  "version": "1.11.0",
   "categories": [
     "social"
   ],
-  "short_desc": "Self-hosted chat for teams",
+  "short_desc": "Simple team chat without a subscription",
   "author": "basecamp",
   "source": "https://github.com/basecamp/once-campfire",
   "website": "https://once.com/campfire",
@@ -62,7 +62,7 @@
     "amd64"
   ],
   "created_at": 1792501491867,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291649558,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

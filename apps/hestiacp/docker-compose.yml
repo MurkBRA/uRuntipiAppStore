@@ -8,7 +8,7 @@ services:
       internal_port: 8081
       is_main: true
   hestiacp-hestia:
-    image: ghcr.io/ptrinh/hestiacp:build-46609422088-web
+    image: ghcr.io/ptrinh/hestiacp:build-50331234722-web
     ports:
       - 9088:80/tcp
       - 9448:443/tcp

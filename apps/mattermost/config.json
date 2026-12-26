@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "mattermost",
-  "description": "🚉 Mattermost is an open-source platform designed for secure collaboration throughout the software development lifecycle.",
-  "tipi_version": 7,
-  "version": "12.1.1",
+  "description": "Mattermost is team chat you host yourself. Conversations are organized into channels, long discussions move into threads, and your messages and files are stored on your Runtipi. If you have used Slack or Microsoft Teams, it will feel familiar.",
+  "tipi_version": 8,
+  "version": "12.2.1",
   "categories": [
     "social"
   ],
-  "short_desc": "Team Chat, Open Source, Self-Hosted",
+  "short_desc": "Open-source alternative to Slack",
   "author": "Mattermost",
   "source": "https://github.com/mattermost/mattermost",
   "website": "https://mattermost.com",
@@ -34,7 +34,7 @@
     "amd64"
   ],
   "created_at": 1794010929634,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291653270,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

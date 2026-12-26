@@ -5,9 +5,9 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "miner-sentinel",
-  "description": "MinerSentinel is a self-hosted monitoring solution for Bitcoin home miners. It unifies Bitaxe, Avalon, NMAxe, NerdNOS, and other makes into one device registry and dashboard for fleet performance, hardware health, pool stats, cost analysis, Activity alerts, and per-device Controls—with all data stored locally.",
-  "tipi_version": 5,
-  "version": "v1.2.0",
+  "description": "Keep an eye on all your home Bitcoin miners from one dashboard. MinerSentinel tracks the hashrate, temperature, power use and shares of each miner, alerts you when something goes wrong, and can restart a miner that has frozen.",
+  "tipi_version": 6,
+  "version": "1.2.1",
   "categories": [
     "finance"
   ],
@@ -42,7 +42,7 @@
     "amd64"
   ],
   "created_at": 1792501502104,
-  "updated_at": 1796733676673,
+  "updated_at": 1798291653355,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

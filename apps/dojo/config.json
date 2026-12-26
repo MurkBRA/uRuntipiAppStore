@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "dojo",
-  "description": "Dojo indexes your own wallets against your own Bitcoin node, so the addresses and balances you look up never leave your Runtipi. Pair a wallet to it and nobody else learns which coins are yours.",
-  "tipi_version": 4,
+  "description": "Dojo is a private server for your Bitcoin wallets. It connects Ashigaru and Sentinel to your own Bitcoin node, so your balances and history come from your Runtipi instead of a server run by a stranger who can see every account you look up.",
+  "tipi_version": 5,
   "version": "1.30.0",
   "categories": [
     "finance"
@@ -171,7 +171,7 @@
     "amd64"
   ],
   "created_at": 1796300454241,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291650379,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

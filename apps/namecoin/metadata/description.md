@@ -1,19 +1,23 @@
 # Namecoin Core
 
-> Run a Namecoin full node — the first Bitcoin fork, powering decentralized DNS and identity
+> Run your own full node for .bit domains and identities
 
-Namecoin is a decentralized, open source information registration and transfer system based on the Bitcoin cryptocurrency. It was the first fork of Bitcoin and the first to implement merged mining and a decentralized DNS.
+Namecoin is a blockchain for names. Launched in 2011 as the first project forked from Bitcoin, it lets you register a name that is controlled by your private key instead of a registrar. A name can be a .bit domain, holding details such as an IP or onion address, or an identity, holding details such as a Nostr public key.
 
-Namecoin Core is the reference full node implementation. Running your own Namecoin node allows you to independently verify the Namecoin blockchain, register and manage .bit domain names, store identity information, and transact NMC without trusting any third party.
+Namecoin Core is the reference full node. It downloads and checks the entire Namecoin blockchain on your Runtipi, so you can look up any name without relying on someone else's server.
 
 Key features:
-- Full blockchain validation and peer-to-peer networking
-- Automatic peer discovery over Tor, I2P, and clearnet
-- Name registration, lookup, update, and renewal via RPC
-- Built-in wallet for NMC transactions
-- Merged mining support (mine NMC alongside BTC)
+- Look up any name to see its value, address, and blocks left until it expires
+- Follow sync progress, connections, and disk usage in the app, or add Runtipi widgets
+- Connect Namecoin-aware apps such as Amethyst over your local network or Tor
+- Register, update, and renew names, and use the built-in NMC wallet, over RPC
+- Merge-mine NMC alongside Bitcoin with compatible mining software
+- Connect to peers over clearnet, Tor, and I2P
 
-The Namecoin blockchain is significantly smaller than Bitcoin's, making it practical to run a full archival node even on modest hardware like a Raspberry Pi.
+Good to know:
+- The app's page is for status, name lookups, and connection details. Registering names and using the wallet requires RPC commands or compatible software.
+- Names expire after 36,000 blocks (about eight months) unless you renew them.
+- Most web browsers need extra software to open .bit domains.
 
 ## Links
 - **Upstream Version**: `32.1`

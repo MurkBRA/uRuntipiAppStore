@@ -2,7 +2,7 @@
 
 > Autopilot for renting hashrate to mine on Ocean Mining
 
-PROJECT STATUS (August 2026): this app is in maintenance mode in its current SHA-256 form. It keeps working, and fixes may still ship, but the developer has personally stepped back from SHA-256 mining and no new SHA-256 features are planned - read this before building your setup around future feature work. Full reasoning: https://github.com/rdouma/hashrate-autopilot/discussions/377
+⚠️ This app stops working at the end of 2026, when Braiins switches off the API it uses. After that it can't place, change or cancel bids, so manage any open bids directly on Braiins. Braiins no longer issues the tokens this app needs, so you can only connect it if you already have one. No further updates are planned. Details: https://github.com/rdouma/hashrate-autopilot/discussions/406
 
 ALREADY RUNNING THE COMMUNITY-STORE VERSION? This official-store app has a different app id than the community-store one (rdouma-hashrate-autopilot), so it installs as a separate app with an empty database. A one-time five-minute migration brings your full history across: https://github.com/rdouma/hashrate-autopilot/blob/main/docs/migrating-from-community-store.md
 

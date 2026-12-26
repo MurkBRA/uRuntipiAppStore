@@ -1,26 +1,25 @@
 # Arcane
 
-> An easy and modern Docker management platform
+> Run and manage your own Docker containers
 
-⚠️ Make sure to only use named Docker volumes for your containers and projects. Data in bind-mounted volumes will be lost when the Arcane app is restarted or updated.
+Arcane is a web app for running and managing your own Docker containers. Use it for anything that isn't in the Runtipi App Store: a game server, a Discord bot, your own website, or a project you're still building.
 
-⚠️ Watch out for port conflicts between your custom Docker containers and your Runtipi apps.
+Arcane on Runtipi has its own Docker engine, kept separate from Runtipi. It only manages the containers you create in it, and doesn't see your other Runtipi apps.
 
-Arcane is a powerful and modern container management platform designed to simplify the way developers interact with Docker environments. It provides a seamless and visually appealing interface that brings all aspects of container management together in one place. Users can create, start, stop, and inspect containers, explore networks, manage images, and handle volumes with precision and control.
+- Start, stop, restart and update containers, with live logs, CPU and memory use, and a shell for each one
+- Write Compose files in a built-in editor, or paste a docker run command and let Arcane convert it
+- See which images have updates, then update one project or all of them
+- Browse and edit the files inside your volumes
+- Manage images, networks and ports, and see how your containers connect on a map
+- Get notified about image updates through Discord, Telegram, Slack, ntfy, email and more
 
-Beyond basic management, Arcane enhances productivity by offering integrated tools that developers typically rely on during their daily workflows. Its built-in terminal allows direct interaction with running containers, while the embedded code editor enables quick configuration or script adjustments without switching to external applications. Real-time system insights and detailed logging give users a clear view of their infrastructure's performance and resource usage.
+⚠️ Keep your data in named Docker volumes. Anything stored in a bind mount is lost when Arcane restarts or updates.
 
-The platform is designed to bridge the gap between simplicity and advanced control. It combines a clean, modern design with powerful backend capabilities, making it equally suitable for developers experimenting locally and professionals managing larger setups. With Arcane, managing containers feels more like using a well-crafted development environment than an administrative dashboard, allowing users to focus on building and running applications instead of dealing with complex Docker commands.
+Good to know:
 
-🧩 Arcane on Runtipi is designed for advanced users who want complete control over their containers. Follow these recommendations to ensure a reliable and stable experience.  
-
-1. Persistent data: Always use named Docker volumes for your containers and projects. Any data stored in bind mounts will be lost when the Arcane app is updated or restarted.  
-
-2. Port usage: Be mindful of port conflicts between your containers, Runtipi system services, and other installed or future apps. Assign unique port numbers to prevent conflicts.  
-
-3. Restart behavior: Configure your containers with the restart policy set to unless stopped or always. This ensures they automatically restart after Arcane restarts or updates.  
-
-4. Web access: You can access any container that exposes a web interface at `<IP-DO-SERVIDOR>:PORT_NUMBER`. For example, if your app runs on port 5050, open `http://<IP-DO-SERVIDOR>:5050` in your browser.
+- Set each container's restart policy to "unless-stopped" or "always", so it comes back after Arcane restarts or updates.
+- Open a container's web page at <IP-DO-SERVIDOR> followed by its port, for example http://<IP-DO-SERVIDOR>:5050.
+- Pick ports that your Runtipi apps don't already use.
 
 ## Default Credentials
 - **Username**: `arcane`

@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "lndg",
-  "description": "LNDg is your command center for running a profitable and efficient routing node. From quickly viewing your node's health, automated rebalancing, selecting new potential peers and much more.",
-  "tipi_version": 3,
+  "description": "LNDg helps you run a routing node on LND. It shows what each of your channels holds and earns, and it can handle rebalancing and fees for you, within limits you set.",
+  "tipi_version": 4,
   "version": "v1.11.1",
   "categories": [
     "finance"
   ],
-  "short_desc": "Analyze and automate your Lightning node management",
+  "short_desc": "Track and automate your Lightning node's routing",
   "author": "cryptosharks131",
   "source": "https://github.com/cryptosharks131/lndg",
   "website": "https://github.com/cryptosharks131",
@@ -65,7 +65,7 @@
     "amd64"
   ],
   "created_at": 1792501500677,
-  "updated_at": 1794674798942,
+  "updated_at": 1798291652887,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

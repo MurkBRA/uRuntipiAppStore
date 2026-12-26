@@ -5,9 +5,9 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "artcraft",
-  "description": "Open a shared creative desktop in your browser and choose from ten ArtCraft editors. It opens over HTTPS. Everyone with access shares the same desktop and files.",
-  "tipi_version": 1,
-  "version": "0.24.3",
+  "description": "ArtCraft is a suite of ten free, open-source creative editors that you use in your browser. They run on a shared desktop on your Runtipi, so you don't need to install anything on the computer you're working from. Everyone with access shares the same desktop and files.",
+  "tipi_version": 2,
+  "version": "0.24.6",
   "categories": [
     "media"
   ],
@@ -21,7 +21,7 @@
     "amd64"
   ],
   "created_at": 1796728942213,
-  "updated_at": 1796729002213,
+  "updated_at": 1798291648414,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

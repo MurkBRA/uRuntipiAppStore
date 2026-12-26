@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "core-lightning",
-  "description": "Get started with the Lightning network today with Core Lightning - a Lightning Network implementation focusing on spec compliance and performance.",
-  "tipi_version": 2,
+  "description": "Run your own Lightning node and send and receive bitcoin in seconds. Core Lightning brings your on-chain bitcoin, Lightning balance and payment channels together on one dashboard.",
+  "tipi_version": 3,
   "version": "26.09",
   "categories": [
     "finance"
@@ -86,7 +86,7 @@
     "amd64"
   ],
   "created_at": 1792501493504,
-  "updated_at": 1794005949155,
+  "updated_at": 1798291650044,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

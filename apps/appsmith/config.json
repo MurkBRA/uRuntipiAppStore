@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "appsmith",
-  "description": "Appsmith is an open-source, low-code development platform designed to help developers and teams build internal tools and business applications quickly and efficiently. Whether you need dashboards, admin panels, database GUIs, or approval workflows, Appsmith provides a powerful yet flexible environment to create robust applications without the overhead of traditional software development.",
-  "tipi_version": 7,
-  "version": "v2.7.3",
+  "description": "Appsmith is an open-source low-code builder for the tools a team runs on: admin panels, dashboards, database front ends and support desks. Drag tables, forms and charts onto a page, connect them to your data, and you have a working app without coding the interface from scratch.",
+  "tipi_version": 8,
+  "version": "v2.8.4",
   "categories": [
     "development"
   ],
-  "short_desc": "Platform to build admin panels, internal tools, and dashboards",
+  "short_desc": "Build admin panels, dashboards and internal tools by drag and drop",
   "author": "Appsmith",
   "source": "https://github.com/appsmithorg/appsmith",
   "website": "https://www.appsmith.com/",
@@ -28,7 +28,7 @@
     "amd64"
   ],
   "created_at": 1792501488625,
-  "updated_at": 1796300513697,
+  "updated_at": 1798291648289,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

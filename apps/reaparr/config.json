@@ -1,0 +1,27 @@
+{
+  "name": "Reaparr",
+  "available": true,
+  "port": 7001,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "reaparr",
+  "description": "Reaparr downloads movies, TV shows, music, photos and other videos from any Plex server you can access with your Plex account, such as one a friend shares with you, so you can keep your own copy on your Runtipi. Browse each server's libraries in one place, choose a whole show, a season or single episodes, and Reaparr downloads them in the background and sorts them into folders. It can also compare a server's library with your own Plex server, to show what you don't have yet and where a better quality copy is available.",
+  "tipi_version": 1,
+  "version": "1.0.0",
+  "categories": [
+    "media",
+    "music"
+  ],
+  "short_desc": "Download movies, shows, music and photos from Plex servers",
+  "author": "Reaparr",
+  "source": "https://github.com/Reaparr/Reaparr",
+  "website": "https://www.reaparr.rocks/",
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1798291595781,
+  "updated_at": 1798291655781,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

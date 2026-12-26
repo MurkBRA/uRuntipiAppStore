@@ -1,6 +1,6 @@
 services:
   titra:
-    image: titraio/titra:v1.2.1
+    image: titraio/titra:v1.3.0
     environment:
       - ROOT_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
       - MONGO_URL=mongodb://titra:${APP_SEED}@titra-titra-mongodb:27017/titra?authSource=admin&directConnection=true

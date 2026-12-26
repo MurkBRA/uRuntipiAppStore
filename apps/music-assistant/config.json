@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "music-assistant",
-  "description": "Music Assistant is a music library manager for your offline and online music sources which can easily stream your favourite music to a wide range of supported players and be combined with the power of Home Assistant!",
-  "tipi_version": 8,
-  "version": "2.10.15",
+  "description": "Music Assistant brings your streaming services, your own music files, radio, podcasts and audiobooks into one library, and plays it all on the speakers around your home.",
+  "tipi_version": 9,
+  "version": "2.11.2",
   "categories": [
     "media",
     "music"
   ],
-  "short_desc": "A music library manager for your offline and online music sources",
+  "short_desc": "All your music, on the speakers you already own",
   "author": "Music Assistant",
   "source": "https://github.com/music-assistant/server",
   "website": "https://www.music-assistant.io",
@@ -35,7 +35,7 @@
     "amd64"
   ],
   "created_at": 1792501502574,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291653582,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

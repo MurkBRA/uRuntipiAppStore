@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "ride-the-lightning",
-  "description": "RTL is a full function, device agnostic, web user interface to help manage lightning node operation. It enables full control over your lightning node with rich functionality for Bitcoin base layer and Lightning Network. Some cool features available on RTL are:",
-  "tipi_version": 9,
-  "version": "v0.15.18",
+  "description": "Ride The Lightning (RTL) is a dashboard for running your Lightning node day to day. Open and balance channels, send and receive payments, follow what you earn from routing, and manage your on-chain funds, all from one place.",
+  "tipi_version": 10,
+  "version": "v0.15.19",
   "categories": [
     "finance"
   ],
-  "short_desc": "A powerful dashboard for the Lightning Network",
+  "short_desc": "Manage your LND Lightning node's channels, payments and routing",
   "author": "Shahana and Suheb",
   "source": "https://github.com/Ride-The-Lightning/RTL",
   "website": "https://github.com/Ride-The-Lightning/RTL",
@@ -77,7 +77,7 @@
     "amd64"
   ],
   "created_at": 1792501506848,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291655976,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

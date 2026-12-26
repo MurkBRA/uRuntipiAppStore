@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "blockstream-blind-oracle",
-  "description": "Run a personal blind oracle to encrypt the wallet material on your  Blockstream Jade.",
-  "tipi_version": 2,
+  "description": "Blockstream Jade is a hardware wallet for bitcoin. You unlock it with a PIN, and a server called a blind oracle helps check that PIN. Blockstream runs one for everyone by default. This app makes your Runtipi the oracle for your Jade instead.",
+  "tipi_version": 3,
   "version": "v0.0.36",
   "categories": [
     "finance"
   ],
-  "short_desc": "Encrypt your wallet on Blockstream Jade",
+  "short_desc": "Unlock your Blockstream Jade with your own server",
   "author": "Blockstream",
   "source": "https://github.com/Blockstream/blind_pin_server",
   "website": "https://blockstream.com",
@@ -36,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1792501490707,
-  "updated_at": 1794005949103,
+  "updated_at": 1798291649081,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "chantools",
-  "description": "chantools is a command line interface (CLI) utility designed to help Lightning Network node operators rescue their funds after experiencing data loss.",
-  "tipi_version": 5,
+  "description": "chantools helps you recover bitcoin stuck in Lightning channels when your node has crashed, lost its data or won't start. It is a set of commands you run from a terminal in your browser, made mainly for lnd. A few also work with Core Lightning.",
+  "tipi_version": 6,
   "version": "v0.14.1-umbrel",
   "categories": [
     "finance"
   ],
-  "short_desc": "lnd and cln channel rescue utility",
+  "short_desc": "Rescue funds stuck in Lightning channels",
   "author": "guggero",
   "source": "https://github.com/lightninglabs/chantools",
   "website": "https://github.com/lightninglabs/chantools",
@@ -34,7 +34,7 @@
     "amd64"
   ],
   "created_at": 1792501492414,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291649710,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

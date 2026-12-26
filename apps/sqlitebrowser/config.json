@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "sqlitebrowser",
-  "description": "DB Browser for SQLite (DB4S) is a high quality, visual, open source tool to create, design, and edit database files compatible with SQLite.",
-  "tipi_version": 3,
+  "description": "DB Browser for SQLite opens SQLite database files and shows what's inside in a familiar, spreadsheet-like view. Browse and edit your data without writing SQL, or use the built-in SQL editor when you need more.",
+  "tipi_version": 4,
   "version": "3.13.1",
   "categories": [
     "development"
   ],
-  "short_desc": "A database browser for SQLite",
+  "short_desc": "Browse, edit and query SQLite databases",
   "author": "SQLiteBrowser",
   "source": "https://github.com/sqlitebrowser/sqlitebrowser",
   "website": "https://sqlitebrowser.org/",
@@ -21,7 +21,7 @@
     "amd64"
   ],
   "created_at": 1792501509790,
-  "updated_at": 1795101649340,
+  "updated_at": 1798291656710,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

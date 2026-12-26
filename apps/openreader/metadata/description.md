@@ -1,23 +1,23 @@
 # OpenReader
 
-> A document reader with Text-to-Speech capabilities
+> Hear your books and documents read aloud
 
-OpenReader WebUI is a web-based document reader that integrates text-to-speech (TTS) functionality, allowing users to listen to text from various document formats, including PDF and EPUB. Designed to enhance accessibility and improve the reading experience, it features synchronized text highlighting, ensuring that the currently read portion of the document is visually emphasized as the speech engine narrates the content. This makes it particularly useful for individuals with visual impairments, reading difficulties, or those who simply prefer an auditory learning style.
+OpenReader reads your books and documents aloud in a natural voice, and lights up each word as it's spoken. Follow along on the page, or press play and just listen.
 
-The application is built with compatibility in mind, supporting any OpenAI-compatible TTS backend, such as Kokoro-FastAPI and Orpheus-FastAPI. This allows users to select a preferred speech synthesis engine, offering flexibility in voice selection, pronunciation accuracy, and overall reading quality. By leveraging these backends, OpenReader WebUI can generate natural-sounding speech, making long-form reading more engaging and reducing the cognitive load associated with traditional reading.
+It opens EPUB, PDF, Word, Markdown, and text files. You can also paste a link to a web article, or pick a classic from Project Gutenberg. In PDFs it follows the columns in the right order and skips headers, footers, footnotes, and tables, so nothing interrupts the sentence.
 
-The user interface is designed to be intuitive and lightweight, providing a seamless experience without unnecessary complexity. Users can upload documents directly through the web interface, control playback speed, pause and resume narration, and navigate through the document efficiently. The software aims to cater to a diverse audience, including students, professionals, and individuals with disabilities, ensuring that reading materials are more accessible to everyone.
+Choose from dozens of voices, or blend a few into one of your own, and set the speed from 0.5x to 3x. The speech is made on your Runtipi by the Kokoro app, so there's no subscription and no limit on how much you listen.
 
-Additionally, OpenReader WebUI is available as an open-source project, allowing developers to contribute to its improvement and expand its capabilities. A public demo is accessible online, enabling users to test its features without requiring installation, making it easy to evaluate its functionality before setting up a local instance. With a focus on usability and accessibility, OpenReader WebUI represents a modern approach to document reading, bridging the gap between text and speech in a user-friendly manner.
+Turn any book into an audiobook with chapters, and download it as M4B or MP3 for your favorite audiobook player.
 
-⚠️ This app only works in Chromium-based browsers (e.g., Chrome, Edge, Brave).
+Your library keeps everything in one place, with folders, bookmarks, saved highlights, and your spot in every book. Pick a theme, font, and text size that suit your eyes. You can start reading without an account, or create one to pick up where you left off on another device.
 
 ## Inter-App Connections
 
 This package integrates with **kokoro** on the Runtipi shared network (`tipi_main_network`). You can customize the target hostnames, ports, and RPC credentials in the install form fields.
 
 ## Links
-- **Upstream Version**: `5.7.0`
+- **Upstream Version**: `5.8.0`
 - **Website**: https://openreader.richardr.dev/
 - **Source Repository**: https://github.com/richardr1126/openreader
 - **Support**: https://github.com/richardr1126/openreader/issues

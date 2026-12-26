@@ -5,9 +5,9 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "downtify",
-  "description": "Downtify allows you to download music by copy-pasting the Spotify link for a song, album, etc. The songs are downloaded from YouTube, along with album art, lyrics, and other metadata about the songs. As soon as your downloads are complete you will be notified!",
-  "tipi_version": 8,
-  "version": "3.15.0",
+  "description": "Paste a Spotify link and get the music as files you keep. Downtify downloads songs, albums, whole playlists and artists, and also takes links from YouTube Music, Deezer and SoundCloud. You can search by name too. No Spotify account, Premium or API key needed.",
+  "tipi_version": 9,
+  "version": "3.16.1",
   "categories": [
     "media",
     "music"
@@ -21,7 +21,7 @@
     "amd64"
   ],
   "created_at": 1792501494467,
-  "updated_at": 1796300514292,
+  "updated_at": 1798291650474,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

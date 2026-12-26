@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "homey",
-  "description": "Homey Self-Hosted Server runs the Homey smart home engine on your own Runtipi, so your automations and device connections are handled on hardware you control instead of Homey's cloud.",
-  "tipi_version": 7,
-  "version": "13.6.0",
+  "description": "Homey Self-Hosted Server brings the smart home system from Homey Pro to your Runtipi. Connect lights, thermostats, locks, speakers, blinds and more from over 2,000 brands, control them together, and let them work as one.",
+  "tipi_version": 8,
+  "version": "13.6.1",
   "categories": [
     "automation"
   ],
-  "short_desc": "Run Homey Self-Hosted Server on your Runtipi",
+  "short_desc": "Control and automate your whole home from one place",
   "author": "Athom B.V.",
   "source": "https://homey.app",
   "website": "https://homey.app",
@@ -20,7 +20,7 @@
     "amd64"
   ],
   "created_at": 1792501498020,
-  "updated_at": 1796729003628,
+  "updated_at": 1798291651913,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

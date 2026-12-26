@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "zoraxy",
-  "description": "Expose your apps to the internet easily and securely.",
-  "tipi_version": 3,
+  "description": "Zoraxy gives the apps on your Runtipi their own web addresses, such as photos.yourdomain.com, with HTTPS. It sits between your router and your apps, sends each visitor to the right app, and shows you the traffic as it happens.",
+  "tipi_version": 4,
   "version": "3.3.5",
   "categories": [
     "network",
     "security"
   ],
-  "short_desc": "An efficient reverse proxy server with automated SSL management",
+  "short_desc": "Put your apps online with your own domain, HTTPS and live traffic",
   "author": "Toby Chui",
   "source": "https://github.com/tobychui/zoraxy",
   "website": "https://zoraxy.aroz.org/",
@@ -21,7 +21,7 @@
     "amd64"
   ],
   "created_at": 1792501513730,
-  "updated_at": 1794841079907,
+  "updated_at": 1798291658198,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

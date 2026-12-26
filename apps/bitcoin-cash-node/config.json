@@ -5,9 +5,9 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "bitcoin-cash-node",
-  "description": "Run your own Bitcoin Cash full node powered by Bitcoin Cash Node (BCHN). Independently validate every block and transaction without relying on a third party.",
-  "tipi_version": 9,
-  "version": "d9364a3129bd560c1a18611454425869fd994c03",
+  "description": "Run your own full node for Bitcoin Cash. It downloads the blockchain and checks every block and transaction itself, so you never have to take anyone else's word for a payment. It's powered by Bitcoin Cash Node (BCHN).",
+  "tipi_version": 10,
+  "version": "50d3654258790f2e08f8fa696c7c99e62e88cfa2",
   "categories": [
     "finance"
   ],
@@ -61,7 +61,7 @@
     "amd64"
   ],
   "created_at": 1792501489860,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291648904,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

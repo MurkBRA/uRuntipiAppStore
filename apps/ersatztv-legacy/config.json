@@ -5,11 +5,12 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "ersatztv-legacy",
-  "description": "ErsatzTV Legacy transforms your personal media library into custom live TV channels with IPTV, XMLTV guide data, channel scheduling, and browser playback.",
-  "tipi_version": 8,
-  "version": "26.15.0",
+  "description": "ErsatzTV Legacy turns your movies, shows and music videos into live TV channels that play around the clock. Turn on the TV, pick a channel and watch whatever is on.",
+  "tipi_version": 9,
+  "version": "26.17.0",
   "categories": [
-    "media"
+    "media",
+    "music"
   ],
   "short_desc": "Build your own live TV channels",
   "author": "ErsatzTV",
@@ -34,7 +35,7 @@
     "amd64"
   ],
   "created_at": 1792501495546,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291650953,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

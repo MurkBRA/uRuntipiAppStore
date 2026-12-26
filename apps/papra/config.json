@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "papra",
-  "description": "Papra is a minimalistic document management and archiving platform. It is designed to be simple to use and accessible to everyone.",
-  "tipi_version": 6,
-  "version": "26.7.1",
+  "description": "Papra is a simple archive for all your documents. Upload a receipt, a warranty, an insurance policy or a letter, forget about it, and find it again in seconds when you need it.",
+  "tipi_version": 7,
+  "version": "26.8.0",
   "categories": [
     "utilities",
     "data"
   ],
-  "short_desc": "The minimalistic document archiving platform",
+  "short_desc": "A calm, minimal archive for your documents",
   "author": "Papra",
   "source": "https://github.com/papra-hq/papra",
   "website": "https://papra.app",
@@ -42,7 +42,7 @@
     "amd64"
   ],
   "created_at": 1792501504721,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291654832,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

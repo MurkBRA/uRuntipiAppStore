@@ -2,16 +2,18 @@
 
 > Browse privately with built-in ad and tracker blocking
 
-Brave is a web browser with built-in ad and tracker blocking. Run it on your Runtipi and access the browser remotely from your own devices.
+Brave is a web browser that blocks ads and trackers on every site. This is the full desktop browser running on your Runtipi, and you use it from any web browser on your computer, phone or tablet.
 
-This app requires Runtipi 2.0 or later and opens over HTTPS. On first use, your browser may ask you to accept your Runtipi's local certificate.
+Your tabs stay open when you close the page, so you can pick up where you left off on another device. Downloads keep going in the background, and you can grab them from the file manager in the session's sidebar.
 
-Browse websites, manage bookmarks, install Chrome-compatible extensions, and keep your browsing profile on your Runtipi. Browser settings, bookmarks, extensions, and downloaded files persist across app restarts and updates.
+Brave Shields shows how many ads and trackers it stopped on each page. You can also manage bookmarks and install Chrome-compatible extensions. Settings, bookmarks, extensions and downloads are kept across app restarts and updates.
 
-Use the file manager in the remote session's sidebar to access downloaded files. All users with access to this app share the same browser profile and session.
+The app opens over HTTPS. The first time, your browser may ask you to accept your Runtipi's local certificate.
+
+Everyone who can open this app shares the same browser profile and open tabs.
 
 ## Links
-- **Upstream Version**: `1.100.62`
+- **Upstream Version**: `1.101.68`
 - **Website**: https://brave.com
 - **Source Repository**: https://github.com/brave/brave-browser
 - **Support**: https://github.com/linuxserver/docker-brave/issues

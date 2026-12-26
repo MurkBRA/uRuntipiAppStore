@@ -1,24 +1,26 @@
 # Fedimint Lightning Gateway
 
-> Lightning routing for Fedimints
+> Connect Fedimint communities to Lightning
 
-The Fedimint Lightning Gateway is an ecash wallet that connects Fedimint users to the broader Lightning Network. Operators can earn fees by providing outbound and inbound Lightning liquidity via their existing LND node.
-# Key Characteristics
- - Trust Model: Just like a Lightning node, a Lightning Gateway is not a custodian of the payments it is routing. Lightning Gateways should trust the federations they provide liquidity services to, but users do not need to trust the Lightning Gateway.
+Fedimint communities use their own digital cash, called ecash. This app connects them to the Lightning Network through your Lightning node, so their members can pay and get paid anywhere Lightning is accepted.
+When a member pays a Lightning invoice, your node sends the payment and you receive their ecash. When a member gets paid, your node receives the payment and you hand over ecash. You can charge a fee both ways.
 
- - Multi-federation support: A single gateway can service multiple Fedimints simultaneously and swap ecash when payments occur between federations, bypassing the Lightning Network altogether.
+# What It Does
+- Serves several communities from one gateway, each with its own balance and fees. Payments between two communities you serve don't need to go through Lightning.
+- Shows the last 24 hours of payments, with successes, failures, fees and speed.
+- Manages your node's channels: open and close them, set routing fees and see your liquidity.
+- Moves bitcoin in and out of each community, and sends or receives ecash.
 
- - Liquidity Management: Also like a Lightning node, gateways must maintain ecash balances in each federation to facilitate incoming payments, similar to inbound liquidity in Lightning.
+You don't need to be a guardian to run a gateway. You do need to trust each community you serve, because its guardians hold the bitcoin behind your ecash balance. As the gateway, you can see the Lightning payments you handle.
 
-# Operating a Lightning Gateway
-If you also use Lightning Terminal, keep it stopped while using Fedimint Gateway to avoid a connection conflict.
-1. Installing a Lightning Gateway is easy, just one click and it connects to your already provisioned LND node!
-2. Make sure your LND node has sufficient connectivity to the broader Lightning Network, ideally with balanced outbound and inbound liquidity.
-3. Operators must then connect to a federation using the federation's invite code.
-4. After connected, operators must pegin some ecash to the federation so that there is inbound liquidity.
-5. After the operator has obtained the ecash, the connection URL of the Lightning Gateway can be provided to the guardians. The guardians will then advertise that this Lightning Gateway is providing Lightning services to the federation.
-  
-6. All set! The Fedimint can now send and receive payments over the Lightning Network.
+# Set Up Your Gateway
+1. Make sure your Lightning node has channels with enough liquidity to send and receive.
+2. Create a new wallet or recover one from its 12 words.
+3. Connect to a community with its invite code.
+4. Deposit bitcoin to get ecash. You need an ecash balance before members can receive Lightning payments.
+5. Give your gateway's Iroh address to the community's guardians. They add it under Lightning V2 in their dashboards.
+
+If you also use Lightning Terminal, keep it stopped while this app is running to avoid a connection conflict.
 
 ## Default Credentials
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.

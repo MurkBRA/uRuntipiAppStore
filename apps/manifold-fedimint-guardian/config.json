@@ -5,9 +5,9 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "manifold-fedimint-guardian",
-  "description": "Manifold Fedimint Guardian lets you run guardian seats across multiple Fedimint federations from a single machine. Advertise your available capacity, get selected for federations, provision guardian seats locally, and earn fees for the seats you operate. Each seat runs as a distinct guardian with its own fedimintd instance and key, so you can serve multiple communities and earn fees.",
-  "tipi_version": 11,
-  "version": "c113f71c1d5e63dc087545f574292cb8eefd7fae",
+  "description": "Manifold Fedimint Guardian lets one machine help many communities look after their bitcoin.",
+  "tipi_version": 12,
+  "version": "09b75d1973176e6a12898fdcd9261e626262f001",
   "categories": [
     "finance"
   ],
@@ -57,7 +57,7 @@
     "amd64"
   ],
   "created_at": 1792501501284,
-  "updated_at": 1798226631042,
+  "updated_at": 1798291653196,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

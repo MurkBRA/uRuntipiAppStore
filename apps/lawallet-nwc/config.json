@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "lawallet-nwc",
-  "description": "LaWallet NWC is an open-source platform for creating, managing, and serving Lightning Addresses connected to Nostr Wallet Connect. It includes an admin dashboard for operators, a user wallet, BoltCard workflows, and NWC-based routing for Lightning payments.",
-  "tipi_version": 1,
-  "version": "2.11.0",
+  "description": "LaWallet NWC gives everyone you know a Lightning address on your own domain, like maria@yourclub.org, and a Bitcoin wallet that opens in the browser. Use it for a club, a meetup, a shop, a family, or just yourself.",
+  "tipi_version": 2,
+  "version": "2.12.0",
   "categories": [
     "finance"
   ],
-  "short_desc": "Lightning Address platform and Nostr CRM",
+  "short_desc": "Lightning addresses and wallets for your community",
   "author": "La Crypta",
   "source": "https://github.com/lawalletio/lawallet-nwc",
   "website": "https://lawallet.io",
@@ -36,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1796300455154,
-  "updated_at": 1796300515154,
+  "updated_at": 1798291652547,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

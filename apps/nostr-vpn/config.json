@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "nostr-vpn",
-  "description": "Nostr VPN turns your Runtipi into a private mesh VPN node for your own devices and trusted groups. Approve signed join-request QRs, manage peers, and route traffic through trusted exit nodes without relying on a hosted VPN provider or a central control server.",
-  "tipi_version": 6,
+  "description": "Nostr VPN is a private network for your Runtipi, computers and phones. It works like Tailscale, but there's no account to create and no company running your network.",
+  "tipi_version": 7,
   "version": "v4.1.27",
   "categories": [
     "network",
     "security"
   ],
-  "short_desc": "Admin-approved mesh VPN over Nostr",
+  "short_desc": "Your own mesh VPN, no account, no company",
   "author": "mmalmi and contributors",
   "source": "https://github.com/mmalmi/nostr-vpn",
   "website": "https://github.com/mmalmi/nostr-vpn",
@@ -21,7 +21,7 @@
     "amd64"
   ],
   "created_at": 1792501503232,
-  "updated_at": 1796729004616,
+  "updated_at": 1798291653993,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

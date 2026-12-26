@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "electrumx",
-  "description": "Run your personal Electrum server and connect your Electrum-compatible wallet, including BitBoxApp, BlueWallet, Electrum Wallet (Android and Desktop), Nunchuk  (Desktop), Phoenix, and Sparrow Wallet to it instead of using a third-party Electrum server.",
-  "tipi_version": 4,
+  "description": "Connect the Bitcoin wallet you already use to your own Bitcoin node.",
+  "tipi_version": 5,
   "version": "1.0.1",
   "categories": [
     "finance"
   ],
-  "short_desc": "A lightweight Electrum server",
+  "short_desc": "The Electrum server from the Electrum developers",
   "author": "Umbrel",
   "source": "https://github.com/getumbrel/umbrel-electrumx",
   "website": "https://umbrel.com/",
@@ -66,7 +66,7 @@
     "amd64"
   ],
   "created_at": 1792501495153,
-  "updated_at": 1796729003203,
+  "updated_at": 1798291650744,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

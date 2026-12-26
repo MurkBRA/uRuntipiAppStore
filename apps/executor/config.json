@@ -5,11 +5,11 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "executor",
-  "description": "Executor is an open-source integration layer for AI agents. Configure MCP servers, OpenAPI specifications, GraphQL APIs, authentication, and per-tool policies once, then share the resulting tool catalog with any MCP-compatible agent.",
-  "tipi_version": 3,
-  "version": "1.6.11",
+  "description": "Executor gives your AI agents one shared set of tools. Add MCP servers, OpenAPI specs, GraphQL APIs and Google APIs once, connect your accounts, and any MCP client, such as Claude Code or Cursor, can use all of them through a single link.",
+  "tipi_version": 4,
+  "version": "1.6.12",
   "categories": [
-    "development"
+    "ai"
   ],
   "short_desc": "Connect any AI agent to every tool",
   "author": "Useful Software Co",
@@ -42,7 +42,7 @@
     "amd64"
   ],
   "created_at": 1796725488360,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291651026,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

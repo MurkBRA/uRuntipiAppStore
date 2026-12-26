@@ -5,22 +5,31 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "openhands",
-  "description": "👐 OpenHands is a local-first AI development assistant that helps developers automate repetitive programming tasks and concentrate on more meaningful work. It runs entirely on your own Runtipi server and respects your privacy by keeping all operations offline and under your control. OpenHands understands, edits, and improves code independently by using intelligent software agents that analyze your repositories, execute commands, work with files, and follow instructions written in natural language.",
-  "tipi_version": 2,
+  "description": "OpenHands is an AI agent that does real software work. Describe a feature, a bug or a refactor in plain language and it reads your code, edits files, runs commands and tests, and checks the result in its own browser.",
+  "tipi_version": 3,
   "version": "1.10.0",
   "categories": [
     "ai"
   ],
-  "short_desc": "A local AI agent for writing and improving code",
-  "author": "All Hands AI, Inc",
-  "source": "https://github.com/All-Hands-AI/OpenHands",
-  "website": "https://www.all-hands.dev/",
+  "short_desc": "An AI software engineer that writes, runs and tests code",
+  "author": "OpenHands",
+  "source": "https://github.com/OpenHands/OpenHands",
+  "website": "https://www.openhands.dev/",
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "OpenHands trusted origins",
+      "required": false,
+      "default": "",
+      "env_variable": "APP_OPENHANDS_TRUSTED_ORIGINS"
+    }
+  ],
   "supported_architectures": [
     "arm64",
     "amd64"
   ],
   "created_at": 1794010928655,
-  "updated_at": 1794674799711,
+  "updated_at": 1798291654367,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

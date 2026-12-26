@@ -1,25 +1,25 @@
 # Cashu.me Wallet
 
-> An open-source Bitcoin ecash wallet
+> A bitcoin wallet that works like cash
 
-🥜 Cashu.me is a free and open-source Bitcoin wallet built on the Cashu ecash protocol. It combines the speed and efficiency of ecash with the power of Bitcoin — ensuring your financial privacy like never before.
-## 🚀 Why Use Cashu.me?
+Cashu.me is an open source ecash wallet. Ecash is a kind of digital cash backed by bitcoin. Send it to anyone as a QR code or a line of text in any chat, and it arrives in an instant.
 
-  - 🧾 No KYC – You stay anonymous.
-  - 🔐 Privacy-first – Ecash ensures your wallet data stays yours.
-  - 🪙 Bitcoin-native – Designed from the ground up to work with Bitcoin.
-  - 🧠 Open-source – Trust through transparency.
+To start, pick a mint: a service that holds bitcoin and gives you ecash in return. Top up by paying a Lightning invoice, then spend your ecash like cash. The mint can't see your balance or who you send ecash to.
 
-## 🌐 How It Works
-Cashu is a privacy-focused ecash protocol for Bitcoin. Learn more at https://cashu.space.
-To use the wallet, you need to connect to one or more Cashu mints of your choice. This wallet is not affiliated with any specific mint.
-## 📦 Important to Know
+With Cashu.me you can:
 
-  - 🔑 **Back up your seed phrase!** Your ecash tokens are stored locally in your browser.
-    If you clear your browser data without a backup, your funds will be lost forever.
-  - 🧪 **Beta Warning**: This wallet is in active development and considered beta software.
-    Use at your own risk.
-  - 🧾 **License**: Open-source and MIT licensed.
+- Send and receive ecash as a QR code or text
+- Pay Lightning invoices without running any channels
+- Create a Lightning invoice to get paid
+- Use several mints side by side and swap funds between them
+- Find new mints, with reviews from other people
+- Restore your wallet from a 12-word seed phrase
+
+⚠️ The mint holds the bitcoin behind your ecash. If it shuts down or is dishonest, you can lose that money, so choose mints you trust and keep only small amounts in each. Cashu.me isn't run by or tied to any mint.
+
+⚠️ Your ecash is stored in your browser, not on your Runtipi. Write down the seed phrase shown in Settings. If you clear your browser data without it, your money is lost for good. Every browser and web address you open the app from has its own separate wallet.
+
+Cashu.me is still in beta.
 
 ## Links
 - **Upstream Version**: `0.1.1`

@@ -5,14 +5,15 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "trip",
-  "description": "🗺️ TRIP is a self-hostable minimalist Map tracker and Trip planner to visualize your points of interest (POI) and organize your next adventure details.",
-  "tipi_version": 2,
+  "description": "Keep every place you want to visit on one map, then turn them into trips, planned day by day.",
+  "tipi_version": 3,
   "version": "1.50.1",
   "categories": [
+    "photography",
     "utilities",
     "data"
   ],
-  "short_desc": "Minimalist Map Tracker and Trip Planner",
+  "short_desc": "Trip planner with a travel map",
   "author": "itskovacs",
   "source": "https://github.com/itskovacs/trip",
   "website": "https://itskovacs-trip.netlify.app/",
@@ -21,7 +22,7 @@
     "amd64"
   ],
   "created_at": 1792501511756,
-  "updated_at": 1794005949700,
+  "updated_at": 1798291657375,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

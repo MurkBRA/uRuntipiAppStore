@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "fedimintd",
-  "description": "Fedimint is a federated Chaumian E-Cash Mint to custody and transact bitcoin in a community. It allows groups of trusted individuals, called guardians, to jointly operate a multi-signature e-cash mint. # Setting Up a Federation You can create a Fedimint in two ways:",
-  "tipi_version": 3,
+  "description": "Fedimint is an ecash mint. It lets people who trust each other look after bitcoin together for a community, such as a family, a local meetup or a savings group. Each person who helps run it is called a guardian and runs this app. Together, the guardians hold the bitcoin and issue digital cash (ecash) that members keep in a wallet app on their phones.",
+  "tipi_version": 4,
   "version": "v0.13.1",
   "categories": [
     "finance"
   ],
-  "short_desc": "Federated Chaumian E-Cash Mint for Bitcoin",
+  "short_desc": "Run a bitcoin bank with people you trust",
   "author": "Fedimint Developers",
   "source": "https://github.com/fedimint/fedimint",
   "website": "https://fedimint.org/",
@@ -65,7 +65,7 @@
     "amd64"
   ],
   "created_at": 1792501495860,
-  "updated_at": 1796300514586,
+  "updated_at": 1798291651120,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

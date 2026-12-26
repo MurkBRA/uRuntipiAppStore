@@ -5,10 +5,11 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "docuseal",
-  "description": "DocuSeal is an open source platform that provides secure and efficient digital document signing and processing.",
-  "tipi_version": 10,
-  "version": "3.4.2",
+  "description": "DocuSeal lets you prepare, sign and collect signatures on documents, with no fee per signature. Turn a contract, lease or consent form into a template once, then use it again for everyone who needs to sign.",
+  "tipi_version": 11,
+  "version": "3.4.4",
   "categories": [
+    "photography",
     "utilities",
     "data"
   ],
@@ -35,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1792501494122,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291650350,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

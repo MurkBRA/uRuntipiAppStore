@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "cashu-me",
-  "description": "🥜 Cashu.me is a free and open-source Bitcoin wallet built on the Cashu ecash protocol. It combines the speed and efficiency of ecash with the power of Bitcoin — ensuring your financial privacy like never before. ## 🚀 Why Use Cashu.me?",
-  "tipi_version": 2,
+  "description": "Cashu.me is an open source ecash wallet. Ecash is a kind of digital cash backed by bitcoin. Send it to anyone as a QR code or a line of text in any chat, and it arrives in an instant.",
+  "tipi_version": 3,
   "version": "0.1.1",
   "categories": [
     "finance"
   ],
-  "short_desc": "An open-source Bitcoin ecash wallet",
+  "short_desc": "A bitcoin wallet that works like cash",
   "author": "cashubtc",
   "source": "https://github.com/cashubtc/cashu.me",
   "website": "https://cashu.space",
@@ -20,7 +20,7 @@
     "amd64"
   ],
   "created_at": 1792501492166,
-  "updated_at": 1794005949135,
+  "updated_at": 1798291649659,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

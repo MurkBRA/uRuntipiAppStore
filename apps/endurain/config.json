@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "endurain",
-  "description": "Endurain is a self-hosted fitness tracking service designed to give users full control over their data and hosting environment.",
-  "tipi_version": 9,
-  "version": "0.21.2",
+  "description": "Endurain keeps your training history on your own server. Upload activity files or sync them from Garmin Connect and Strava, then see every run, ride, swim and workout in one place, with no ads and no subscription.",
+  "tipi_version": 10,
+  "version": "0.22.4",
   "categories": [
     "social"
   ],
-  "short_desc": "Fitness tracking, Open Source, Self-Hosted",
+  "short_desc": "Private fitness tracking for every run, ride and swim",
   "author": "João Vitória Silva",
   "source": "https://github.com/endurain-project/endurain",
   "website": "https://docs.endurain.com/",
@@ -36,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1792501495476,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291650888,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

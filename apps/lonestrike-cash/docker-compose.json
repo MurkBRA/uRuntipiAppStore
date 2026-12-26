@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "lonestrike-cash",
+      "image": "ghcr.io/danhaus93-ops/solostrike-ui:v3.9.30",
+      "isMain": true,
+      "internalPort": 8080,
+      "addToMainNetwork": true,
+      "environment": [
+        {
+          "key": "API_HOST",
+          "value": "lonestrike-cash-api"
+        },
+        {
+          "key": "LS_COIN",
+          "value": "bch"
+        },
+        {
+          "key": "LS_APP_VERSION",
+          "value": "1.5.18"
+        }
+      ],
+      "dependsOn": [
+        "lonestrike-cash-api"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ]
+    },
+    {
+      "name": "lonestrike-cash-init-permissions",
+      "image": "alpine:3.25.0",
+      "addToMainNetwork": true,
+      "user": "0:0",
+      "command": [
+        "sh",
+        "-ec",
+        "mkdir -p /data/pool/config /data/pool/logs /data/sv2 /data/lonestrike\nchown 1000:1000 /data/pool/config /data/sv2 /data/lonestrike\n# asicseer creates 0750 stats and per-height share directories.\n# Give the API group read access, including on future heights.\nfind /data/pool/logs -maxdepth 1 -type d -exec chgrp 1000 {} +\nchmod 2750 /data/pool/logs\n# As in LoneStrike, make Pulse and the alias registry opt-in.\nif [ ! -e /data/lonestrike/config.json ]; then\n  printf '%s\\n' '{\"privacy\":{\"pulse\":false,\"registry\":false}}' > /data/lonestrike/config.json\n  chown 1000:1000 /data/lonestrike/config.json\nfi\n"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data",
+          "containerPath": "/data"
+        }
+      ]
+    },
+    {
+      "name": "lonestrike-cash-api",
+      "image": "ghcr.io/danhaus93-ops/solostrike-api:v3.9.30",
+      "addToMainNetwork": true,
+      "stopGracePeriod": "30s",
+      "environment": [
+        {
+          "key": "NODE_ENV",
+          "value": "production"
+        },
+        {
+          "key": "LS_COIN",
+          "value": "bch"
+        },
+        {
+          "key": "LS_APP_VERSION",
+          "value": "1.5.18"
+        },
+        {
+          "key": "APP_PASSWORD",
+          "value": "${APP_PASSWORD}"
+        },
+        {
+          "key": "CONFIG_DIR",
+          "value": "/data/lonestrike"
+        },
+        {
+          "key": "CASH_POOL_DIR",
+          "value": "/data/pool"
+        },
+        {
+          "key": "CASH_SV2_DIR",
+          "value": "/data/sv2"
+        },
+        {
+          "key": "CKPOOL_LOG_DIR",
+          "value": "/data/pool/logs"
+        },
+        {
+          "key": "CASH_ENGINE_URL",
+          "value": "http://lonestrike-cash-dashboard:3000"
+        },
+        {
+          "key": "BITCOIN_RPC_HOST",
+          "value": "${APP_BITCOIN_CASH_NODE_NODE_IP}"
+        },
+        {
+          "key": "BITCOIN_RPC_PORT",
+          "value": "${APP_BITCOIN_CASH_NODE_RPC_PORT}"
+        },
+        {
+          "key": "BITCOIN_RPC_USER",
+          "value": "${APP_BITCOIN_CASH_NODE_RPC_USER}"
+        },
+        {
+          "key": "BITCOIN_RPC_PASS",
+          "value": "${APP_BITCOIN_CASH_NODE_RPC_PASS}"
+        },
+        {
+          "key": "BITCOIN_ZMQ_HASHBLOCK",
+          "value": "tcp://${APP_BITCOIN_CASH_NODE_NODE_IP}:${APP_BITCOIN_CASH_NODE_ZMQ_HASHBLOCK_PORT}"
+        },
+        {
+          "key": "STRATUM_PORT",
+          "value": "3383"
+        },
+        {
+          "key": "STRATUM_PORT_SV2",
+          "value": "33333"
+        },
+        {
+          "key": "STRATUM_CHECK_HOST",
+          "value": "lonestrike-cash-pool"
+        },
+        {
+          "key": "STRATUM_SV2_CHECK_HOST",
+          "value": "lonestrike-cash-sv2-pool"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data",
+          "containerPath": "/data"
+        }
+      ],
+      "healthCheck": {
+        "test": "wget -qO- --timeout=5 http://localhost:3001/api/health",
+        "interval": "30s",
+        "timeout": "10s",
+        "retries": 3,
+        "startPeriod": "30s"
+      },
+      "dependsOn": {
+        "lonestrike-cash-init-permissions": {
+          "condition": "service_completed_successfully"
+        },
+        "lonestrike-cash-dashboard": {
+          "condition": "service_started"
+        }
+      },
+      "securityOpt": [
+        "no-new-privileges:true"
+      ]
+    },
+    {
+      "name": "lonestrike-cash-pool",
+      "image": "ghcr.io/danhaus93-ops/asicseer-pool:82ec2fcd533088b0086c986829d8e075332133c2",
+      "addToMainNetwork": true,
+      "stopGracePeriod": "30s",
+      "environment": [
+        {
+          "key": "RPC_HOST",
+          "value": "${APP_BITCOIN_CASH_NODE_NODE_IP}"
+        },
+        {
+          "key": "RPC_PORT",
+          "value": "${APP_BITCOIN_CASH_NODE_RPC_PORT}"
+        },
+        {
+          "key": "RPC_USER",
+          "value": "${APP_BITCOIN_CASH_NODE_RPC_USER}"
+        },
+        {
+          "key": "RPC_PASS",
+          "value": "${APP_BITCOIN_CASH_NODE_RPC_PASS}"
+        },
+        {
+          "key": "ZMQ_ENDPOINT",
+          "value": "tcp://${APP_BITCOIN_CASH_NODE_NODE_IP}:${APP_BITCOIN_CASH_NODE_ZMQ_HASHBLOCK_PORT}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/pool",
+          "containerPath": "/pool"
+        }
+      ],
+      "addPorts": [
+        {
+          "hostPort": 3383,
+          "containerPort": 3333,
+          "tcp": true
+        }
+      ],
+      "dependsOn": {
+        "lonestrike-cash-init-permissions": {
+          "condition": "service_completed_successfully"
+        }
+      }
+    },
+    {
+      "name": "lonestrike-cash-dashboard",
+      "image": "ghcr.io/danhaus93-ops/solostrike-cash-dashboard:0becb5b7044e53720f4a30461d564892da88c9cb",
+      "addToMainNetwork": true,
+      "environment": [
+        {
+          "key": "POOL_LOGDIR",
+          "value": "/pool/logs"
+        },
+        {
+          "key": "STRATUM_HOST",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "STRATUM_PORT",
+          "value": "3383"
+        },
+        {
+          "key": "RPC_HOST",
+          "value": "${APP_BITCOIN_CASH_NODE_NODE_IP}"
+        },
+        {
+          "key": "RPC_PORT",
+          "value": "${APP_BITCOIN_CASH_NODE_RPC_PORT}"
+        },
+        {
+          "key": "RPC_USER",
+          "value": "${APP_BITCOIN_CASH_NODE_RPC_USER}"
+        },
+        {
+          "key": "RPC_PASS",
+          "value": "${APP_BITCOIN_CASH_NODE_RPC_PASS}"
+        },
+        {
+          "key": "APP_VERSION",
+          "value": "v1.5.18"
+        },
+        {
+          "key": "SV2_MON_URL",
+          "value": "http://lonestrike-cash-sv2-pool:9090"
+        },
+        {
+          "key": "APP_PASSWORD",
+          "value": "${APP_PASSWORD}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/pool",
+          "containerPath": "/pool"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/sv2",
+          "containerPath": "/sv2"
+        }
+      ],
+      "dependsOn": [
+        "lonestrike-cash-pool"
+      ]
+    },
+    {
+      "name": "lonestrike-cash-sv2-bridge",
+      "image": "ghcr.io/danhaus93-ops/bchn-sv2-bridge:82ec2fcd533088b0086c986829d8e075332133c2",
+      "addToMainNetwork": true,
+      "environment": [
+        {
+          "key": "BCHN_RPC_URL",
+          "value": "http://${APP_BITCOIN_CASH_NODE_NODE_IP}:${APP_BITCOIN_CASH_NODE_RPC_PORT}"
+        },
+        {
+          "key": "BCHN_RPC_USER",
+          "value": "${APP_BITCOIN_CASH_NODE_RPC_USER}"
+        },
+        {
+          "key": "BCHN_RPC_PASS",
+          "value": "${APP_BITCOIN_CASH_NODE_RPC_PASS}"
+        },
+        {
+          "key": "TP_PORT",
+          "value": "8443"
+        },
+        {
+          "key": "SV2_DATA",
+          "value": "/data"
+        },
+        {
+          "key": "ZMQ_ADDR",
+          "value": "tcp://${APP_BITCOIN_CASH_NODE_NODE_IP}:${APP_BITCOIN_CASH_NODE_ZMQ_HASHBLOCK_PORT}"
+        },
+        {
+          "key": "PYTHONUNBUFFERED",
+          "value": "1"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/sv2",
+          "containerPath": "/data"
+        }
+      ]
+    },
+    {
+      "name": "lonestrike-cash-sv2-pool",
+      "image": "ghcr.io/danhaus93-ops/lonestrike-sv2-pool:0db46c67c28e35aeeecd26f2ed42981d21a470e9",
+      "addToMainNetwork": true,
+      "environment": [
+        {
+          "key": "BRIDGE_ADDR",
+          "value": "lonestrike-cash-sv2-bridge:8443"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/sv2",
+          "containerPath": "/data"
+        }
+      ],
+      "addPorts": [
+        {
+          "hostPort": 33333,
+          "containerPort": 33333,
+          "tcp": true
+        }
+      ],
+      "dependsOn": [
+        "lonestrike-cash-sv2-bridge"
+      ]
+    }
+  ]
+}

@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "poznote",
-  "description": "📝 Poznote is a clean and focused application designed to help users capture, structure, and refine information in a flexible workspace. It combines a rich text editor with Markdown formatting to support both quick jotting and long form writing, allowing thoughts to grow and change without friction.",
-  "tipi_version": 15,
-  "version": "7.2.1",
+  "description": "Poznote is a note-taking app for everything you write down. Notes, to-do lists, project boards, a diary and drawings live in one app, with no plugins to install.",
+  "tipi_version": 16,
+  "version": "7.8.3",
   "categories": [
     "utilities",
     "data"
   ],
-  "short_desc": "A powerful app for taking notes",
+  "short_desc": "Notes, tasks and drawings in one tidy app",
   "author": "Timothé Poznanski",
   "source": "https://github.com/timothepoznanski/poznote",
   "website": "https://poznote.com/",
@@ -38,7 +38,7 @@
     "amd64"
   ],
   "created_at": 1792501505846,
-  "updated_at": 1796944046714,
+  "updated_at": 1798291655345,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

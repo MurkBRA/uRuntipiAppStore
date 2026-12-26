@@ -5,23 +5,24 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "dropgate-server",
-  "description": "**Dropgate** is a modern, privacy-respecting file sharing system designed to be easy to self-host and easy to use.",
-  "tipi_version": 2,
-  "version": "3.0.13",
+  "description": "Dropgate Server lets you send files from your own server instead of a file sharing website. Drop them in, get a link or QR code, and the other person downloads them in their browser. They don't need an app or an account.",
+  "tipi_version": 3,
+  "version": "3.0.14",
   "categories": [
     "utilities",
     "data"
   ],
-  "short_desc": "Self-hosted, privacy-first file sharing with hosted upload and P2P transfer",
+  "short_desc": "Encrypted file sharing with single-use links",
   "author": "Diamond Digital Development",
   "source": "https://github.com/diamonddigitaldev/Dropgate",
   "website": "https://diamonddigital.dev/projects/dropgate",
+  "https": true,
   "supported_architectures": [
     "arm64",
     "amd64"
   ],
   "created_at": 1792501494523,
-  "updated_at": 1794005949193,
+  "updated_at": 1798291650499,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

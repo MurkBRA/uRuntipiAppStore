@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "kan",
-  "description": "Kan is a modern, open-source alternative to Trello designed for seamless project and task management. It offers a clean, intuitive interface and a wide range of powerful features.",
-  "tipi_version": 5,
+  "description": "Kan is a clean, simple kanban board for planning projects on your own or with a team. Put each task on a card, sort the cards into lists, and move them along until they're done.",
+  "tipi_version": 6,
   "version": "0.9.0",
   "categories": [
     "utilities",
@@ -30,7 +30,7 @@
     "amd64"
   ],
   "created_at": 1792501498981,
-  "updated_at": 1798226631042,
+  "updated_at": 1798291652353,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

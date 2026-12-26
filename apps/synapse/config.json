@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "synapse",
-  "description": "Synapse is an open source Matrix homeserver implementation, written and maintained by Element. Matrix is the open standard for secure and interoperable real time communications.",
-  "tipi_version": 5,
-  "version": "v1.167.0",
+  "description": "Synapse turns your Runtipi into a private chat server for your family, friends or team. Everyone gets an account with a username and password, no phone number needed. Messages, photos and files are kept on your Runtipi.",
+  "tipi_version": 6,
+  "version": "1.167.1",
   "categories": [
     "social"
   ],
-  "short_desc": "Matrix homeserver",
+  "short_desc": "Your own private Matrix chat server",
   "author": "Element",
   "source": "https://github.com/element-hq/synapse",
   "website": "https://element-hq.github.io/synapse/latest/",
@@ -20,7 +20,7 @@
     "amd64"
   ],
   "created_at": 1792501510600,
-  "updated_at": 1796851380211,
+  "updated_at": 1798291657020,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

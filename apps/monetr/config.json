@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "monetr",
-  "description": "💸 Monetr is a personal finance application that helps users understand their spending and manage their money with clarity. It focuses on presenting a clear picture of available funds by showing how much remains after accounting for upcoming expenses and savings goals. The application allows users to organise their finances around real obligations and planned costs rather than relying on a simple monthly view. It supports recurring expenses of any interval and uses these to calculate what must be set aside so that future payments are always covered.",
-  "tipi_version": 9,
-  "version": "1.22.4",
+  "description": "Monetr is a budgeting and personal finance app built around your paychecks. Tell it when you get paid, which bills you have and what you're saving for. Each payday it sets aside a share for every bill and goal, then shows one number: Free-To-Use, the money you can spend.",
+  "tipi_version": 10,
+  "version": "1.23.0",
   "categories": [
     "finance"
   ],
-  "short_desc": "A budgeting application focused on planning for recurring expenses",
+  "short_desc": "Budget by payday and see what's left to spend",
   "author": "Monetr LLC.",
   "source": "https://github.com/monetr/monetr",
   "website": "https://monetr.app/",
@@ -62,7 +62,7 @@
     "amd64"
   ],
   "created_at": 1792501502184,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291653422,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

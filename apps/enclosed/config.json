@@ -5,17 +5,18 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "enclosed",
-  "description": "Enclosed is a minimalistic web application designed for sending private and secure notes. Whether you need to share sensitive information or just want a simple way to send encrypted messages, Enclosed provides a user-friendly interface with strong security features to ensure your data remains confidential.",
-  "tipi_version": 5,
-  "version": "1.16.1",
+  "description": "Enclosed is for sending secure notes and files as one encrypted link. Use it for passwords, keys, ID scans or anything else you would rather not leave sitting in a chat or an inbox.",
+  "tipi_version": 6,
+  "version": "1.16.1-rootless",
   "categories": [
     "utilities",
     "data"
   ],
-  "short_desc": "Send private and secure notes",
+  "short_desc": "Secret sharing with encrypted notes and files",
   "author": "Corentin Thomasset",
   "source": "https://github.com/CorentinTh/enclosed",
   "website": "https://enclosed.cc/",
+  "https": true,
   "uid": 1000,
   "gid": 1000,
   "form_fields": [
@@ -35,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1792501495403,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291650863,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

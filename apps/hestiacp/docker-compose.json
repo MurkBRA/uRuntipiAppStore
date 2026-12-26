@@ -13,7 +13,7 @@
     },
     {
       "name": "hestiacp-hestia",
-      "image": "ghcr.io/ptrinh/hestiacp:build-46609422088-web",
+      "image": "ghcr.io/ptrinh/hestiacp:build-50331234722-web",
       "stopGracePeriod": "1m",
       "environment": [
         {

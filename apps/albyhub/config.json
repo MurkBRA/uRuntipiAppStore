@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "albyhub",
-  "description": "Alby Hub is an open-source, self-custodial Bitcoin Lightning wallet, with the easiest-to-use Lightning Network node for everyone. Whether you're an individual, creator, or developer, Alby Hub is your centre for seamless Bitcoin payments.",
-  "tipi_version": 8,
-  "version": "1.24.9",
+  "description": "Alby Hub is a self-custodial Bitcoin Lightning wallet with its own Lightning node built in. Because it runs on your Runtipi, it stays online to send and receive payments around the clock, and only you hold the keys.",
+  "tipi_version": 9,
+  "version": "1.24.11",
   "categories": [
     "finance"
   ],
-  "short_desc": "Self-custodial Lightning wallet with integrated node and app connections",
+  "short_desc": "Self-custodial Lightning wallet for you, your family and your apps",
   "author": "Alby",
   "source": "https://github.com/getAlby/hub",
   "website": "https://albyhub.com",
@@ -73,7 +73,7 @@
     "amd64"
   ],
   "created_at": 1792501488182,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291648173,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

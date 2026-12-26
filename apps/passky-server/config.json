@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "passky-server",
-  "description": "With Passky, you can easily and securely store all of your passwords in one place.",
-  "tipi_version": 6,
-  "version": "10.2.0",
+  "description": "Passky Server stores your family's password vaults on your Runtipi, so everyone can reach their own passwords from their own devices.",
+  "tipi_version": 7,
+  "version": "10.3.0",
   "categories": [
     "utilities",
     "data"
   ],
-  "short_desc": "Simple, modern, lightweight, open source and secure password manager",
+  "short_desc": "Host a password manager for your whole family",
   "author": "Rabbit Company LLC",
   "source": "https://github.com/Rabbit-Company/Passky-Server",
   "website": "https://passky.org",
@@ -36,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1792501504858,
-  "updated_at": 1796851380119,
+  "updated_at": 1798291654902,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

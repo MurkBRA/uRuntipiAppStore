@@ -5,23 +5,23 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "snapdrop",
-  "description": "Snapdrop - local file sharing in your browser. Inspired by Apple's Airdrop.",
-  "tipi_version": 2,
+  "description": "Snapdrop is AirDrop-style file sharing between your phones, tablets and computers. It works with any mix of iPhone, Android, Mac, Windows and Linux, with nothing to install on any of them. Open Snapdrop in the browser on two devices, tap the other device, choose your files, and they go across.",
+  "tipi_version": 3,
   "version": "version-b8b78cc2",
   "categories": [
     "utilities",
     "data"
   ],
-  "short_desc": "Opensource Airdrop Alternative",
+  "short_desc": "Send files between any of your devices, right from the browser",
   "author": "RobinLinus",
   "source": "https://github.com/RobinLinus/snapdrop",
-  "website": "https://snapdrop.net/",
+  "website": "https://snapdrop.me/",
   "supported_architectures": [
     "arm64",
     "amd64"
   ],
   "created_at": 1792501509130,
-  "updated_at": 1794005949623,
+  "updated_at": 1798291656474,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -1,17 +1,21 @@
 # Koel
 
-> An API-enabled audio server for private music streaming
+> A personal streaming service for the music you own
 
-🎵 Koel is a personal music streaming application for organizing, browsing, searching, and playing a private music collection through a modern web interface. Music can be explored by artist, album, genre, or song, while playlists and favorites make it easy to create and revisit personal collections.
+Koel turns the music files you own into a personal streaming service that looks and feels like the big streaming apps. Browse your collection by artist, album, genre or song, search it instantly, and keep favorites and playlists, including smart playlists that fill themselves from rules you set.
 
-Koel includes queue management, album artwork, lyrics, listening history, music uploads, and a responsive interface that works across desktop and mobile devices. It also supports compatible third-party music clients through its Subsonic-compatible API.
+The home screen brings up your most played songs, top artists and hidden gems from your own library. While you listen you get lyrics, a 10-band equalizer, visualizers and a full-screen now playing view, and a statistics page shows your top songs, artists, albums and genres over time. Koel can also play podcasts and internet radio stations.
+
+It works in any browser on desktop and mobile, and its Subsonic-compatible API lets you stream your library in third-party music apps too.
+
+To add music you already have, put it in the music folder inside Downloads using the Files app, then open Settings in Koel and click Save & Scan. Koel doesn't pick up new files on its own, so scan again whenever you add more. You can also add songs from Koel's Upload page.
 
 ## Default Credentials
 - **Username**: `admin@koel.dev`
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
 
 ## Links
-- **Upstream Version**: `10.0.0`
+- **Upstream Version**: `10.0.0-patch.1`
 - **Website**: https://koel.dev/
 - **Source Repository**: https://github.com/koel/koel
 - **Support**: https://github.com/koel/koel/issues

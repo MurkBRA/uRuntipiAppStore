@@ -16,10 +16,14 @@ Hermes Agent runs inside the Runtipi app sandbox, so it can work freely inside i
 
   - **Remembers your workflow** - Save preferences, context, and reusable skills that carry across sessions.
 
-  - **Manage it from the dashboard** - Configure settings, review activity, and monitor the agent from your browser.
+  - **Runs on a schedule** - Set up routines that run at the times you choose and send you the results, in the app or in a connected chat app like Telegram.
+
+  - **A team of agents** - Create several agents, each with its own chats, skills, memory, and model, including models from your own OpenAI-compatible endpoint.
+
+  - **Use it from your browser** - Chat, change settings, and review what your agent has done, in Hermes's own web app.
 
 ## Links
-- **Upstream Version**: `1.0.0`
+- **Upstream Version**: `1.1.1-patch.1`
 - **Website**: https://hermes-agent.nousresearch.com
 - **Source Repository**: https://github.com/NousResearch/hermes-agent
 - **Support**: https://github.com/NousResearch/hermes-agent/issues

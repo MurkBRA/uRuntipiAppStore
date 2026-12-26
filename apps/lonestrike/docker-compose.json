@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "lonestrike",
-      "image": "ghcr.io/danhaus93-ops/solostrike-ui:v3.8.5",
+      "image": "ghcr.io/danhaus93-ops/solostrike-ui:v3.9.30",
       "isMain": true,
       "internalPort": 8080,
       "addToMainNetwork": true,
@@ -61,7 +61,7 @@
     },
     {
       "name": "lonestrike-ckpool",
-      "image": "ghcr.io/danhaus93-ops/lonestrike-ckpool:v1.2.0-216-c6650dd-r5",
+      "image": "ghcr.io/danhaus93-ops/lonestrike-ckpool:v1.2.0-216-c6650dd-r6",
       "addToMainNetwork": true,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "stopGracePeriod": "1m",
@@ -127,12 +127,16 @@
       "command": [
         "sh",
         "-c",
-        "trap 'exit 0' TERM INT\nL=/var/log/ckpool\nB='[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]'\necho \"[janitor] keeping $$KEEP_DAYS days of share logs, an hour of workinfo files, ckpool.log up to $$LOG_MAX_MB MB\"\nwhile :; do\n  w=$$(find \"$$L\" -mindepth 2 -maxdepth 2 -path \"$$L/$$B/*\" -type f -name '*.workinfo' -mmin +60 -print -exec rm -f {} + | wc -l)\n  [ \"$$w\" -gt 0 ] && echo \"[janitor] removed $$w workinfo files older than an hour\"\n  n=0\n  for d in $$(find \"$$L\" -mindepth 1 -maxdepth 1 -type d -name \"$$B\" -mtime +\"$$KEEP_DAYS\"); do\n    find \"$$d\" -type f -exec rm -f {} + && rmdir \"$$d\" && n=$$((n + 1))\n  done\n  [ \"$$n\" -gt 0 ] && echo \"[janitor] removed $$n block folders older than $$KEEP_DAYS days\"\n  if [ -f \"$$L/ckpool.log\" ] && [ \"$$(stat -c %s \"$$L/ckpool.log\")\" -gt $$((LOG_MAX_MB * 1048576)) ]; then\n    : > \"$$L/ckpool.log\"\n    echo \"[janitor] ckpool.log passed $$LOG_MAX_MB MB, emptied it\"\n  fi\n  sleep 3600 & wait $$!\ndone\n"
+        "trap 'exit 0' TERM INT\nL=/var/log/ckpool\nB='[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]'\necho \"[janitor] keeping $$KEEP_HOURS hours of share logs, $$WORKINFO_MINUTES minutes of workinfo files, ckpool.log up to $$LOG_MAX_MB MB\"\nwhile :; do\n  w=$$(find \"$$L\" -mindepth 2 -maxdepth 2 -path \"$$L/$$B/*\" -type f -name '*.workinfo' -mmin +\"$$WORKINFO_MINUTES\" -print -exec rm -f {} + | wc -l)\n  [ \"$$w\" -gt 0 ] && echo \"[janitor] removed $$w workinfo files older than $$WORKINFO_MINUTES minutes\"\n  s=$$(find \"$$L\" -mindepth 2 -maxdepth 2 -path \"$$L/$$B/*\" -type f -mmin +$$((KEEP_HOURS * 60)) -print -exec rm -f {} + | wc -l)\n  [ \"$$s\" -gt 0 ] && echo \"[janitor] removed $$s share log files older than $$KEEP_HOURS hours\"\n  c=$$(find \"$$L\" -mindepth 1 -maxdepth 1 -type d -name \"$$B\" | sort | tail -n 1)\n  n=0\n  for d in $$(find \"$$L\" -mindepth 1 -maxdepth 1 -type d -name \"$$B\" -mmin +120); do\n    [ \"$$d\" = \"$$c\" ] && continue\n    rmdir \"$$d\" 2>/dev/null && n=$$((n + 1))\n  done\n  [ \"$$n\" -gt 0 ] && echo \"[janitor] removed $$n empty block folders\"\n  if [ -f \"$$L/ckpool.log\" ] && [ \"$$(stat -c %s \"$$L/ckpool.log\")\" -gt $$((LOG_MAX_MB * 1048576)) ]; then\n    : > \"$$L/ckpool.log\"\n    echo \"[janitor] ckpool.log passed $$LOG_MAX_MB MB, emptied it\"\n  fi\n  sleep 900 & wait $$!\ndone\n"
       ],
       "environment": [
         {
-          "key": "KEEP_DAYS",
-          "value": "7"
+          "key": "KEEP_HOURS",
+          "value": "24"
+        },
+        {
+          "key": "WORKINFO_MINUTES",
+          "value": "15"
         },
         {
           "key": "LOG_MAX_MB",
@@ -156,7 +160,7 @@
     },
     {
       "name": "lonestrike-stunnel",
-      "image": "ghcr.io/danhaus93-ops/solostrike-stunnel:v3.8.5",
+      "image": "ghcr.io/danhaus93-ops/solostrike-stunnel:v3.9.30",
       "addToMainNetwork": true,
       "environment": [
         {
@@ -188,7 +192,7 @@
     },
     {
       "name": "lonestrike-api",
-      "image": "ghcr.io/danhaus93-ops/solostrike-api:v3.8.5",
+      "image": "ghcr.io/danhaus93-ops/solostrike-api:v3.9.30",
       "addToMainNetwork": true,
       "stopGracePeriod": "30s",
       "environment": [

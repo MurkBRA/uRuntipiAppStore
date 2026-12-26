@@ -1,16 +1,21 @@
 # Rusty Kaspad
 
-> A Rust implementation of a Kaspa full node
+> Run your own Kaspa full node
 
-Rusty Kaspad is a Rust implementation of a Kaspa full node. This node software provides essential Kaspa network services including peer-to-peer networking and RPC functionality.
+Kaspa is a proof-of-work cryptocurrency that makes ten blocks every second. Instead of throwing away blocks made at the same moment, it keeps them all and puts them in one agreed order, a design called a blockDAG, so payments confirm in seconds.
 
-Kaspa is a proof-of-work cryptocurrency with instant transaction confirmation through blockDAG technology.
+Rusty Kaspad is the Kaspa full node, written in Rust. It downloads the network's recent blocks and checks every one, along with the payments inside, so you don't have to trust someone else's server.
 
-The very heart of Kaspa is the public nodes. Please consider making your node public by forwarding TCP port 16111 on your firewall to your Runtipi node IP address to support the network.
+- Use your own node with wallets that let you choose one, such as Kaspium and Kaspa NG. The index they need is already switched on.
+- Follow the first sync and see when your node has caught up.
+- See every node you're connected to, with its version, ping and time connected.
+- Build on Kaspa with gRPC on port 16110 and wRPC on ports 17110 (Borsh) and 18110 (JSON).
 
-This package uses the Docker container maintained by [supertypo](https://hub.docker.com/r/kaspanet/rusty-kaspad), based on [Rusty Kaspa](https://github.com/kaspanet/rusty-kaspa).
+The first sync can take several hours. To save space, the node keeps recent blocks and current balances, not the full history. Kaspa's developers recommend at least 8 CPU cores, 16 GB of RAM and a 640 GB SSD.
 
-Packaged for Runtipi by Luke Dunshea (https://dunshea.au).
+To help other nodes connect to yours, forward TCP port 16111 on your router to your Runtipi. This is optional. Don't forward the other ports.
+
+This app uses the Docker image maintained by [supertypo](https://hub.docker.com/r/kaspanet/rusty-kaspad), based on [Rusty Kaspa](https://github.com/kaspanet/rusty-kaspa). Packaged for Runtipi by Luke Dunshea (https://dunshea.au).
 
 ## Links
 - **Upstream Version**: `v2.1.0`

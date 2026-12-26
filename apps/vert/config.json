@@ -5,14 +5,15 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "vert",
-  "description": "🔄 VERT is a modern and intelligent file conversion utility built to make transforming files effortless, secure, and efficient. It is designed to support a broad spectrum of file types including images, videos, audio, and documents, allowing users to convert between formats with precision and speed. Every conversion is handled smoothly, ensuring that the original quality and structure of the files are preserved as much as possible.",
-  "tipi_version": 5,
+  "description": "VERT is a file converter for images, audio and documents that works right in your browser. Drop in your files, pick a format and download the result. The work happens on the device you're using, so these files never have to be uploaded to a conversion website.",
+  "tipi_version": 6,
   "version": "9d2c9d8",
   "categories": [
+    "books",
     "utilities",
     "data"
   ],
-  "short_desc": "A file conversion utility",
+  "short_desc": "Convert images, audio and documents privately in your browser",
   "author": "VERT",
   "source": "https://github.com/VERT-sh/VERT",
   "website": "https://vert.sh/",
@@ -21,7 +22,7 @@
     "amd64"
   ],
   "created_at": 1792501512333,
-  "updated_at": 1795458554210,
+  "updated_at": 1798291657780,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

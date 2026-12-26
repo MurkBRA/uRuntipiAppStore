@@ -1,17 +1,29 @@
 # Tor Browser
 
-> An invisible shield for your browsing experience
+> Private browsing through the Tor network
 
-🧅 Tor Browser is a powerful tool designed to provide anonymous, secure, and private access to the internet. Built on Mozilla Firefox and optimized for privacy, Tor Browser uses the Tor network (The Onion Router) to protect users' identities and locations by encrypting and relaying their internet traffic through multiple nodes across the globe. This process, known as “onion routing,” conceals users' IP addresses, making it extremely difficult for websites, advertisers, or surveillance entities to track browsing activities or pinpoint locations.
+Tor Browser is a private web browser from the Tor Project, based on Firefox. Everything you open in it travels through three relays run by volunteers around the world. Websites see the address of the last relay instead of yours, and your internet provider can see that you're using Tor, but not which sites you visit.
 
-For those who value privacy or face restrictive internet environments, Tor Browser offers key privacy features. It blocks cookies, trackers, and fingerprinting technologies that typically monitor users across websites, and it clears browsing history and cookies automatically with each session. This ensures a high degree of anonymity and safeguards against data collection in ways that standard browsers cannot.
+It also makes you harder to recognize. Cookies are kept separate for each site, and sites get much the same answers about your screen, time zone and browser from every Tor user, so it's difficult to follow you from one site to the next.
 
-In addition to enhanced privacy, Tor Browser enables unrestricted access to the open web, allowing users to bypass local censorship and reach content that may otherwise be blocked in certain regions or networks. While some trade-offs include slightly slower browsing speeds due to multi-node routing, Tor Browser is one of the most effective tools for secure, uncensored internet access. It empowers users to explore the internet freely and confidently, supporting a safer, more private online experience.
+With Tor Browser you can:
+  - Open sites that are blocked on your network or in your country
+  - Visit .onion sites, which ordinary browsers can't open
+  - See the three relays behind each site, and switch to a new set with one click
+  - Use New Identity to close every tab, clear your cookies and history, and start again on a new route
 
-ℹ️ For Raspberry Pi and other ARM devices, use the older unofficial community port (version 13.0.9), as no official release is currently provided by the Tor Project.
+
+Good to know:
+  - Only what you open inside this app goes through Tor. Your other browsers and apps are not affected.
+  - Pages load more slowly than usual, and some sites block Tor or ask you to prove you're human.
+  - Your tabs stay open on your Runtipi after you close the page. Use New Identity when you're done.
+  - Bookmarks, settings and downloads are not kept when the app restarts.
+
+
+Raspberry Pi and other ARM devices use an older unofficial version (13.0.9), because the Tor Project doesn't offer an official one for them.
 
 ## Links
-- **Upstream Version**: `15.0.17`
+- **Upstream Version**: `15.0.17-patch.1`
 - **Website**: https://www.torproject.org/
 - **Source Repository**: https://github.com/torproject/tor
 - **Support**: https://support.torproject.org/

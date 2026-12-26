@@ -5,14 +5,15 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "originless",
-  "description": "One all-in-one storage backend you can drop into anything: your own apps, screenshot tools, pastebin-style pastes, Nostr clients, Reddit posts, forum embeds-anything that needs durable, anonymous file hosting. Built on IPFS with 95% bandwidth reduction compared to previous versions.",
-  "tipi_version": 6,
+  "description": "Originless lets you share files over IPFS, an open peer-to-peer network, from a node of your own. Drop in a file and you get back a web link, an IPFS address and, for images, audio and video, an HTML snippet to paste into a page. There is no account to create and no hosting company in the middle.",
+  "tipi_version": 7,
   "version": "0.1.0",
   "categories": [
+    "photography",
     "utilities",
     "data"
   ],
-  "short_desc": "Private, decentralized file sharing for Nostr and the web",
+  "short_desc": "Decentralized file sharing on IPFS",
   "author": "besoeasy",
   "source": "https://github.com/besoeasy/Originless",
   "website": "https://github.com/besoeasy/Originless",
@@ -42,7 +43,7 @@
     "amd64"
   ],
   "created_at": 1792501504544,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291654556,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }
