@@ -18,7 +18,7 @@ services:
       - OCEAN_UTXO_EXPIRY_DURATION_IN_SECONDS=240
     depends_on:
       tdex-init-permissions:
-        condition: service_completed_successfully
+        condition: service_healthy
     healthcheck:
       test: bash -c 'echo >/dev/tcp/127.0.0.1/18000'
       interval: 2s
@@ -45,7 +45,7 @@ services:
       tdex-oceand:
         condition: service_healthy
       tdex-init-permissions:
-        condition: service_completed_successfully
+        condition: service_healthy
     tty: true
     stop_grace_period: 1m
   tdex-dashboard:
@@ -57,7 +57,7 @@ services:
   tdex-init-permissions:
     image: busybox:1.37
     command:
-      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-1)'
+      - 'rm -f /tmp/.init-done && mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-1) && touch /tmp/.init-done || exit 1; trap ''exit 0'' TERM INT; while :; do sleep 3600 & wait $$!; done'
     entrypoint:
       - /bin/sh
       - '-c'
@@ -65,6 +65,12 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/ocean-data:/target-0
       - ${APP_DATA_DIR}/data/tdexd:/target-1
-    restart: 'no'
+    healthcheck:
+      test: test -f /tmp/.init-done
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 1s
+      start_interval: 1s
 x-runtipi:
   schema_version: 2

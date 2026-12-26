@@ -16,7 +16,7 @@ services:
       krystal-bull-oracleserver:
         condition: service_started
       krystal-bull-init-permissions:
-        condition: service_completed_successfully
+        condition: service_healthy
     stop_grace_period: 1m
     x-runtipi:
       internal_port: 3001
@@ -39,11 +39,11 @@ services:
       - JAVA_OPTS=-Xmx256m
     depends_on:
       krystal-bull-init-permissions:
-        condition: service_completed_successfully
+        condition: service_healthy
   krystal-bull-init-permissions:
     image: busybox:1.37
     command:
-      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)'
+      - 'rm -f /tmp/.init-done && mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && touch /tmp/.init-done || exit 1; trap ''exit 0'' TERM INT; while :; do sleep 3600 & wait $$!; done'
     entrypoint:
       - /bin/sh
       - '-c'
@@ -51,6 +51,12 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/oracleserver:/target-0
       - ${APP_DATA_DIR}/data/log:/target-1
-    restart: 'no'
+    healthcheck:
+      test: test -f /tmp/.init-done
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 1s
+      start_interval: 1s
 x-runtipi:
   schema_version: 2

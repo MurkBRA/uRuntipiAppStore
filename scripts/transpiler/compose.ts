@@ -498,6 +498,27 @@ export function resolveServiceLayout(params: {
   };
 }
 
+export const INIT_PERMISSIONS_HEALTHCHECK = {
+  test: "test -f /tmp/.init-done",
+  interval: "30s",
+  timeout: "5s",
+  retries: 3,
+  startPeriod: "1s",
+  startInterval: "1s",
+} as const;
+
+/**
+ * Runtipi v4.13 AppStatusSyncService counts every container labeled
+ * `runtipi.managed=true` (including exited `restart: 'no'` init containers) and
+ * marks the whole app `stopped` whenever `running !== total`. Keeping the
+ * init-permissions container alive after chown + gating dependents on
+ * `service_healthy` preserves pre-start ownership repair without flipping apps
+ * to `stopped`.
+ */
+export function buildInitPermissionsCommand(chownCmds: string[]): string {
+  return `rm -f /tmp/.init-done && ${chownCmds.join(" && ")} && touch /tmp/.init-done || exit 1; trap 'exit 0' TERM INT; while :; do sleep 3600 & wait $$!; done`;
+}
+
 /**
  * Runtipi injects `restart: unless-stopped` on any service without an explicit
  * `restart` field. Docker then restarts one-shot init/migration containers even
@@ -1616,8 +1637,9 @@ export function transpileCompose(params: {
         image: "busybox:1.37",
         user: "0:0",
         entrypoint: ["/bin/sh", "-c"],
-        command: [chownCmds.join(" && ")],
+        command: [buildInitPermissionsCommand(chownCmds)],
         volumes: initHostPaths.map((m) => ({ hostPath: m.hostPath, containerPath: m.targetPath })),
+        healthCheck: { ...INIT_PERMISSIONS_HEALTHCHECK },
       });
       for (const targetSvc of targetServicesForInit) {
         if (Array.isArray(targetSvc.dependsOn)) {
@@ -1628,12 +1650,12 @@ export function transpileCompose(params: {
           for (const d of targetSvc.dependsOn) {
             obj[String(d)] = { condition: "service_started" };
           }
-          obj[initName] = { condition: "service_completed_successfully" };
+          obj[initName] = { condition: "service_healthy" };
           targetSvc.dependsOn = obj;
         } else if (targetSvc.dependsOn && typeof targetSvc.dependsOn === "object") {
-          targetSvc.dependsOn[initName] = { condition: "service_completed_successfully" };
+          targetSvc.dependsOn[initName] = { condition: "service_healthy" };
         } else {
-          targetSvc.dependsOn = { [initName]: { condition: "service_completed_successfully" } };
+          targetSvc.dependsOn = { [initName]: { condition: "service_healthy" } };
         }
       }
     }

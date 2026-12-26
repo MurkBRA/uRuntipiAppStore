@@ -28,7 +28,7 @@ services:
       librechat-rag_api:
         condition: service_started
       librechat-init-permissions:
-        condition: service_completed_successfully
+        condition: service_healthy
     x-runtipi:
       internal_port: 3080
       is_main: true
@@ -48,7 +48,7 @@ services:
       - MEILI_MASTER_KEY=DrhYf7zENyR6AlUCKmnz0eYASOQdl6zxH7s7MKFSfFCt
     depends_on:
       librechat-init-permissions:
-        condition: service_completed_successfully
+        condition: service_healthy
   librechat-vectordb:
     image: ankane/pgvector:v0.5.1
     volumes:
@@ -78,7 +78,7 @@ services:
   librechat-init-permissions:
     image: busybox:1.37
     command:
-      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ "$$(stat -c ''%u'' /target-2 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2) && mkdir -p /target-3 && ([ "$$(stat -c ''%u'' /target-3 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-3)'
+      - 'rm -f /tmp/.init-done && mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ "$$(stat -c ''%u'' /target-2 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2) && mkdir -p /target-3 && ([ "$$(stat -c ''%u'' /target-3 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-3) && touch /tmp/.init-done || exit 1; trap ''exit 0'' TERM INT; while :; do sleep 3600 & wait $$!; done'
     entrypoint:
       - /bin/sh
       - '-c'
@@ -88,6 +88,12 @@ services:
       - ${APP_DATA_DIR}/data/api/uploads:/target-1
       - ${APP_DATA_DIR}/data/api/logs:/target-2
       - ${APP_DATA_DIR}/data/meilisearch:/target-3
-    restart: 'no'
+    healthcheck:
+      test: test -f /tmp/.init-done
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 1s
+      start_interval: 1s
 x-runtipi:
   schema_version: 2

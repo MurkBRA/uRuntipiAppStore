@@ -21,7 +21,7 @@ services:
       endurain-db:
         condition: service_healthy
       endurain-init-permissions:
-        condition: service_completed_successfully
+        condition: service_healthy
       endurain-init-key:
         condition: service_completed_successfully
     x-runtipi:
@@ -44,7 +44,7 @@ services:
   endurain-init-permissions:
     image: busybox:1.37
     command:
-      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-1)'
+      - 'rm -f /tmp/.init-done && mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-1) && touch /tmp/.init-done || exit 1; trap ''exit 0'' TERM INT; while :; do sleep 3600 & wait $$!; done'
     entrypoint:
       - /bin/sh
       - '-c'
@@ -52,7 +52,13 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/app:/target-0
       - ${APP_DATA_DIR}/data/logs:/target-1
-    restart: 'no'
+    healthcheck:
+      test: test -f /tmp/.init-done
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 1s
+      start_interval: 1s
   endurain-init-key:
     image: busybox:1.37
     command:

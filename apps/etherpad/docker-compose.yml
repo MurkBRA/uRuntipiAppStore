@@ -28,7 +28,7 @@ services:
       etherpad-postgres:
         condition: service_healthy
       etherpad-init-permissions:
-        condition: service_completed_successfully
+        condition: service_healthy
     x-runtipi:
       internal_port: 9001
       is_main: true
@@ -51,7 +51,7 @@ services:
   etherpad-init-permissions:
     image: busybox:1.37
     command:
-      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo 5001:0 | cut -d: -f1)" ] || chown -R 5001:0 /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo 5001:0 | cut -d: -f1)" ] || chown -R 5001:0 /target-1)'
+      - 'rm -f /tmp/.init-done && mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo 5001:0 | cut -d: -f1)" ] || chown -R 5001:0 /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo 5001:0 | cut -d: -f1)" ] || chown -R 5001:0 /target-1) && touch /tmp/.init-done || exit 1; trap ''exit 0'' TERM INT; while :; do sleep 3600 & wait $$!; done'
     entrypoint:
       - /bin/sh
       - '-c'
@@ -59,6 +59,12 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/plugins:/target-0
       - ${APP_DATA_DIR}/data/etherpad-var:/target-1
-    restart: 'no'
+    healthcheck:
+      test: test -f /tmp/.init-done
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 1s
+      start_interval: 1s
 x-runtipi:
   schema_version: 2

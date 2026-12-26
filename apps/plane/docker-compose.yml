@@ -106,7 +106,7 @@ services:
       - DEBUG=0
     depends_on:
       plane-init-permissions:
-        condition: service_completed_successfully
+        condition: service_healthy
   plane-minio:
     image: alpine/minio:RELEASE.2025-10-15T17-29-55Z
     command: server /export --console-address ":8763"
@@ -156,7 +156,7 @@ services:
       - DEBUG=0
     depends_on:
       plane-init-permissions:
-        condition: service_completed_successfully
+        condition: service_healthy
   plane-api:
     image: makeplane/plane-backend:v1.5.1
     user: ${APP_CONTAINER_USER:-1000:1000}
@@ -556,7 +556,7 @@ services:
   plane-init-permissions:
     image: busybox:1.37
     command:
-      - 'mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1)'
+      - 'rm -f /tmp/.init-done && mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && touch /tmp/.init-done || exit 1; trap ''exit 0'' TERM INT; while :; do sleep 3600 & wait $$!; done'
     entrypoint:
       - /bin/sh
       - '-c'
@@ -564,6 +564,12 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/rabbitmq:/target-0
       - ${APP_DATA_DIR}/data/uploads:/target-1
-    restart: 'no'
+    healthcheck:
+      test: test -f /tmp/.init-done
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 1s
+      start_interval: 1s
 x-runtipi:
   schema_version: 2
