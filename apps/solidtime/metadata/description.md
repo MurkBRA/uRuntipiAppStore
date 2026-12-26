@@ -1,30 +1,30 @@
 # Solidtime
 
-> A simple, secure, and private time tracking app
+> Time tracking for freelancers and teams
 
-🕒 Solidtime is a simple, secure, and private time tracking app that helps you keep track of your time and stay productive. It's designed to be easy to use and respects your privacy by storing your data locally.
+Solidtime keeps track of the hours you work, so you know where the week went and what to bill for it.
 
-📊 Features:
-  - Track your time with a simple and intuitive interface
-  - View detailed reports of your time usage
-  - Export your data to CSV for further analysis
-  - Secure and private: your data is stored locally on your Runtipi
+Start a timer when you begin a task, or drag an entry onto the calendar afterwards. If you forgot to track, fill in the whole week on one timesheet or copy the one before. You can log breaks and set yourself goals too.
 
-⚠️ New users can only be created via the terminal for now. Example:
-`sudo docker exec -i solidtime-scheduler bash -c "echo '<password' | php artisan admin:user:create '<username>' '<email>' --ask-for-password --verify-email"`
+Sort your time by client, project, task and tag. Give a project an hourly rate and an estimate, and see how much of it is used before it runs over.
 
-💻 To be able to use the Desktop Client, a Client ID is needed. 
-  - Use the Runtipi Files App and navigate to **Apps/Solidtime**
-  - A file called `desktop_client_id.txt` can be found there that contains the ID that you need to get started
+Reports show hours and amounts by client, project, person or tag. Export them as PDF, Excel or CSV, or send a client a link that stays up to date.
 
+Work alone or with your team, with a role and a rate for each person. There is no limit on people and no price per seat.
 
-The application takes a few minutes until it becomes available after installation. Please be patient.
+Moving from Toggl Track, Clockify or Harvest? Import your past projects and hours.
+
+To add someone, sign in as `umbrel@umbrel.local`, add `/admin` to the address, and create them under Users. Then open Organizations, choose yours and add them on its Users tab.
+
+To connect the Solidtime desktop app, enter your Runtipi's Solidtime address and the ID from `desktop_client_id.txt`, which is in the Solidtime folder under Apps in Files.
+
+The first start can take a few minutes.
 
 ## Default Credentials
 - **Username / Email**: Configured via `SUPER_ADMINS` in your Runtipi app settings (default: `admin@tipi.local`)
 
 ## Links
-- **Upstream Version**: `0.23.0`
+- **Upstream Version**: `0.25.0-patch.1`
 - **Website**: https://www.solidtime.io/
 - **Source Repository**: https://github.com/solidtime-io/solidtime
 - **Support**: https://github.com/solidtime-io/solidtime/issues

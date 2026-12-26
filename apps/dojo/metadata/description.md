@@ -2,19 +2,23 @@
 
 > Your own private backend for Ashigaru, Sentinel and Samourai
 
-Dojo indexes your own wallets against your own Bitcoin node, so the addresses and balances you look up never leave your Runtipi. Pair a wallet to it and nobody else learns which coins are yours.
+Dojo is a private server for your Bitcoin wallets. It connects Ashigaru and Sentinel to your own Bitcoin node, so your balances and history come from your Runtipi instead of a server run by a stranger who can see every account you look up.
 
-Requires a Bitcoin node, an Electrum server and Mempool — install those first. Pick Fulcrum as the Electrum server: it answers batched requests, so importing and rescanning an xpub takes a fraction of the time it does on Electrs. Runtipi lists this requirement as Electrs, with Fulcrum among its alternatives. If you use Fulcrum, set Mempool to use Fulcrum too.
+Pairing takes one QR code, which you can scan from Ashigaru Wallet, Sentinel or Samourai Wallet. There is also a Tor endpoint you can paste into wallets that ask for a server URL, so they work away from home too.
 
-Dojo uses your Bitcoin node for everything else. When Tor remote access is on in Runtipi, your paired wallets open transactions in your own Mempool; until then they use mempool.space over Tor.
+Give each wallet its own key and choose how long it lasts. If you lose a phone, revoke its key and your other wallets stay connected.
 
-Open the app to pair a wallet. It shows a QR code you can scan from Ashigaru Wallet, Samourai Wallet or Sentinel, and a Tor endpoint you can paste into wallets that ask for a server URL. Tor means your wallet reaches your Dojo from anywhere, not only at home.
+Dojo also runs a Soroban node. Transactions you broadcast are handed to a random node on the Soroban network, which relays them to Bitcoin, so the node that announces your transaction is normally not your own. If that fails, your own node announces it instead.
 
-Dojo also runs a Soroban node. Transactions you broadcast are handed to a random node on the Soroban network, which relays them to Bitcoin, so the node that announces your transaction is normally not your own.
+See whether Dojo is in sync, check current fee rates, look up any wallet or address it tracks, and rescan if something is missing. The Maintenance Tool, opened in Tor Browser, has more controls.
 
-Whirlpool is not included. Its coordinator was shut down in 2024 and the service no longer exists.
+For the Electrum server, pick Fulcrum over Electrs if you can. Importing and rescanning an xpub takes a fraction of the time. Set Mempool to use Fulcrum too.
 
-Dojo follows the network your Bitcoin Node is on. If you switch networks later, reinstall Dojo so it starts a fresh index.
+When Tor remote access is on in Runtipi, your paired wallets open transactions in your own Mempool; until then they use mempool.space over Tor.
+
+Whirlpool is not included.
+
+If you switch your Bitcoin Node to another network, reinstall Dojo so it starts a fresh index.
 
 **Moving from Samourai Server?** Dojo installs alongside it with a fresh index and a new Tor address, so each wallet needs to be paired again. Your funds are never at risk, because they live in your wallet's keys. Keep Samourai Server installed until the last step.
 
@@ -24,7 +28,7 @@ Dojo follows the network your Bitcoin Node is on. If you switch networks later, 
 
 3. Pair each wallet with Dojo's pairing code. In Ashigaru, the most reliable way is to restore the wallet from its recovery words or backup file and connect to the new Dojo during setup. In Sentinel, turn on Dojo in the network settings and scan the new code.
 
-4. Check that balances and history match. If anything is missing, paste the account's xpub into "Rescan a wallet or address" on Dojo's Tools tab.
+4. Check that balances and history match. If anything is missing, paste the account's xpub into "Rescan a wallet or address" on Dojo's Tools tab, and set "Address gap limit" to 1000 to search further.
 
 5. Once every wallet matches, uninstall Samourai Server.
 

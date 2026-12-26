@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "syslog-ng",
-  "description": "Syslog-ng is a flexible, highly scalable syslog server that collects logs from all your network devices. It supports both BSD (RFC3164) and IETF (RFC5424) syslog formats, making it compatible with virtually any router, switch, access point, or server.",
-  "tipi_version": 5,
+  "description": "Syslog-ng is a syslog server that collects the logs from your router, switches, access points, NAS, servers and other network gear, and shows them together in one live list in your browser. When something drops out or restarts, you can look back at what happened, even if the device has wiped its own log.",
+  "tipi_version": 6,
   "version": "0.17.1",
   "categories": [
     "network"
   ],
-  "short_desc": "Centralized syslog server with real-time web UI",
+  "short_desc": "Collect logs from every device on your network",
   "author": "syslog-ng team",
   "source": "https://github.com/syslog-ng/syslog-ng",
   "website": "https://www.syslog-ng.com/",
@@ -40,7 +40,7 @@
     "amd64"
   ],
   "created_at": 1792501510656,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291657044,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

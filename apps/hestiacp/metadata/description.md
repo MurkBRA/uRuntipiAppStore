@@ -1,28 +1,23 @@
 # Hestia Control Panel
 
-> Open-source web hosting control panel
+> Host your own websites and databases from one panel
 
-Hestia Control Panel (HestiaCP) is a free, open-source web hosting control panel: host websites and manage their databases and files from a clean web UI, the kind of panel you'd normally run on a dedicated server, now on your Runtipi.
+Hestia Control Panel turns your Runtipi into a small web host. Add websites, then manage their databases, files, scheduled jobs and backups from one clean web panel, the kind of control panel that usually comes with a rented server.
 
-This package runs a purpose-built, non-privileged, multi-architecture image (ghcr.io/ptrinh/hestiacp): systemd is replaced with a systemctl shim, and the privilege-requiring features (firewall, fail2ban, disk quota) are disabled, so it runs with no privileged mode and no extra Linux capabilities. It includes web hosting (Nginx + Apache with PHP-FPM), databases (MariaDB + PostgreSQL, with phpMyAdmin and phpPgAdmin built into the panel), the File Manager, cron jobs and backups. Mail, DNS and FTP are not included.
+Install WordPress, Nextcloud, Joomla, Drupal and other web apps in a few clicks. Give friends, family or clients their own logins, each with their own sites, databases and limits. Sites are served by Nginx and Apache with PHP, and MariaDB and PostgreSQL databases open in phpMyAdmin or phpPgAdmin straight from the panel. Every night, each user's sites and databases are backed up to your Runtipi.
 
-Notes:
-- Log in with username "admin" and the password shown on this page (set on
-  first start).
+Good to know:
 
-- HestiaCP does not claim Runtipi's ports 80/443. Hosted websites are published
-  on alternate host ports: HTTP on 9088 and HTTPS on 9448.
-
-- For a user's SSH Access shell use "bash" (or sh/dash/rbash); "jailbash" is
-  not supported on this unprivileged build (its bubblewrap sandbox needs
-  privileges the container does not have) and would lock that user out.
+- Hosted websites are served on your Runtipi's ports 9088 (HTTP) and 9448 (HTTPS), not on the usual 80 and 443, which Runtipi keeps for itself.
+- This version runs without extra system privileges, so it leaves out mail, DNS and FTP, as well as the firewall, fail2ban and disk quotas.
+- When you give a user SSH access, choose the bash shell. The jailbash shell does not work in this version and would lock that user out.
 
 ## Default Credentials
 - **Username**: `admin`
 - **Password**: `${APP_PASSWORD}`
 
 ## Links
-- **Upstream Version**: `1.10.10`
+- **Upstream Version**: `1.10.11`
 - **Website**: https://hestiacp.com
 - **Source Repository**: https://github.com/ptrinh/hestiacp-docker
 - **Support**: https://forum.hestiacp.com

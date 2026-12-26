@@ -5,17 +5,17 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "blinko",
-  "description": "😉 Blinko is an open-source application that combines note-taking, microblogging, pastebin functionality, task management, and AI-powered features in a self-hosted environment. The platform allows users to quickly and efficiently capture their thoughts, with full Markdown support for easy formatting.",
-  "tipi_version": 5,
+  "description": "Blinko is for the thoughts you would otherwise lose. Type a line, press send, and it joins a stream of cards. There is nothing to name and nowhere to file it. Later, find it by tag or search, flick through the day's cards, or ask your notes a question.",
+  "tipi_version": 6,
   "version": "1.8.9",
   "categories": [
     "utilities",
     "data"
   ],
-  "short_desc": "An AI-powered hub for your ideas and notes",
+  "short_desc": "Jot down ideas and ask your notes questions with AI",
   "author": "Blinko",
   "source": "https://github.com/blinko-space/blinko",
-  "website": "https://blinko-demo.vercel.app/",
+  "website": "https://blinko.space",
   "uid": 1000,
   "gid": 1000,
   "form_fields": [
@@ -42,7 +42,7 @@
     "amd64"
   ],
   "created_at": 1792501490540,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291649027,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "spacebot",
-  "description": "Spacebot is opinionated agent infrastructure, built for teams and usable by anyone. State belongs in structured storage, not markdown files the LLM manages. Memory lives in a typed graph in SQLite. Autonomy runs on a task state machine linked to goals, not a heartbeat.json. The LLM reasons. The system holds state.",
-  "tipi_version": 5,
+  "description": "Spacebot is a chatbot and AI assistant for the chats your team already uses. Connect it to Slack, Discord, Telegram, Mattermost, Signal, Twitch or email, or talk to it in the built-in chat.",
+  "tipi_version": 6,
   "version": "v0.5.0",
   "categories": [
     "ai"
   ],
-  "short_desc": "AI agent for teams, communities, and multi-user environments",
+  "short_desc": "AI agents for Slack, Discord, Telegram and more",
   "author": "Spacedrive Technology Inc.",
   "source": "https://github.com/spacedriveapp/spacebot",
   "website": "https://spacebot.sh",
@@ -34,7 +34,7 @@
     "amd64"
   ],
   "created_at": 1792501509501,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291656606,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

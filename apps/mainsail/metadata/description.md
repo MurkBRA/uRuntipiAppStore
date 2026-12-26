@@ -1,17 +1,27 @@
 # Mainsail
 
-> Control and monitor your printer from everywhere, from any device
+> Control your Klipper 3D printers from any browser
 
-🖨️ A modern and responsive user interface for Klipper. Control and monitor your printer from everywhere, from any device.
+Mainsail is a control panel for 3D printers that run Klipper. Start a print, watch it on camera, change the temperature, and pause or cancel from any browser on your network.
 
-**Easy to use.** The focus lies on both anticipating what users may need to do and ensuring that the user interface contains elements that are easily accessible, understandable, and user-friendly to make those actions easier.
+**All your printers on one page.** See the progress, temperatures and camera of each one, and switch between them.
 
-**Always one step ahead.** We work closely with developers of other projects so that functions can already be implemented early on.
+**A 3D view of every print.** Step through a G-code file layer by layer before you start it.
 
-**100% open source.** Anyone can join, anyone can contribute.
+**A map of your bed.** A 3D heightmap shows where the bed is high and where it is low.
+
+**A record of every print.** Look back at how long each one took and how much filament it used.
+
+**Klipper's settings, too.** Edit config files, run macros and use the console without connecting over SSH.
+
+**Connecting a printer**
+
+Your printer needs Klipper and Moonraker, and it must be on the same network. In its moonraker.conf file, add http://<IP-DO-SERVIDOR>:8070 on its own indented line under cors_domains in the [authorization] section, then restart Moonraker. If you open Mainsail at another address, add that one as well.
+
+Then add the printer in Mainsail by its hostname or IP address. Printers are saved in the browser, so add them again on each device you use.
 
 ## Links
-- **Upstream Version**: `2.19.0`
+- **Upstream Version**: `2.20.0`
 - **Website**: https://docs.mainsail.xyz/
 - **Source Repository**: https://github.com/mainsail-crew/mainsail
 - **Support**: https://docs.mainsail.xyz/faq/getting-help

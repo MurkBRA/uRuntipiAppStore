@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "rotki",
-  "description": "rotki is an open source portfolio tracking, analytics, accounting and tax reporting tool that protects your privacy.",
-  "tipi_version": 3,
+  "description": "rotki is an open source portfolio tracker and accounting tool. It adds up everything you own, works out your profit and loss, and keeps your financial data encrypted on your Runtipi instead of on a company's servers. There is no online account to create.",
+  "tipi_version": 4,
   "version": "1.44.3",
   "categories": [
     "finance"
   ],
-  "short_desc": "Portfolio tracking, analytics, accounting and tax reporting",
+  "short_desc": "Crypto portfolio tracking, accounting and tax reports",
   "author": "Rotki",
   "source": "https://github.com/rotki/rotki",
   "website": "https://rotki.com",
@@ -20,7 +20,7 @@
     "amd64"
   ],
   "created_at": 1792501506966,
-  "updated_at": 1794674800256,
+  "updated_at": 1798291656093,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

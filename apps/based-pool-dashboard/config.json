@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "based-pool-dashboard",
-  "description": "BASED Pool Dashboard connects your Runtipi and your miners to BASED Mining Pool, a solo Bitcoin pool with a 0% fee and a hybrid payout that rewards the block finder and every active miner.",
-  "tipi_version": 2,
+  "description": "BASED Pool Dashboard connects your Runtipi and your miners to BASED Mining Pool, a solo Bitcoin pool with a 0% fee and a hybrid payout that rewards both the block finder and every active miner.",
+  "tipi_version": 3,
   "version": "1.2.1",
   "categories": [
     "finance"
@@ -37,7 +37,7 @@
     "amd64"
   ],
   "created_at": 1796300453848,
-  "updated_at": 1796304632317,
+  "updated_at": 1798291648520,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

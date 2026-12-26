@@ -9,6 +9,10 @@
       "stopGracePeriod": "1m",
       "environment": [
         {
+          "key": "UMBREL_INITIAL_PASSWORD",
+          "value": "${APP_PASSWORD}"
+        },
+        {
           "key": "PB_ADMIN_EMAIL",
           "value": "${PB_ADMIN_EMAIL}"
         },

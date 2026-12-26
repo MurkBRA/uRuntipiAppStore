@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "appwrite",
-  "description": "Appwrite is an open-source backend platform for developers who want to build modern web, mobile, and server applications without setting up every backend component from scratch.",
-  "tipi_version": 3,
+  "description": "Appwrite gives your web and mobile apps a ready-made backend, so you can build the app instead of the servers behind it. Sign-ins, databases, file storage, server code, messaging and website hosting all sit in one console on your Runtipi, and your users' data is stored there too.",
+  "tipi_version": 4,
   "version": "1.30.8-alpine",
   "categories": [
     "development"
   ],
-  "short_desc": "An all-in-one platform for app development",
+  "short_desc": "Open-source backend for your web and mobile apps",
   "author": "Appwrite Ltd.",
   "source": "https://github.com/appwrite/appwrite",
   "website": "https://appwrite.io/",
@@ -71,7 +71,7 @@
     "amd64"
   ],
   "created_at": 1796300453730,
-  "updated_at": 1796944045821,
+  "updated_at": 1798291648327,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

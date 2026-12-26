@@ -1,103 +1,44 @@
 # BOLT12 Pay
 
-> Self-hosted Lightning payments, on-chain management and Nostr identity
+> Self-hosted Lightning addresses (BOLT12/LNURL), powerful browser wallet, NIP-05, Zaps, NWC
 
-Self-host everything.
-Your Lightning addresses.
-Your Nostr identity.
-Your wallets.
-Your server.
-Your level of privacy.
-Your choice.
+BOLT12 Pay gives your Lightning node payment addresses on your own domain, such as tips@yourname.com. Share an address or print its QR code once, and people can pay it again and again.
 
-BOLT12 Pay is a self-hosted Bitcoin and Lightning payment and identity platform supporting LND + LNDK, Phoenixd, or both.
+Make a separate address for tips, products or anything else you do. Each one can have its own public payment page, its own wallet and a fixed price. Payment pages offer BOLT12 first, with LNURL and regular invoices for wallets that don't support it yet.
 
-Create and manage your own Lightning addresses using BOLT12, BIP353, LNURL and BOLT11. Manage your Nostr identity, receive Zaps and connect compatible applications through Nostr Wallet Connect.
+The app also has a browser wallet for everyday use. Send and receive over Lightning and on-chain, save contacts, search your history and export it with fiat values. It connects to LND, to Phoenixd or to both side by side.
 
-Send and receive Bitcoin and Lightning payments, manage your existing backend wallets, inspect channel liquidity and transaction history, and export your activity with fiat valuations.
+For Nostr, it can receive Zaps, host your NIP-05 name and connect other apps through Nostr Wallet Connect, with a spending limit for each one. You can run the built-in relay or use external ones. An optional Android companion app sends encrypted payment notifications.
 
-The Android Companion supports encrypted payment notifications, payment handoff, native QR scanning and independent fiat settings.
 
-BEFORE YOU INSTALL
+**What you need**
 
-• The Lightning Node app is optional.
-• Phoenixd-only installations do not require a local LND node.
-• Connect an existing Phoenixd wallet or enable LND during setup.
-• Both backends can be used side by side.
-• If LND is installed, Runtipi provides a read-only LND mount.
-  Removing LND in Setup stops its use but cannot revoke this mount
-  until the platform recreates the container with an appropriate configuration.
-• For LND payments, your node must be synced and have an active channel.
-• Direct BOLT12 Offers work without a domain.
-• Lightning Addresses and public payment pages require your own domain.
-• Cloudflare DNS automation and Cloudflare Tunnel are optional.
+- LND or Phoenixd. LND comes with the Lightning Node app and needs to be synced with an active channel. Phoenixd is not included, so connect one you already run.
+- Your own domain for Lightning addresses and public payment pages. BOLT12 offers work without one. Cloudflare can handle the DNS records and public access for you, but it's optional.
+- LND v0.20.1 or older needs extra settings, covered in the setup guide. Remove them before you update to LND v0.21 or newer.
 
-Runtipi 2.0
 
-Open BOLT12 Pay at:
-https://<IP-DO-SERVIDOR>:8367
+**Good to know**
 
-For a fresh installation, find the initial BOLT12 Pay password under App settings → Default credentials. Existing installations keep their saved BOLT12 Pay password.
+- Wallet support for BOLT12 is still growing, so not every wallet can pay a BOLT12 offer directly.
+- If LND is installed, the app has read-only access to its credentials. Removing LND in the app's setup stops it from being used, but doesn't take that access away.
+- Don't put a login page in front of your whole public domain. Wallets can't get past it, and payments will fail.
+- Zaps need an LNURL address. A BIP353 address on its own can't receive them.
 
-Runtipi 2.0 uses local HTTPS. Install Runtipi's Local HTTPS CA on every computer that opens the app. Allow camera access for the address including port 8367 if you want to use the QR scanner.
+⚠️ Never share your Nostr private key (nsec) in support messages, logs or screenshots. Anyone who has it can take over your identity.
 
-For a Cloudflare Tunnel, use https://<IP-DO-SERVIDOR>:8367 as the origin and copy the HTTPS settings from the full guide. Keep TLS verification enabled.
 
-Full Runtipi 2.0 and Cloudflare guide:
+Setup guide for domains, HTTPS and Cloudflare:
 https://github.com/Alex71btc/lndk-pay/blob/main/README.md#-umbrel-setup
 
-DOMAIN AND PUBLIC ACCESS
-
-Enter your root domain, for example example.com, as the Cloudflare Zone Domain. Do not enter a subdomain such as pay.example.com in that field.
-
-Use your public Tunnel address as the LNURL Base URL. Wallets need this public address to find you and complete payments. Do not protect the entire public domain with an interactive Cloudflare Access login, because wallets cannot pass it.
-
-Domain setup guide:
-https://github.com/Alex71btc/lndk-pay/blob/main/README.md#-domain-configuration-bip353-vs-lnurl
-
-NOSTR IDENTITY AND ZAPS
-
-A Nostr Identity connects an alias to a Nostr public key. NIP-05 publishes alias@domain as a verifiable Nostr identity. Zap / Nostr makes the alias's LNURL Lightning Address able to receive NIP-57 Zaps. BIP353 addresses alone cannot receive Nostr Zaps.
-
-1. Create a Lightning Address alias in the Console, for example zap.
-2. Open Nostr / Identity under /pay.
-3. Enter the same alias, the receiving Nostr profile's npub and its relays.
-4. Save the identity.
-5. Enter the resulting Lightning Address in your Nostr client's Lightning or Zap address field.
-
-To edit an identity later, enter its alias again and then select Load identity.
-
-ZAP NOTIFICATIONS
-
-To receive encrypted Zap notifications by Nostr direct message, enter the nsec of the same Nostr profile and select Initialize Zap Notifications. BOLT12 Pay encrypts this nsec and creates a separate internal signer key pair automatically.
-
-BOLT12 Pay sends each notification as an encrypted NIP-04 self-DM from that same Nostr profile through the relays saved with the Identity. This keeps Zap notifications in the familiar private-message flow without introducing a second visible sender profile. The public Zap receipt still uses the relays requested by the paying client.
-
-LND-backed keys are unlocked through LND; new standalone keys can use local encryption. The private app-signer nsec is never displayed. Show app signer reveals only its public npub. Existing plaintext Nostr keys are encrypted during this update.
-
-The saved notification nsec is never loaded back into the input field. To replace it, enter a new nsec and select Save new notification nsec. Regenerate app signer replaces only the internal signer key pair.
-
-Keep every nsec secret. Never share it in support messages, logs or screenshots.
-
-Full Nostr setup guide:
-https://github.com/Alex71btc/lndk-pay/blob/main/README.md#-nostr
-
-OLDER LND VERSIONS
-
-Only LND v0.20.1 and older versions need the legacy custom-message settings from the full guide. Remove the complete custom protocol block before upgrading to LND v0.21 or newer. Restart LND before performing the update.
-
-BOLT12 support is still evolving and wallet compatibility may vary.
-
-Support ongoing development by donating to this project:
+Support the developer:
 https://geyser.fund/project/bolt12pay
-
-Made for sovereign Bitcoin users.
 
 ## Default Credentials
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
 
 ## Links
-- **Upstream Version**: `0.4.3`
+- **Upstream Version**: `0.4.5.1`
 - **Website**: https://github.com/Alex71btc
 - **Source Repository**: https://github.com/Alex71btc/lndk-pay
 - **Support**: https://github.com/Alex71btc/lndk-pay/issues

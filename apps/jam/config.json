@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "jam",
-  "description": "⚠️ Compatibility Notice: Jam is not yet compatible with Bitcoin Core v30 or any Bitcoin node version/implementation that has fully removed legacy bdb wallet support. If you are running the Bitcoin Node app alongside Jam, you can still use Jam by pinning the Bitcoin Core version to v29.2 in your Bitcoin Node app. See instructions in the following GitHub comment: https://github.com/joinmarket-webui/jam/issues/983#issuecomment-3437241631",
-  "tipi_version": 3,
+  "description": "⚠️ Jam runs on JoinMarket software that is no longer maintained. Its developers advise against using it because it has known security flaws that won't be fixed. Don't keep more in Jam than you can afford to lose.",
+  "tipi_version": 4,
   "version": "v0.4.1-clientserver-v0.9.11",
   "categories": [
     "finance"
   ],
-  "short_desc": "Your sats. Your privacy. Your profit.",
+  "short_desc": "A bitcoin wallet with coinjoin for private payments",
   "author": "JoinMarket WebUI Org.",
   "source": "https://github.com/joinmarket-webui/jam",
   "website": "https://jamapp.org",
@@ -65,7 +65,7 @@
     "amd64"
   ],
   "created_at": 1792501498620,
-  "updated_at": 1794674798568,
+  "updated_at": 1798291652218,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

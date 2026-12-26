@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "manifold-fedimint-guardian",
-      "image": "ghcr.io/fedibtc/manifold-fman:c113f71c1d5e63dc087545f574292cb8eefd7fae",
+      "image": "ghcr.io/fedibtc/manifold-fman:09b75d1973176e6a12898fdcd9261e626262f001",
       "isMain": true,
       "internalPort": 8181,
       "addToMainNetwork": true,

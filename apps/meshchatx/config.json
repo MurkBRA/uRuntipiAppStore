@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "meshchatx",
-  "description": "A Reticulum Network-based communication application with the goal of providing everything you need for Reticulum, LXMF, and LXST in one beautiful and feature-rich application.",
-  "tipi_version": 6,
+  "description": "MeshChatX is a Reticulum messenger that doesn't ask for a phone number, an email address or an account. Your address is a key the app creates for you. Messages are end-to-end encrypted and travel over Reticulum, an open mesh network where they hop from node to node instead of going through a company's servers.",
+  "tipi_version": 7,
   "version": "4.13.0",
   "categories": [
     "social"
   ],
-  "short_desc": "The future of off-grid communication. Secure, decentralized, and unstoppable",
+  "short_desc": "Private messaging with no phone number, no account and no company in the middle",
   "author": "Quad4",
   "source": "https://github.com/Quad4-Software/MeshChatX",
   "website": "https://quad4.io",
@@ -34,7 +34,7 @@
     "amd64"
   ],
   "created_at": 1792501501966,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291653327,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

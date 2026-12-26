@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "iobroker",
-  "description": "ioBroker is open source home automation that brings your devices, services, protocols, and data together in one place. Use it to control, automate, and monitor a smart home built from products by many different vendors.",
-  "tipi_version": 1,
+  "description": "ioBroker is open source home automation that makes devices from different brands work together. It brings your lights, heating, solar, sensors, and online services into one place, where you can see, control, and automate them.",
+  "tipi_version": 2,
   "version": "12.0.0",
   "categories": [
     "automation"
@@ -20,7 +20,7 @@
     "amd64"
   ],
   "created_at": 1796300455060,
-  "updated_at": 1796300515060,
+  "updated_at": 1798291652163,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

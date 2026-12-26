@@ -1,6 +1,6 @@
 services:
   rocketchat:
-    image: rocketchat/rocket.chat:9.1.0
+    image: rocketchat/rocket.chat:9.1.2
     environment:
       - MONGO_URL=mongodb://rocketchat-db:27017/rocketchat?replicaSet=rs0
       - ROOT_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}

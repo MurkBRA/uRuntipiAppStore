@@ -5,11 +5,10 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "leafwiki",
-  "description": "🌿 LeafWiki gives you a focused space to create, structure, and maintain a personal or shared knowledge base. It helps you turn scattered notes, instructions, ideas, and reference material into clear wiki pages that are easy to read, update, and organize. You can use it to document processes, collect important information, write guides, preserve technical notes, and build a clean library of knowledge that grows naturally over time.",
-  "tipi_version": 5,
+  "description": "LeafWiki is a home for everything you want to find again: how-to guides, house notes, recipes, project docs, a team handbook. Pages live in a tree of sections in the sidebar, and you arrange them by dragging.",
+  "tipi_version": 6,
   "version": "0.15.2",
   "categories": [
-    "books",
     "utilities",
     "data"
   ],
@@ -37,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1792501499646,
-  "updated_at": 1796851379906,
+  "updated_at": 1798291652611,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

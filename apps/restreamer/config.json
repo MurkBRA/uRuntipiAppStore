@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "restreamer",
-  "description": "Restreamer is an open-source streaming server developed by datarhei, designed to simplify live video broadcasting. It provides an intuitive web-based interface that allows users to set up and manage streams without requiring advanced technical knowledge. Supporting a variety of streaming protocols, including RTMP, HLS, SRT, and WebRTC, it enables seamless video transmission across different platforms.",
-  "tipi_version": 2,
+  "description": "Restreamer is a live video streaming server. It takes one feed and sends it to many places at the same time. Point it at a network camera, or stream to it from OBS, then paste in your stream keys and switch on the platforms you want.",
+  "tipi_version": 3,
   "version": "2.12.0",
   "categories": [
-    "utilities",
-    "data"
+    "media",
+    "music"
   ],
-  "short_desc": "An easy to use open source video server",
+  "short_desc": "Live stream to many platforms at once",
   "author": "datarhei",
   "source": "https://github.com/datarhei/restreamer",
   "website": "https://datarhei.com/",
@@ -22,7 +22,7 @@
     "amd64"
   ],
   "created_at": 1792501506762,
-  "updated_at": 1794005949565,
+  "updated_at": 1798291655943,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

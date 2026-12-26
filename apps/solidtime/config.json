@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "solidtime",
-  "description": "🕒 Solidtime is a simple, secure, and private time tracking app that helps you keep track of your time and stay productive. It's designed to be easy to use and respects your privacy by storing your data locally.",
-  "tipi_version": 7,
-  "version": "0.23.0",
+  "description": "Solidtime keeps track of the hours you work, so you know where the week went and what to bill for it.",
+  "tipi_version": 8,
+  "version": "0.25.0",
   "categories": [
     "utilities",
     "data"
   ],
-  "short_desc": "A simple, secure, and private time tracking app",
+  "short_desc": "Time tracking for freelancers and teams",
   "author": "Solidtime",
   "source": "https://github.com/solidtime-io/solidtime",
   "website": "https://www.solidtime.io/",
@@ -50,7 +50,7 @@
     "amd64"
   ],
   "created_at": 1792501509439,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291656575,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

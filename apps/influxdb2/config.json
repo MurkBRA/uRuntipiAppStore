@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "influxdb2",
-  "description": "Purpose built for real-time analytics at any scale.",
-  "tipi_version": 7,
+  "description": "InfluxDB 2 is a time series database, made for numbers that change over time, such as room temperatures, solar output, power use or server load. It saves every reading with its time, so you can chart it today and compare it with last year.",
+  "tipi_version": 8,
   "version": "2.10.3",
   "categories": [
     "development"
   ],
-  "short_desc": "The leading platform for time series data",
+  "short_desc": "Store, chart and get alerts on anything you measure",
   "author": "InfluxData",
   "source": "https://github.com/influxdata/influxdb",
   "website": "https://www.influxdata.com/",
@@ -34,7 +34,7 @@
     "amd64"
   ],
   "created_at": 1792501498352,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291652105,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

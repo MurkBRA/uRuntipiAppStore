@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "just-download",
-  "description": "Just Download allows you to easily download movies, books, games, etc. from your favourite indexers. It acts as a bridge between a Torznab feed (Jackett is recommended for making these) and transmission.",
-  "tipi_version": 3,
+  "description": "Just. Download. is a torrent search box. Type a name and it searches every torrent source you've added, then lists what it finds with the size and the number of seeders and peers. Press Download, and Transmission saves it to your Runtipi. You can follow the progress on the same page.",
+  "tipi_version": 4,
   "version": "v1.0.9",
   "categories": [
     "media"
   ],
-  "short_desc": "Download torrents. Just. Download.",
+  "short_desc": "Search and download torrents from one page",
   "author": "highghlow",
   "source": "https://codeberg.org/highghlow/just-download/",
   "website": "https://codeberg.org/highghlow/just-download",
@@ -20,7 +20,7 @@
     "amd64"
   ],
   "created_at": 1792501498887,
-  "updated_at": 1796732802095,
+  "updated_at": 1798291652310,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -1,15 +1,29 @@
 # Vane
 
-> An AI-powered answering engine
+> AI search engine that answers with sources
 
-🤖 Vane is an intelligent AI-powered search and question-answering engine that redefines the way information is discovered and understood. Instead of providing a long list of links, it processes data from multiple sources, interprets the meaning behind each query, and generates clear, structured, and conversational responses. Every answer is designed to be both informative and contextually relevant, helping users understand complex topics without the need to sift through endless pages of search results.
+Vane, formerly called Perplexica, is an AI answer engine. Ask a question and it searches the web, reads what it finds and writes one clear answer, with numbered sources so you can check every claim.
 
-What makes Vane unique is its ability to comprehend intent rather than just keywords. When a user asks a question, it analyzes not only the literal terms but also the underlying purpose of the request. This allows it to deliver responses that feel thoughtful, connected, and natural. It synthesizes knowledge from different perspectives, combines verified information, and presents it in a way that feels like having a conversation with an expert rather than using a traditional search engine.
+You choose the AI that writes the answers. Connect the Ollama app to use models on your Runtipi, or add OpenAI, Anthropic, Gemini, Groq, LM Studio or Lemonade.
 
-Vane can explore virtually any topic, from technical explanations and factual research to creative brainstorming and educational summaries. It helps users follow up with deeper questions, refine their understanding, and uncover new insights effortlessly. By blending intelligent reasoning with natural language fluency, Vane turns online exploration into a smooth, engaging, and insightful experience that adapts to every user's curiosity.
+- Search beyond the web: include academic papers and Reddit discussions.
+
+- Ask about your own files: attach PDF, Word and text files to a question.
+
+- Choose how deep it goes: Speed for a quick answer, Balanced, or Quality for longer research. You can open every search it ran and every page it found.
+
+- See more than text: find images and videos next to the answer, and get cards for weather, stocks and calculations.
+
+- Catch up on the news: Discover collects stories on tech, finance, art, sports and entertainment.
+
+- Keep an answer: export it as a PDF or Markdown file.
+
+To use the Ollama app, enter http://ollama:11434 as its address when you add the connection.
+
+Vane sends your searches to public search engines. If you connect a cloud AI, your questions and the text Vane finds also go to that provider.
 
 ## Links
-- **Upstream Version**: `1.12.2-patch.1`
+- **Upstream Version**: `1.12.2-patch.2`
 - **Website**: https://github.com/ItzCrazyKns/Vane
 - **Source Repository**: https://github.com/ItzCrazyKns/Vane
 - **Support**: https://github.com/ItzCrazyKns/Vane/issues

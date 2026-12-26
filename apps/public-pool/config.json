@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "public-pool",
-  "description": "Public Pool is an open-source, solo Bitcoin mining application that lets you run your own pool using your own node. Instead of relying on centralized pools, Public Pool enables your mining hardware to submit work to your personal setup, ensuring that you have full control over your mining operation. If you successfully mine a block, you receive the entire block reward. No splitting with other miners. No fees. No middleman.",
-  "tipi_version": 3,
+  "description": "Public Pool is an open source solo Bitcoin mining pool that works with your own Bitcoin node. Point your miners at it, from a Bitaxe or NerdMiner to a full-size ASIC. If one of them finds a block, the whole reward is paid straight to your Bitcoin address. There are no pool fees, and the app never holds your coins.",
+  "tipi_version": 4,
   "version": "1.30.7-alpine",
   "categories": [
     "finance"
@@ -51,7 +51,7 @@
     "amd64"
   ],
   "created_at": 1792501505924,
-  "updated_at": 1795101649228,
+  "updated_at": 1798291655375,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

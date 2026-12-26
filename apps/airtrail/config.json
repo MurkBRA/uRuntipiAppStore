@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "airtrail",
-  "description": "A web application that allows users to track their flights and view their flight history.",
-  "tipi_version": 2,
-  "version": "3.14.0",
+  "description": "AirTrail is a personal flight log. Add the flights you've taken and the ones you've booked, and see them all as routes on one world map, flat or as a globe.",
+  "tipi_version": 3,
+  "version": "3.16.0",
   "categories": [
     "utilities",
     "data"
   ],
-  "short_desc": "A modern, open-source personal flight tracking system",
+  "short_desc": "See every flight you've ever taken on one map",
   "author": "Johan Ohly",
   "source": "https://github.com/johanohly/AirTrail",
   "website": "https://airtrail.johan.ohly.dk",
@@ -21,7 +21,7 @@
     "amd64"
   ],
   "created_at": 1792501487987,
-  "updated_at": 1794005948994,
+  "updated_at": 1798291648119,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

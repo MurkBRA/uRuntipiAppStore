@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "foldergram",
-  "description": "Foldergram turns your existing photo and video folders into a private, Instagram-style feed. Browse media across multiple folders and drives without moving your originals or changing your folder structure.",
-  "tipi_version": 5,
+  "description": "Foldergram turns your folders of photos and videos into a private, Instagram-style feed. Every folder gets its own profile, with a photo grid, stories and carousel posts.",
+  "tipi_version": 6,
   "version": "1.4.2",
   "categories": [
     "books",
@@ -22,7 +22,7 @@
     "amd64"
   ],
   "created_at": 1792501496158,
-  "updated_at": 1796300514616,
+  "updated_at": 1798291651191,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

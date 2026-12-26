@@ -5,14 +5,15 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "wanderer",
-  "description": "🗺️ Wanderer is a self-hosted, open-source platform designed for outdoor enthusiasts who want to manage, explore, and share hiking and biking routes on their own terms. It provides a clean and modern interface for uploading GPX files, drawing new routes on an interactive map, and organizing them with detailed metadata such as difficulty, duration, and elevation gain. Wanderer supports full-text search and powerful filtering to help users find exactly the route they are looking for based on various criteria like region, length, or type of activity.",
-  "tipi_version": 4,
+  "description": "Wanderer is a home for your hikes, walks and bike rides. Every trail gets its own page with a map, an elevation profile, photos, waypoints and notes.",
+  "tipi_version": 5,
   "version": "0.21.2",
   "categories": [
+    "books",
     "utilities",
     "data"
   ],
-  "short_desc": "A self-hosted trail database",
+  "short_desc": "Keep your hiking and biking trails on a map of your own",
   "author": "Flomp",
   "source": "https://github.com/Flomp/wanderer",
   "website": "https://wanderer.to/",
@@ -55,7 +56,7 @@
     "amd64"
   ],
   "created_at": 1794011086166,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291657804,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

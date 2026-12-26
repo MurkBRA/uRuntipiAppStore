@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "opengist",
-  "description": "**Important:** After installation, create your account promptly. The first registered account becomes administrator. You can disable further registrations from the admin configuration.",
-  "tipi_version": 7,
+  "description": "Opengist is a home for your code snippets and notes. Paste in a script, a config file, a command you always forget or a Markdown note, give it a few topics, and find it again whenever you need it. It works much like GitHub Gist, with everything stored on your Runtipi.",
+  "tipi_version": 8,
   "version": "1.16.0",
   "categories": [
     "development"
@@ -34,7 +34,7 @@
     "amd64"
   ],
   "created_at": 1792501504000,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291654311,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

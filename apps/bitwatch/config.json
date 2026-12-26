@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "bitwatch",
-  "description": "Monitor Bitcoin addresses in the mempool and on-chain using the mempool.space API and websocket.",
-  "tipi_version": 5,
+  "description": "Bitwatch keeps an eye on any Bitcoin address and tells you when its balance changes. It only ever needs public addresses or public keys, so it can never spend your coins.",
+  "tipi_version": 6,
   "version": "1.8.0",
   "categories": [
     "finance"
   ],
-  "short_desc": "Monitor Bitcoin addresses in real-time",
+  "short_desc": "Watch Bitcoin addresses for balance changes",
   "author": "Zap-O-Matic",
   "source": "https://github.com/zapomatic/bitwatch",
   "website": "https://github.com/zapomatic/bitwatch",
@@ -34,7 +34,7 @@
     "amd64"
   ],
   "created_at": 1792501490389,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291648995,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

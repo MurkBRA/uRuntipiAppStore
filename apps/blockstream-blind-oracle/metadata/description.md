@@ -1,12 +1,20 @@
 # Blockstream Blind Oracle
 
-> Encrypt your wallet on Blockstream Jade
+> Unlock your Blockstream Jade with your own server
 
-Run a personal blind oracle to encrypt the wallet material on your  Blockstream Jade.
+Blockstream Jade is a hardware wallet for bitcoin. You unlock it with a PIN, and a server called a blind oracle helps check that PIN. Blockstream runs one for everyone by default. This app makes your Runtipi the oracle for your Jade instead.
 
-Your blind oracle holds the decryption key to your Jade that is needed  to unlock your device. This allows your Jade to remain protected from  physical key extraction while also enforcing a maximum of 3 PIN attempts.  Your blind oracle does not learn any sensitive information and does not  know anything about the wallet on Jade.
+The oracle counts wrong guesses. After three, it deletes its part of the key and Jade erases its wallet, so a thief can't keep trying. You can then restore your wallet from your recovery phrase.
 
-Blind oracle needs a Tor or a Tailscale connection, if you decide to use  Tailscale please enable Tailscale's MagicDNS.
+It's called blind because it never learns your PIN, recovery phrase, addresses or balance.
+
+To set it up, open the app, scan the QR code with your Jade, then create or restore your wallet.
+
+- Your Jade needs to be new or factory reset, and needs a camera to scan the code (Jade Plus or Jade Classic).
+- The wallet app you use with Jade must be able to reach your Runtipi over Tor or Tailscale. For Tailscale, turn on MagicDNS.
+- QR PIN Unlock isn't available with your own oracle.
+
+⚠️ Have your recovery phrase written down before you reset your Jade or uninstall this app. Without the oracle's data, your PIN can no longer unlock your Jade.
 
 ## Links
 - **Upstream Version**: `0.1.2-patch.1`

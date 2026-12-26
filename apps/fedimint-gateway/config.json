@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "fedimint-gateway",
-  "description": "The Fedimint Lightning Gateway is an ecash wallet that connects Fedimint users to the broader Lightning Network. Operators can earn fees by providing outbound and inbound Lightning liquidity via their existing LND node. # Key Characteristics  - Trust Model: Just like a Lightning node, a Lightning Gateway is not a custodian of the payments it is routing. Lightning Gateways should trust the federations they provide liquidity services to, but users do not need to trust the Lightning Gateway.",
-  "tipi_version": 3,
+  "description": "Fedimint communities use their own digital cash, called ecash. This app connects them to the Lightning Network through your Lightning node, so their members can pay and get paid anywhere Lightning is accepted. When a member pays a Lightning invoice, your node sends the payment and you receive their ecash. When a member gets paid, your node receives the payment and you hand over ecash. You can charge a fee both ways.",
+  "tipi_version": 4,
   "version": "v0.13.1",
   "categories": [
     "finance"
   ],
-  "short_desc": "Lightning routing for Fedimints",
+  "short_desc": "Connect Fedimint communities to Lightning",
   "author": "Fedimint Developers",
   "source": "https://github.com/fedimint/fedimint",
   "website": "https://fedimint.org/",
@@ -94,7 +94,7 @@
     "amd64"
   ],
   "created_at": 1792501495732,
-  "updated_at": 1796300514529,
+  "updated_at": 1798291651050,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

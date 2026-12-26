@@ -5,15 +5,15 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "seafile",
-  "description": "Seafile is an open source file sync&share solution designed for high reliability, performance and productivity. Sync, share and collaborate across devices and teams. Build your team's knowledge base with Seafile's built-in Wiki feature.",
-  "tipi_version": 2,
-  "version": "14.0.9",
+  "description": "Seafile is your own cloud storage. Keep documents, photos and work on your Runtipi, in sync on your computers and within reach on your phone.",
+  "tipi_version": 3,
+  "version": "14.0.12",
   "categories": [
     "books",
     "utilities",
     "data"
   ],
-  "short_desc": "Reliable and Performant File Sync and Share Solution",
+  "short_desc": "File sync, sharing and editing across every device",
   "author": "Seafile",
   "source": "https://github.com/haiwen/seafile",
   "website": "https://www.seafile.com/",
@@ -37,7 +37,7 @@
     "amd64"
   ],
   "created_at": 1792501508155,
-  "updated_at": 1794005949605,
+  "updated_at": 1798291656334,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

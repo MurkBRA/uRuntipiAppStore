@@ -1,19 +1,20 @@
 # Ride The Lightning (Core Lightning)
 
-> Manage your Core Lightning node with RTL
+> Manage your CLN Lightning node's channels, payments and routing
 
-This version of RTL is specifically configured to use your Core Lightning node.
-RTL provides a full function, device agnostic, web user interface to help manage lightning node operation. It enables full control over your lightning node with rich functionality for Bitcoin base layer and Lightning Network. Some cool features available on RTL are:
+Ride The Lightning (RTL) is a web interface for running your Core Lightning node day to day. Open and manage channels, send and receive payments, follow every payment you route, and manage your on-chain funds, all from one place.
 
-- Rich dashboard with two layout options
-- Send/Receive funds on-chain
-- Rich channel management with advanced features like balance score, circular re-balancing etc.
-- Payments and Invoice management with QR codes
-- Routing analysis for the payments forwarded
-- Channel backups
-- Detailed reports on routing and transaction history
-- Optional Loop interface for submarine swaps
-- Customizable UI with multiple color schemes and dark/light modes
+- Pick a dashboard for node operators, with channels and routing fees, or one for merchants, focused on balances and payments
+- Open and close channels, with a balance score that shows which ones need attention
+- Create invoices with QR codes, pay invoices, and send or receive on-chain
+- Create reusable BOLT12 offers that can be paid again and again, and bookmark the offers you pay. Turn on offers in Node Config, under Experimental
+- See the payments you route, including the ones that failed
+- Track routing fees and payments with monthly and yearly reports
+- Look up nodes, channels and routes on the network
+- Sign and verify messages with your node's key
+- Choose from five color themes in light or dark
+
+This version works with your Core Lightning app. If you run LND, install Ride The Lightning instead.
 
 ## Default Credentials
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
@@ -23,7 +24,7 @@ RTL provides a full function, device agnostic, web user interface to help manage
 This package integrates with **core-lightning** on the Runtipi shared network (`tipi_main_network`). You can customize the target hostnames, ports, and RPC credentials in the install form fields.
 
 ## Links
-- **Upstream Version**: `0.15.18-beta`
+- **Upstream Version**: `0.15.19-beta`
 - **Website**: https://github.com/Ride-The-Lightning/RTL
 - **Source Repository**: https://github.com/Ride-The-Lightning/RTL
 - **Support**: https://github.com/Ride-The-Lightning/RTL/issues/new

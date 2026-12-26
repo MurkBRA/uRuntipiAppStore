@@ -5,22 +5,23 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "element",
-  "description": "Element is a new type of messaging app. You choose where your messages are stored, putting you in control of your data. You can connect it to the Synapse app running on your Runtipi, or to any other Matrix homeserver.",
-  "tipi_version": 4,
-  "version": "1.12.36",
+  "description": "Element is a chat app and Matrix client for groups and one-to-one conversations. Use it with the Synapse app on your Runtipi, and your family, friends or team get a private place to talk, with every message and photo kept on your Runtipi. You can also sign in with an account from any other Matrix server, such as matrix.org.",
+  "tipi_version": 5,
+  "version": "v1.12.38",
   "categories": [
     "social"
   ],
-  "short_desc": "A glossy Matrix client compatible with Synapse",
-  "author": "New Vector Ltd",
-  "source": "https://github.com/vector-im/element-web",
+  "short_desc": "Private Matrix chat for family, friends and teams",
+  "author": "Element",
+  "source": "https://github.com/element-hq/element-web",
   "website": "https://element.io",
+  "https": true,
   "supported_architectures": [
     "arm64",
     "amd64"
   ],
   "created_at": 1792501495235,
-  "updated_at": 1796300514446,
+  "updated_at": 1798291650803,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -1,0 +1,14 @@
+services:
+  questarr:
+    image: ghcr.io/doezer/questarr:v1.7.3
+    volumes:
+      - ${APP_DATA_DIR}/data/questarr:/app/data
+      - ${APP_DATA_DIR}/data/downloads:/data
+    environment:
+      - PUID=1000
+      - PGID=1000
+    x-runtipi:
+      internal_port: 5000
+      is_main: true
+x-runtipi:
+  schema_version: 2

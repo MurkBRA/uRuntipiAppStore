@@ -32,6 +32,10 @@
         {
           "key": "LOG_ALL_EVENTS",
           "value": "true"
+        },
+        {
+          "key": "PERMITTED_CORS_ORIGINS",
+          "value": "${APP_OPENHANDS_TRUSTED_ORIGINS}"
         }
       ],
       "volumes": [

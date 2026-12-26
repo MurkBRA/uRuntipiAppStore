@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "torq",
-  "description": "Operating a Lightning node requires a lot of work. You need to monitor your channels, rebalance them, keep track of your fees and much more.",
-  "tipi_version": 4,
+  "description": "Torq helps you run a Lightning node without checking on it all day. See every channel in one place, find out which ones earn, and let workflows do the routine work.",
+  "tipi_version": 5,
   "version": "2.2.9",
   "categories": [
     "finance"
   ],
-  "short_desc": "Scalable Node Management Software",
+  "short_desc": "Lightning node management and automation",
   "author": "Torq",
   "source": "https://torq.co",
   "website": "https://torq.co",
@@ -69,7 +69,7 @@
     "amd64"
   ],
   "created_at": 1792501511508,
-  "updated_at": 1796743057396,
+  "updated_at": 1798291657302,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

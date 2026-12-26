@@ -5,20 +5,27 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "twenty",
-  "description": "Twenty is the leading open-source CRM, built by a community of hundreds of contributors to meet the unique needs of your business. Designed for flexibility, it helps businesses of all sizes efficiently manage customer relationships and streamline workflows.",
-  "tipi_version": 14,
-  "version": "2.71.0",
+  "description": "Twenty is an open-source CRM. It keeps your customers, deals, notes and tasks together, so nothing and nobody gets forgotten.",
+  "tipi_version": 15,
+  "version": "2.75.2",
   "categories": [
     "utilities",
     "data"
   ],
-  "short_desc": "An adaptable CRM solution for seamless team collaboration and growth",
+  "short_desc": "Keep track of every customer, deal and follow-up",
   "author": "Twenty.com PBC",
   "source": "https://github.com/twentyhq/twenty",
   "website": "https://twenty.com/",
   "uid": 1000,
   "gid": 1000,
   "form_fields": [
+    {
+      "type": "random",
+      "label": "Twenty encryption key",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_TWENTY_ENCRYPTION_KEY"
+    },
     {
       "type": "text",
       "label": "Container User (UID:GID)",
@@ -28,6 +35,13 @@
       "regex": "^[0-9]+(:[0-9]+)?$",
       "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
       "env_variable": "APP_CONTAINER_USER"
+    },
+    {
+      "type": "random",
+      "label": "Twenty seed",
+      "min": 64,
+      "encoding": "hex",
+      "env_variable": "APP_SEED"
     }
   ],
   "supported_architectures": [
@@ -35,7 +49,7 @@
     "amd64"
   ],
   "created_at": 1792501511931,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291657686,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

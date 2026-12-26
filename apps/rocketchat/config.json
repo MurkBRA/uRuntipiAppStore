@@ -5,9 +5,9 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "rocketchat",
-  "description": "Rocket.Chat is an open source team chat platform. It brings direct messages, group conversations, channels and threads together in one workspace, so conversations stay organized even when many people are involved.",
-  "tipi_version": 2,
-  "version": "9.1.0",
+  "description": "Rocket.Chat is an open source team chat platform, with your messages and files kept on your Runtipi. Bring your team, club or community together in channels, group conversations and direct messages, and reply in threads so busy channels stay easy to follow.",
+  "tipi_version": 3,
+  "version": "9.1.2",
   "categories": [
     "social"
   ],
@@ -30,7 +30,7 @@
     "amd64"
   ],
   "created_at": 1796300456255,
-  "updated_at": 1796725588932,
+  "updated_at": 1798291656032,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

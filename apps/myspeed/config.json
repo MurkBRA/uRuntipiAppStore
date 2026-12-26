@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "myspeed",
-  "description": "MySpeed is a speed test analysis software that stores the speed of your internet for up to 30 days.  This can be useful if you want to know when your network might have drops or if you want to check if your internet  matches the booked values from your contract.",
-  "tipi_version": 2,
+  "description": "MySpeed tests your internet connection every hour and keeps the results for 30 days, so you can see when it slows down and whether you get the speed you pay for.",
+  "tipi_version": 3,
   "version": "1.0.9",
   "categories": [
     "network"
   ],
-  "short_desc": "Speed test analysis software that shows your internet speed for up to 30 days",
+  "short_desc": "Test your internet speed automatically and see when it drops",
   "author": "Mathias Wagner",
   "source": "https://github.com/gnmyt/myspeed",
   "website": "https://myspeed.dev",
@@ -20,7 +20,7 @@
     "amd64"
   ],
   "created_at": 1792501502641,
-  "updated_at": 1794005949429,
+  "updated_at": 1798291653609,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

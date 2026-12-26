@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "kitchenowl",
-  "description": "👨‍🍳 KitchenOwl is a self-hosted, open-source application designed to simplify household management, particularly when it comes to organizing groceries, recipes, meal planning, and shared expenses. Built with privacy and usability in mind, KitchenOwl empowers individuals, families, and shared households to collaboratively manage kitchen-related tasks through a sleek and intuitive interface available on mobile, desktop, and the web.",
-  "tipi_version": 6,
+  "description": "KitchenOwl is one grocery list for everyone at home. Add milk from the sofa, and whoever is at the shop sees it. Tap an item to tick it off, and it disappears from everyone's list.",
+  "tipi_version": 7,
   "version": "0.9.1",
   "categories": [
     "utilities",
     "data"
   ],
-  "short_desc": "A grocery list and recipe manager",
+  "short_desc": "Shared grocery lists, recipes and meal plans",
   "author": "Tom Bursch",
   "source": "https://github.com/TomBursch/kitchenowl",
   "website": "https://kitchenowl.org/",
@@ -41,7 +41,7 @@
     "amd64"
   ],
   "created_at": 1792501499096,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291652377,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

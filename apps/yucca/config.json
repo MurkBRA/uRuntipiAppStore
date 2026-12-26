@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "yucca",
-  "description": "Yucca is a simple NVR video surveillance solution for home and business. It is designed to support safe cities with thousands of cameras, subscriber services, and self-hosted home use.",
-  "tipi_version": 2,
+  "description": "Simple CCTV and video surveillance for home and business. Yucca turns your Runtipi into a network video recorder (NVR). Add the security cameras you own, watch them live in your browser, and keep the footage on your own disk instead of a camera company's cloud.",
+  "tipi_version": 3,
   "version": "0.13.4",
   "categories": [
     "automation"
   ],
-  "short_desc": "Simple NVR video surveillance solution",
+  "short_desc": "Simple NVR for your security cameras",
   "author": "Yucca Stream",
   "source": "https://yucca.app/",
   "website": "https://yucca.app/",
@@ -20,7 +20,7 @@
     "amd64"
   ],
   "created_at": 1792501513385,
-  "updated_at": 1794005949745,
+  "updated_at": 1798291658034,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

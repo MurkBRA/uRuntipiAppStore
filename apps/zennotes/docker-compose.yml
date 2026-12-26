@@ -1,6 +1,6 @@
 services:
   zennotes:
-    image: adibhanna/zennotes:2.97.0
+    image: adibhanna/zennotes:2.102.1
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data/vault:/workspace
@@ -14,6 +14,7 @@ services:
       - ZENNOTES_ALLOW_INSECURE_NOAUTH=0
       - ZENNOTES_PERSIST_SESSIONS=1
       - ZENNOTES_TRUSTED_PROXIES=172.16.0.0/12
+      - ZENNOTES_MCP_ACCESS=read
     depends_on:
       zennotes-init-permissions:
         condition: service_healthy

@@ -5,13 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "remmina",
-  "description": "Use other desktops remotely, from a tiny screen or large monitors.",
-  "tipi_version": 3,
+  "description": "Remmina is a remote desktop app. It shows the screen of another computer in your browser, and you control it with your own mouse and keyboard.",
+  "tipi_version": 4,
   "version": "1.4.43",
   "categories": [
-    "network"
+    "network",
+    "security"
   ],
-  "short_desc": "Remote access screen and file sharing",
+  "short_desc": "Remote access to your other computers in one browser tab",
   "author": "Remmina",
   "source": "https://gitlab.com/Remmina/Remmina",
   "website": "https://remmina.org",
@@ -21,7 +22,7 @@
     "amd64"
   ],
   "created_at": 1792501506647,
-  "updated_at": 1794674800108,
+  "updated_at": 1798291655864,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

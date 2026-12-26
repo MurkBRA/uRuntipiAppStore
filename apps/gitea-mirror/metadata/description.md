@@ -1,29 +1,24 @@
 # Gitea Mirror
 
-> Mirror your GitHub repositories to a Gitea instance automatically
+> GitHub backup that mirrors your repos to Gitea
 
-Gitea Mirror automatically mirrors your GitHub repositories to a self-hosted Gitea instance. It supports mirroring public and private repositories, organizations, starred repos, issues, wikis, and pull requests.
+Gitea Mirror copies your GitHub repositories to Gitea or Forgejo on your Runtipi and keeps them in sync, so you still have them if a project disappears or you lose access to your account. It can also mirror from GitLab, Gitea, Forgejo and Codeberg.
 
-Configure your GitHub and Gitea credentials through the web interface to get started. The app will periodically sync your repositories based on your configured schedule.
+Mirror your public and private repositories, whole organizations and starred projects. From GitHub it can also copy issues, pull requests (saved as issues), releases and wikis. Turn on Automatic Syncing to keep everything current and find new repositories. If a force push rewrites history on GitHub, it can save a snapshot first, so you can restore the old version.
 
-Key features include:
-  - Mirror repositories from GitHub to Gitea
-  - Support for organizations and starred repositories
-  - Issue and wiki mirroring
-  - Configurable sync intervals and scheduling
-  - Repository cleanup and orphan management
-  - Header-based authentication for reverse proxy SSO
+Install Gitea or Forgejo first. For the Gitea app, use `http://gitea:8085` as the server URL. For Forgejo, use `http://forgejo:8101`.
 
-
-**Connecting to Gitea on Runtipi:** If you have the Gitea app installed on your Runtipi, use `http://gitea:8085` as the Gitea URL in the mirror settings.
-
-The **Gitea Access Token** should have the following permissions:
+Your Gitea or Forgejo access token needs:
   - write:repository
   - read:user
-  - write:organization (optional)
+  - write:organization (to create organizations, including the one for starred projects)
+  - write:issue (for issues and pull requests)
+
+
+For GitHub, use a classic token with the repo and read:org scopes.
 
 ## Links
-- **Upstream Version**: `3.72.0`
+- **Upstream Version**: `3.99.2`
 - **Website**: https://github.com/raylabshq/gitea-mirror
 - **Source Repository**: https://github.com/raylabshq/gitea-mirror
 - **Support**: https://github.com/raylabshq/gitea-mirror/issues

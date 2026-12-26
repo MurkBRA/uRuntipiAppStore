@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "bolt12-pay",
-      "image": "alex71btc/bolt12-pay:0.4.3",
+      "image": "alex71btc/bolt12-pay:0.4.5.1",
       "isMain": true,
       "internalPort": 8081,
       "environment": [
@@ -34,6 +34,22 @@
         {
           "key": "CORS_ORIGINS",
           "value": "*"
+        },
+        {
+          "key": "BOLT12_PAY_RELAY_NETWORK",
+          "value": "1"
+        },
+        {
+          "key": "BOLT12_PAY_RELAY_CLIENT_BIND",
+          "value": "0.0.0.0"
+        },
+        {
+          "key": "BOLT12_PAY_RELAY_CLIENT_PORT",
+          "value": "18476"
+        },
+        {
+          "key": "BOLT12_PAY_RELAY_PROXY_TARGET",
+          "value": "bolt12-pay:18476"
         },
         {
           "key": "BOLT12_PAY_MANAGE_LNDK",

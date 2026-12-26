@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "gupt",
-  "description": "Encrypted chat, passwords, notes, bookmarks, and file sharing — with no phone number, no email, no account, and no central server.",
-  "tipi_version": 10,
+  "description": "Gupt is an encrypted messenger with a private vault built in. There is no sign-up: your account is a secret only you know, plus a PIN. Enter the same two on another device and your account comes back.",
+  "tipi_version": 11,
   "version": "2026.11.23",
   "categories": [
     "social"
   ],
-  "short_desc": "Encrypted chat, passwords, notes, bookmarks, and file sharing",
+  "short_desc": "Encrypted chat and password manager with no phone number or email",
   "author": "besoeasy",
   "source": "https://github.com/besoeasy/gupt",
   "website": "https://github.com/besoeasy/gupt",
@@ -34,7 +34,7 @@
     "amd64"
   ],
   "created_at": 1792501497145,
-  "updated_at": 1796300514884,
+  "updated_at": 1798291651648,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

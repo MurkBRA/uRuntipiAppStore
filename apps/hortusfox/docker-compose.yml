@@ -1,6 +1,6 @@
 services:
   hortusfox:
-    image: ghcr.io/danielbrendel/hortusfox-web:v6.4
+    image: ghcr.io/danielbrendel/hortusfox-web:v6.5
     volumes:
       - ${APP_DATA_DIR}/data/images:/var/www/html/public/img
       - ${APP_DATA_DIR}/data/attachments:/var/www/html/public/attachments
@@ -11,6 +11,7 @@ services:
     environment:
       - APP_ADMIN_EMAIL=${APP_ADMIN_EMAIL}
       - APP_ADMIN_PASSWORD=${APP_PASSWORD}
+      - APP_DEBUG=false
       - DB_HOST=hortusfox-db
       - DB_PORT=3306
       - DB_DATABASE=hortusfox

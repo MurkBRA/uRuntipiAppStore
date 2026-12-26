@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "ekko-studio",
-  "description": "Ekko Studio is a browser workspace for AI agents, with conversations, file tools, persistent memory, skills, and model settings. It includes both the Ekko and Hermes runtimes so you can choose an agent for each conversation.",
-  "tipi_version": 16,
-  "version": "0.8.40",
+  "description": "Ekko Studio is a workspace for AI agents. Give a job to a Bot and it splits the work between several agents, runs them side by side, and brings each result back to the same chat.",
+  "tipi_version": 17,
+  "version": "0.8.48",
   "categories": [
     "ai"
   ],
-  "short_desc": "Manage your AI agent from your browser",
+  "short_desc": "Run a team of AI agents from your browser",
   "author": "EKKOLearnAI",
   "source": "https://github.com/EKKOLearnAI/ekko-studio",
   "website": "https://github.com/EKKOLearnAI/ekko-studio",
@@ -34,7 +34,7 @@
     "amd64"
   ],
   "created_at": 1792501494907,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291650557,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

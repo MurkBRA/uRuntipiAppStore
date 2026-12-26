@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "frigate",
-  "description": "A complete and local NVR designed for Home Assistant with AI object detection.  Uses OpenCV and Tensorflow to perform realtime object detection locally for IP cameras.",
-  "tipi_version": 4,
+  "description": "Frigate records your security cameras around the clock and uses AI on your own hardware to recognize people, cars, animals, and more. You get alerts for what matters instead of every shadow and swaying branch.",
+  "tipi_version": 5,
   "version": "0.18.4",
   "categories": [
     "automation"
   ],
-  "short_desc": "A complete and local NVR",
+  "short_desc": "Security cameras with private, local AI",
   "author": "Blake Blackshear",
   "source": "https://github.com/blakeblackshear/frigate",
   "website": "https://frigate.video/",
@@ -29,7 +29,7 @@
     "amd64"
   ],
   "created_at": 1792501496394,
-  "updated_at": 1796729003442,
+  "updated_at": 1798291651281,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

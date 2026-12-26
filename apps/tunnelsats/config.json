@@ -5,9 +5,9 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "tunnelsats",
-  "description": "⚠️ TunnelSats is a paid service. You buy and renew a subscription with Lightning inside the app. After you activate it, the app shows the settings to add to your Lightning Node or Core Lightning config, and you restart that app yourself.",
-  "tipi_version": 6,
-  "version": "3.6.5",
+  "description": "TunnelSats is a paid service. You buy and renew a subscription with Lightning inside the app.",
+  "tipi_version": 7,
+  "version": "3.6.6",
   "categories": [
     "finance"
   ],
@@ -41,7 +41,7 @@
     "amd64"
   ],
   "created_at": 1796300456484,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291657476,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

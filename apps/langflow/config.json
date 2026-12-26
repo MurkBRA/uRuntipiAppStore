@@ -5,9 +5,9 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "langflow",
-  "description": "Langflow is a visual platform for building and deploying AI-powered agents and workflows. It gives developers a drag-and-drop authoring experience, source-code access for custom Python components, an interactive playground for testing flows, and built-in API and MCP servers that turn workflows into tools for other applications.",
-  "tipi_version": 10,
-  "version": "1.14.0",
+  "description": "Langflow lets you build your own AI agents and workflows by connecting blocks on a canvas. Pick a model, give it tools and documents, draw the lines between them, then chat with the result to see how it behaves.",
+  "tipi_version": 11,
+  "version": "1.14.1",
   "categories": [
     "ai"
   ],
@@ -40,7 +40,7 @@
     "amd64"
   ],
   "created_at": 1792501499589,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291652521,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

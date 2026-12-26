@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "donetick",
-  "description": "Donetick is an open-source task management application designed to streamline the organization of household chores and other recurring responsibilities. It provides a flexible system for assigning tasks to multiple users, using various selection strategies such as random allocation or assignment based on the fewest completed tasks. Tasks can be scheduled with customizable recurrence patterns, making it easy to manage both daily routines and less frequent responsibilities.",
-  "tipi_version": 7,
-  "version": "0.1.91",
+  "description": "Donetick is a task manager for the chores and recurring jobs that keep a home running. It keeps track of what needs doing, who has it and when it comes round again.",
+  "tipi_version": 8,
+  "version": "v0.1.91",
   "categories": [
     "utilities",
     "data"
   ],
-  "short_desc": "An intelligent way to organize tasks and chores",
+  "short_desc": "Share household chores and see whose turn it is",
   "author": "Donetick",
   "source": "https://github.com/donetick/donetick",
   "website": "https://donetick.com/",
@@ -42,7 +42,7 @@
     "amd64"
   ],
   "created_at": 1792501494308,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291650445,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

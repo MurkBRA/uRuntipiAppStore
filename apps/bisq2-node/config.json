@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "bisq2-node",
-  "description": "Bisq Connect lets you buy and sell Bitcoin peer-to-peer from your phone. This app runs a Bisq 2 node for Bisq Connect, allowing your phone to connect through a node you control instead of relying on someone else's.",
-  "tipi_version": 3,
+  "description": "Buy and sell Bitcoin directly with other people, from your phone, with no sign-up and no ID check.",
+  "tipi_version": 4,
   "version": "2.1.16.0",
   "categories": [
     "finance"
@@ -20,7 +20,7 @@
     "amd64"
   ],
   "created_at": 1792501489296,
-  "updated_at": 1796300513921,
+  "updated_at": 1798291648705,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

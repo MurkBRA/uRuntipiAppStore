@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "agent-zero",
-  "description": "Agent Zero is a personal, organic agentic framework that grows and learns with you. It is fully Dockerized and includes features like Speech-to-Text and TTS.",
-  "tipi_version": 4,
+  "description": "Agent Zero is an open-source AI agent that does the work instead of explaining how. It has its own Linux computer, with a terminal, a web browser, a desktop and LibreOffice, and you watch it work beside the chat.",
+  "tipi_version": 5,
   "version": "v2.16",
   "categories": [
     "ai"
   ],
-  "short_desc": "A personal, organic agentic framework that grows and learns with you",
+  "short_desc": "An AI agent with its own computer",
   "author": "Agent Zero AI",
   "source": "https://github.com/agent0ai/agent-zero",
   "website": "https://github.com/agent0ai/agent-zero",
@@ -20,7 +20,7 @@
     "amd64"
   ],
   "created_at": 1792501487758,
-  "updated_at": 1795014751666,
+  "updated_at": 1798291648091,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

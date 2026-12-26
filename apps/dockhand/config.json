@@ -1,0 +1,46 @@
+{
+  "name": "Dockhand",
+  "available": true,
+  "port": 3866,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "dockhand",
+  "description": "Dockhand is a web interface for managing Docker. Start, stop and inspect containers, follow logs in real time, open a terminal inside any container, and browse or edit the files in containers and volumes. Deploy multi-container apps as Compose stacks with a built-in editor, or pull stacks straight from a Git repository and keep them in sync.",
+  "tipi_version": 1,
+  "version": "1.0.62",
+  "categories": [
+    "development"
+  ],
+  "short_desc": "Manage Docker containers and Compose stacks from one place",
+  "author": "Finsys",
+  "source": "https://github.com/Finsys/dockhand",
+  "website": "https://dockhand.pro",
+  "uid": 1000,
+  "gid": 1000,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Container User (UID:GID)",
+      "hint": "Process user and group ID (UID:GID). Keep 1000:1000 unless custom host permissions are required.",
+      "required": false,
+      "default": "1000:1000",
+      "regex": "^[0-9]+(:[0-9]+)?$",
+      "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
+      "env_variable": "APP_CONTAINER_USER"
+    },
+    {
+      "type": "random",
+      "label": "Dockhand password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1798291590315,
+  "updated_at": 1798291650315,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "lazylibrarian",
-  "description": "LazyLibrarian is a self-hosted collection manager for ebooks, audiobooks, magazines, and comics. Follow authors, track wanted titles, search for releases, and organize your digital reading library.",
-  "tipi_version": 3,
-  "version": "dea688c7",
+  "description": "LazyLibrarian keeps track of the books you want and fetches them for you. Follow your favourite authors to see everything they have written, mark the ebooks and audiobooks you want, and LazyLibrarian searches your providers, sends each one to your download client and files it in your library. It can also follow magazines and comics and pick up new issues as they come out.",
+  "tipi_version": 4,
+  "version": "0079ba73",
   "categories": [
     "media"
   ],
-  "short_desc": "Manage and automate your digital reading library",
+  "short_desc": "Find, download and organize your ebooks, audiobooks and magazines",
   "author": "LazyLibrarian",
   "source": "https://gitlab.com/LazyLibrarian/LazyLibrarian",
   "website": "https://lazylibrarian.gitlab.io/",
@@ -21,7 +21,7 @@
     "amd64"
   ],
   "created_at": 1796300455177,
-  "updated_at": 1796725575089,
+  "updated_at": 1798291652577,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

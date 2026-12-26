@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "fizzy",
-  "description": "Fizzy is a fresh, modern, and delightfully simple Kanban board from 37signals (the makers of Basecamp and HEY).",
-  "tipi_version": 5,
+  "description": "Fizzy is a simple, colorful Kanban board from 37signals, the makers of Basecamp and HEY. Use it to track tasks, ideas, bugs or a whole project, on your own or with other people. Each task is a card, and you move it from column to column until it's done.",
+  "tipi_version": 6,
   "version": "5f45e54",
   "categories": [
     "social"
@@ -41,7 +41,7 @@
     "amd64"
   ],
   "created_at": 1792501495985,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291651157,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

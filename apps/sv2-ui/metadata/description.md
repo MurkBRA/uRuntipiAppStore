@@ -1,10 +1,19 @@
 # Stratum V2 UI
 
-> Setup and monitor Stratum V2 mining
+> Set up and monitor Stratum V2 mining
 
-Stratum V2 UI is a setup wizard and monitoring dashboard for running a Stratum V2 mining stack on Runtipi. It guides you through pool mining, solo mining, and Job Declaration flows where your Bitcoin node can provide custom block templates.
+Stratum V2 UI moves the miners you already own to Stratum V2, the newer and more secure way for miners and pools to talk. Your miners keep their current firmware and connect to your Runtipi, which translates for them and speaks encrypted Stratum V2 to your pool.
 
-The app starts and manages the required Translator Proxy and optional Job Declaration Client containers, helping SV1 miners connect to Stratum V2 infrastructure. After setup, the dashboard lets you monitor pool connection status, total hashrate, active workers, submitted shares, and hashrate history from one place.
+A setup wizard takes you through your options:
+- Mine solo with a built-in solo pool such as Public Pool, CKPool or Blitzpool, or with Braiins Pool for regular payouts
+- Add any other Stratum V2 pool yourself, and line up backup pools that take over if one stops responding
+- Let your own Bitcoin node build the blocks you mine, so it picks the transactions, not the pool. Do this fully solo with no pool at all, or with a pool that accepts your own block templates
+
+When setup is done, point your miners at the address shown in the app.
+
+The dashboard shows your total hashrate, best difficulty, blocks found and accepted shares, along with your pool connection. For supported miners, it also lists model, firmware, temperature, power use and efficiency. You can turn on Telegram alerts for found blocks, pool changes and miners that drop off.
+
+To build your own blocks, turn on the IPC mining interface in the Bitcoin Node app's settings, under Interfaces, and let the node finish syncing.
 
 ## Inter-App Connections
 

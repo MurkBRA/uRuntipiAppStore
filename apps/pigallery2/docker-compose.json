@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "pigallery2",
+      "image": "bpatrik/pigallery2:4.0.0",
+      "isMain": true,
+      "internalPort": 80,
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "environment": [
+        {
+          "key": "Users-enforcedUsers",
+          "value": "[{\"name\":\"admin\",\"role\":\"Admin\",\"password\":\"${APP_PASSWORD}\"}]"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/config",
+          "containerPath": "/app/data/config"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/db",
+          "containerPath": "/app/data/db"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/cache",
+          "containerPath": "/app/data/tmp"
+        }
+      ],
+      "dependsOn": {
+        "pigallery2-init-permissions": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "pigallery2-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "rm -f /tmp/.init-done && mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ \"$$(stat -c '%u' /target-2 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2) && touch /tmp/.init-done || exit 1; trap 'exit 0' TERM INT; while :; do sleep 3600 & wait $$!; done"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/config",
+          "containerPath": "/target-0"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/db",
+          "containerPath": "/target-1"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/cache",
+          "containerPath": "/target-2"
+        }
+      ],
+      "healthCheck": {
+        "test": "test -f /tmp/.init-done",
+        "interval": "30s",
+        "timeout": "5s",
+        "retries": 3,
+        "startPeriod": "1s",
+        "startInterval": "1s"
+      }
+    }
+  ]
+}

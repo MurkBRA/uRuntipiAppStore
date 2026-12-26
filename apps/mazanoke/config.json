@@ -5,15 +5,15 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "mazanoke",
-  "description": "Mazanoke is a privacy focused image optimizer that runs entirely in the browser without relying on external servers. Developed as a Progressive Web App (PWA), it offers a seamless offline experience and can be installed directly on your device for quick access.",
-  "tipi_version": 2,
+  "description": "Mazanoke is an image optimizer that makes your photos smaller, so they fit in an email, an upload form or a web page. The work happens in your own browser: your photos are never sent to an online converter, or even to your Runtipi.",
+  "tipi_version": 3,
   "version": "1.1.7",
   "categories": [
     "photography",
     "utilities",
     "data"
   ],
-  "short_desc": "A self-hosted local image optimizer",
+  "short_desc": "Compress and convert photos without uploading them",
   "author": "civilblur",
   "source": "https://github.com/civilblur/mazanoke",
   "website": "https://mazanoke.com/",
@@ -22,7 +22,7 @@
     "amd64"
   ],
   "created_at": 1792501501875,
-  "updated_at": 1794005949409,
+  "updated_at": 1798291653298,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "nostr-relay",
-  "description": "Introducing Nostr Relay — an official app by Runtipi.",
-  "tipi_version": 5,
+  "description": "Nostr is a social network that no single company runs. Your posts live on servers called relays, and public relays can shut down, block you or delete old posts. Nostr Relay is a relay of your own, so there's always a copy at home.",
+  "tipi_version": 6,
   "version": "v1.2.1",
   "categories": [
     "social"
   ],
-  "short_desc": "Backup all your Nostr activity with your private relay",
+  "short_desc": "Back up everything you post on Nostr",
   "author": "Umbrel",
   "source": "https://github.com/getumbrel/umbrel-nostr-relay",
   "website": "https://umbrel.com",
@@ -34,7 +34,7 @@
     "amd64"
   ],
   "created_at": 1792501503119,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291653928,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

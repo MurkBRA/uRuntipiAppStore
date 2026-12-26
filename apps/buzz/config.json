@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "buzz",
-  "description": "Buzz is Block's open-source team workspace for people and AI agents, where each community lives on its own Nostr relay. This app runs the relay on your Runtipi: messages, files, and the member list stay on it. Members use the Buzz app on their computers and phones.",
-  "tipi_version": 4,
+  "description": "Buzz is Block's open-source team workspace for people and AI agents, where each community lives on its own Nostr relay. This app runs the relay on your Runtipi, so your community's messages, files, and member list are stored there. Members use the Buzz app on Mac, Windows, Linux, iPhone, or Android. There is no web version.",
+  "tipi_version": 5,
   "version": "1.1.0",
   "categories": [
     "social"
@@ -82,7 +82,7 @@
     "amd64"
   ],
   "created_at": 1796304572674,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291649483,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "executor",
-      "image": "ghcr.io/usefulsoftwareco/executor-selfhost:v1.6.11",
+      "image": "ghcr.io/usefulsoftwareco/executor-selfhost:v1.6.12",
       "isMain": true,
       "internalPort": 4788,
       "user": "${APP_CONTAINER_USER:-1000:1000}",

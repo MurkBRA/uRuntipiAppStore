@@ -1,27 +1,28 @@
 # tela
 
-> Markdown-native team wiki with live collaboration and first-class AI agents
+> A team wiki you and your AI agents write together, in plain markdown
 
-tela is a self-hostable, markdown-native team wiki. The backend is Go + PostgreSQL; the editor is a React app with live Yjs collaborative editing, so teammates write together in real time. Every page is canonical markdown.
+tela is a team wiki where every page is plain markdown. Your team writes together in real time, and AI agents such as Claude Code or Cursor can read, create and edit pages too.
 
-Sign in with the username and password shown in Runtipi.
+What you can do:
 
-Highlights:
+- Write together live, with each person's cursor on the page, comments and @mentions.
+- Build pages from blocks such as callouts, stat tiles, kanban boards, timelines, charts and diagrams. Each one is still plain markdown, and any page can be edited as raw markdown.
+- Connect AI agents to the built-in MCP server with a personal API key. Pages and comments written by an agent are labelled, so you always know who wrote what.
+- Find anything with full-text search across all your spaces, and see how pages link together in the graph view.
+- Mount your spaces as a folder on your computer with rclone over WebDAV and edit pages in any app. Changes sync both ways.
+- Keep pages in spaces with their own members.
 
-- Real-time collaborative markdown editor with a rich block palette (callouts, tabs, collapsibles, diagrams, decks).
-- Ranked full-text search built in, plus optional semantic search and "ask your docs" when you point tela at an embedding/LLM endpoint.
-- A built-in MCP server so AI agents are first-class editors and readers of your wiki, alongside Atlas agent workflows.
-- WebDAV sync to edit pages as files from your machine, public/blog spaces, Slidev decks, and PDF export.
-- Email-first accounts with self-registration, granular space permissions, and SSO options.
+Ask, Atlas and semantic search need a separate AI model that tela on Runtipi isn't set up to use, so they stay switched off.
 
-All data stays on your server in PostgreSQL. tela is open source (AGPL-3.0).
+All your pages stay on your Runtipi. tela is open source (AGPL-3.0).
 
 ## Default Credentials
 - **Username**: `umbrel`
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
 
 ## Links
-- **Upstream Version**: `0.12.2`
+- **Upstream Version**: `0.12.6`
 - **Website**: https://telawiki.com
 - **Source Repository**: https://github.com/zcag/tela
 - **Support**: https://github.com/zcag/tela

@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "miner-sentinel",
-      "image": "dcbert/minersentinel-frontend:v1.2.0",
+      "image": "dcbert/minersentinel-frontend:v1.2.1",
       "isMain": true,
       "internalPort": 80,
       "stopGracePeriod": "1m",
@@ -50,7 +50,7 @@
     },
     {
       "name": "backend",
-      "image": "dcbert/minersentinel-backend:v1.2.0",
+      "image": "dcbert/minersentinel-backend:v1.2.1",
       "stopGracePeriod": "1m",
       "command": "sh -c \"\n  python manage.py migrate &&\n  python manage.py collectstatic --noinput &&\n  (python manage.py createsuperuser --no-input ||\n  echo 'Superuser already exists or created — winning!') &&\n  gunicorn minersentinel.wsgi:application --bind 0.0.0.0:8000 --workers 2 --timeout 120\n\"",
       "environment": [
@@ -119,7 +119,7 @@
     },
     {
       "name": "miner-sentinel-data-service",
-      "image": "dcbert/minersentinel-data-service:v1.2.0",
+      "image": "dcbert/minersentinel-data-service:v1.2.1",
       "stopGracePeriod": "1m",
       "environment": [
         {

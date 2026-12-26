@@ -1,17 +1,21 @@
 # Donetick
 
-> An intelligent way to organize tasks and chores
+> Share household chores and see whose turn it is
 
-Donetick is an open-source task management application designed to streamline the organization of household chores and other recurring responsibilities. It provides a flexible system for assigning tasks to multiple users, using various selection strategies such as random allocation or assignment based on the fewest completed tasks. Tasks can be scheduled with customizable recurrence patterns, making it easy to manage both daily routines and less frequent responsibilities.
+Donetick is a task manager for the chores and recurring jobs that keep a home running. It keeps track of what needs doing, who has it and when it comes round again.
 
-The platform offers real-time progress tracking and integrates with external notification services like Telegram and Pushover, ensuring that users stay informed about upcoming or overdue tasks. Additionally, Donetick supports API integrations, allowing tasks to be triggered automatically from other systems.
+Type a task in one line, such as "Feed the goldfish every 2 days #Pets @Leo", and Donetick fills in the schedule, label and person. Tasks can repeat daily, weekly, on chosen weekdays, on a day of the month or at any interval.
 
-For authentication and user management, Donetick supports Single Sign-On (SSO) and OpenID Connect (OIDC), making it easy to integrate with existing identity providers. A unique feature of the platform is NFC tag support, enabling users to complete tasks simply by scanning a tag. Labels and task groups further enhance organization, allowing tasks to be categorized and shared efficiently among members.
+Give a task to one person, or let it take turns: in order, at random, or to whoever has the fewest completions. Tasks can also wait for your approval before they count as done.
 
-With its combination of automation, smart scheduling, and collaborative task sharing, Donetick provides a powerful and user-friendly solution for managing household and group responsibilities.
+Tasks can earn points, which people spend on rewards you set yourself. A leaderboard, activity history and calendar show who did what and what is coming up.
+
+For bigger jobs, create a project with its own board and move tasks from one column to the next. Tasks can have subtasks, priorities, labels, notes and time tracking.
+
+Donetick also connects to the rest of your setup. Use the API and webhooks to link it to other systems, or create a Thing, such as a counter or an on/off state, that triggers a task when it changes. Telegram and Pushover notifications and single sign-on (OpenID Connect) can be set up in Donetick's configuration file.
 
 ## Links
-- **Upstream Version**: `0.1.91`
+- **Upstream Version**: `0.1.91-patch.1`
 - **Website**: https://donetick.com/
 - **Source Repository**: https://github.com/donetick/donetick
 - **Support**: https://github.com/donetick/donetick/issues

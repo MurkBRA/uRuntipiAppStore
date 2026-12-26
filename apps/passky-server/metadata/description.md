@@ -1,21 +1,21 @@
 # Passky Server
 
-> Simple, modern, lightweight, open source and secure password manager
+> Host a password manager for your whole family
 
-With Passky, you can easily and securely store all of your passwords in one place.
+Passky Server stores your family's password vaults on your Runtipi, so everyone can reach their own passwords from their own devices.
 
-Say goodbye to the hassle of remembering multiple complex passwords - with Passky, all you need is one master password to access all of your accounts.
+Vaults are encrypted on each person's device before they reach the server. It stores the passwords, but it can't read them.
 
-Passky uses advanced encryption technology to keep your passwords safe and secure, so you can have peace of mind knowing that your sensitive information is protected.
+The admin console shows every account and how many passwords it holds. You can change how many passwords each person can save, reset their two factor sign-in, and check on the health of the server. It has room for 100 accounts, with 1,000 passwords each unless you change the limit.
 
-Plus, Passky is easy to use and available on all of your devices, so you can access your passwords wherever you go. Try Passky today and take control of your online security!
+Passky Server has no vault of its own to open. To save and use passwords, install Passky Client on your Runtipi, or use the Passky apps for Windows, macOS, Linux and Android or the extensions for Chrome and Firefox. Connect them with the address shown in Passky Server.
 
 ## Default Credentials
 - **Username**: `admin`
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
 
 ## Links
-- **Upstream Version**: `10.2.0`
+- **Upstream Version**: `10.3.0`
 - **Website**: https://passky.org
 - **Source Repository**: https://github.com/Rabbit-Company/Passky-Server
 - **Support**: https://passky.org/contact

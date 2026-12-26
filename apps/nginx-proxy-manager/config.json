@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "nginx-proxy-manager",
-  "description": "Expose your apps to the internet easily and securely.",
-  "tipi_version": 5,
+  "description": "Nginx Proxy Manager gives the apps on your Runtipi their own web addresses, such as photos.yourdomain.com, with HTTPS. You fill in a short form for each app and never have to touch an Nginx config file.",
+  "tipi_version": 6,
   "version": "2.17.1",
   "categories": [
     "network",
@@ -21,7 +21,7 @@
     "amd64"
   ],
   "created_at": 1792501502986,
-  "updated_at": 1795458553726,
+  "updated_at": 1798291653889,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

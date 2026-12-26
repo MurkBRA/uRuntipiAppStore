@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "pyload-ng",
-  "description": "Pyload is a powerful, open-source download manager designed to simplify your file downloads. All common video-sites, one-click-hosters, container formats and well known web standards are supported to allow you to download your files.",
-  "tipi_version": 2,
+  "description": "pyLoad is a download manager you use from your browser. Paste in a list of links and your Runtipi downloads the files, so you can close your laptop while it works.",
+  "tipi_version": 3,
   "version": "0.5.0",
   "categories": [
     "utilities",
     "data"
   ],
-  "short_desc": "The free and open-source Download Manager",
+  "short_desc": "Download manager for file hosts and direct links",
   "author": "pyload",
   "source": "https://github.com/pyload/pyload/",
   "website": "https://pyload.net/",
@@ -21,7 +21,7 @@
     "amd64"
   ],
   "created_at": 1792501506348,
-  "updated_at": 1794005949547,
+  "updated_at": 1798291655658,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

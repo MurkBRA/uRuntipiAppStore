@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "notediscovery",
-  "description": "📄 NoteDiscovery is a lightweight and flexible knowledge tool designed to create, edit and organize notes in a clean and intuitive way. It focuses entirely on the writing and thinking process by using plain text and Markdown so that every note remains simple, readable and easy to structure. The editor provides real time previews for text, code and formulas, which makes it suitable for technical documentation, study notes or personal writing. Notes can reference each other through wikilinks, allowing you to build interconnected knowledge structures and navigate them quickly.",
-  "tipi_version": 10,
-  "version": "0.36.5",
+  "description": "NoteDiscovery is a Markdown notes app that keeps every note as a plain file, in ordinary folders on your Runtipi. There is no database, so you can open your notes in any text editor or take them elsewhere whenever you like.",
+  "tipi_version": 11,
+  "version": "0.37.0",
   "categories": [
     "utilities",
     "data"
   ],
-  "short_desc": "A lightweight, privacy-focused note-taking application",
+  "short_desc": "Your notes, linked together in plain files",
   "author": "Guillermo Villar",
   "source": "https://github.com/gamosoft/NoteDiscovery",
   "website": "https://www.notediscovery.com/",
@@ -35,7 +35,7 @@
     "amd64"
   ],
   "created_at": 1792501503363,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291654058,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

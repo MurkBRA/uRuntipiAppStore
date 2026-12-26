@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "elements",
-  "description": "Elements is an open source full node implementation to run the Liquid Network, a Bitcoin layer-2 solution enabling the fast, confidential settlement and issuance of digital assets, such as stablecoins, security tokens, and other financial instruments, on top of the Bitcoin timechain.",
-  "tipi_version": 5,
+  "description": "Elements Core is a full node for the Liquid Network, a sidechain of Bitcoin. On Liquid, bitcoin (called L-BTC there) settles in about two minutes, and only the sender and receiver can see how much was sent. Liquid also carries stablecoins such as USDt, and anyone can issue an asset of their own.",
+  "tipi_version": 6,
   "version": "v0.0.3",
   "categories": [
     "finance"
   ],
-  "short_desc": "Liquid Network full node",
+  "short_desc": "Run your own Liquid Network node",
   "author": "Elements Core Developers",
   "source": "https://github.com/ElementsProject/elements",
   "website": "https://elementsproject.org",
@@ -83,7 +83,7 @@
     "amd64"
   ],
   "created_at": 1792501495314,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291650829,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -1,0 +1,35 @@
+{
+  "name": "PeerLoom Seeder",
+  "available": true,
+  "port": 8761,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "peerloom-seeder",
+  "description": "PeerLoom apps (PearList for lists, PearCal for calendars, PearCircle for location sharing, PearOffice for documents) sync directly from phone to phone, with no server in between. When everyone's phones are asleep or out of signal, nothing moves until two of them are online together. PeerLoom Seeder fixes that: pair your phones with it once, and your Runtipi keeps a copy of your shared lists, calendars, circles and files for them. A phone that wakes up catches up from the seeder, even if the person who made the change is offline.",
+  "tipi_version": 1,
+  "version": "1.0.2",
+  "categories": [
+    "network",
+    "security"
+  ],
+  "short_desc": "Keeps your PeerLoom apps in sync while your phones sleep",
+  "author": "PeerLoom",
+  "source": "https://github.com/peerloomllc/peerloom-seeder",
+  "website": "https://peerloomllc.com/seeder/",
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "PeerLoom Seeder password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1798291595056,
+  "updated_at": 1798291655056,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

@@ -1,19 +1,27 @@
 # NetBird
 
-> An adaptive client for Zero Trust Networking
+> Reach your Runtipi from anywhere on a private network
 
-NetBird is a secure networking platform that creates private, peer-to-peer connections between devices using encrypted communication channels. It builds a trusted network layer that allows seamless and direct communication without exposing data to intermediaries. Every connection is protected with modern encryption standards and managed automatically through a zero trust security model that authenticates identities rather than networks.
+NetBird puts your Runtipi, phone, laptop and other devices on one private network, so you can open Runtipi and your apps from anywhere as if you were at home. There are no ports to open on your router, and nothing is put on the public internet.
 
-The NetBird Client is the component that brings this system to life. It handles all encrypted communication, key management, and access control between connected peers. Once active, it securely links the device to the NetBird network and continuously manages all background operations to maintain a reliable and private connection.
+Devices connect to each other with WireGuard encryption, directly whenever possible. When a direct connection can't be made, traffic goes through a relay and stays encrypted.
 
-By combining simplicity, automation, and strong cryptography, the NetBird Client enables secure networking without configuration. It provides a stable foundation for private communication and collaboration while ensuring that every connection remains fully encrypted, authenticated, and resilient.
+What you can do with it:
+- Open your Runtipi at http://umbrel.netbird.cloud from any device on your network
+- Invite family and choose which devices and ports each group can reach
+- Reach devices at home that can't run NetBird, such as a printer or NAS, through your Runtipi
+- Use your Runtipi as an exit node, so your phone or laptop browses through your home connection
 
-⚙️ Get your Runtipi connected with NetBird
+To get started, open this app, follow the activation link and sign in to NetBird. Then install NetBird on your phone or laptop and sign in with the same account. If the link has expired, restart the app to get a new one.
 
-Open the link shown in your browser on your computer or mobile device and sign in with the same NetBird account you use for the dashboard. Approve the device when prompted. After confirmation, your Runtipi client will automatically register itself and remain connected across restarts.
+Good to know: this app is the NetBird client. You manage devices and access rules at https://app.netbird.io, and NetBird's service coordinates the connections. The free plan covers up to 5 users and 100 devices.
+
+NetBird signs devices out after 24 hours by default. To keep your Runtipi connected, open it under Peers in the NetBird dashboard and turn off Session Expiration.
+
+A new NetBird network lets all of your devices reach each other. If you invite other people, replace the default rule first so they only reach what you choose.
 
 ## Links
-- **Upstream Version**: `0.85.0`
+- **Upstream Version**: `0.86.0`
 - **Website**: https://netbird.io/
 - **Source Repository**: https://github.com/netbirdio/netbird
 - **Support**: https://github.com/netbirdio/netbird/issues

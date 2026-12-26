@@ -5,11 +5,12 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "mailflow",
-  "description": "MailFlow is a self-hosted unified webmail client. Connect multiple IMAP/SMTP accounts such as Gmail, iCloud, Outlook, or custom mail servers and read them in one web interface.",
-  "tipi_version": 8,
-  "version": "4.5.3",
+  "description": "MailFlow brings Gmail, Outlook.com, iCloud, Yahoo and any other IMAP account into one inbox that you open in your browser. Search every account at once and answer from the same place.",
+  "tipi_version": 9,
+  "version": "4.8.0",
   "categories": [
-    "network"
+    "network",
+    "security"
   ],
   "short_desc": "Unified self-hosted webmail client",
   "author": "maathimself",
@@ -29,7 +30,7 @@
     "amd64"
   ],
   "created_at": 1792501501136,
-  "updated_at": 1796729004140,
+  "updated_at": 1798291653143,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

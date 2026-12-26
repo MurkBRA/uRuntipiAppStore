@@ -5,11 +5,10 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "copyparty",
-  "description": "📼 copyparty is a lightweight yet incredibly powerful file sharing platform designed to give you complete control over your data. It transforms any environment into a personal and fully featured file hub where you can upload, download, edit, and organize files directly through an intuitive web interface. Everything happens in the browser without the need for additional software, making it fast, convenient, and accessible from virtually anywhere.",
-  "tipi_version": 7,
+  "description": "copyparty is a file server you use entirely from your browser. Drop in files or whole folders from any device, then browse, play, read and organize them without installing anything else.",
+  "tipi_version": 8,
   "version": "1.20.29",
   "categories": [
-    "books",
     "utilities",
     "data"
   ],
@@ -36,7 +35,7 @@
     "amd64"
   ],
   "created_at": 1792501493402,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291650011,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

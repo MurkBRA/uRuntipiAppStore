@@ -7,6 +7,11 @@
       "isMain": true,
       "internalPort": 8080,
       "shmSize": "2gb",
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "case \"$${NEKO_MEMBER_MULTIUSER_USER_PASSWORD:-}\" in\n  \"\"|neko)\n    export NEKO_MEMBER_MULTIUSER_USER_PROFILE='{\"can_login\":false,\"can_connect\":false}'\n    read -r NEKO_MEMBER_MULTIUSER_USER_PASSWORD < /proc/sys/kernel/random/uuid\n    export NEKO_MEMBER_MULTIUSER_USER_PASSWORD\n    ;;\nesac\nexec /usr/bin/supervisord -c /etc/neko/supervisord.conf\n"
+      ],
       "environment": [
         {
           "key": "PUID",
@@ -19,10 +24,6 @@
         {
           "key": "NEKO_DESKTOP_SCREEN",
           "value": "1920x1080@30"
-        },
-        {
-          "key": "NEKO_MEMBER_MULTIUSER_USER_PASSWORD",
-          "value": "neko"
         },
         {
           "key": "NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD",

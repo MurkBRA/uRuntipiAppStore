@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "mainsail",
-  "description": "🖨️ A modern and responsive user interface for Klipper. Control and monitor your printer from everywhere, from any device.",
-  "tipi_version": 2,
-  "version": "2.19.0",
+  "description": "Mainsail is a control panel for 3D printers that run Klipper. Start a print, watch it on camera, change the temperature, and pause or cancel from any browser on your network.",
+  "tipi_version": 3,
+  "version": "2.20.0",
   "categories": [
     "utilities",
     "data"
   ],
-  "short_desc": "Control and monitor your printer from everywhere, from any device",
+  "short_desc": "Control your Klipper 3D printers from any browser",
   "author": "Mainsail Crew",
   "source": "https://github.com/mainsail-crew/mainsail",
   "website": "https://docs.mainsail.xyz/",
@@ -21,7 +21,7 @@
     "amd64"
   ],
   "created_at": 1792501501205,
-  "updated_at": 1794005949399,
+  "updated_at": 1798291653170,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

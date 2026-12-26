@@ -1,12 +1,14 @@
 # VERT
 
-> A file conversion utility
+> Convert images, audio and documents privately in your browser
 
-🔄 VERT is a modern and intelligent file conversion utility built to make transforming files effortless, secure, and efficient. It is designed to support a broad spectrum of file types including images, videos, audio, and documents, allowing users to convert between formats with precision and speed. Every conversion is handled smoothly, ensuring that the original quality and structure of the files are preserved as much as possible.
+VERT is a file converter for images, audio and documents that works right in your browser. Drop in your files, pick a format and download the result. The work happens on the device you're using, so these files never have to be uploaded to a conversion website.
 
-What makes VERT stand out is its focus on privacy and performance. Conversions are processed locally, meaning the files stay entirely under the user's control without being sent to external servers. This not only protects sensitive data but also removes upload size limits and minimizes waiting times.
+It handles the everyday jobs: iPhone HEIC photos to JPG, FLAC music to MP3 with the titles and cover art kept, and Word documents to Markdown, HTML or EPUB. A searchable list shows every format a file can become, including PNG, WebP, AVIF, TIFF, WAV, M4A and Opus.
 
-VERT combines a clean, intuitive interface with advanced conversion logic, giving users both simplicity and flexibility. Whether it's converting a single file or processing multiple files in sequence, it provides a seamless experience that adapts to different needs. The result is a reliable and privacy-respecting tool that turns file conversion into a fast, straightforward, and enjoyable process.
+Convert a whole batch at once and download it as a single zip. When you want more control, set the quality and resolution of an image, or the bitrate of an audio file.
+
+Basic video conversion works in the browser too, such as MP4 to GIF or MP3, but some video conversions may fail. PDF files aren't supported.
 
 ## Links
 - **Upstream Version**: `9d2c9d8`

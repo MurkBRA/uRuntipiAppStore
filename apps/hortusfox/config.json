@@ -5,14 +5,15 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "hortusfox",
-  "description": "🌿 HortusFox is a self-hosted web application designed for plant lovers who want to manage their houseplants and gardens in a structured and privacy-respecting way. It is completely free and open-source, allowing users to customize and extend the software to suit their personal needs. Whether you're taking care of a few potted plants on your windowsill or managing a large garden, HortusFox provides a digital space to track, organize, and plan all aspects of plant care.",
-  "tipi_version": 3,
-  "version": "6.4",
+  "description": "HortusFox is a shared notebook for the plants in your home and garden. Give every plant a page of its own, sort your plants by room, and let everyone you live with help look after them.",
+  "tipi_version": 4,
+  "version": "6.5",
   "categories": [
+    "photography",
     "utilities",
     "data"
   ],
-  "short_desc": "A collaborative plant tracking and management application",
+  "short_desc": "A shared plant tracker for your home and garden",
   "author": "Daniel Brendel",
   "source": "https://github.com/danielbrendel/hortusfox-web",
   "website": "https://www.hortusfox.com/",
@@ -36,7 +37,7 @@
     "amd64"
   ],
   "created_at": 1792501498113,
-  "updated_at": 1794005949299,
+  "updated_at": 1798291651955,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "tela",
-  "description": "tela is a self-hostable, markdown-native team wiki. The backend is Go + PostgreSQL; the editor is a React app with live Yjs collaborative editing, so teammates write together in real time. Every page is canonical markdown.",
-  "tipi_version": 2,
-  "version": "0.12.2",
+  "description": "tela is a team wiki where every page is plain markdown. Your team writes together in real time, and AI agents such as Claude Code or Cursor can read, create and edit pages too.",
+  "tipi_version": 3,
+  "version": "0.12.6",
   "categories": [
     "utilities",
     "data"
   ],
-  "short_desc": "Markdown-native team wiki with live collaboration and first-class AI agents",
+  "short_desc": "A team wiki you and your AI agents write together, in plain markdown",
   "author": "zcag",
   "source": "https://github.com/zcag/tela",
   "website": "https://telawiki.com",
@@ -50,7 +50,7 @@
     "amd64"
   ],
   "created_at": 1796300456422,
-  "updated_at": 1796734371280,
+  "updated_at": 1798291657130,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

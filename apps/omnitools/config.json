@@ -5,15 +5,15 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "omnitools",
-  "description": "🛠️ OmniTools is a versatile all in one web application that offers a comprehensive collection of over 80 practical utilities designed to simplify everyday digital tasks. It acts as a Swiss Army knife for your browser enabling you to handle a wide range of file formats conversions and manipulations all without relying on external servers or cloud uploads.",
-  "tipi_version": 3,
+  "description": "OmniTools puts more than 100 small, single-purpose tools in one place, so you don't need a different website every time you want to shrink a photo, merge a PDF or tidy up a list. Search for what you need, drop in your file or text, and download the result.",
+  "tipi_version": 4,
   "version": "0.7.0",
   "categories": [
     "photography",
     "utilities",
     "data"
   ],
-  "short_desc": "An all-in-one collection of powerful web-based tools for everyday tasks",
+  "short_desc": "100+ everyday tools for images, PDFs, text and data",
   "author": "Ibrahima Gaye Coulibaly",
   "source": "https://github.com/iib0011/omni-tools",
   "website": "https://omnitools.app/",
@@ -22,7 +22,7 @@
     "amd64"
   ],
   "created_at": 1792501503789,
-  "updated_at": 1794005949460,
+  "updated_at": 1798291654176,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

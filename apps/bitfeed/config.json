@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "bitfeed",
-  "description": "A self-hosted version of Bitfeed - the open source mempool visualizer & block explorer available at https://bitfeed.live.",
-  "tipi_version": 5,
+  "description": "Watch Bitcoin happen, one square at a time. Every square is a real transaction arriving at your node. Bigger squares move more bitcoin, and their color shifts from orange to turquoise as they wait. When a new block is found, its transactions leap out of the pile and pack together.",
+  "tipi_version": 6,
   "version": "v2.3.4",
   "categories": [
     "finance"
@@ -84,7 +84,7 @@
     "amd64"
   ],
   "created_at": 1792501490300,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291648969,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

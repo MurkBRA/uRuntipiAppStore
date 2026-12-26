@@ -1,0 +1,26 @@
+{
+  "name": "Questarr",
+  "available": true,
+  "port": 5099,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "questarr",
+  "description": "Questarr does for video games what Sonarr and Radarr do for shows and films. Add the games you want by searching IGDB, syncing your Steam wishlist, or picking from RSS and xREL release feeds. Questarr checks your Torznab and Newznab indexers on a schedule and scores each release, so it picks the full game and not a demo or a patch. It can send the best one straight to your download client, or let you choose first.",
+  "tipi_version": 1,
+  "version": "1.7.3",
+  "categories": [
+    "media"
+  ],
+  "short_desc": "Discover, track and download your video games",
+  "author": "Doezer",
+  "source": "https://github.com/Doezer/Questarr",
+  "website": "https://github.com/Doezer/Questarr",
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1798291595683,
+  "updated_at": 1798291655683,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

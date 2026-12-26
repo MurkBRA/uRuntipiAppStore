@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "calibre-web-automated",
-  "description": "Calibre-Web Automated combines Calibre-Web with automated e-book ingest, conversion, metadata management, and library tools.",
-  "tipi_version": 1,
+  "description": "Drop in an ebook and it lands on your shelf converted, tidied and ready to read. Calibre-Web Automated builds on Calibre-Web and takes care of the sorting for you.",
+  "tipi_version": 2,
   "version": "v4.0.8",
   "categories": [
     "books",
@@ -22,7 +22,7 @@
     "amd64"
   ],
   "created_at": 1794674737684,
-  "updated_at": 1794674797684,
+  "updated_at": 1798291649527,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

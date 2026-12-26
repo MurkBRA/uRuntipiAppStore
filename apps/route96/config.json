@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "route96",
-  "description": "Route96 is a self-hosted media server for the Nostr ecosystem, implementing the Blossom protocol and NIP-96 standard so that you can store and serve files directly from your own node.",
-  "tipi_version": 6,
+  "description": "Route96 is a media server for Nostr. It stores the photos, videos and files behind your posts on your Runtipi instead of on someone else's server, and gives every upload its own link.",
+  "tipi_version": 7,
   "version": "0.8.1",
   "categories": [
     "social"
@@ -34,7 +34,7 @@
     "amd64"
   ],
   "created_at": 1792501507025,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291656127,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -5,14 +5,15 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "convertx",
-  "description": "ConvertX is a self-hosted file converter. Supports over a thousand different formats.",
-  "tipi_version": 5,
+  "description": "ConvertX turns files from one format into another, right in your browser. Drop them in, search for the format you want and press Convert. Your Runtipi does the work, so there's no converter website to upload to, no ads and no daily limit.",
+  "tipi_version": 6,
   "version": "0.20.0",
   "categories": [
+    "books",
     "utilities",
     "data"
   ],
-  "short_desc": "Self-hosted online file converter",
+  "short_desc": "Convert files between over 1,000 formats",
   "author": "Emrik Östling",
   "source": "https://github.com/C4illin/ConvertX",
   "website": "https://github.com/C4illin/ConvertX",
@@ -35,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1792501493119,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291649877,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

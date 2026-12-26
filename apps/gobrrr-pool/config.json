@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "gobrrr-pool",
-  "description": "Go Brrr Pool is a self-hosted solo Bitcoin mining pool powered by ckpool-solo. Connect your miners directly to your own node and keep 100% of block rewards. No third-party pool, no KYC, no fees, no middleman.",
-  "tipi_version": 3,
+  "description": "Go Brrr Pool is your own solo mining pool for Bitcoin. Point your miners at it, from a Bitaxe on your desk to an Antminer in the garage. If one of them finds a block, the whole reward, subsidy and transaction fees, is paid straight to the Bitcoin address that miner uses. There is no pool fee, no sign-up and no middleman.",
+  "tipi_version": 4,
   "version": "1.2.4",
   "categories": [
     "finance"
   ],
-  "short_desc": "Bitcoin Solo Mining, Done Right!",
+  "short_desc": "Your own solo Bitcoin mining pool",
   "author": "GoBrrr",
   "source": "https://github.com/gobrrrme/GoBrrr-Pool",
   "website": "https://gobrrr.me",
@@ -58,7 +58,7 @@
     "amd64"
   ],
   "created_at": 1792501497005,
-  "updated_at": 1794674798255,
+  "updated_at": 1798291651559,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

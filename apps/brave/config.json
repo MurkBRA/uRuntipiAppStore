@@ -5,9 +5,9 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "brave",
-  "description": "Brave is a web browser with built-in ad and tracker blocking. Run it on your Runtipi and access the browser remotely from your own devices.",
-  "tipi_version": 1,
-  "version": "1.100.62",
+  "description": "Brave is a web browser that blocks ads and trackers on every site. This is the full desktop browser running on your Runtipi, and you use it from any web browser on your computer, phone or tablet.",
+  "tipi_version": 2,
+  "version": "1.101.68",
   "categories": [
     "network"
   ],
@@ -21,7 +21,7 @@
     "amd64"
   ],
   "created_at": 1796728942429,
-  "updated_at": 1796729002429,
+  "updated_at": 1798291649260,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

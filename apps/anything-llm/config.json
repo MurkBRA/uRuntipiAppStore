@@ -5,9 +5,9 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "anything-llm",
-  "description": "AnythingLLM is a self-hosted AI workspace for chatting with LLMs, building knowledge bases from your documents, and creating custom AI agents.",
-  "tipi_version": 6,
-  "version": "1.20.0",
+  "description": "Ask questions about your own files and see where each answer came from. Add PDFs, Word documents, spreadsheets, notes, audio or web pages to a workspace, ask in plain words, and open the exact passage behind the answer.",
+  "tipi_version": 7,
+  "version": "1.21.0",
   "categories": [
     "ai"
   ],
@@ -55,7 +55,7 @@
     "amd64"
   ],
   "created_at": 1792501488529,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291648260,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

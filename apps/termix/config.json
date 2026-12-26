@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "termix",
-  "description": "💻 Termix is designed to simplify server administration by bringing powerful management tools into a single, unified interface. At its core, it provides direct access to SSH terminals inside the browser, eliminating the need for external clients. Sessions can be opened in tabs or arranged in split screens, allowing administrators to multitask and manage different systems simultaneously with ease. The terminal experience is responsive and reliable, ensuring that routine tasks such as configuration, updates, and troubleshooting can be performed quickly.",
-  "tipi_version": 2,
+  "description": "Termix brings all your servers into one browser tab. Save each machine once, then open a terminal, browse its files, check its health, or control its desktop from any device, without setting up SSH clients and keys on every computer you use.",
+  "tipi_version": 3,
   "version": "2.9.2",
   "categories": [
     "development"
   ],
-  "short_desc": "Manage your servers with built-in SSH, tunnels, and file access",
+  "short_desc": "Manage your servers with SSH, remote desktop, files, Docker, and live stats",
   "author": "LukeGus",
   "source": "https://github.com/Termix-SSH/Termix/",
   "website": "https://docs.termix.site/",
@@ -20,7 +20,7 @@
     "amd64"
   ],
   "created_at": 1792501511087,
-  "updated_at": 1794005949681,
+  "updated_at": 1798291657158,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

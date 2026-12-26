@@ -1,36 +1,34 @@
 # Yuvomi
 
-> Self-hosted family planner — calendar, tasks, shopping, meals & budget
+> A shared calendar, chores, meals and budget for the family
 
-Yuvomi is a self-hosted, privacy-focused family planner that bundles everything a household needs into a single fast PWA — no cloud, no tracking, no ads.
+Yuvomi is one place for everything a household has to keep track of. Each person gets their own account and color, and the overview shows who has to be where today.
 
-Everything runs on your Runtipi and stays on your Runtipi.
+Plan the week
 
-✨ FEATURES
+- A shared calendar with recurring events, reminders and birthdays
+- Connects to Apple iCloud and other CalDAV calendars, and to any calendar with an ICS link
+- Tasks with due dates and more than one person per task
+- Notes, contacts and documents the whole family can find
 
-- Shared family calendar with recurring events, reminders and birthdays
-- CalDAV / Google Calendar / Apple iCloud / ICS subscription sync
-- Tasks with multi-assignment and due dates
-- Shopping lists and a kitchen/meal planner
-- Notes, contacts (CardDAV) and a household budget with recurring entries &
-  split expenses
+Run the house
 
-- Housekeeping: staff, chores and supplies
-- Weather widget (Open-Meteo, no API key needed)
-- Optional single sign-on via OIDC
-- Full-text search across every module
-- Installable PWA, mobile-first, dark mode, multi-language
+- Meal plans and recipes that send their ingredients to the shopping list
+- A pantry, so you know what you already have
+- Chores that earn points, rewards to spend them on, and pocket money
+- A budget with accounts, monthly limits, savings goals, subscriptions, loans and split expenses
+- A private health log for medications, vitals and lab results
 
-🔒 PRIVACY
+On every screen
 
-Yuvomi keeps all data in a local SQLite database (optionally encrypted with SQLCipher). Nothing leaves your device unless you explicitly enable a calendar or contacts sync to a provider you choose.
+- Works on phones, tablets and computers, in light or dark mode and in 27 languages
+- A wall display mode for the kitchen, with today's plan, the weather and kitchen timers
+- One search across everything
 
-🛠️ SET-UP
-
-Open Yuvomi from your Runtipi dashboard and create the first account — that account becomes the family admin and can invite the rest of the household.
+The database is encrypted, and there are no ads or tracking. Yuvomi goes online only for things like the weather, public holidays, update checks, and the calendars or contacts you connect.
 
 ## Links
-- **Upstream Version**: `2.99.0`
+- **Upstream Version**: `2.101.1`
 - **Website**: https://github.com/ulsklyc/yuvomi
 - **Source Repository**: https://github.com/ulsklyc/yuvomi
 - **Support**: https://github.com/ulsklyc/yuvomi/issues

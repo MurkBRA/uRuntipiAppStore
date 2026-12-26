@@ -1,17 +1,19 @@
 # OpenHands
 
-> A local AI agent for writing and improving code
+> An AI software engineer that writes, runs and tests code
 
-👐 OpenHands is a local-first AI development assistant that helps developers automate repetitive programming tasks and concentrate on more meaningful work. It runs entirely on your own Runtipi server and respects your privacy by keeping all operations offline and under your control. OpenHands understands, edits, and improves code independently by using intelligent software agents that analyze your repositories, execute commands, work with files, and follow instructions written in natural language.
+OpenHands is an AI agent that does real software work. Describe a feature, a bug or a refactor in plain language and it reads your code, edits files, runs commands and tests, and checks the result in its own browser.
 
-By having full access to your local codebase and development tools, OpenHands becomes a powerful companion throughout your software projects. Whether you want to refactor existing code, fix bugs, or develop new features, the assistant can suggest and apply changes while always keeping you in the loop. Its modern web interface offers a smooth experience with an integrated code editor and terminal, all running directly on your own hardware without any external dependencies.
+You can follow every step. Ask for a plan first and press Build when you're happy with it, then watch the terminal, read each changed file line by line, and send a new message at any point to change direction.
 
-Bringing OpenHands to Runtipi gives developers a fully autonomous AI assistant that does not rely on cloud services. It is a great solution for privacy-focused individuals, hobby developers, and professionals who want to explore the future of software development with AI.
+Start from an empty workspace or connect GitHub, GitLab, Bitbucket, Azure DevOps or Forgejo to work on your own repositories. On GitHub, GitLab and Azure DevOps it also suggests what to do next, such as failing checks, merge conflicts and open issues.
 
-⚠️ OpenHands needs to download an image when starting the first session, this takes some minutes. Please be patient.
+Choose the model that does the thinking. Add an API key for a provider like Anthropic, OpenAI or Google, or connect a local model through Ollama to keep your code on your own network. You can save several models and switch between them, and extend the agent with skills and MCP servers.
+
+OpenHands needs a model before it can start working. Your first conversation takes a few minutes to begin, because it downloads the sandbox where the agent runs your code.
 
 ## Links
-- **Upstream Version**: `1.10.0`
-- **Website**: https://www.all-hands.dev/
-- **Source Repository**: https://github.com/All-Hands-AI/OpenHands
-- **Support**: https://github.com/All-Hands-AI/OpenHands/issues
+- **Upstream Version**: `1.10.0-patch.1`
+- **Website**: https://www.openhands.dev/
+- **Source Repository**: https://github.com/OpenHands/OpenHands
+- **Support**: https://github.com/OpenHands/OpenHands/issues

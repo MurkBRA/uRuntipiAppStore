@@ -1,6 +1,6 @@
 services:
   stash:
-    image: savewithstash/stash:1.0.1
+    image: savewithstash/stash:1.1.0
     volumes:
       - ${APP_DATA_DIR}/data/app:/app/data
       - ${APP_DATA_DIR}/data/models:/app/models

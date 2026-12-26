@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "pastefy",
-  "description": "Pastefy is a user-friendly online platform that allows you to quickly and securely store and share text, code, or other notes. Perfect for developers, creatives, or anyone who needs to exchange ideas in real time, Pastefy offers a simple way to save and share content without the hassle of sending files back and forth.",
-  "tipi_version": 2,
+  "description": "Pastefy is your own place to share code and text, like Pastebin or GitHub Gist. Paste something in, press submit and send the link. Nobody needs an account, not even the people you share with.",
+  "tipi_version": 3,
   "version": "7.1.6",
   "categories": [
     "development"
   ],
-  "short_desc": "An easy paste for seamless sharing",
+  "short_desc": "A pastebin for sharing code and text with a link",
   "author": "InteraApps",
   "source": "https://github.com/interaapps/pastefy",
   "website": "https://pastefy.app/",
@@ -34,7 +34,7 @@
     "amd64"
   ],
   "created_at": 1792501504962,
-  "updated_at": 1794005949495,
+  "updated_at": 1798291654954,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

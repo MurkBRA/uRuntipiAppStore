@@ -5,16 +5,16 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "thunderhub",
-  "description": "ThunderHub allows you to take full control of your Lightning node with a slick and awesome UI. Explore all the options that ThunderHub has to offer, from sending and receiving Lightning payments, to checking your node's health statistics, and even more advanced options like channel rebalancing and multi-path lightning payments.",
-  "tipi_version": 5,
+  "description": "ThunderHub is a control panel for your Lightning node. It brings your channels, fees, payments and earnings together, so you can see how your node is doing and make changes without the command line.",
+  "tipi_version": 6,
   "version": "0.19.1",
   "categories": [
     "finance"
   ],
-  "short_desc": "Take full control of your Lightning node",
+  "short_desc": "Manage your Lightning node's channels, fees and payments",
   "author": "Anthony Potdevin",
   "source": "https://github.com/apotdevin/thunderhub",
-  "website": "https://thunderhub.io/",
+  "website": "https://github.com/apotdevin/thunderhub",
   "uid": 1000,
   "gid": 1000,
   "form_fields": [
@@ -75,7 +75,7 @@
     "amd64"
   ],
   "created_at": 1792501511383,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291657220,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

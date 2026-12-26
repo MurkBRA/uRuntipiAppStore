@@ -1,0 +1,50 @@
+{
+  "name": "TREK",
+  "available": true,
+  "port": 24648,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "trek",
+  "description": "TREK is a travel planner that keeps your whole trip in one place: the day-by-day itinerary, an interactive map, bookings, shared costs, packing lists, and a travel journal. Everyone you invite works on the same plan in real time, so there's no more juggling spreadsheets, screenshots, and group chats.",
+  "tipi_version": 1,
+  "version": "5.3.0",
+  "categories": [
+    "photography",
+    "utilities",
+    "data"
+  ],
+  "short_desc": "Plan trips together, from itinerary to budget",
+  "author": "liketrek",
+  "source": "https://github.com/liketrek/TREK",
+  "website": "https://liketrek.com",
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "TREK seed",
+      "min": 64,
+      "encoding": "hex",
+      "env_variable": "APP_SEED"
+    },
+    {
+      "type": "text",
+      "label": "TREK Admin Email",
+      "required": false,
+      "default": "admin@tipi.local",
+      "env_variable": "ADMIN_EMAIL"
+    },
+    {
+      "type": "random",
+      "label": "TREK password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1798291597349,
+  "updated_at": 1798291657349,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

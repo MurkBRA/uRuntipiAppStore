@@ -1,37 +1,25 @@
 # Music Assistant
 
-> A music library manager for your offline and online music sources
+> All your music, on the speakers you already own
 
-Music Assistant is a music library manager for your offline and online music sources which can easily stream your favourite music to a wide range of supported players and be combined with the power of Home Assistant!
+Music Assistant brings your streaming services, your own music files, radio, podcasts and audiobooks into one library, and plays it all on the speakers around your home.
 
-Features:
-  - Supports multiple music sources through a provider implementation
-  - Many popular streaming services are supported, as well as local files
-  - Automatically matches music on different providers (track linking)
-  - Fetches metadata for extended artist information
-  - Keeps track of the entire music library in a compact database
-  - Gapless, crossfade and volume normalization support for all players
-  - Playback synchronisation is possible for supported players
-  - Announcements during playback supported
-  - Transfer of playback between players supported
-  - Truly hassle free streaming of your favourite music to players, no advanced knowledge required
-  - Home Assistant Integration: Connects Home Assistant to your Music Assistant Server to allow control from your HA instance, allow you to automate your music and allows voice control! The Integration also allows the exposure of HA media players to MA furthering the options you have for playback.
-  - Rich User interface (Progressive Web App) powered by VueJS 3
+Connect Spotify, Apple Music, YouTube Music, Tidal, Qobuz, Deezer and dozens of other sources, along with the music files on your Runtipi and servers like Plex, Jellyfin and Navidrome. The same album from different sources is matched, so it appears once in your library.
 
+Play to Sonos, AirPlay, Google Cast, DLNA, HEOS, Bluesound, MusicCast, WiiM and Squeezelite players, or straight from your browser. Group compatible speakers to play in sync and set the volume of each room, or move what's playing from one room to another.
 
-Music Assistant consists of multiple building blocks:
-  - Music Assistant Server
-  - Home Assistant Integration
-  - Music Providers: Import your music from various sources into Music Assistant.
-  - Player Providers: Play your music on a wide collection of player ecosystems.
-  - Plugins: These extend the functionality of Music Assistant.
+Also included:
+- Full-screen player with synced lyrics
+- Crossfade, gapless playback and volume leveling on supported players
+- Equalizer and sound settings for each speaker
+- Party mode, where guests scan a code to add songs without an account
+- Separate accounts for the people in your home
+- Listening statistics
 
-
-Music Assistant Server:
-  - The Music Assistant Server is a free, opensource Media library manager that connects to your streaming services and a wide range of connected speakers. The server is the beating heart, the core of Music Assistant and it keeps track of your music sources. It must run on an always-on device like a Raspberry Pi, a NAS or an Intel NUC or alike. The server can access multiple music providers and stream to multiple player types.
+Home Assistant is optional. Connect it to use your music in automations and control it by voice.
 
 ## Links
-- **Upstream Version**: `2.10.15`
+- **Upstream Version**: `2.11.2`
 - **Website**: https://www.music-assistant.io
 - **Source Repository**: https://github.com/music-assistant/server
 - **Support**: https://www.music-assistant.io/support/

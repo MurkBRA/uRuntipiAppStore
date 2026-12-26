@@ -5,14 +5,15 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "zen",
-  "description": "📒 Zen is a minimalist note-taking application focused on providing a simple and efficient way to capture and manage information. It allows users to create notes using Markdown, supporting a wide range of formatting options such as tables, checklists, code blocks, and text highlighting. All notes are stored locally in a lightweight SQLite database, ensuring that your data remains private and fully under your control.",
-  "tipi_version": 5,
+  "description": "Zen is a quiet Markdown notes app. The interface stays plain, so the page is mostly your words.",
+  "tipi_version": 6,
   "version": "2.0.0",
   "categories": [
+    "photography",
     "utilities",
     "data"
   ],
-  "short_desc": "A simple app for focused and private note-taking",
+  "short_desc": "A simple note-taking app, focused and private",
   "author": "Sheshbabu",
   "source": "https://github.com/sheshbabu/zen",
   "website": "https://www.sheshbabu.com/zen/",
@@ -35,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1792501513568,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291658112,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

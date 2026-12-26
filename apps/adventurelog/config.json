@@ -5,10 +5,11 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "adventurelog",
-  "description": "🗺️ Starting from a simple idea of tracking travel locations (called adventures), AdventureLog has grown into a full-fledged travel companion. With AdventureLog, you can log your adventures, keep track of where you've been on the world map, plan your next trip collaboratively, and share your experiences with friends and family.",
-  "tipi_version": 4,
+  "description": "AdventureLog is a travel log and trip planner in one. Pin the places you've been and the places you want to go, and see your whole world on one map.",
+  "tipi_version": 5,
   "version": "v0.14.0",
   "categories": [
+    "books",
     "utilities",
     "data"
   ],
@@ -29,7 +30,7 @@
     "amd64"
   ],
   "created_at": 1792501487646,
-  "updated_at": 1796300513637,
+  "updated_at": 1798291648044,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

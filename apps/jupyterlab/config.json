@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "jupyterlab",
-  "description": "JupyterLab is a next-generation web-based user interface for Project Jupyter.",
-  "tipi_version": 6,
-  "version": "lab-4.6.7",
+  "description": "JupyterLab opens Jupyter notebooks, pages that run your code. Write a few lines of Python, run them, and the answer, table or chart appears right underneath. Add notes, images and math in between, so the whole idea stays on one page you can run again whenever you like.",
+  "tipi_version": 7,
+  "version": "lab-4.7.0",
   "categories": [
     "development"
   ],
-  "short_desc": "Next-generation web interface for interactive computing and data science",
+  "short_desc": "Write and run Python in notebooks, with charts and notes on the same page",
   "author": "jupyterlab",
   "source": "https://github.com/jupyterlab/jupyterlab",
   "website": "https://jupyterlab.readthedocs.io/en/latest/",
@@ -40,7 +40,7 @@
     "amd64"
   ],
   "created_at": 1792501498815,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291652272,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

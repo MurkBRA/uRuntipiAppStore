@@ -5,13 +5,13 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "gitea-mirror",
-  "description": "Gitea Mirror automatically mirrors your GitHub repositories to a self-hosted Gitea instance. It supports mirroring public and private repositories, organizations, starred repos, issues, wikis, and pull requests.",
-  "tipi_version": 14,
-  "version": "3.72.0",
+  "description": "Gitea Mirror copies your GitHub repositories to Gitea or Forgejo on your Runtipi and keeps them in sync, so you still have them if a project disappears or you lose access to your account. It can also mirror from GitLab, Gitea, Forgejo and Codeberg.",
+  "tipi_version": 15,
+  "version": "3.99.2",
   "categories": [
     "development"
   ],
-  "short_desc": "Mirror your GitHub repositories to a Gitea instance automatically",
+  "short_desc": "GitHub backup that mirrors your repos to Gitea",
   "author": "RayLabs HQ",
   "source": "https://github.com/raylabshq/gitea-mirror",
   "website": "https://github.com/raylabshq/gitea-mirror",
@@ -41,7 +41,7 @@
     "amd64"
   ],
   "created_at": 1792501496571,
-  "updated_at": 1798256791882,
+  "updated_at": 1798291651375,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }
