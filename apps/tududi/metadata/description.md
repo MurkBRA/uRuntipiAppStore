@@ -9,8 +9,9 @@ The project structure is hierarchical, dividing work into areas, projects, and t
 Tududi also supports project documentation by allowing users to add notes, meeting minutes, and reference materials within projects in a searchable and organized manner. Integration with messaging platforms like Telegram enables quick task creation from messages and daily summaries, making task capture seamless. With multi-language support and a strong commitment to data privacy, Tududi offers a modern and powerful productivity tool that balances simplicity with advanced features for individuals and teams who want full control over their workflow and information.
 
 ## Default Credentials
-- **Username**: `admin@tipi.local`
-- **Password**: `${APP_PASSWORD}`
+- **Username (Email)**: Configured via `TUDUDI_USER_EMAIL` in your Runtipi app settings (default: `admin@tipi.local`).
+- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links
 - **Upstream Version**: `2.1.6`

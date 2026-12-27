@@ -38,7 +38,7 @@
       "environment": [
         {
           "key": "ADMIN_USER",
-          "value": "admin"
+          "value": "${ADMIN_USER}"
         },
         {
           "key": "ADMIN_PASS",

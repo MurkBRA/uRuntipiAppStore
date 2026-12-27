@@ -90,7 +90,7 @@
         },
         {
           "key": "DJANGO_ADMIN_USERNAME",
-          "value": "admin"
+          "value": "${DJANGO_ADMIN_USERNAME}"
         },
         {
           "key": "DJANGO_ADMIN_PASSWORD",
@@ -98,7 +98,7 @@
         },
         {
           "key": "DJANGO_ADMIN_EMAIL",
-          "value": "admin@example.com"
+          "value": "${DJANGO_ADMIN_EMAIL:-admin@example.com}"
         },
         {
           "key": "PUBLIC_URL",

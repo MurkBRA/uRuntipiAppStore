@@ -7,8 +7,9 @@ Invio is a self-hosted invoicing without the bloat. A fast, minimalist, and priv
 Create and share invoices in seconds, host your data yourself, and share secure, password-free links with clients. Lightweight by design, no CRM overhead and no SaaS lock-in.
 
 ## Default Credentials
-- **Username**: `admin`
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Username**: Configured via `ADMIN_USER` in your Runtipi app settings (default: `admin`).
+- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links
 - **Upstream Version**: `2.6.0`

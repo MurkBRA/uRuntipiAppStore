@@ -847,6 +847,12 @@ export function copyAndPrepareAppDataFiles(
       }
     }
 
+    if (appId === "agora" && targetBase === "entrypoint.sh") {
+      out = out.replace(
+        "/filebrowser users add umbrel ${APP_PASSWORD}",
+        '/filebrowser users add "${APP_ADMIN_USERNAME:-admin}" "${APP_PASSWORD}"',
+      );
+    }
     if (appId === "pocketbase") {
       out = out
         .replace(

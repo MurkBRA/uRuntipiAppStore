@@ -21,8 +21,9 @@ InfluxDB can handle millions of data points per second. Working with that much d
 Chronograf is the administrative user interface and visualization engine of the stack. It makes it easy to setup and maintain the monitoring and alerting for your infrastructure. It's simple to use and includes templates and libraries that allow you to rapidly build dashboards with real-time visualizations of your data and to easily create alerting and automation rules.
 
 ## Default Credentials
-- **Username**: `admin`
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Username**: Configured via `INFLUXDB_ADMIN_USER` in your Runtipi app settings (default: `admin`).
+- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links
 - **Upstream Version**: `1.13.2`

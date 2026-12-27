@@ -16,8 +16,10 @@ Habits work without streak guilt: instead of a streak that resets to zero, each 
 - 26 themes with dark and light modes, localized to 20 languages
 
 ## Default Credentials
-- **Username**: `umbrel`
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Username**: Configured via `AppSettings__UserName` in your Runtipi app settings (default: `admin`).
+- **Email**: Configured via `AppSettings__Email` in your Runtipi app settings (default: `admin@tipi.local`).
+- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links
 - **Upstream Version**: `1.2.6`

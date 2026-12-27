@@ -1,4 +1,5 @@
 import type { AppCategory } from "@runtipi/common/schemas";
+import { ADMIN_EMAIL_ENV_VARS, ADMIN_USERNAME_ENV_VARS } from "./compose.ts";
 import type { FormFieldInput } from "./contracts.ts";
 
 const CATEGORY_MAP: Record<string, AppCategory[]> = {
@@ -240,14 +241,30 @@ export function buildRuntipiConfigAndDescription(params: {
   const defaultUser = String(umbrelManifest.defaultUsername ?? "").trim();
   const defaultPass = String(umbrelManifest.defaultPassword ?? "").trim();
   const detPass = Boolean(umbrelManifest.deterministicPassword);
-  const adminEmailField = formFields.find((f) =>
-    ["ADMIN_EMAIL", "APP_ADMIN_EMAIL", "SUPER_ADMINS", "DJANGO_SUPERUSER_EMAIL", "PB_ADMIN_EMAIL"].includes(
-      f.env_variable,
-    ),
-  );
-  const hasGeneratedAppPassword = formFields.some((f) => f.env_variable === "APP_PASSWORD");
+  const adminUsernameField = formFields.find((f) => ADMIN_USERNAME_ENV_VARS.has(f.env_variable));
+  const adminEmailField = formFields.find((f) => ADMIN_EMAIL_ENV_VARS.has(f.env_variable) || f.type === "email");
+  const appPasswordField = formFields.find((f) => f.env_variable === "APP_PASSWORD");
+  const hasUserDefinedAppPassword = appPasswordField?.type === "password";
+  const hasGeneratedAppPassword = appPasswordField?.type === "random";
 
-  if (umbrelManifest.id === "frigate") {
+  if (umbrelManifest.id === "librechat") {
+    mdSections.push(
+      [
+        "## Default Credentials",
+        "- **No default credentials**: LibreChat does not create a pre-configured admin account. Click **Sign up** on first launch to create your account (the first registered user becomes administrator).",
+      ].join("\n"),
+    );
+  } else if (umbrelManifest.id === "solidtime") {
+    const superAdminsField = formFields.find((f) => f.env_variable === "SUPER_ADMINS");
+    const defaultSuperAdmin = superAdminsField?.default || "admin@tipi.local";
+    mdSections.push(
+      [
+        "## Default Credentials",
+        "- **Admin Account**: No default account is created automatically. Create a user via the terminal command above using an email listed in `SUPER_ADMINS`.",
+        `- **Super Admin Emails**: Configured via \`SUPER_ADMINS\` in your Runtipi app settings (comma-separated list; default: \`${defaultSuperAdmin}\`).`,
+      ].join("\n"),
+    );
+  } else if (umbrelManifest.id === "frigate") {
     const credLines: string[] = [
       "## Default Credentials",
       "- **Username**: `admin`",
@@ -264,19 +281,40 @@ export function buildRuntipiConfigAndDescription(params: {
       "- **Session Secret Key**: Configured automatically via the `APP_SECRET_KEY` field in your Runtipi app configuration.",
     ];
     mdSections.push(credLines.join("\n"));
-  } else if (defaultUser || defaultPass || (detPass && hasGeneratedAppPassword) || adminEmailField) {
+  } else if (
+    defaultUser ||
+    defaultPass ||
+    (detPass && hasGeneratedAppPassword) ||
+    adminUsernameField ||
+    adminEmailField
+  ) {
     const credLines: string[] = ["## Default Credentials"];
-    if (adminEmailField) {
-      credLines.push(
-        `- **Username / Email**: Configured via \`${adminEmailField.env_variable}\` in your Runtipi app settings (default: \`${adminEmailField.default || "admin@tipi.local"}\`)`,
-      );
-      if (hasGeneratedAppPassword) {
+    if (adminUsernameField || adminEmailField) {
+      if (adminUsernameField) {
+        credLines.push(
+          `- **Username**: Configured via \`${adminUsernameField.env_variable}\` in your Runtipi app settings (default: \`${adminUsernameField.default || "admin"}\`).`,
+        );
+      }
+      if (adminEmailField) {
+        const emailLabel = adminUsernameField ? "Email" : "Username (Email)";
+        credLines.push(
+          `- **${emailLabel}**: Configured via \`${adminEmailField.env_variable}\` in your Runtipi app settings (default: \`${adminEmailField.default || "admin@tipi.local"}\`).`,
+        );
+      }
+      if (hasUserDefinedAppPassword) {
+        credLines.push(
+          "- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.",
+        );
+      } else if (hasGeneratedAppPassword) {
         credLines.push(
           "- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.",
         );
       } else if (defaultPass) {
         credLines.push(`- **Password**: \`${defaultPass}\``);
       }
+      credLines.push(
+        "- *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*",
+      );
     } else {
       if (defaultUser) {
         const normalizedUser = /^(?:umbrel|admin)@umbrel\.local$/i.test(defaultUser) ? "admin@tipi.local" : defaultUser;
@@ -284,6 +322,10 @@ export function buildRuntipiConfigAndDescription(params: {
       }
       if (defaultPass) {
         credLines.push(`- **Password**: \`${defaultPass}\``);
+      } else if (hasUserDefinedAppPassword) {
+        credLines.push(
+          "- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.",
+        );
       } else if (hasGeneratedAppPassword) {
         credLines.push(
           "- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.",

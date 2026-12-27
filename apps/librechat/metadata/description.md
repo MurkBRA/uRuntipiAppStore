@@ -67,7 +67,7 @@ Enhanced ChatGPT Clone: Features Agents, DeepSeek, Anthropic, AWS, OpenAI, Assis
     - Community-driven development, support, and feedback
 
 ## Default Credentials
-- **Username**: `admin@tipi.local`
+- **No default credentials**: LibreChat does not create a pre-configured admin account. Click **Sign up** on first launch to create your account (the first registered user becomes administrator).
 
 ## Links
 - **Upstream Version**: `0.8.7`

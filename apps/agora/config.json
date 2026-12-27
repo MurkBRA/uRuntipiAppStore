@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "agora",
   "description": "Agora is a project that allows anyone to sell files on the web for bitcoin using the Lightning Network.",
-  "tipi_version": 7,
+  "tipi_version": 8,
   "version": "1.30.7-alpine",
   "categories": [
     "utilities",
@@ -31,9 +31,16 @@
       "env_variable": "APP_CONTAINER_USER"
     },
     {
-      "type": "random",
-      "label": "Agora password",
-      "min": 32,
+      "type": "text",
+      "label": "Agora Admin Username",
+      "required": true,
+      "default": "admin",
+      "env_variable": "APP_ADMIN_USERNAME"
+    },
+    {
+      "type": "password",
+      "label": "Agora Admin Password",
+      "required": true,
       "env_variable": "APP_PASSWORD"
     },
     {
@@ -71,7 +78,7 @@
     "amd64"
   ],
   "created_at": 1792501487865,
-  "updated_at": 1798256791882,
+  "updated_at": 1798337336892,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

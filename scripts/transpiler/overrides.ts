@@ -589,6 +589,42 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
       }
     },
   },
+  agora: {
+    modifyService: (serviceName, service) => {
+      if (serviceName === "agora-filebrowser") {
+        const env = Array.isArray(service.environment) ? [...service.environment] : [];
+        if (!env.some((e: any) => e?.key === "APP_ADMIN_USERNAME")) {
+          env.unshift({ key: "APP_ADMIN_USERNAME", value: "${APP_ADMIN_USERNAME}" });
+        }
+        service.environment = env;
+      }
+    },
+    modifyFormFields: (fields) => {
+      const next: FormFieldInput[] = fields.map((f) =>
+        f.env_variable === "APP_PASSWORD"
+          ? {
+              type: "password",
+              label: "Agora Admin Password",
+              required: true,
+              env_variable: "APP_PASSWORD",
+            }
+          : f,
+      );
+      if (!next.some((f) => f.env_variable === "APP_ADMIN_USERNAME")) {
+        const pwdIdx = next.findIndex((f) => f.env_variable === "APP_PASSWORD");
+        const usernameField: FormFieldInput = {
+          type: "text",
+          label: "Agora Admin Username",
+          required: true,
+          default: "admin",
+          env_variable: "APP_ADMIN_USERNAME",
+        };
+        if (pwdIdx >= 0) next.splice(pwdIdx, 0, usernameField);
+        else next.push(usernameField);
+      }
+      return next;
+    },
+  },
   "miner-sentinel": {
     modifyService: (serviceName, service) => {
       if ((serviceName === "backend" || serviceName === "miner-sentinel-data-service") && service.dependsOn) {

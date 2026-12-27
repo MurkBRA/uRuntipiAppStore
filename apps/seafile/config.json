@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "seafile",
   "description": "Seafile is an open source file sync&share solution designed for high reliability, performance and productivity. Sync, share and collaborate across devices and teams. Build your team's knowledge base with Seafile's built-in Wiki feature.",
-  "tipi_version": 2,
+  "tipi_version": 3,
   "version": "14.0.9",
   "categories": [
     "books",
@@ -26,9 +26,16 @@
       "env_variable": "APP_SEED"
     },
     {
-      "type": "random",
-      "label": "Seafile password",
-      "min": 32,
+      "type": "email",
+      "label": "Seafile Admin Email",
+      "required": true,
+      "default": "admin@tipi.local",
+      "env_variable": "INIT_SEAFILE_ADMIN_EMAIL"
+    },
+    {
+      "type": "password",
+      "label": "Seafile Admin Password",
+      "required": true,
       "env_variable": "APP_PASSWORD"
     }
   ],
@@ -37,7 +44,7 @@
     "amd64"
   ],
   "created_at": 1792501508155,
-  "updated_at": 1794005949605,
+  "updated_at": 1798337336892,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

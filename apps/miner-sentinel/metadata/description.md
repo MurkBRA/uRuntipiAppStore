@@ -23,8 +23,10 @@ In-app Activity journal plus Telegram, Discord, ntfy, Gotify, or webhook notific
 Runs entirely on your own hardware. All metrics stay in your PostgreSQL database. Packaged for Runtipi with multi-architecture Docker images.
 
 ## Default Credentials
-- **Username / Email**: Configured via `DJANGO_SUPERUSER_EMAIL` in your Runtipi app settings (default: `admin@tipi.local`)
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Username**: Configured via `DJANGO_SUPERUSER_USERNAME` in your Runtipi app settings (default: `admin`).
+- **Email**: Configured via `DJANGO_SUPERUSER_EMAIL` in your Runtipi app settings (default: `admin@tipi.local`).
+- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links
 - **Upstream Version**: `1.2.0-patch.1`

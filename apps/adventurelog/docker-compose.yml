@@ -38,9 +38,9 @@ services:
       - PGUSER=adventure
       - PGPASSWORD=adventure
       - SECRET_KEY=adventure
-      - DJANGO_ADMIN_USERNAME=admin
+      - DJANGO_ADMIN_USERNAME=${DJANGO_ADMIN_USERNAME}
       - DJANGO_ADMIN_PASSWORD=${APP_PASSWORD}
-      - DJANGO_ADMIN_EMAIL=admin@example.com
+      - DJANGO_ADMIN_EMAIL=${DJANGO_ADMIN_EMAIL:-admin@example.com}
       - PUBLIC_URL=http://${APP_DOMAIN}:8016
       - CSRF_TRUSTED_ORIGINS=${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT},https://${LOCAL_DOMAIN}:${APP_PORT},http://${INTERNAL_IP}:${APP_PORT}
       - DEBUG=False

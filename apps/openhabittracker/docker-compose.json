@@ -10,11 +10,11 @@
       "environment": [
         {
           "key": "AppSettings__UserName",
-          "value": "umbrel"
+          "value": "${AppSettings__UserName}"
         },
         {
           "key": "AppSettings__Email",
-          "value": "umbrel@example.com"
+          "value": "${AppSettings__Email:-admin@tipi.local}"
         },
         {
           "key": "AppSettings__Password",

@@ -49,6 +49,10 @@
       "entrypoint": "/data/entrypoint.sh",
       "environment": [
         {
+          "key": "APP_ADMIN_USERNAME",
+          "value": "${APP_ADMIN_USERNAME}"
+        },
+        {
           "key": "APP_PASSWORD",
           "value": "${APP_PASSWORD}"
         }

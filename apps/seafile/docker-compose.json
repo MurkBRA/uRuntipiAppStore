@@ -53,7 +53,7 @@
         },
         {
           "key": "INIT_SEAFILE_ADMIN_EMAIL",
-          "value": "umbrel"
+          "value": "${INIT_SEAFILE_ADMIN_EMAIL}"
         },
         {
           "key": "INIT_SEAFILE_ADMIN_PASSWORD",

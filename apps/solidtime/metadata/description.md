@@ -21,7 +21,8 @@
 The application takes a few minutes until it becomes available after installation. Please be patient.
 
 ## Default Credentials
-- **Username / Email**: Configured via `SUPER_ADMINS` in your Runtipi app settings (default: `admin@tipi.local`)
+- **Admin Account**: No default account is created automatically. Create a user via the terminal command above using an email listed in `SUPER_ADMINS`.
+- **Super Admin Emails**: Configured via `SUPER_ADMINS` in your Runtipi app settings (comma-separated list; default: `admin@tipi.local`).
 
 ## Links
 - **Upstream Version**: `0.23.0`

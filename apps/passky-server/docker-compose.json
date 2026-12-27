@@ -22,7 +22,7 @@
         },
         {
           "key": "ADMIN_USERNAME",
-          "value": "admin"
+          "value": "${ADMIN_USERNAME}"
         },
         {
           "key": "ADMIN_PASSWORD",

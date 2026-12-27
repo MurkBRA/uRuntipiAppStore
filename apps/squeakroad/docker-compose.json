@@ -24,7 +24,7 @@
         },
         {
           "key": "SQUEAKROAD_ADMIN_USERNAME",
-          "value": "umbrel"
+          "value": "${SQUEAKROAD_ADMIN_USERNAME}"
         },
         {
           "key": "SQUEAKROAD_ADMIN_PASSWORD",

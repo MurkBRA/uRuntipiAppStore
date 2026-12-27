@@ -11,8 +11,9 @@ Passky uses advanced encryption technology to keep your passwords safe and secur
 Plus, Passky is easy to use and available on all of your devices, so you can access your passwords wherever you go. Try Passky today and take control of your online security!
 
 ## Default Credentials
-- **Username**: `admin`
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Username**: Configured via `ADMIN_USERNAME` in your Runtipi app settings (default: `admin`).
+- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links
 - **Upstream Version**: `10.2.0`

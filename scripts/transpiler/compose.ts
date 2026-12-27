@@ -47,6 +47,39 @@ export const CONTAINER_USER_FORM_FIELD: FormFieldInput = {
   env_variable: "APP_CONTAINER_USER",
 };
 
+export const ADMIN_USERNAME_ENV_VARS = new Set([
+  "DJANGO_SUPERUSER_USERNAME",
+  "DJANGO_ADMIN_USERNAME",
+  "AppSettings__UserName",
+  "ADMIN_USER",
+  "ADMIN_USERNAME",
+  "APP_USER",
+  "APP_ADMIN_USERNAME",
+  "SQUEAKNODE_WEBADMIN_USERNAME",
+  "SQUEAKROAD_ADMIN_USERNAME",
+  "TELA_ADMIN_USERNAME",
+  "INFLUXDB_ADMIN_USER",
+]);
+
+export const ADMIN_EMAIL_ENV_VARS = new Set([
+  "DJANGO_SUPERUSER_EMAIL",
+  "DJANGO_ADMIN_EMAIL",
+  "AppSettings__Email",
+  "INIT_SEAFILE_ADMIN_EMAIL",
+  "ADMIN_EMAIL",
+  "APP_ADMIN_EMAIL",
+  "PB_ADMIN_EMAIL",
+  "TUDUDI_USER_EMAIL",
+]);
+
+export const ADMIN_EMAIL_WITH_SEPARATE_USERNAME_ENV_VARS = new Set([
+  "DJANGO_SUPERUSER_EMAIL",
+  "DJANGO_ADMIN_EMAIL",
+  "AppSettings__Email",
+]);
+
+const HARDCODED_UMBRELLOCAL_EMAIL_RE = /^(?:umbrel|admin)@umbrel\.local$/i;
+
 export function isDatabaseImage(image: string): boolean {
   if (!image) return false;
   const clean = image.toLowerCase();
@@ -603,6 +636,7 @@ export function transpileCompose(params: {
   // Collect explicit *.template references from compose (excluding YAML comments)
   const referencedTemplates = new Set<string>();
   const composeSerialized = JSON.stringify(umbrelCompose || {});
+  const hasAppPassword = /\$\{?APP_PASSWORD\b/.test(composeSerialized) || appId === "pocketbase" || appId === "agora";
   for (const m of composeSerialized.matchAll(/([A-Za-z0-9_.-]+\.template)(?=["'\s:/]|$)/g)) {
     referencedTemplates.add(m[1]);
   }
@@ -1042,16 +1076,56 @@ export function transpileCompose(params: {
       } else {
         let rawVal = entry.value;
         const trimmed = rawVal.trim();
-        // Convert hardcoded Umbrel admin emails into configurable Runtipi form_fields
-        if (/^(?:umbrel|admin)@umbrel\.local$/i.test(trimmed)) {
+        // Convert hardcoded Umbrel admin emails and configurable login accounts into Runtipi form_fields
+        if (entry.key === "SUPER_ADMINS" && HARDCODED_UMBRELLOCAL_EMAIL_RE.test(trimmed)) {
           ensureFormField({
             type: "text",
-            label: `${appName} Admin Email`,
+            label: `${appName} Super Admin Emails`,
+            hint: "Comma-separated email address(es) granted super-admin (/admin) access. Does not create a user account automatically.",
             required: false,
             default: "admin@tipi.local",
             env_variable: entry.key,
           });
           rawVal = `\${${entry.key}}`;
+        } else if (
+          HARDCODED_UMBRELLOCAL_EMAIL_RE.test(trimmed) ||
+          (hasAppPassword && ADMIN_EMAIL_ENV_VARS.has(entry.key) && trimmed.length > 0 && !trimmed.includes("$"))
+        ) {
+          const defaultEmail =
+            HARDCODED_UMBRELLOCAL_EMAIL_RE.test(trimmed) ||
+            trimmed.toLowerCase() === "umbrel" ||
+            /^umbrel@/i.test(trimmed)
+              ? "admin@tipi.local"
+              : trimmed;
+          const hasSeparateUsername = ADMIN_EMAIL_WITH_SEPARATE_USERNAME_ENV_VARS.has(entry.key);
+          ensureFormField({
+            type: "email",
+            label: `${appName} Admin Email`,
+            required: !hasSeparateUsername,
+            default: defaultEmail,
+            env_variable: entry.key,
+          });
+          transformedEnv.push({
+            key: entry.key,
+            value: hasSeparateUsername ? `\${${entry.key}:-${defaultEmail}}` : `\${${entry.key}}`,
+          });
+          continue;
+        } else if (
+          hasAppPassword &&
+          ((ADMIN_USERNAME_ENV_VARS.has(entry.key) && trimmed.length > 0 && !trimmed.includes("$")) ||
+            (appId === "influxdb" && entry.key === "INFLUXDB_USERNAME" && !trimmed.includes("$")))
+        ) {
+          const targetVar =
+            appId === "influxdb" && entry.key === "INFLUXDB_USERNAME" ? "INFLUXDB_ADMIN_USER" : entry.key;
+          const defaultUsername = trimmed.toLowerCase() === "umbrel" ? "admin" : trimmed;
+          ensureFormField({
+            type: "text",
+            label: `${appName} Admin Username`,
+            required: true,
+            default: defaultUsername,
+            env_variable: targetVar,
+          });
+          rawVal = `\${${targetVar}}`;
         } else if (
           (entry.key === "ENCRYPTION_KEY" || entry.key.endsWith("_ENCRYPTION_KEY")) &&
           (trimmed === "${APP_PASSWORD}" || trimmed === "$APP_PASSWORD")
@@ -1178,16 +1252,16 @@ export function transpileCompose(params: {
     }
     if (appId === "pocketbase" && isMain) {
       ensureFormField({
-        type: "text",
+        type: "email",
         label: `${appName} Admin Email`,
-        required: false,
+        required: true,
         default: "admin@tipi.local",
         env_variable: "PB_ADMIN_EMAIL",
       });
       ensureFormField({
-        type: "random",
-        label: `${appName} password`,
-        min: 32,
+        type: "password",
+        label: `${appName} Admin Password`,
+        required: true,
         env_variable: "APP_PASSWORD",
       });
       transformedEnv.push({ key: "PB_ADMIN_EMAIL", value: "${PB_ADMIN_EMAIL}" });
@@ -1686,6 +1760,22 @@ export function transpileCompose(params: {
   enforceOneShotRestartPolicies(composeYamlObj);
 
   let finalFormFields = formFields;
+  const hasConfigurableAdminAccount = finalFormFields.some(
+    (f) =>
+      ADMIN_USERNAME_ENV_VARS.has(f.env_variable) || ADMIN_EMAIL_ENV_VARS.has(f.env_variable) || f.type === "email",
+  );
+  if (hasConfigurableAdminAccount) {
+    finalFormFields = finalFormFields.map((f) =>
+      f.env_variable === "APP_PASSWORD" && f.type === "random"
+        ? {
+            type: "password",
+            label: `${appName} Admin Password`,
+            required: true,
+            env_variable: "APP_PASSWORD",
+          }
+        : f,
+    );
+  }
   if (appOverride?.modifyFormFields) {
     finalFormFields = appOverride.modifyFormFields(finalFormFields);
   }
