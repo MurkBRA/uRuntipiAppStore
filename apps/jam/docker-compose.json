@@ -31,7 +31,7 @@
         },
         {
           "key": "APP_USER",
-          "value": "umbrel"
+          "value": "${APP_USER}"
         },
         {
           "key": "APP_PASSWORD",

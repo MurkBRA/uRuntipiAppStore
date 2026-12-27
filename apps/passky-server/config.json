@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "passky-server",
   "description": "With Passky, you can easily and securely store all of your passwords in one place.",
-  "tipi_version": 6,
+  "tipi_version": 7,
   "version": "10.2.0",
   "categories": [
     "utilities",
@@ -25,9 +25,16 @@
       "env_variable": "APP_SEED"
     },
     {
-      "type": "random",
-      "label": "Passky Server password",
-      "min": 32,
+      "type": "text",
+      "label": "Passky Server Admin Username",
+      "required": true,
+      "default": "admin",
+      "env_variable": "ADMIN_USERNAME"
+    },
+    {
+      "type": "password",
+      "label": "Passky Server Admin Password",
+      "required": true,
       "env_variable": "APP_PASSWORD"
     }
   ],
@@ -36,7 +43,7 @@
     "amd64"
   ],
   "created_at": 1792501504858,
-  "updated_at": 1796851380119,
+  "updated_at": 1798337336892,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

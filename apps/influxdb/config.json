@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "influxdb",
   "description": "InfluxDB is an open-source, high-performance time series database packaged with Chronograf, the official web-based visualization tool. Built specifically for handling high-frequency data, InfluxDB excels at managing and analyzing large volumes of timestamped information.",
-  "tipi_version": 5,
+  "tipi_version": 6,
   "version": "1.11.4",
   "categories": [
     "development"
@@ -29,9 +29,16 @@
       "env_variable": "APP_CONTAINER_USER"
     },
     {
-      "type": "random",
-      "label": "InfluxDB password",
-      "min": 32,
+      "type": "text",
+      "label": "InfluxDB Admin Username",
+      "required": true,
+      "default": "admin",
+      "env_variable": "INFLUXDB_ADMIN_USER"
+    },
+    {
+      "type": "password",
+      "label": "InfluxDB Admin Password",
+      "required": true,
       "env_variable": "APP_PASSWORD"
     }
   ],
@@ -40,7 +47,7 @@
     "amd64"
   ],
   "created_at": 1792501498202,
-  "updated_at": 1798256791882,
+  "updated_at": 1798337336892,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

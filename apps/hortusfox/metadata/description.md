@@ -15,8 +15,9 @@ The interface is responsive and works across devices, ensuring that plant inform
 HortusFox is ideal for individuals and families who enjoy caring for plants and want a modern, secure, and customizable way to support their gardening routines. With its thoughtful design and rich feature set, it transforms the way people interact with their green spaces.
 
 ## Default Credentials
-- **Username / Email**: Configured via `APP_ADMIN_EMAIL` in your Runtipi app settings (default: `admin@tipi.local`)
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Username (Email)**: Configured via `APP_ADMIN_EMAIL` in your Runtipi app settings (default: `admin@tipi.local`).
+- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links
 - **Upstream Version**: `6.4`

@@ -96,7 +96,7 @@
         },
         {
           "key": "DJANGO_SUPERUSER_USERNAME",
-          "value": "admin"
+          "value": "${DJANGO_SUPERUSER_USERNAME}"
         },
         {
           "key": "DJANGO_SUPERUSER_PASSWORD",
@@ -104,7 +104,7 @@
         },
         {
           "key": "DJANGO_SUPERUSER_EMAIL",
-          "value": "${DJANGO_SUPERUSER_EMAIL}"
+          "value": "${DJANGO_SUPERUSER_EMAIL:-admin@tipi.local}"
         },
         {
           "key": "API_BASE_URL",

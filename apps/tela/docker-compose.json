@@ -47,7 +47,7 @@
         },
         {
           "key": "TELA_ADMIN_USERNAME",
-          "value": "umbrel"
+          "value": "${TELA_ADMIN_USERNAME}"
         },
         {
           "key": "TELA_ADMIN_PASSWORD",

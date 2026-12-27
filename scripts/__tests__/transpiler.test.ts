@@ -3045,4 +3045,265 @@ export AFTER_IF="top_level_keyword if then fi"
     expect(sample.services.db.restart).toBeUndefined();
     expect(sample.services.app.restart).toBeUndefined();
   });
+
+  it("exposes configurable admin username, email, and required password fields and renders accurate Default Credentials", () => {
+    // 1. miner-sentinel style: separate hardcoded username + email + APP_PASSWORD
+    const minerRes = transpileCompose({
+      appId: "miner-sentinel",
+      appName: "MinerSentinel",
+      manifestPort: 3082,
+      allocatedPort: 3082,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "miner-sentinel_web_1", APP_PORT: 80 } },
+          web: { image: "dcbert/minersentinel-frontend:v1.2.0" },
+          backend: {
+            image: "dcbert/minersentinel-backend:v1.2.0",
+            environment: {
+              DJANGO_SUPERUSER_USERNAME: "admin",
+              DJANGO_SUPERUSER_EMAIL: "admin@umbrel.local",
+              DJANGO_SUPERUSER_PASSWORD: "${APP_PASSWORD}",
+              DJANGO_SECRET_KEY: "${APP_SEED}",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(minerRes.formFields.find((f) => f.env_variable === "APP_SEED")).toMatchObject({ type: "random" });
+    expect(minerRes.formFields.find((f) => f.env_variable === "DJANGO_SUPERUSER_USERNAME")).toMatchObject({
+      type: "text",
+      required: true,
+      default: "admin",
+    });
+    expect(minerRes.formFields.find((f) => f.env_variable === "DJANGO_SUPERUSER_EMAIL")).toMatchObject({
+      type: "email",
+      required: false,
+      default: "admin@tipi.local",
+    });
+    expect(minerRes.formFields.find((f) => f.env_variable === "APP_PASSWORD")).toMatchObject({
+      type: "password",
+      required: true,
+    });
+    const minerBackend = minerRes.composeJson.services.find((s: any) => s.name === "backend");
+    expect(minerBackend?.environment?.find((e: any) => e.key === "DJANGO_SUPERUSER_USERNAME")?.value).toBe(
+      "${DJANGO_SUPERUSER_USERNAME}",
+    );
+    expect(minerBackend?.environment?.find((e: any) => e.key === "DJANGO_SUPERUSER_EMAIL")?.value).toBe(
+      "${DJANGO_SUPERUSER_EMAIL:-admin@tipi.local}",
+    );
+    const minerMeta = buildRuntipiConfigAndDescription({
+      appId: "miner-sentinel",
+      umbrelManifest: {
+        id: "miner-sentinel",
+        name: "MinerSentinel",
+        version: "v1.2.0",
+        defaultUsername: "admin",
+        deterministicPassword: true,
+      },
+      allocatedPort: 3082,
+      mainImageTag: "v1.2.0",
+      formFields: minerRes.formFields,
+      createdAt: 1700000000000,
+      updatedAt: 1700000005000,
+    });
+    expect(minerMeta.descriptionMd).toContain("`DJANGO_SUPERUSER_USERNAME`");
+    expect(minerMeta.descriptionMd).toContain("default: `admin`");
+    expect(minerMeta.descriptionMd).toContain("`DJANGO_SUPERUSER_EMAIL`");
+    expect(minerMeta.descriptionMd).toContain("default: `admin@tipi.local`");
+    expect(minerMeta.descriptionMd).toContain("Defined during installation via the `APP_PASSWORD` field");
+    expect(minerMeta.descriptionMd).not.toContain("Username / Email");
+
+    // 2. Email-only admin login (tududi/akaunting/hortusfox/pocketbase/seafile)
+    const tududiRes = transpileCompose({
+      appId: "tududi",
+      appName: "Tududi",
+      manifestPort: 3382,
+      allocatedPort: 3382,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "tududi_web_1", APP_PORT: 3002 } },
+          web: {
+            image: "chrisvel/tududi:2.1.6",
+            environment: {
+              TUDUDI_USER_EMAIL: "umbrel@umbrel.local",
+              TUDUDI_USER_PASSWORD: "${APP_PASSWORD}",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(tududiRes.formFields.find((f) => f.env_variable === "TUDUDI_USER_EMAIL")).toMatchObject({
+      type: "email",
+      required: true,
+      default: "admin@tipi.local",
+    });
+    expect(tududiRes.formFields.find((f) => f.env_variable === "APP_PASSWORD")).toMatchObject({
+      type: "password",
+      required: true,
+    });
+    const tududiMeta = buildRuntipiConfigAndDescription({
+      appId: "tududi",
+      umbrelManifest: {
+        id: "tududi",
+        name: "Tududi",
+        version: "2.1.6",
+        defaultUsername: "umbrel@umbrel.local",
+        defaultPassword: "${APP_PASSWORD}",
+      },
+      allocatedPort: 3382,
+      mainImageTag: "2.1.6",
+      formFields: tududiRes.formFields,
+      createdAt: 1700000000000,
+      updatedAt: 1700000005000,
+    });
+    expect(tududiMeta.descriptionMd).toContain("Username (Email)");
+    expect(tududiMeta.descriptionMd).toContain("`TUDUDI_USER_EMAIL`");
+    expect(tududiMeta.descriptionMd).toContain("Defined during installation via the `APP_PASSWORD` field");
+
+    // 3. solidtime keeps SUPER_ADMINS as optional text and clarifies no auto-created user
+    const solidtimeRes = transpileCompose({
+      appId: "solidtime",
+      appName: "Solidtime",
+      manifestPort: 8770,
+      allocatedPort: 8770,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "solidtime_web_1", APP_PORT: 8000 } },
+          web: {
+            image: "solidtime/solidtime:0.23.0",
+            environment: { SUPER_ADMINS: "admin@umbrel.local" },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(solidtimeRes.formFields.find((f) => f.env_variable === "SUPER_ADMINS")).toMatchObject({
+      type: "text",
+      required: false,
+      default: "admin@tipi.local",
+    });
+    const solidtimeMeta = buildRuntipiConfigAndDescription({
+      appId: "solidtime",
+      umbrelManifest: { id: "solidtime", name: "Solidtime", version: "0.23.0" },
+      allocatedPort: 8770,
+      mainImageTag: "0.23.0",
+      formFields: solidtimeRes.formFields,
+      createdAt: 1700000000000,
+      updatedAt: 1700000005000,
+    });
+    expect(solidtimeMeta.descriptionMd).toContain("No default account is created automatically");
+
+    // 4. librechat removes false admin@tipi.local claim
+    const libreMeta = buildRuntipiConfigAndDescription({
+      appId: "librechat",
+      umbrelManifest: { id: "librechat", name: "LibreChat", version: "0.8.7", defaultUsername: "umbrel@umbrel.local" },
+      allocatedPort: 7050,
+      mainImageTag: "0.8.7",
+      formFields: [],
+      createdAt: 1700000000000,
+      updatedAt: 1700000005000,
+    });
+    expect(libreMeta.descriptionMd).toContain("No default credentials");
+    expect(libreMeta.descriptionMd).not.toContain("admin@tipi.local");
+
+    // 5. influxdb shares INFLUXDB_ADMIN_USER across chronograf and influxdb sidecar
+    const influxRes = transpileCompose({
+      appId: "influxdb",
+      appName: "InfluxDB",
+      manifestPort: 8888,
+      allocatedPort: 8888,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "influxdb_chronograf_1", APP_PORT: 8888 } },
+          chronograf: {
+            image: "chronograf:1.11.4",
+            environment: { INFLUXDB_USERNAME: "admin", INFLUXDB_PASSWORD: "${APP_PASSWORD}" },
+          },
+          "influxdb-sidecar": {
+            image: "influxdb:1.13.2",
+            environment: { INFLUXDB_ADMIN_USER: "admin", INFLUXDB_ADMIN_PASSWORD: "${APP_PASSWORD}" },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(influxRes.formFields.find((f) => f.env_variable === "INFLUXDB_ADMIN_USER")).toMatchObject({
+      type: "text",
+      required: true,
+      default: "admin",
+    });
+    expect(influxRes.formFields.find((f) => f.env_variable === "APP_PASSWORD")).toMatchObject({
+      type: "password",
+      required: true,
+    });
+    expect(
+      influxRes.composeJson.services
+        .find((s: any) => s.name === "influxdb")
+        ?.environment?.find((e: any) => e.key === "INFLUXDB_USERNAME")?.value,
+    ).toBe("${INFLUXDB_ADMIN_USER}");
+    expect(
+      influxRes.composeJson.services
+        .find((s: any) => s.name === "influxdb-influxdb-sidecar")
+        ?.environment?.find((e: any) => e.key === "INFLUXDB_ADMIN_USER")?.value,
+    ).toBe("${INFLUXDB_ADMIN_USER}");
+
+    // 6. agora rewrites entrypoint.sh and configures APP_ADMIN_USERNAME + required APP_PASSWORD
+    const agoraRes = transpileCompose({
+      appId: "agora",
+      appName: "Agora",
+      manifestPort: 80,
+      allocatedPort: 80,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "agora_web_1", APP_PORT: 80 } },
+          web: { image: "nginx:1.30.7-alpine" },
+          filebrowser: {
+            image: "filebrowser/filebrowser:v2.21.1",
+            environment: { APP_PASSWORD: "${APP_PASSWORD}" },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(agoraRes.formFields.find((f) => f.env_variable === "APP_ADMIN_USERNAME")).toMatchObject({
+      type: "text",
+      required: true,
+      default: "admin",
+    });
+    expect(agoraRes.formFields.find((f) => f.env_variable === "APP_PASSWORD")).toMatchObject({
+      type: "password",
+      required: true,
+    });
+    expect(
+      agoraRes.composeJson.services
+        .find((s: any) => s.name === "agora-filebrowser")
+        ?.environment?.find((e: any) => e.key === "APP_ADMIN_USERNAME")?.value,
+    ).toBe("${APP_ADMIN_USERNAME}");
+
+    const agoraTmp = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-agora-"));
+    try {
+      const agoraSrc = path.join(agoraTmp, "src");
+      const agoraDest = path.join(agoraTmp, "dest");
+      fs.mkdirSync(agoraSrc, { recursive: true });
+      fs.writeFileSync(path.join(agoraSrc, "entrypoint.sh"), "/filebrowser users add umbrel ${APP_PASSWORD}\n");
+      copyAndPrepareAppDataFiles(agoraSrc, agoraDest, "agora", agoraRes.serviceRenameMap);
+      expect(fs.readFileSync(path.join(agoraDest, "data", "entrypoint.sh"), "utf8")).toContain(
+        '/filebrowser users add "${APP_ADMIN_USERNAME:-admin}" "${APP_PASSWORD}"',
+      );
+    } finally {
+      fs.rmSync(agoraTmp, { recursive: true, force: true });
+    }
+  });
 });

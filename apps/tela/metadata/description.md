@@ -17,8 +17,9 @@ Highlights:
 All data stays on your server in PostgreSQL. tela is open source (AGPL-3.0).
 
 ## Default Credentials
-- **Username**: `umbrel`
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Username**: Configured via `TELA_ADMIN_USERNAME` in your Runtipi app settings (default: `admin`).
+- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links
 - **Upstream Version**: `0.12.2`

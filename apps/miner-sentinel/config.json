@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "miner-sentinel",
   "description": "MinerSentinel is a self-hosted monitoring solution for Bitcoin home miners. It unifies Bitaxe, Avalon, NMAxe, NerdNOS, and other makes into one device registry and dashboard for fleet performance, hardware health, pool stats, cost analysis, Activity alerts, and per-device Controls—with all data stored locally.",
-  "tipi_version": 5,
+  "tipi_version": 6,
   "version": "v1.2.0",
   "categories": [
     "finance"
@@ -24,17 +24,24 @@
       "env_variable": "APP_SEED"
     },
     {
-      "type": "random",
-      "label": "MinerSentinel password",
-      "min": 32,
-      "env_variable": "APP_PASSWORD"
+      "type": "text",
+      "label": "MinerSentinel Admin Username",
+      "required": true,
+      "default": "admin",
+      "env_variable": "DJANGO_SUPERUSER_USERNAME"
     },
     {
-      "type": "text",
+      "type": "email",
       "label": "MinerSentinel Admin Email",
       "required": false,
       "default": "admin@tipi.local",
       "env_variable": "DJANGO_SUPERUSER_EMAIL"
+    },
+    {
+      "type": "password",
+      "label": "MinerSentinel Admin Password",
+      "required": true,
+      "env_variable": "APP_PASSWORD"
     }
   ],
   "supported_architectures": [
@@ -42,7 +49,7 @@
     "amd64"
   ],
   "created_at": 1792501502104,
-  "updated_at": 1796733676673,
+  "updated_at": 1798337336892,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

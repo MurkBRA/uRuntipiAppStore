@@ -25,6 +25,7 @@ services:
       - ${APP_DATA_DIR}/data/database/filebrowser.db:/database.db
       - ${APP_DATA_DIR}/data:/data
     environment:
+      - APP_ADMIN_USERNAME=${APP_ADMIN_USERNAME}
       - APP_PASSWORD=${APP_PASSWORD}
     depends_on:
       agora-init-permissions:

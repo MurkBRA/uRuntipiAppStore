@@ -14,8 +14,9 @@ A library can be encrypted by a password choosen by you. Files are encrypted bef
 Seafile is configured to work out-of-the-box when installed on Runtipi. However, if you want to be able to upload files from a domain name that is not <IP-DO-SERVIDOR>, open the Seafile app, go to System Admin > Settings and change "FILE_SERVER_ROOT" to /seafhttp.
 
 ## Default Credentials
-- **Username**: `umbrel`
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Username (Email)**: Configured via `INIT_SEAFILE_ADMIN_EMAIL` in your Runtipi app settings (default: `admin@tipi.local`).
+- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links
 - **Upstream Version**: `14.0.9`

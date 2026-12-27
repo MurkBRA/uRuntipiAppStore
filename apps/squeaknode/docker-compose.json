@@ -60,7 +60,7 @@
         },
         {
           "key": "SQUEAKNODE_WEBADMIN_USERNAME",
-          "value": "umbrel"
+          "value": "${SQUEAKNODE_WEBADMIN_USERNAME}"
         },
         {
           "key": "SQUEAKNODE_WEBADMIN_PASSWORD",

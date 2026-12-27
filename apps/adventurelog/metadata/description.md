@@ -7,8 +7,10 @@
 AdventureLog was created to solve a problem: the lack of a modern, open-source, user-friendly travel companion. Many existing travel apps are either too complex, too expensive, or too closed-off to be useful for the average traveler. AdventureLog aims to be the opposite: simple, beautiful, and open to everyone.
 
 ## Default Credentials
-- **Username**: `admin`
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Username**: Configured via `DJANGO_ADMIN_USERNAME` in your Runtipi app settings (default: `admin`).
+- **Email**: Configured via `DJANGO_ADMIN_EMAIL` in your Runtipi app settings (default: `admin@example.com`).
+- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links
 - **Upstream Version**: `v0.14.0`

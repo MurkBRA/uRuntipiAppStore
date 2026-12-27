@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "invio",
   "description": "Invio is a self-hosted invoicing without the bloat. A fast, minimalist, and privacy-friendly invoicing system built for freelancers and small teams who want control, not clutter.",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "2.6.0",
   "categories": [
     "finance"
@@ -18,16 +18,23 @@
   "form_fields": [
     {
       "type": "random",
-      "label": "Invio password",
-      "min": 32,
-      "env_variable": "APP_PASSWORD"
-    },
-    {
-      "type": "random",
       "label": "Invio seed",
       "min": 64,
       "encoding": "hex",
       "env_variable": "APP_SEED"
+    },
+    {
+      "type": "text",
+      "label": "Invio Admin Username",
+      "required": true,
+      "default": "admin",
+      "env_variable": "ADMIN_USER"
+    },
+    {
+      "type": "password",
+      "label": "Invio Admin Password",
+      "required": true,
+      "env_variable": "APP_PASSWORD"
     }
   ],
   "supported_architectures": [
@@ -35,7 +42,7 @@
     "amd64"
   ],
   "created_at": 1792501498429,
-  "updated_at": 1796300515039,
+  "updated_at": 1798337336892,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

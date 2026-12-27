@@ -29,8 +29,9 @@ Key Features:
 🔧 App Store Extensions - Expand functionality with add-ons like payroll, advanced reports, or project management.
 
 ## Default Credentials
-- **Username / Email**: Configured via `ADMIN_EMAIL` in your Runtipi app settings (default: `admin@tipi.local`)
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Username (Email)**: Configured via `ADMIN_EMAIL` in your Runtipi app settings (default: `admin@tipi.local`).
+- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links
 - **Upstream Version**: `3.3.1`

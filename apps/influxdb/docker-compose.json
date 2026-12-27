@@ -14,7 +14,7 @@
         },
         {
           "key": "INFLUXDB_USERNAME",
-          "value": "admin"
+          "value": "${INFLUXDB_ADMIN_USER}"
         },
         {
           "key": "INFLUXDB_PASSWORD",
@@ -44,7 +44,7 @@
       "environment": [
         {
           "key": "INFLUXDB_ADMIN_USER",
-          "value": "admin"
+          "value": "${INFLUXDB_ADMIN_USER}"
         },
         {
           "key": "INFLUXDB_ADMIN_PASSWORD",

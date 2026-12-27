@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "adventurelog",
   "description": "🗺️ Starting from a simple idea of tracking travel locations (called adventures), AdventureLog has grown into a full-fledged travel companion. With AdventureLog, you can log your adventures, keep track of where you've been on the world map, plan your next trip collaboratively, and share your experiences with friends and family.",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "v0.14.0",
   "categories": [
     "utilities",
@@ -18,9 +18,23 @@
   "website": "https://adventurelog.app/",
   "form_fields": [
     {
-      "type": "random",
-      "label": "AdventureLog password",
-      "min": 32,
+      "type": "text",
+      "label": "AdventureLog Admin Username",
+      "required": true,
+      "default": "admin",
+      "env_variable": "DJANGO_ADMIN_USERNAME"
+    },
+    {
+      "type": "email",
+      "label": "AdventureLog Admin Email",
+      "required": false,
+      "default": "admin@example.com",
+      "env_variable": "DJANGO_ADMIN_EMAIL"
+    },
+    {
+      "type": "password",
+      "label": "AdventureLog Admin Password",
+      "required": true,
       "env_variable": "APP_PASSWORD"
     }
   ],
@@ -29,7 +43,7 @@
     "amd64"
   ],
   "created_at": 1792501487646,
-  "updated_at": 1796300513637,
+  "updated_at": 1798337336892,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }
