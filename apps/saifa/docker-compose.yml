@@ -1,6 +1,11 @@
 services:
   saifa:
     image: patranakamo/saifa-fe:v1.3.2
+    command:
+      - sed -i 's|http://backend:80|http://saifa-backend:80|g' /etc/nginx/conf.d/*.conf && exec /docker-entrypoint.sh nginx -g 'daemon off;'
+    entrypoint:
+      - /bin/sh
+      - '-c'
     depends_on:
       - saifa-backend
     x-runtipi:

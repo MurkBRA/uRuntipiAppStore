@@ -8,11 +8,11 @@ services:
     environment:
       - CI_ENV=docker
     depends_on:
-      - wavelog-wavelog-db
+      - wavelog-db
     x-runtipi:
       internal_port: 80
       is_main: true
-  wavelog-wavelog-db:
+  wavelog-db:
     image: mariadb:11.4
     volumes:
       - ${APP_DATA_DIR}/data/db:/var/lib/mysql

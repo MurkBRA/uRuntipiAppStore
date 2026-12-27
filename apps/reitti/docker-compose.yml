@@ -8,6 +8,8 @@ services:
       - POSTGIS_PASSWORD=reitti
       - POSTGIS_DB=reittidb
       - POSTGIS_HOST=reitti-postgis
+      - REDIS_HOST=reitti-redis
+      - TILES_CACHE=http://reitti-tile-cache
     depends_on:
       reitti-postgis:
         condition: service_healthy

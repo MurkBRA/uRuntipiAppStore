@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "auralog",
   "description": "AuraLog is a privacy-first journaling app that runs entirely on your Runtipi. Your entries are stored on your device and never leave your local network — except when you explicitly trigger an AI feature.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "1.1.3",
   "categories": [
     "ai"
@@ -20,7 +20,7 @@
     "amd64"
   ],
   "created_at": 1796300453769,
-  "updated_at": 1796300513769,
+  "updated_at": 1798339315776,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

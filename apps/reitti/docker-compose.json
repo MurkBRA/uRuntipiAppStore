@@ -22,6 +22,14 @@
         {
           "key": "POSTGIS_HOST",
           "value": "reitti-postgis"
+        },
+        {
+          "key": "REDIS_HOST",
+          "value": "reitti-redis"
+        },
+        {
+          "key": "TILES_CACHE",
+          "value": "http://reitti-tile-cache"
         }
       ],
       "volumes": [

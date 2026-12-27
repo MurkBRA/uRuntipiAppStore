@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import jsyaml from "js-yaml";
 import { describe, expect, test } from "vitest";
-import { isDatabaseImage } from "../../scripts/transpiler/compose.ts";
+import { PRESERVED_UPSTREAM_SERVICE_NAMES, isDatabaseImage } from "../../scripts/transpiler/compose.ts";
 
 const blacklist = JSON.parse(fs.readFileSync("./blacklist.json", "utf8"));
 const blacklistedUmbrelIds = new Set<string>(blacklist.blacklisted_umbrel_ids || []);
@@ -562,6 +562,96 @@ describe("Umbrel -> Runtipi Port Integrity & Security Suite", () => {
           }
         }
       });
+    }
+  });
+
+  test("All PRESERVED_UPSTREAM_SERVICE_NAMES entries and known internal DNS contracts stay intact", () => {
+    const appById = new Map(apps.map((a) => [a.id, a]));
+
+    // Every preserved upstream service name must keep its exact unprefixed name in both JSON and YAML
+    for (const [id, preservedNames] of Object.entries(PRESERVED_UPSTREAM_SERVICE_NAMES)) {
+      const app = appById.get(id);
+      if (!app) continue;
+      const jsonNames = new Set((app.composeJson.services || []).map((s: any) => String(s.name)));
+      const ymlNames = new Set(Object.keys(app.composeYml.services || {}));
+      for (const svcName of preservedNames) {
+        expect(
+          jsonNames.has(svcName),
+          `${id}/docker-compose.json must preserve upstream service name "${svcName}"`,
+        ).toBe(true);
+        expect(ymlNames.has(svcName), `${id}/docker-compose.yml must preserve upstream service name "${svcName}"`).toBe(
+          true,
+        );
+      }
+    }
+
+    // Specific internal DNS contracts whose images hardcode or default to sibling hostnames
+    const miner = appById.get("miner-sentinel");
+    expect(miner?.composeYml.services?.backend).toBeDefined();
+    expect(miner?.composeYml.services?.["data-service"]).toBeDefined();
+    expect(miner?.composeYml.services?.["miner-sentinel-data-service"]).toBeUndefined();
+
+    const auralog = appById.get("auralog");
+    expect(auralog?.composeYml.services?.proxy).toBeDefined();
+    expect(auralog?.composeYml.services?.["auralog-proxy"]).toBeUndefined();
+
+    const saifa = appById.get("saifa");
+    const saifaMain = saifa?.composeJson.services?.find((s: any) => s.name === "saifa");
+    expect(JSON.stringify(saifaMain?.command || "")).toContain("http://saifa-backend:80");
+    expect(saifa?.composeYml.services?.backend).toBeUndefined();
+
+    const reitti = appById.get("reitti");
+    const reittiEnv = reitti?.composeJson.services?.find((s: any) => s.name === "reitti")?.environment || [];
+    expect(reittiEnv.find((e: any) => e.key === "POSTGIS_HOST")?.value).toBe("reitti-postgis");
+    expect(reittiEnv.find((e: any) => e.key === "REDIS_HOST")?.value).toBe("reitti-redis");
+    expect(reittiEnv.find((e: any) => e.key === "TILES_CACHE")?.value).toBe("http://reitti-tile-cache");
+
+    const wavelog = appById.get("wavelog");
+    expect(wavelog?.composeYml.services?.["wavelog-db"]).toBeDefined();
+    expect(wavelog?.composeYml.services?.["wavelog-wavelog-db"]).toBeUndefined();
+  });
+
+  test("No multi-service app leaves unrewritten URLs pointing to renamed sibling services", () => {
+    for (const { id, composeJson } of apps) {
+      const svcs = (composeJson.services || []) as Array<Record<string, any>>;
+      if (svcs.length < 2) continue;
+      const svcNames = new Set(svcs.map((s) => String(s.name)));
+      const renamed = svcs
+        .filter(
+          (s) => !s.isMain && !String(s.name).endsWith("-init-permissions") && String(s.name).startsWith(`${id}-`),
+        )
+        .map((s) => {
+          const full = String(s.name);
+          const orig = full.slice(id.length + 1);
+          return orig === `${id}-sidecar` ? { orig: id, full } : { orig, full };
+        })
+        .filter((r) => r.orig && !svcNames.has(r.orig));
+
+      for (const svc of svcs) {
+        for (const r of renamed) {
+          const esc = r.orig.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          // Skip matching database/service username before @ in DSNs like postgresql://postgres:pass@app-postgres:5432/db
+          const urlRe = new RegExp(
+            `(?:https?|postgres|postgresql|mysql|mariadb|redis|mongodb|amqp|grpc|wss?|tcp|udp):\\/\\/(?:[^@\\/\\s"'{}]+@)?${esc}(?::\\d+)?(?=[\\/:"'\\s,;]|$)`,
+            "i",
+          );
+          for (const entry of svc.environment || []) {
+            const val = String(entry.value ?? "");
+            // Ignore DSNs where `orig` is the userinfo (preceded by // and followed by :pass@, allowing ${...} in pass)
+            const withoutUserInfo = val.replace(/:\/\/[^@/\s"']+@/g, "://");
+            expect(
+              urlRe.test(withoutUserInfo),
+              `${id}/${svc.name} env "${entry.key}" references renamed service "${r.orig}" instead of "${r.full}": ${val}`,
+            ).toBe(false);
+            if (/^(?:HOST|PGHOST|.*_(?:HOST|ADDR|SERVER))$/i.test(String(entry.key || ""))) {
+              expect(
+                val.trim(),
+                `${id}/${svc.name} host env "${entry.key}" references renamed service "${r.orig}" instead of "${r.full}"`,
+              ).not.toBe(r.orig);
+            }
+          }
+        }
+      }
     }
   });
 });

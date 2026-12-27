@@ -627,7 +627,7 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
   },
   "miner-sentinel": {
     modifyService: (serviceName, service) => {
-      if ((serviceName === "backend" || serviceName === "miner-sentinel-data-service") && service.dependsOn) {
+      if ((serviceName === "backend" || serviceName === "data-service") && service.dependsOn) {
         const prevDeps =
           typeof service.dependsOn === "object" && !Array.isArray(service.dependsOn)
             ? service.dependsOn
@@ -840,6 +840,36 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
         service.command = [
           "sed -i 's|http://api:3000|http://chainforensics-api:3000|g' /etc/nginx/conf.d/*.conf && exec /docker-entrypoint.sh nginx -g 'daemon off;'",
         ];
+      }
+    },
+  },
+  saifa: {
+    modifyService: (serviceName, service) => {
+      if (serviceName === "saifa") {
+        service.entrypoint = ["/bin/sh", "-c"];
+        service.command = [
+          "sed -i 's|http://backend:80|http://saifa-backend:80|g' /etc/nginx/conf.d/*.conf && exec /docker-entrypoint.sh nginx -g 'daemon off;'",
+        ];
+      }
+    },
+  },
+  reitti: {
+    modifyService: (serviceName, service) => {
+      if (serviceName === "reitti") {
+        const env = Array.isArray(service.environment) ? [...service.environment] : [];
+        const extras: Array<[string, string]> = [
+          ["REDIS_HOST", "reitti-redis"],
+          ["TILES_CACHE", "http://reitti-tile-cache"],
+        ];
+        for (const [key, value] of extras) {
+          const existing = env.find((e: any) => e?.key === key);
+          if (existing) {
+            existing.value = value;
+          } else {
+            env.push({ key, value });
+          }
+        }
+        service.environment = env;
       }
     },
   },
