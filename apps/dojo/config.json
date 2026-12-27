@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "dojo",
   "description": "Dojo indexes your own wallets against your own Bitcoin node, so the addresses and balances you look up never leave your Runtipi. Pair a wallet to it and nobody else learns which coins are yours.",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "1.30.0",
   "categories": [
     "finance"
@@ -111,7 +111,7 @@
       "type": "text",
       "label": "Bitcoin RPC Username",
       "required": false,
-      "default": "umbrel",
+      "default": "runtipi",
       "env_variable": "APP_BITCOIN_RPC_USER"
     },
     {
@@ -171,7 +171,7 @@
     "amd64"
   ],
   "created_at": 1796300454241,
-  "updated_at": 1798256791882,
+  "updated_at": 1798383159562,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

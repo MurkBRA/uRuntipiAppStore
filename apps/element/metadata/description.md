@@ -20,7 +20,7 @@ An easy way to get started is to install the "Synapse" app on your Runtipi. Syna
 
 When you register or login through Element, you will need to change the address of the homeserver you are logging into from the default matrix.org to http://<IP-DO-SERVIDOR>:8008 for local access.
 
-For seamless connection even when you are accessing Element away from home, simply install the "Tailscale" app on your Runtipi and your device you are using to access Element, and use http://umbrel:8008 as the address of your server.
+For seamless connection even when you are accessing Element away from home, simply install the "Tailscale" app on your Runtipi and your device you are using to access Element, and use http://runtipi:8008 as the address of your server.
 
 ## Links
 - **Upstream Version**: `1.12.36`

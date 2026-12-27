@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "bitfeed",
   "description": "A self-hosted version of Bitfeed - the open source mempool visualizer & block explorer available at https://bitfeed.live.",
-  "tipi_version": 5,
+  "tipi_version": 6,
   "version": "v2.3.4",
   "categories": [
     "finance"
@@ -68,7 +68,7 @@
       "type": "text",
       "label": "Bitcoin RPC Username",
       "required": false,
-      "default": "umbrel",
+      "default": "runtipi",
       "env_variable": "APP_BITCOIN_RPC_USER"
     },
     {
@@ -84,7 +84,7 @@
     "amd64"
   ],
   "created_at": 1792501490300,
-  "updated_at": 1798256791882,
+  "updated_at": 1798383159562,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

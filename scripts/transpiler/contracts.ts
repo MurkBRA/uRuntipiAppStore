@@ -54,7 +54,7 @@ export const UMBREL_EXTERNAL_CONTRACT_VARS: ContractCatalog = {
   APP_BITCOIN_RPC_USER: {
     type: "text",
     label: "Bitcoin RPC Username",
-    default: "umbrel",
+    default: "runtipi",
   },
   APP_BITCOIN_RPC_PASS: {
     type: "password",
@@ -64,7 +64,8 @@ export const UMBREL_EXTERNAL_CONTRACT_VARS: ContractCatalog = {
   APP_BITCOIN_RPC_AUTH: {
     type: "text",
     label: "Bitcoin RPC Auth Line (rpcauth)",
-    default: "umbrel:ab803582c122e9ab25dece2fb5aa83f5$b1fd6770a6dc64ca33ce25f45f64cb2cfda0be03e0698fc8e858388205fb1dd8",
+    default:
+      "runtipi:ab803582c122e9ab25dece2fb5aa83f5$2b4c4cd95b8de0e9499c4ec723fae9b8c7c41a8a1f3ac857b286987688704d60",
   },
   APP_BITCOIN_ZMQ_RAWBLOCK_PORT: {
     type: "number",

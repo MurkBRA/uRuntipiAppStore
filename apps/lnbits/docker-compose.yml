@@ -14,7 +14,7 @@ services:
       - LND_REST_ENDPOINT=https://${APP_LIGHTNING_NODE_IP}:${APP_LIGHTNING_NODE_REST_PORT}/
       - LND_REST_CERT=/lnd/tls.cert
       - LND_REST_MACAROON=/lnd/data/chain/bitcoin/${APP_BITCOIN_NETWORK}/admin.macaroon
-      - LNBITS_SITE_TITLE=LNbits - Umbrel
+      - LNBITS_SITE_TITLE=LNbits - Runtipi
       - LNBITS_DEFAULT_WALLET_NAME=LNbits wallet
       - LNBITS_DISABLED_EXTENSIONS=amilk
       - LNBITS_ADMIN_EXTENSIONS=ngrok

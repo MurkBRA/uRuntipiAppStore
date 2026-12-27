@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "squeaknode",
   "description": "Squeaknode is a peer-to-peer microblog with posts unlocked by Lightning Network payments. The app allows you to create, view, buy, and sell squeaks. A squeak is a post that can contain up to 280 characters.",
-  "tipi_version": 6,
+  "tipi_version": 7,
   "version": "v0.3.4",
   "categories": [
     "social"
@@ -54,7 +54,7 @@
       "type": "text",
       "label": "Bitcoin RPC Username",
       "required": false,
-      "default": "umbrel",
+      "default": "runtipi",
       "env_variable": "APP_BITCOIN_RPC_USER"
     },
     {
@@ -126,7 +126,7 @@
     "amd64"
   ],
   "created_at": 1792501510000,
-  "updated_at": 1798337336892,
+  "updated_at": 1798383159562,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

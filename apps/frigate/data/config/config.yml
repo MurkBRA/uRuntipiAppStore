@@ -1,7 +1,7 @@
 mqtt:
   enabled: False
 
-# Frigate native auth protects the web UI and API. Umbrel bootstraps the initial
+# Frigate native auth protects the web UI and API. Runtipi bootstraps the initial
 # admin password to the default app password shown in the app store.
 auth:
   enabled: True

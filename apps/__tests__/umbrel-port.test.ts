@@ -391,7 +391,7 @@ describe("Umbrel -> Runtipi Port Integrity & Security Suite", () => {
           }
         }
 
-        // 7c. Validate form_fields have unique env_variable names and valid regex patterns
+        // 7c. Validate form_fields have unique env_variable names, valid regex patterns, and ZERO "umbrel" branding leaks
         if (Array.isArray(configJson.form_fields)) {
           const seenFieldVars = new Set<string>();
           for (const field of configJson.form_fields) {
@@ -406,13 +406,58 @@ describe("Umbrel -> Runtipi Port Integrity & Security Suite", () => {
               field.default,
               `App ${id} has unhandled form field ${field.env_variable} with default: "default"`,
             ).not.toBe("default");
+
+            // Anti-regression: no installer form_field property may display or default to "umbrel"
+            expect(
+              String(field.env_variable || ""),
+              `App ${id} form_field env_variable leaks "umbrel": ${field.env_variable}`,
+            ).not.toMatch(/umbrel/i);
+            expect(
+              String(field.label || ""),
+              `App ${id} form_field "${field.env_variable}" label leaks "umbrel": ${field.label}`,
+            ).not.toMatch(/umbrel/i);
+            expect(
+              String(field.hint || ""),
+              `App ${id} form_field "${field.env_variable}" hint leaks "umbrel": ${field.hint}`,
+            ).not.toMatch(/umbrel/i);
+            expect(
+              String(field.placeholder || ""),
+              `App ${id} form_field "${field.env_variable}" placeholder leaks "umbrel": ${field.placeholder}`,
+            ).not.toMatch(/umbrel/i);
+            expect(
+              String(field.pattern_error || ""),
+              `App ${id} form_field "${field.env_variable}" pattern_error leaks "umbrel": ${field.pattern_error}`,
+            ).not.toMatch(/umbrel/i);
+            expect(
+              String(field.default ?? ""),
+              `App ${id} form_field "${field.env_variable}" default leaks "umbrel": ${field.default}`,
+            ).not.toMatch(/umbrel/i);
+            if (Array.isArray(field.options)) {
+              for (const opt of field.options) {
+                expect(
+                  String(opt.label || ""),
+                  `App ${id} form_field "${field.env_variable}" option label leaks "umbrel": ${opt.label}`,
+                ).not.toMatch(/umbrel/i);
+                expect(
+                  String(opt.value || ""),
+                  `App ${id} form_field "${field.env_variable}" option value leaks "umbrel": ${opt.value}`,
+                ).not.toMatch(/umbrel/i);
+              }
+            }
           }
         }
 
-        // 7d. Verify no Umbrel platform variables or residual <id>_<svc>_1 leak inside apps/<id>/data/
+        // 7d. Verify no Umbrel platform variables, residual <id>_<svc>_1, or user-facing Umbrel branding leak inside apps/<id>/data/
         const dataFiles = collectFilesRecursive(path.join(appDir, "data"));
         for (const file of dataFiles) {
-          if (!/\.(conf|cfg|ya?ml|json|toml|sh|txt|ini|env|properties|template|js|ts|py|xml)$/i.test(file)) continue;
+          if (
+            !/\.(conf|cfg|ya?ml|json|toml|sh|txt|ini|env|properties|template|js|ts|py|xml|html?|php|example)$/i.test(
+              file,
+            )
+          ) {
+            continue;
+          }
+          const relInData = path.relative(path.join(appDir, "data"), file).replace(/\\/g, "/");
           const fileRaw = fs.readFileSync(file, "utf8");
           for (const forbidden of FORBIDDEN_UMBREL_VARS) {
             expect(new RegExp(`\\$\\{?${forbidden}\\b`).test(fileRaw), `Leaked $${forbidden} inside ${file}`).toBe(
@@ -420,9 +465,22 @@ describe("Umbrel -> Runtipi Port Integrity & Security Suite", () => {
             );
           }
           expect(residualDnsRegex.test(fileRaw), `Residual Umbrel DNS name inside ${file}`).toBe(false);
+
+          if (!(id === "akaunting" && relInData === "umbrel-bootstrap")) {
+            const withoutUrls = fileRaw.replace(/https?:\/\/[^\s"'<>)\]]+/g, "");
+            expect(withoutUrls, `User-facing "umbrelOS" branding leaked inside ${file}`).not.toMatch(
+              /\b(?:umbrelOS|umbrel\s*os)\b/i,
+            );
+            expect(withoutUrls, `User-facing "Umbrel" branding leaked inside ${file}`).not.toMatch(
+              /(?<![A-Za-z0-9])Umbrel(?![A-Za-z0-9])/,
+            );
+            expect(withoutUrls, `Default "umbrel" credential leaked inside ${file}`).not.toMatch(
+              /("admin_password"\s*:\s*"umbrel"|^[ \t]*admin:\s*umbrel\b)/m,
+            );
+          }
         }
 
-        // 8. Verify descriptions do NOT leak umbrelOS or Umbrel platform references in prose
+        // 8. Verify descriptions do NOT leak umbrelOS, Umbrel prose, placeholder http://umbrel URLs, or "umbrel" credentials
         const stripProtected = (str: string) =>
           str
             .replace(/https?:\/\/[^\s)\]]+/g, "")
@@ -438,6 +496,14 @@ describe("Umbrel -> Runtipi Port Integrity & Security Suite", () => {
         expect(descProse, `App ${id}/metadata/description.md leaks "Umbrel" platform reference in prose`).not.toMatch(
           /\bUmbrel\b/,
         );
+        expect(descMd, `App ${id}/metadata/description.md leaks placeholder Umbrel URL or local path`).not.toMatch(
+          /<your-umbrel-host>|https?:\/\/umbrel(?::\d+)?(?=[/\s,;)\]]|\.(?!\w)|$)|\/umbrel-mcp\.php\b/i,
+        );
+        const defaultCredsSection = descMd.match(/## Default Credentials[\s\S]*?(?=\n## |\s*$)/)?.[0] || "";
+        expect(
+          defaultCredsSection,
+          `App ${id}/metadata/description.md leaks "umbrel" in Default Credentials section`,
+        ).not.toMatch(/umbrel/i);
         expect(
           configDescProse,
           `App ${id}/config.json leaks "umbrelOS" or "Umbrel" in description/short_desc`,
@@ -446,6 +512,46 @@ describe("Umbrel -> Runtipi Port Integrity & Security Suite", () => {
           configDescProse,
           `App ${id}/config.json leaks "Umbrel" platform reference in description/short_desc`,
         ).not.toMatch(/\bUmbrel\b/);
+
+        // 8b. Verify docker-compose does not leak user-facing Umbrel branding, @umbrel.local emails, or rpcuser=umbrel
+        for (const svc of composeJson.services || []) {
+          for (const entry of svc.environment || []) {
+            if (typeof entry.value !== "string") continue;
+            const valNoUrls = entry.value.replace(/https?:\/\/[^\s"'<>)\]]+/g, "");
+            expect(
+              valNoUrls,
+              `${id}/${svc.name} env "${entry.key}" leaks @umbrel.local email: ${entry.value}`,
+            ).not.toMatch(/@umbrel\.local\b/i);
+            expect(
+              valNoUrls,
+              `${id}/${svc.name} env "${entry.key}" leaks capitalized "Umbrel" branding: ${entry.value}`,
+            ).not.toMatch(/(?<![A-Za-z0-9])Umbrel(?![A-Za-z0-9])/);
+            if (/^(?:RPC_USER|.*_RPC_USER)$/i.test(String(entry.key || ""))) {
+              expect(
+                entry.value.trim().toLowerCase(),
+                `${id}/${svc.name} RPC user env "${entry.key}" must not default to "umbrel"`,
+              ).not.toBe("umbrel");
+            }
+          }
+          const cmdItems = [
+            ...(typeof svc.command === "string" ? [svc.command] : Array.isArray(svc.command) ? svc.command : []),
+            ...(typeof svc.entrypoint === "string"
+              ? [svc.entrypoint]
+              : Array.isArray(svc.entrypoint)
+                ? svc.entrypoint
+                : []),
+          ];
+          for (const item of cmdItems) {
+            if (typeof item !== "string") continue;
+            const noUrls = item.replace(/https?:\/\/[^\s"'<>)\]]+/g, "");
+            expect(noUrls, `${id}/${svc.name} command/entrypoint leaks capitalized "Umbrel" branding`).not.toMatch(
+              /(?<![A-Za-z0-9])Umbrel(?![A-Za-z0-9])/,
+            );
+            expect(noUrls, `${id}/${svc.name} command/entrypoint passes hardcoded -rpcuser=umbrel`).not.toMatch(
+              /-rpcuser=umbrel\b/i,
+            );
+          }
+        }
 
         // 10. Credentials integrity
         if (descMd.includes("Generated automatically via the `APP_PASSWORD` field")) {

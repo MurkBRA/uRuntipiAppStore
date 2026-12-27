@@ -44,7 +44,7 @@ then
     ensure_bridge_exists "${bridge}" "${ip_range}"
 
     # dockerd runs with --iptables=false so the nested Docker daemon does not
-    # rewrite the host Docker chains that Umbrel app_proxy relies on. Add only
+    # rewrite the host Docker chains that Runtipi app_proxy relies on. Add only
     # the scoped forwarding/NAT rules needed by the nested OpenHands sandboxes.
     subnet="${ip_range}"
     iptables -C FORWARD -i "${bridge}" -j ACCEPT 2>/dev/null || iptables -A FORWARD -i "${bridge}" -j ACCEPT

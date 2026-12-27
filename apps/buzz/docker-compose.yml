@@ -58,7 +58,7 @@ services:
           mv "$$key.tmp" "$$key"
         fi
         until [ -s "$$settings" ]; do
-          echo "Waiting for setup: open Buzz from the Umbrel home screen."
+          echo "Waiting for setup: open Buzz from the Runtipi home screen."
           sleep 5
         done
         # The content, not the time: two saves within a second have the same modification time.

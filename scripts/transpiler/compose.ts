@@ -833,6 +833,7 @@ export function transpileCompose(params: {
       .replace(/\$\{TOR_DATA_DIR(?::-[^}]*)?\}|\$TOR_DATA_DIR\b/g, "${APP_DATA_DIR}/data/tor")
       .replace(/\$\{DEVICE_DOMAIN_NAME(?::-[^}]*)?\}|\$DEVICE_DOMAIN_NAME\b/g, "${APP_DOMAIN}")
       .replace(/\$\{DEVICE_HOSTNAME(?::-[^}]*)?\}|\$DEVICE_HOSTNAME\b/g, "${LOCAL_DOMAIN}")
+      .replace(/\b(?:umbrel|admin)@umbrel\.local\b/gi, "admin@tipi.local")
       .replace(/(?<!@)\bumbrel\.local\b/g, "${LOCAL_DOMAIN}")
       .replace(/\$\{APP_HIDDEN_SERVICE(?::-[^}]*)?\}|\$APP_HIDDEN_SERVICE\b/g, "${APP_DOMAIN}")
       .replace(/\$\{APP_PROXY_PORT(?::-[^}]*)?\}|\$APP_PROXY_PORT\b/g, String(allocatedPort))
@@ -845,6 +846,21 @@ export function transpileCompose(params: {
       .replace(/\$\{NETWORK_IP(?::-[^}]*)?\}|\$NETWORK_IP\b/g, "${INTERNAL_IP}")
       .replace(/\$\{APP_[A-Za-z0-9_]+_LOCAL_IPS(?::-[^}]*)?\}|\$APP_[A-Za-z0-9_]+_LOCAL_IPS\b/g, "${INTERNAL_IP}")
       .replace(/\$\{local_ips(?::-[^}]*)?\}|\$local_ips\b/g, "${INTERNAL_IP}");
+
+    // 4b. Replace user-facing capitalized "Umbrel" / "umbrelOS" branding in non-image, non-URL strings
+    // (e.g. LNBITS_SITE_TITLE, POOL_IDENTIFIER, POOL_SIGNATURE, init log messages) while keeping
+    // lowercase/uppercase container protocol flags (TARGET=umbrel, DEP_ENV=UMBREL, HOST_OS=umbrel) intact.
+    if (!opts?.isImageRef && /umbrel/i.test(out)) {
+      out = out
+        .split(/(https?:\/\/[^\s"'<>)\]]+)/g)
+        .map((part, idx) => {
+          if (idx % 2 === 1) return part;
+          return part
+            .replace(/\b(?:umbrelOS|umbrel\s*os)\b/gi, "Runtipi")
+            .replace(/(?<![A-Za-z0-9])Umbrel('s)?(?![A-Za-z0-9])/g, (_m, suffix) => (suffix ? "Runtipi's" : "Runtipi"));
+        })
+        .join("");
+    }
 
     // 5. Inspect any remaining ${VAR} or $VAR references (supporting balanced nested ${VAR:-${INNER}})
     out = replaceEnvExpressions(out, (varName, fallback) => {
@@ -1742,6 +1758,55 @@ export function transpileCompose(params: {
     appOverride.modifyServicesList(transpiledServices);
   }
 
+  // Remap any form_field env_variable containing "UMBREL" (e.g. APP_CANARY_UMBREL_NTFY_URL -> APP_CANARY_RUNTIPI_NTFY_URL)
+  // while leaving container-side env keys intact so upstream binaries keep reading their expected env vars.
+  const renamedFormVars = new Map<string, string>();
+  for (const field of formFields) {
+    if (/umbrel/i.test(field.env_variable)) {
+      const renamed = field.env_variable.replace(/umbrel/gi, (m) =>
+        m === m.toUpperCase() ? "RUNTIPI" : m === m.toLowerCase() ? "runtipi" : "Runtipi",
+      );
+      if (renamed !== field.env_variable) {
+        renamedFormVars.set(field.env_variable, renamed);
+        field.env_variable = renamed;
+      }
+    }
+  }
+  if (renamedFormVars.size > 0) {
+    const rewriteVarRefs = (str: string): string => {
+      let next = str;
+      for (const [oldVar, newVar] of renamedFormVars.entries()) {
+        next = next.replace(new RegExp(`\\$\\{${oldVar}(?=[:}])`, "g"), `\${${newVar}`);
+        next = next.replace(new RegExp(`(?<!\\$)\\$${oldVar}\\b`, "g"), `\${${newVar}}`);
+      }
+      return next;
+    };
+    for (const svc of transpiledServices) {
+      if (typeof svc.command === "string") svc.command = rewriteVarRefs(svc.command);
+      else if (Array.isArray(svc.command)) {
+        svc.command = svc.command.map((c: any) => (typeof c === "string" ? rewriteVarRefs(c) : c));
+      }
+      if (typeof svc.entrypoint === "string") svc.entrypoint = rewriteVarRefs(svc.entrypoint);
+      else if (Array.isArray(svc.entrypoint)) {
+        svc.entrypoint = svc.entrypoint.map((e: any) => (typeof e === "string" ? rewriteVarRefs(e) : e));
+      }
+      if (Array.isArray(svc.environment)) {
+        for (const entry of svc.environment) {
+          if (typeof entry.value === "string") {
+            entry.value = rewriteVarRefs(entry.value);
+          }
+        }
+      }
+      if (Array.isArray(svc.volumes)) {
+        for (const vol of svc.volumes) {
+          if (typeof vol.hostPath === "string") {
+            vol.hostPath = rewriteVarRefs(vol.hostPath);
+          }
+        }
+      }
+    }
+  }
+
   const composeJson = {
     schemaVersion: 2,
     services: transpiledServices,
@@ -1781,6 +1846,34 @@ export function transpileCompose(params: {
   if (appOverride?.modifyFormFields) {
     finalFormFields = appOverride.modifyFormFields(finalFormFields);
   }
+
+  // Final pass: guarantee no installer form field leaks "umbrel" in label, hint, default, placeholder, pattern_error, or options
+  const replaceUmbrelInFieldText = (value: string): string =>
+    value
+      .replace(/\b(?:umbrel|admin)@umbrel\.local\b/gi, "admin@tipi.local")
+      .replace(/\b(?:umbrelOS|umbrel\s*os)\b/gi, "Runtipi")
+      .replace(/(?<![A-Za-z0-9])umbrel('s)?(?![A-Za-z0-9])/gi, (match, suffix) => {
+        const base = match.replace(/'s$/i, "");
+        const replaced = base === base.toUpperCase() ? "RUNTIPI" : base === base.toLowerCase() ? "runtipi" : "Runtipi";
+        return suffix ? `${replaced}${suffix}` : replaced;
+      });
+
+  finalFormFields = finalFormFields.map((field) => {
+    const clean: FormFieldInput = { ...field };
+    if (typeof clean.label === "string") clean.label = replaceUmbrelInFieldText(clean.label);
+    if (typeof clean.hint === "string") clean.hint = replaceUmbrelInFieldText(clean.hint);
+    if (typeof clean.placeholder === "string") clean.placeholder = replaceUmbrelInFieldText(clean.placeholder);
+    if (typeof clean.pattern_error === "string") clean.pattern_error = replaceUmbrelInFieldText(clean.pattern_error);
+    if (typeof clean.default === "string") clean.default = replaceUmbrelInFieldText(clean.default);
+    if (Array.isArray(clean.options)) {
+      clean.options = clean.options.map((opt) => ({
+        ...opt,
+        label: typeof opt.label === "string" ? replaceUmbrelInFieldText(opt.label) : opt.label,
+        value: typeof opt.value === "string" ? replaceUmbrelInFieldText(opt.value) : opt.value,
+      }));
+    }
+    return clean;
+  });
 
   return {
     composeJson,

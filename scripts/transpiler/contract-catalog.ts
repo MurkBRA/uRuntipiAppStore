@@ -80,13 +80,16 @@ function inferSpecFromStaticExport(envVar: string, rawVal: string, providerName:
     return null;
   }
 
-  const normalized = normalizeExternalStaticValue(rawVal);
+  const rawNormalized = normalizeExternalStaticValue(rawVal);
   // Skip unresolved shell variable placeholders that wouldn't form a usable default
-  if (/\$\{?[A-Za-z_][A-Za-z0-9_]*\}?/.test(normalized) || !normalized) {
+  if (/\$\{?[A-Za-z_][A-Za-z0-9_]*\}?/.test(rawNormalized) || !rawNormalized) {
     return null;
   }
 
-  const label = formatContractLabel(providerName, envVar);
+  const normalized =
+    /(?:USER|USERNAME)$/i.test(envVar) && rawNormalized.toLowerCase() === "umbrel" ? "runtipi" : rawNormalized;
+
+  const label = formatContractLabel(providerName, envVar).replace(/\bumbrel\b/gi, "Runtipi");
 
   if (PORT_CONTRACT_NAME_RE.test(envVar) && /^\d+$/.test(normalized)) {
     const portNum = Number.parseInt(normalized, 10);

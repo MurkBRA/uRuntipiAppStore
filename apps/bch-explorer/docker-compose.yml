@@ -84,13 +84,13 @@ services:
         denied=0
         for i in $$(seq 1 900); do
           if out=$$(try root "$$NEW_ROOT_PASS"); then
-            try root "$$NEW_ROOT_PASS" "$$set_user" >/dev/null && { echo "[db-login] this Umbrel's own database passwords are in place"; exit 0; }
+            try root "$$NEW_ROOT_PASS" "$$set_user" >/dev/null && { echo "[db-login] this Runtipi's own database passwords are in place"; exit 0; }
           elif try root "$$OLD_ROOT_PASS" >/dev/null; then
-            try root "$$OLD_ROOT_PASS" "$$set_user; $$set_root" >/dev/null && { echo "[db-login] replaced the published database passwords with this Umbrel's own"; exit 0; }
+            try root "$$OLD_ROOT_PASS" "$$set_user; $$set_root" >/dev/null && { echo "[db-login] replaced the published database passwords with this Runtipi's own"; exit 0; }
           elif try explorer "$$NEW_PASS" >/dev/null; then
-            echo "[db-login] the database user already has this Umbrel's password"; exit 0
+            echo "[db-login] the database user already has this Runtipi's password"; exit 0
           elif try explorer "$$OLD_PASS" >/dev/null; then
-            try explorer "$$OLD_PASS" "SET PASSWORD = PASSWORD('$$NEW_PASS')" >/dev/null && { echo "[db-login] replaced the published database password with this Umbrel's own"; exit 0; }
+            try explorer "$$OLD_PASS" "SET PASSWORD = PASSWORD('$$NEW_PASS')" >/dev/null && { echo "[db-login] replaced the published database password with this Runtipi's own"; exit 0; }
           fi
           case "$$out" in *"Access denied"*) denied=$$((denied+1)) ;; *) denied=0 ;; esac
           if [ "$$denied" -ge 30 ]; then echo "[db-login] the database refuses every known login" >&2; exit 1; fi

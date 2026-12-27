@@ -37,7 +37,7 @@ services:
         # the container when settings change: it asks s6 to shut down with a
         # non-zero exit code (via s6's container-results file), which restart:
         # on-failure then brings back up to re-read the new settings. A normal
-        # Umbrel stop exits 0, so it is not restarted.
+        # Runtipi stop exits 0, so it is not restarted.
         (
           ref="$$(cat "$$SETTINGS" 2>/dev/null)"
           while sleep 5; do

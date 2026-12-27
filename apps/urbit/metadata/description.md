@@ -11,8 +11,7 @@ If you are interested in purchasing an L2 planet checkout: subject.network/buy
 Credit to ~timluc-miptev, ~master-forwex, ~sipsen-pilser & ~rivpyl-sidfyl
 
 ## Default Credentials
-- **Username**: `umbrel`
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration (password-only login).
 
 ## Links
 - **Upstream Version**: `v4.6`

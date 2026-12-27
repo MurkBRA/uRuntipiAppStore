@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../auth.php';
 if (!isAuthenticated()) {
-    header('Location: login.php?redirect=umbrel-mcp.php');
+    header('Location: login.php?redirect=runtipi-mcp.php');
     exit;
 }
 requireAdmin();
@@ -12,12 +12,12 @@ header('Referrer-Policy: no-referrer');
 header('X-Content-Type-Options: nosniff');
 header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
 
-// Umbrel renders this template on install, update and start. Use a separate
+// Runtipi renders this template on install, update and start. Use a separate
 // credential for inbound clients, never Poznote's internal data/.mcp_token.
-define('UMBREL_MCP_TOKEN', '${APP_POZNOTE_MCP_AUTH_TOKEN}');
-if (!preg_match('/\A[a-f0-9]{64}\z/', UMBREL_MCP_TOKEN)) {
+define('RUNTIPI_MCP_TOKEN', '${APP_POZNOTE_MCP_AUTH_TOKEN}');
+if (!preg_match('/\A[a-f0-9]{64}\z/', RUNTIPI_MCP_TOKEN)) {
     http_response_code(503);
-    exit('MCP setup is unavailable. Restart Poznote from Umbrel and try again.');
+    exit('MCP setup is unavailable. Restart Poznote from Runtipi and try again.');
 }
 ?>
 <!doctype html>
@@ -65,13 +65,13 @@ if (!preg_match('/\A[a-f0-9]{64}\z/', UMBREL_MCP_TOKEN)) {
     <details>
       <summary>Show access token</summary>
       <label for="mcp-token">Bearer token</label>
-      <input id="mcp-token" type="text" readonly value="<?php echo htmlspecialchars(UMBREL_MCP_TOKEN, ENT_QUOTES, 'UTF-8'); ?>" spellcheck="false" autocomplete="off">
+      <input id="mcp-token" type="text" readonly value="<?php echo htmlspecialchars(RUNTIPI_MCP_TOKEN, ENT_QUOTES, 'UTF-8'); ?>" spellcheck="false" autocomplete="off">
       <p class="hint">This token grants access to notes in all profiles, including editing and deleting them. Give it only to clients you trust.</p>
     </details>
 
     <h2>Configure your client</h2>
     <p>Add an HTTP MCP server using the URL above. Choose bearer-token authentication and paste the token. If your client asks for a header, use <code>Authorization</code> with the value <code>Bearer YOUR_TOKEN</code>.</p>
-    <p>Existing connections also need this token after the update. The URL and port stay the same, and the token stays the same across app restarts and updates on this Umbrel.</p>
+    <p>Existing connections also need this token after the update. The URL and port stay the same, and the token stays the same across app restarts and updates on this Runtipi.</p>
     <p class="hint">Poznote's built-in AI assistant does not need this token.</p>
   </main>
   <script>

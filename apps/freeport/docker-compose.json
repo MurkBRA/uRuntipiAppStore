@@ -42,7 +42,7 @@
         },
         {
           "key": "VAPID_SUBJECT",
-          "value": "mailto:admin@umbrel.local"
+          "value": "mailto:admin@tipi.local"
         },
         {
           "key": "REQUIRE_SUBSCRIBE_AUTH",

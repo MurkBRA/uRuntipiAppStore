@@ -12,7 +12,7 @@ import {
   transpileCompose,
 } from "../transpiler/compose.ts";
 import { buildUpstreamContractCatalog, resolveContractsForApp } from "../transpiler/contract-catalog.ts";
-import { createFormFieldFromContract } from "../transpiler/contracts.ts";
+import { UMBREL_EXTERNAL_CONTRACT_VARS, createFormFieldFromContract } from "../transpiler/contracts.ts";
 import { copyAndPrepareAppDataFiles, parseUmbrelExports, splitShellStatements } from "../transpiler/exports-hooks.ts";
 import {
   buildRuntipiConfigAndDescription,
@@ -1615,7 +1615,7 @@ export AFTER_IF="top_level_keyword if then fi"
       expect(nmcRes.formFields.some((f) => f.default === "default")).toBe(false);
       expect(nmcRes.formFields.find((f) => f.env_variable === "APP_NAMECOIN_NODE_IP")?.default).toBe("namecoin");
       expect(nmcRes.formFields.find((f) => f.env_variable === "APP_NAMECOIN_RPC_PORT")?.default).toBe(8336);
-      expect(nmcRes.formFields.find((f) => f.env_variable === "APP_NAMECOIN_RPC_USER")?.default).toBe("umbrel");
+      expect(nmcRes.formFields.find((f) => f.env_variable === "APP_NAMECOIN_RPC_USER")?.default).toBe("runtipi");
       expect(nmcRes.formFields.find((f) => f.env_variable === "APP_NAMECOIN_RPC_PASS")?.type).toBe("password");
       expect(nmcRes.composeJson.services.find((s: any) => s.isMain)?.addToMainNetwork).toBe(true);
 
@@ -3415,6 +3415,306 @@ export AFTER_IF="top_level_keyword if then fi"
       );
     } finally {
       fs.rmSync(agoraTmp, { recursive: true, force: true });
+    }
+  });
+
+  it("never leaks 'umbrel' in contract defaults, form_fields, compose branding, descriptions, or data files (anti-regression)", () => {
+    // 1. No built-in external contract variable may default to or mention "umbrel"
+    for (const [envVar, spec] of Object.entries(UMBREL_EXTERNAL_CONTRACT_VARS)) {
+      expect(envVar).not.toMatch(/umbrel/i);
+      expect(spec.label).not.toMatch(/umbrel/i);
+      expect(spec.hint || "").not.toMatch(/umbrel/i);
+      expect(String(spec.default ?? "")).not.toMatch(/umbrel/i);
+    }
+    expect(createFormFieldFromContract("APP_BITCOIN_RPC_USER")?.default).toBe("runtipi");
+    expect(String(createFormFieldFromContract("APP_BITCOIN_RPC_AUTH")?.default)).toMatch(/^runtipi:/);
+
+    // 2. Bassin & Bitcoin consumers get default "runtipi" for APP_BITCOIN_RPC_USER and Runtipi branding in ckpool.conf.template
+    const bassinRes = transpileCompose({
+      appId: "bassin",
+      appName: "Bassin",
+      manifestPort: 5008,
+      allocatedPort: 5008,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "bassin_web_1", APP_PORT: 8080 } },
+          web: { image: "ghcr.io/blockdyor/bassin-ui:4eaec46" },
+          init: {
+            image: "alpine:3.22.1",
+            environment: {
+              APP_BITCOIN_RPC_USER: "${APP_BITCOIN_RPC_USER}",
+              APP_BITCOIN_RPC_PASS: "${APP_BITCOIN_RPC_PASS}",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: true,
+    });
+    expect(bassinRes.formFields.find((f) => f.env_variable === "APP_BITCOIN_RPC_USER")?.default).toBe("runtipi");
+    for (const f of bassinRes.formFields) {
+      expect(JSON.stringify(f)).not.toMatch(/umbrel/i);
+    }
+
+    // 3. bitcoin-knots & am-i-exposed overrides and canary env_variable remapping emit zero "umbrel" in form_fields
+    const knotsRes = transpileCompose({
+      appId: "bitcoin-knots",
+      appName: "Bitcoin Knots",
+      manifestPort: 2105,
+      allocatedPort: 2105,
+      umbrelCompose: {
+        services: {
+          bitcoind: {
+            image: "ghcr.io/retropex/umbrel-bitcoin-knots:1.2.13",
+            environment: {
+              RPC_USER: "${APP_BITCOIN_KNOTS_RPC_USER}",
+              RPC_PASS: "${APP_BITCOIN_KNOTS_RPC_PASS}",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(knotsRes.formFields.find((f) => f.env_variable === "APP_BITCOIN_KNOTS_RPC_USER")).toMatchObject({
+      label: "Bitcoin Knots RPC Username",
+      default: "runtipi",
+    });
+
+    const amIExposedRes = transpileCompose({
+      appId: "am-i-exposed",
+      appName: "am-i.exposed",
+      manifestPort: 4080,
+      allocatedPort: 4080,
+      umbrelCompose: {
+        services: {
+          web: {
+            image: "ghcr.io/copexit/am-i-exposed-umbrel:v0.45.0",
+            environment: { APP_MEMPOOL_PORT: "${APP_MEMPOOL_PORT}" },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: true,
+    });
+    expect(amIExposedRes.formFields.find((f) => f.env_variable === "APP_MEMPOOL_PORT")?.hint).not.toMatch(/umbrel/i);
+
+    const canaryRes = transpileCompose({
+      appId: "canary",
+      appName: "Canary Wallet",
+      manifestPort: 3005,
+      allocatedPort: 3005,
+      umbrelCompose: {
+        services: {
+          web: { image: "schjonhaug/canary-frontend:v1.7.4" },
+          backend: {
+            image: "schjonhaug/canary-backend:v1.7.4",
+            environment: {
+              CANARY_TX_EXPLORER_PLATFORM: "umbrel",
+              CANARY_UMBREL_NTFY_URL: "${APP_CANARY_UMBREL_NTFY_URL:-}",
+              CUSTOM_FALLBACK_USER: "${APP_CUSTOM_USER:-umbrel}",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    for (const f of canaryRes.formFields) {
+      expect(JSON.stringify(f)).not.toMatch(/umbrel/i);
+    }
+    expect(canaryRes.formFields.find((f) => f.env_variable === "APP_CANARY_RUNTIPI_NTFY_URL")?.label).toBe(
+      "Canary Wallet Ntfy URL",
+    );
+    expect(canaryRes.formFields.find((f) => f.env_variable === "APP_CUSTOM_USER")?.default).toBe("runtipi");
+    const canaryBackendEnv = canaryRes.composeJson.services.find((s: any) => s.name === "canary-backend")?.environment;
+    expect(canaryBackendEnv).toContainEqual({
+      key: "CANARY_UMBREL_NTFY_URL",
+      value: "${APP_CANARY_RUNTIPI_NTFY_URL}",
+    });
+    // Container-internal protocol flag remains intact
+    expect(canaryBackendEnv).toContainEqual({
+      key: "CANARY_TX_EXPLORER_PLATFORM",
+      value: "umbrel",
+    });
+
+    // 4. Upstream exports.sh static RPC users ("umbrel") normalize to "runtipi"
+    const parsedBchExports = parseUmbrelExports(
+      'export APP_BITCOIN_CASH_NODE_RPC_USER="umbrel"\nexport APP_NAMECOIN_RPC_USER="umbrel"\n',
+      "Bitcoin Cash Node",
+    );
+    expect(parsedBchExports.staticExports.APP_BITCOIN_CASH_NODE_RPC_USER).toBe("runtipi");
+    expect(parsedBchExports.staticExports.APP_NAMECOIN_RPC_USER).toBe("runtipi");
+
+    // 5. User-facing compose branding & @umbrel.local emails are rewritten while URLs, images & internal flags are preserved
+    const brandingRes = transpileCompose({
+      appId: "branding-check",
+      appName: "Branding Check",
+      manifestPort: 8080,
+      allocatedPort: 8080,
+      umbrelCompose: {
+        services: {
+          web: {
+            image: "ghcr.io/getumbrel/example-umbrel:1.0.0",
+            command: ["sh", "-c", 'echo "Open from the Umbrel home screen"'],
+            environment: {
+              LNBITS_SITE_TITLE: "LNbits - Umbrel",
+              POOL_IDENTIFIER: '"Public Pool on Umbrel"',
+              POOL_SIGNATURE: "GoBrrrPool_Umbrel",
+              VAPID_SUBJECT: "mailto:admin@umbrel.local",
+              DOCS_URL: "https://github.com/oren-z0/holesail-switchboard/blob/main/docs/Umbrel.md",
+              TARGET: "umbrel",
+              DEP_ENV: "UMBREL",
+              HOST_OS: "umbrel",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    const brandingSvc = brandingRes.composeJson.services[0];
+    expect(brandingSvc.image).toBe("ghcr.io/getumbrel/example-umbrel:1.0.0");
+    expect(brandingSvc.command[2]).toBe('echo "Open from the Runtipi home screen"');
+    expect(brandingSvc.environment).toContainEqual({ key: "LNBITS_SITE_TITLE", value: "LNbits - Runtipi" });
+    expect(brandingSvc.environment).toContainEqual({ key: "POOL_IDENTIFIER", value: '"Public Pool on Runtipi"' });
+    expect(brandingSvc.environment).toContainEqual({ key: "POOL_SIGNATURE", value: "GoBrrrPool_Runtipi" });
+    expect(brandingSvc.environment).toContainEqual({ key: "VAPID_SUBJECT", value: "mailto:admin@tipi.local" });
+    expect(brandingSvc.environment).toContainEqual({
+      key: "DOCS_URL",
+      value: "https://github.com/oren-z0/holesail-switchboard/blob/main/docs/Umbrel.md",
+    });
+    expect(brandingSvc.environment).toContainEqual({ key: "TARGET", value: "umbrel" });
+    expect(brandingSvc.environment).toContainEqual({ key: "DEP_ENV", value: "UMBREL" });
+    expect(brandingSvc.environment).toContainEqual({ key: "HOST_OS", value: "umbrel" });
+
+    // 6. Descriptions rewrite http://umbrel:<port>, <your-umbrel-host>, /umbrel-mcp.php & credentials without touching https://umbrel.com
+    const sanitizedDesc = sanitizeUmbrelDescriptionText(
+      "Use http://umbrel:8008, http://<your-umbrel-host>:1988/mcp, /umbrel-mcp.php, and visit https://umbrel.com or https://docs.bffless.app/deployment/umbrel/.",
+      8008,
+      20060,
+    );
+    expect(sanitizedDesc).toContain("http://runtipi:20060");
+    expect(sanitizedDesc).toContain("http://<your-runtipi-host>:1988/mcp");
+    expect(sanitizedDesc).toContain("/runtipi-mcp.php");
+    expect(sanitizedDesc).toContain("https://umbrel.com");
+    expect(sanitizedDesc).toContain("https://docs.bffless.app/deployment/umbrel/");
+
+    const { descriptionMd: btcExpMd } = buildRuntipiConfigAndDescription({
+      appId: "btc-rpc-explorer",
+      umbrelManifest: {
+        id: "btc-rpc-explorer",
+        name: "BTC RPC Explorer",
+        version: "3.5.1",
+        defaultUsername: "umbrel",
+        deterministicPassword: true,
+      },
+      allocatedPort: 3002,
+      mainImageTag: "3.5.1",
+      formFields: [{ type: "random", label: "BTC RPC Explorer password", min: 32, env_variable: "APP_PASSWORD" }],
+      createdAt: 1700000000000,
+      updatedAt: 1700000005000,
+    });
+    expect(btcExpMd).toContain("- **Username**: `runtipi` (any username is accepted)");
+    expect(btcExpMd.match(/## Default Credentials[\s\S]*?(?=\n## |\s*$)/)?.[0] || "").not.toMatch(/umbrel/i);
+
+    const { descriptionMd: urbitMd } = buildRuntipiConfigAndDescription({
+      appId: "urbit",
+      umbrelManifest: {
+        id: "urbit",
+        name: "Urbit",
+        version: "v4.6",
+        defaultUsername: "umbrel",
+        deterministicPassword: true,
+      },
+      allocatedPort: 21955,
+      mainImageTag: "v4.6",
+      formFields: [{ type: "random", label: "Urbit password", min: 32, env_variable: "APP_PASSWORD" }],
+      createdAt: 1700000000000,
+      updatedAt: 1700000005000,
+    });
+    expect(urbitMd).toContain("password-only login");
+    expect(urbitMd.match(/## Default Credentials[\s\S]*?(?=\n## |\s*$)/)?.[0] || "").not.toMatch(/umbrel/i);
+
+    const { descriptionMd: copypartyMd } = buildRuntipiConfigAndDescription({
+      appId: "copyparty",
+      umbrelManifest: {
+        id: "copyparty",
+        name: "copyparty",
+        version: "1.20.29",
+        defaultUsername: "admin",
+        defaultPassword: "umbrel",
+      },
+      allocatedPort: 3923,
+      mainImageTag: "1.20.29",
+      formFields: [],
+      createdAt: 1700000000000,
+      updatedAt: 1700000005000,
+    });
+    expect(copypartyMd).toContain("- **Password**: `runtipi`");
+
+    // 7. copyAndPrepareAppDataFiles replaces Umbrel branding in data files and renames poznote's umbrel-mcp.php
+    const tmpData = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-branding-data-"));
+    try {
+      const bassinSrc = path.join(tmpData, "bassin-src");
+      const bassinDest = path.join(tmpData, "bassin-dest");
+      fs.mkdirSync(path.join(bassinSrc, "data", "config"), { recursive: true });
+      fs.writeFileSync(
+        path.join(bassinSrc, "data", "config", "ckpool.conf.template"),
+        '{\n  "btcsig": "/mined by Bassin on Umbrel/"\n}\n',
+      );
+      copyAndPrepareAppDataFiles(
+        bassinSrc,
+        bassinDest,
+        "bassin",
+        { web: "bassin" },
+        {
+          referencedTemplates: new Set(["ckpool.conf.template"]),
+        },
+      );
+      expect(fs.readFileSync(path.join(bassinDest, "data", "config", "ckpool.conf.template"), "utf8")).toContain(
+        '"/mined by Bassin on Runtipi/"',
+      );
+
+      const cpSrc = path.join(tmpData, "cp-src");
+      const cpDest = path.join(tmpData, "cp-dest");
+      fs.mkdirSync(path.join(cpSrc, "data", "config"), { recursive: true });
+      fs.writeFileSync(path.join(cpSrc, "data", "config", "config.conf"), "[accounts]\n  admin: umbrel\n");
+      copyAndPrepareAppDataFiles(cpSrc, cpDest, "copyparty", { web: "copyparty" });
+      expect(fs.readFileSync(path.join(cpDest, "data", "config", "config.conf"), "utf8")).toContain("admin: runtipi");
+
+      const datumSrc = path.join(tmpData, "datum-src");
+      const datumDest = path.join(tmpData, "datum-dest");
+      fs.mkdirSync(path.join(datumSrc, "data", "settings"), { recursive: true });
+      fs.writeFileSync(
+        path.join(datumSrc, "data", "settings", "datum_gateway_config.json"),
+        '{"api":{"admin_password":"umbrel"},"mining":{"coinbase_tag_primary":"DATUM on Umbrel"}}\n',
+      );
+      copyAndPrepareAppDataFiles(datumSrc, datumDest, "datum", { web: "datum" });
+      const datumOut = fs.readFileSync(path.join(datumDest, "data", "settings", "datum_gateway_config.json"), "utf8");
+      expect(datumOut).toContain('"admin_password":"runtipi"');
+      expect(datumOut).toContain('"DATUM on Runtipi"');
+
+      const pozSrc = path.join(tmpData, "poz-src");
+      const pozDest = path.join(tmpData, "poz-dest");
+      fs.mkdirSync(pozSrc, { recursive: true });
+      fs.writeFileSync(
+        path.join(pozSrc, "umbrel-mcp.php"),
+        "<?php\nheader('Location: login.php?redirect=umbrel-mcp.php');\ndefine('UMBREL_MCP_TOKEN', '${APP_POZNOTE_MCP_AUTH_TOKEN}');\n// Restart Poznote from Umbrel\n",
+      );
+      copyAndPrepareAppDataFiles(pozSrc, pozDest, "poznote", { app: "poznote" });
+      expect(fs.existsSync(path.join(pozDest, "data", "umbrel-mcp.php"))).toBe(false);
+      const pozOut = fs.readFileSync(path.join(pozDest, "data", "runtipi-mcp.php"), "utf8");
+      expect(pozOut).toContain("redirect=runtipi-mcp.php");
+      expect(pozOut).toContain("RUNTIPI_MCP_TOKEN");
+      expect(pozOut).toContain("Restart Poznote from Runtipi");
+    } finally {
+      fs.rmSync(tmpData, { recursive: true, force: true });
     }
   });
 });

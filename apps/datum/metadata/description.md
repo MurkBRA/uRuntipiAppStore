@@ -39,6 +39,7 @@ For more information on Datum, please visit https://github.com/OCEAN-xyz/datum_g
 
 ## Default Credentials
 - **Username**: `admin`
+- **Password**: `runtipi`
 
 ## Inter-App Connections
 
