@@ -355,11 +355,13 @@ function splitVolumeSpec(vol: string): string[] {
   return parts;
 }
 
-const PRESERVED_UPSTREAM_SERVICE_NAMES: Record<string, string[]> = {
+export const PRESERVED_UPSTREAM_SERVICE_NAMES: Record<string, string[]> = {
+  auralog: ["proxy"],
   bffless: ["backend", "frontend"],
   "bark-wallet": ["api", "barkd"],
-  "miner-sentinel": ["backend"],
+  "miner-sentinel": ["backend", "data-service"],
   nostrudel: ["cors"],
+  wavelog: ["wavelog-db"],
 };
 
 export interface ServiceLayoutResult {

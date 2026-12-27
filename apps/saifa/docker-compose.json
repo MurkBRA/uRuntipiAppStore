@@ -9,6 +9,13 @@
       "addToMainNetwork": true,
       "dependsOn": [
         "saifa-backend"
+      ],
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "sed -i 's|http://backend:80|http://saifa-backend:80|g' /etc/nginx/conf.d/*.conf && exec /docker-entrypoint.sh nginx -g 'daemon off;'"
       ]
     },
     {

@@ -498,6 +498,117 @@ Access at umbrel.local:8080.
     expect(res.composeYamlObj.services["bffless-backend"]).toBeUndefined();
     expect(res.composeYamlObj.services.bffless.depends_on).toContain("backend");
     expect(res.composeYamlObj.services.bffless.depends_on).toContain("frontend");
+
+    const minerRes = transpileCompose({
+      appId: "miner-sentinel",
+      appName: "MinerSentinel",
+      manifestPort: 3082,
+      allocatedPort: 3082,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "miner-sentinel_web_1", APP_PORT: 80 } },
+          web: { image: "dcbert/minersentinel-frontend:v1.2.0", depends_on: ["backend"] },
+          db: { image: "postgres:17.7" },
+          backend: { image: "dcbert/minersentinel-backend:v1.2.0", depends_on: ["db"] },
+          "data-service": { image: "dcbert/minersentinel-data-service:v1.2.0", depends_on: ["db", "backend"] },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(minerRes.composeYamlObj.services.backend).toBeDefined();
+    expect(minerRes.composeYamlObj.services["data-service"]).toBeDefined();
+    expect(minerRes.composeYamlObj.services["miner-sentinel-data-service"]).toBeUndefined();
+    expect(minerRes.composeYamlObj.services["data-service"].depends_on["miner-sentinel-db"]).toEqual({
+      condition: "service_healthy",
+    });
+
+    const auralogRes = transpileCompose({
+      appId: "auralog",
+      appName: "AuraLog",
+      manifestPort: 3850,
+      allocatedPort: 3850,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "auralog_web_1", APP_PORT: 80 } },
+          web: { image: "ghcr.io/nillawafa/auralog:1.1.3", depends_on: ["proxy"] },
+          proxy: { image: "ghcr.io/nillawafa/auralog-proxy:1.1.3" },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(auralogRes.composeYamlObj.services.proxy).toBeDefined();
+    expect(auralogRes.composeYamlObj.services["auralog-proxy"]).toBeUndefined();
+    expect(auralogRes.composeYamlObj.services.auralog.depends_on).toContain("proxy");
+
+    const wavelogRes = transpileCompose({
+      appId: "wavelog",
+      appName: "Wavelog",
+      manifestPort: 22784,
+      allocatedPort: 22784,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "wavelog_web_1", APP_PORT: 80 } },
+          web: { image: "ghcr.io/wavelog/wavelog:3.2.6", depends_on: ["wavelog-db"] },
+          "wavelog-db": { image: "mariadb:11.4" },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(wavelogRes.composeYamlObj.services["wavelog-db"]).toBeDefined();
+    expect(wavelogRes.composeYamlObj.services["wavelog-wavelog-db"]).toBeUndefined();
+
+    const saifaRes = transpileCompose({
+      appId: "saifa",
+      appName: "Saifa",
+      manifestPort: 9989,
+      allocatedPort: 9989,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "saifa_fe_1", APP_PORT: 80 } },
+          fe: { image: "patranakamo/saifa-fe:v1.3.2", depends_on: ["backend"] },
+          backend: { image: "patranakamo/saifa-be:v1.3.3", depends_on: ["redis"] },
+          redis: { image: "redis:7.2.4" },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(saifaRes.composeJson.services.find((s: any) => s.name === "saifa")?.command?.[0]).toContain(
+      "http://saifa-backend:80",
+    );
+    expect(saifaRes.composeYamlObj.services.backend).toBeUndefined();
+
+    const reittiRes = transpileCompose({
+      appId: "reitti",
+      appName: "Reitti",
+      manifestPort: 20684,
+      allocatedPort: 20684,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "reitti_reitti_1", APP_PORT: 8080 } },
+          reitti: {
+            image: "dedicatedcode/reitti:5.13.4",
+            environment: { POSTGIS_HOST: "reitti_postgis_1" },
+          },
+          postgis: { image: "imresamu/postgis:17-3.5-alpine" },
+          redis: { image: "redis:7.4.9-alpine" },
+          "tile-cache": { image: "dedicatedcode/reitti-tile-cache:5.13.4" },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    const reittiEnv = reittiRes.composeJson.services.find((s: any) => s.name === "reitti")?.environment || [];
+    expect(reittiEnv.find((e: any) => e.key === "REDIS_HOST")?.value).toBe("reitti-redis");
+    expect(reittiEnv.find((e: any) => e.key === "TILES_CACHE")?.value).toBe("http://reitti-tile-cache");
   });
 
   it("transpileCompose specializes FRIGATE_RTSP_PASSWORD into APP_RTSP_PASSWORD form_field", () => {

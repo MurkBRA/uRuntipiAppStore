@@ -118,7 +118,7 @@
       }
     },
     {
-      "name": "miner-sentinel-data-service",
+      "name": "data-service",
       "image": "dcbert/minersentinel-data-service:v1.2.0",
       "stopGracePeriod": "1m",
       "environment": [

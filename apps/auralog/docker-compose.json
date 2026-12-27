@@ -8,11 +8,11 @@
       "internalPort": 80,
       "stopGracePeriod": "1m",
       "dependsOn": [
-        "auralog-proxy"
+        "proxy"
       ]
     },
     {
-      "name": "auralog-proxy",
+      "name": "proxy",
       "image": "ghcr.io/nillawafa/auralog-proxy:1.1.3",
       "stopGracePeriod": "1m",
       "environment": [

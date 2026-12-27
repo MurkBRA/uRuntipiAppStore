@@ -27,11 +27,11 @@
         }
       ],
       "dependsOn": [
-        "wavelog-wavelog-db"
+        "wavelog-db"
       ]
     },
     {
-      "name": "wavelog-wavelog-db",
+      "name": "wavelog-db",
       "image": "mariadb:11.4",
       "environment": [
         {
