@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026-12-30T15:18:04.881Z",
+  "last_synced_at": "2026-12-30T19:11:29.709Z",
   "apps": {
     "adventurelog": {
       "tipi_version": 6,
@@ -634,11 +634,11 @@
       "upstream_hash": "cc1a49a9c95c1dbe904aa10cdc155257bc5cb5066e4dfacf060869722c7a07f0"
     },
     "hermes-agent": {
-      "tipi_version": 11,
+      "tipi_version": 12,
       "version": "v1.1.1-6",
       "port": 18790,
       "created_at": 1792501497466,
-      "updated_at": 1798643869446,
+      "updated_at": 1798657861428,
       "upstream_hash": "82fdf5f6a31d1e5cb1326ebc4a76b304c88bb7f9bc5993e8169ba615feb0b683"
     },
     "hermitstash": {
@@ -1250,11 +1250,11 @@
       "upstream_hash": "e075e5149c338032372e48554ca3336f72c9d3ad8d182f22334aeb1b1b20c110"
     },
     "pocketbase": {
-      "tipi_version": 4,
+      "tipi_version": 5,
       "version": "0.40.6",
       "port": 5400,
       "created_at": 1792501505593,
-      "updated_at": 1798643872402,
+      "updated_at": 1798657864631,
       "upstream_hash": "15f84f0319ecda1031cf804b9718681c04f91b7360390e2c907a2d07faef3c3b"
     },
     "pogolo": {
@@ -1498,11 +1498,11 @@
       "upstream_hash": "a6841cf323d9bebb025a3a0f9c3ab3e215b645592a48c5916055cd90838cafb4"
     },
     "solidtime": {
-      "tipi_version": 9,
+      "tipi_version": 10,
       "version": "0.25.0",
       "port": 8770,
       "created_at": 1792501509439,
-      "updated_at": 1798643873486,
+      "updated_at": 1798657867671,
       "upstream_hash": "034d75c9bd505387794e46cd4109cc5389d318582141853ac827012d9182d7d1"
     },
     "spacebot": {
@@ -1970,19 +1970,19 @@
       "upstream_hash": "a681e7e7de82ba396b533caac97a231bf217b05f971a21316bf43b19931c7ead"
     },
     "bloglite": {
-      "tipi_version": 5,
+      "tipi_version": 6,
       "version": "3.1.0",
       "port": 8232,
       "created_at": 1796300453948,
-      "updated_at": 1798643867353,
+      "updated_at": 1798657873306,
       "upstream_hash": "5bbe55aaba9e37076ccab6c82f4608f5758fd8bb4750634aa9be07c3feac10e5"
     },
     "cryptgeon": {
-      "tipi_version": 2,
+      "tipi_version": 3,
       "version": "2.9.3",
       "port": 8760,
       "created_at": 1796300454190,
-      "updated_at": 1798643868205,
+      "updated_at": 1798657876315,
       "upstream_hash": "0de01d84267b6c0e46bb73a99254006f016ff4030047e0cf765c1b558ffeac68"
     },
     "dojo": {
@@ -2234,11 +2234,11 @@
       "upstream_hash": "4733e5780b23f66536d0ccd502f0ca378f617f405f93d940fa185d848974c74a"
     },
     "postiz": {
-      "tipi_version": 2,
+      "tipi_version": 3,
       "version": "2.31.0",
       "port": 4007,
       "created_at": 1798642692714,
-      "updated_at": 1798642854074,
+      "updated_at": 1798657879520,
       "upstream_hash": "20ffa466bb1444f25118f32c33e6deedcae209f4dbb80820cd6d17c3cd144e99"
     },
     "cryptpad": {
@@ -2274,11 +2274,11 @@
       "upstream_hash": "dfe12621cb160aa05c9fd93015394fc140f29dfabc6d61034be9e167a69536b6"
     },
     "dockhand": {
-      "tipi_version": 1,
+      "tipi_version": 2,
       "version": "1.0.62",
       "port": 3866,
       "created_at": 1798643808351,
-      "updated_at": 1798643868351,
+      "updated_at": 1798657858279,
       "upstream_hash": "369343e9a543c8aa89c9d120b89b430d6b1f509c4cc73ec1f92f3873d8de315f"
     },
     "iris-drive": {
@@ -2346,11 +2346,11 @@
       "upstream_hash": "eebc0120092e90bb6e37a1d330c865698960da67a7e30bf089288450f2b04dca"
     },
     "pigallery2": {
-      "tipi_version": 1,
+      "tipi_version": 2,
       "version": "4.0.0",
       "port": 8480,
       "created_at": 1798643812337,
-      "updated_at": 1798643872337,
+      "updated_at": 1798657870550,
       "upstream_hash": "5d8208ed0ce75b1b033d1959d6f0debdccd7bc56c71be747d1dcc2159a11b59d"
     },
     "questarr": {

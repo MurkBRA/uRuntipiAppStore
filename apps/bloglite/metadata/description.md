@@ -16,7 +16,7 @@ Use it as a public notebook for notes, code snippets, recipes and links, and fin
 
 bloglite is made for a single author and runs in just a few megabytes of memory.
 
-Posts and uploaded files can be read by anyone who can reach the app, without an Runtipi login. To write, log in with the credentials shown by Runtipi.
+Posts and uploaded files can be read by anyone who can reach the app, without a Runtipi login. To write, log in with the credentials shown by Runtipi.
 
 ## Default Credentials
 - **Username**: `admin`

@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "pocketbase",
   "description": "PocketBase gives the app you're building everything it needs behind the scenes: a database, user sign-in, file storage and a ready-made API. It's all one small program with one dashboard, so there is very little to set up or look after.",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "0.40.6",
   "categories": [
     "development"
@@ -36,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1792501505593,
-  "updated_at": 1798643872402,
+  "updated_at": 1798657864631,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

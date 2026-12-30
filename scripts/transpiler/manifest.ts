@@ -99,6 +99,9 @@ export function sanitizeUmbrelDescriptionText(
   // Rewrite Poznote's local MCP setup page path from /umbrel-mcp.php -> /runtipi-mcp.php
   out = out.replace(/\/umbrel-mcp\.php\b/gi, "/runtipi-mcp.php");
 
+  // Rewrite default Umbrel admin emails in descriptions (e.g. solidtime)
+  out = out.replace(/\b(?:umbrel|admin)@umbrel\.local\b/gi, "admin@tipi.local");
+
   // Replace umbrel.local:<port> (when not part of an email address like umbrel@umbrel.local)
   // Also translates manifestPort -> allocatedPort if the port was reallocated for Runtipi
   out = out.replace(/(?<!@)\bumbrel\.local:(\d+)/gi, (_match, portStr) => {
@@ -134,8 +137,8 @@ export function sanitizeUmbrelDescriptionText(
     }
   }
 
-  // Replace umbrelOS and Umbrel in prose text with Runtipi
-  out = replaceUmbrelProse(out);
+  // Replace umbrelOS and Umbrel in prose text with Runtipi and fix indefinite article ("an Runtipi" -> "a Runtipi")
+  out = replaceUmbrelProse(out).replace(/\b(a)n\s+(Runtipi\b)/gi, "$1 $2");
 
   return out;
 }

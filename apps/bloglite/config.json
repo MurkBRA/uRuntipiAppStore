@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "bloglite",
   "description": "bloglite (formerly fx) is your own small blog, as quick to post to as social media. Type in the box on your homepage, press Publish, and the post is up. There are no likes, no comments and no algorithm, just your posts with the newest first.",
-  "tipi_version": 5,
+  "tipi_version": 6,
   "version": "3.1.0",
   "categories": [
     "social"
@@ -41,7 +41,7 @@
     "amd64"
   ],
   "created_at": 1796300453948,
-  "updated_at": 1798643867353,
+  "updated_at": 1798657873306,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

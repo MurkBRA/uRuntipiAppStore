@@ -10,7 +10,7 @@ Write a note or attach files, choose how many times it can be viewed or how long
 - Client-side encryption, so the server cannot decrypt your notes
 - Limit each note to a number of views, up to 100, or to a set time, up to 6 hours
 - Protect a note with your own password, which is never part of the link
-- The people you share with don't need an account or an Runtipi login
+- The people you share with don't need an account or a Runtipi login
 - Change the size, view and time limits in the app's settings
 - Light and dark mode
 

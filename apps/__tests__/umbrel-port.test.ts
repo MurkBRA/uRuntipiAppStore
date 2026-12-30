@@ -475,7 +475,7 @@ describe("Umbrel -> Runtipi Port Integrity & Security Suite", () => {
               /(?<![A-Za-z0-9])Umbrel(?![A-Za-z0-9])/,
             );
             expect(withoutUrls, `Default "umbrel" credential leaked inside ${file}`).not.toMatch(
-              /("admin_password"\s*:\s*"umbrel"|^[ \t]*admin:\s*umbrel\b)/m,
+              /("admin_password"\s*:\s*"umbrel"|^[ \t]*admin:\s*umbrel\b|"umbrel-pocketbase")/m,
             );
           }
         }
@@ -496,6 +496,10 @@ describe("Umbrel -> Runtipi Port Integrity & Security Suite", () => {
         expect(descProse, `App ${id}/metadata/description.md leaks "Umbrel" platform reference in prose`).not.toMatch(
           /\bUmbrel\b/,
         );
+        expect(descProse, `App ${id}/metadata/description.md has grammar typo "an Runtipi"`).not.toMatch(
+          /\ban\s+Runtipi\b/i,
+        );
+        expect(descMd, `App ${id}/metadata/description.md leaks @umbrel.local email`).not.toMatch(/@umbrel\.local\b/i);
         expect(descMd, `App ${id}/metadata/description.md leaks placeholder Umbrel URL or local path`).not.toMatch(
           /<your-umbrel-host>|https?:\/\/umbrel(?::\d+)?(?=[/\s,;)\]]|\.(?!\w)|$)|\/umbrel-mcp\.php\b/i,
         );
@@ -549,6 +553,9 @@ describe("Umbrel -> Runtipi Port Integrity & Security Suite", () => {
             );
             expect(noUrls, `${id}/${svc.name} command/entrypoint passes hardcoded -rpcuser=umbrel`).not.toMatch(
               /-rpcuser=umbrel\b/i,
+            );
+            expect(noUrls, `${id}/${svc.name} command/entrypoint creates hardcoded username "umbrel"`).not.toMatch(
+              /"username"\s*:\s*"umbrel"/i,
             );
           }
         }

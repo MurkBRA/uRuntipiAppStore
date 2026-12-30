@@ -14,7 +14,7 @@ Work alone or with your team, with a role and a rate for each person. There is n
 
 Moving from Toggl Track, Clockify or Harvest? Import your past projects and hours.
 
-To add someone, sign in as `umbrel@umbrel.local`, add `/admin` to the address, and create them under Users. Then open Organizations, choose yours and add them on its Users tab.
+To add someone, sign in as `admin@tipi.local`, add `/admin` to the address, and create them under Users. Then open Organizations, choose yours and add them on its Users tab.
 
 To connect the Solidtime desktop app, enter your Runtipi's Solidtime address and the ID from `desktop_client_id.txt`, which is in the Solidtime folder under Apps in Files.
 

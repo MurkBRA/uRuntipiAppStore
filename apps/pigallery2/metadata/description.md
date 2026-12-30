@@ -18,7 +18,7 @@ To get started, choose your photo folder: right-click the PiGallery2 icon on you
 
 Search and faces only cover folders you have already opened. To include everything at once, run the Indexing job in PiGallery2's settings (Advanced mode).
 
-Sharing links open without an Runtipi login, but only for people who can reach your Runtipi, for example on your home network.
+Sharing links open without a Runtipi login, but only for people who can reach your Runtipi, for example on your home network.
 
 ## Default Credentials
 - **Username**: `admin`

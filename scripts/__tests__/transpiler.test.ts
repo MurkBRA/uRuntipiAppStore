@@ -3788,4 +3788,83 @@ export AFTER_IF="top_level_keyword if then fi"
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it("rewrites dockhand username, hermes-agent GATEWAY_IP default, pocketbase fallback, description emails, and 'an Runtipi' grammar", () => {
+    const dockhandRes = transpileCompose({
+      appId: "dockhand",
+      appName: "Dockhand",
+      manifestPort: 3000,
+      allocatedPort: 3866,
+      umbrelCompose: {
+        services: {
+          web: { image: "fnsys/dockhand:v1.0.62" },
+          "login-setup": {
+            image: "fnsys/dockhand:v1.0.62",
+            entrypoint: [
+              "sh",
+              "-ec",
+              'curl -d \'{"username":"umbrel","password":"${APP_PASSWORD}"}\' http://127.0.0.1:3000/api/users',
+            ],
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    const loginSvc = dockhandRes.composeJson.services.find((s: any) => s.name === "dockhand-login-setup");
+    expect(loginSvc?.entrypoint?.[2]).toContain('"username":"runtipi"');
+    expect(loginSvc?.entrypoint?.[2]).not.toContain('"username":"umbrel"');
+
+    const hermesRes = transpileCompose({
+      appId: "hermes-agent",
+      appName: "Hermes Agent",
+      manifestPort: 9120,
+      allocatedPort: 18790,
+      umbrelCompose: {
+        services: {
+          web: {
+            image: "ghcr.io/getumbrel/hermes-agent-umbrel:v1.1.1-6",
+            environment: {
+              HERMES_UMBREL_LOGIN_URL: "http://${GATEWAY_IP}:18790/",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(hermesRes.formFields.find((f) => f.env_variable === "GATEWAY_IP")?.default).toBe("172.17.0.1");
+
+    const sanitized = sanitizeUmbrelDescriptionText(
+      "Sign in as `umbrel@umbrel.local` without an Umbrel login. An Umbrel dashboard opens.",
+      3000,
+      3000,
+    );
+    expect(sanitized).toContain("`admin@tipi.local`");
+    expect(sanitized).toContain("without a Runtipi login.");
+    expect(sanitized).toContain("A Runtipi dashboard opens.");
+
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-pb-data-"));
+    try {
+      const srcDir = path.join(tmpDir, "src");
+      const destDir = path.join(tmpDir, "dest");
+      fs.mkdirSync(path.join(srcDir, "data", "migrations"), { recursive: true });
+      fs.writeFileSync(
+        path.join(srcDir, "data", "migrations", "initial_superuser.js"),
+        'record.set("password", $os.getenv("UMBREL_INITIAL_PASSWORD") || "umbrel-pocketbase")\n',
+      );
+      fs.writeFileSync(path.join(srcDir, "launch.html"), "<p>An Umbrel dashboard launch</p>\n");
+      copyAndPrepareAppDataFiles(srcDir, destDir, "pocketbase", { web: "pocketbase" });
+      const mig = fs.readFileSync(path.join(destDir, "data", "migrations", "initial_superuser.js"), "utf8");
+      expect(mig).toContain('"tipi-pocketbase"');
+      expect(mig).not.toContain('"umbrel-pocketbase"');
+      expect(fs.readFileSync(path.join(destDir, "data", "launch.html"), "utf8")).toContain(
+        "A Runtipi dashboard launch",
+      );
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
 });

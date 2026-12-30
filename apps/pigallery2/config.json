@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "pigallery2",
   "description": "PiGallery2 is a fast, lightweight photo gallery that shows your existing folder structure as it is. It can only read your photos, never change or delete them, so it suits a library you already keep in folders. It was built to run well on a Raspberry Pi.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "4.0.0",
   "categories": [
     "books",
@@ -42,7 +42,7 @@
     "amd64"
   ],
   "created_at": 1798643812337,
-  "updated_at": 1798643872337,
+  "updated_at": 1798657870550,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

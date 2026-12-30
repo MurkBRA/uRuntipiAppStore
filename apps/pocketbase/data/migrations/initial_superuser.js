@@ -8,7 +8,7 @@ migrate((app) => {
 
   record.set("email", $os.getenv("PB_ADMIN_EMAIL") || "admin@tipi.local")
   // Older packages restoring data from a newer template lack the variable.
-  record.set("password", $os.getenv("UMBREL_INITIAL_PASSWORD") || "umbrel-pocketbase")
+  record.set("password", $os.getenv("UMBREL_INITIAL_PASSWORD") || "tipi-pocketbase")
 
   app.save(record)
 }, (app) => { // optional revert operation

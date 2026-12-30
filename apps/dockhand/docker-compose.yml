@@ -58,7 +58,7 @@ services:
         # when an interrupted run already made the user or the environment, so
         # only the last one has to succeed. It fails while there is no user.
         case $$session in *'"authEnabled":true'*) ;; *)
-          curl -sS -o /dev/null -H 'Content-Type: application/json' -d '{"username":"umbrel","password":"${APP_PASSWORD}"}' $$api/users
+          curl -sS -o /dev/null -H 'Content-Type: application/json' -d '{"username":"runtipi","password":"${APP_PASSWORD}"}' $$api/users
           curl -sS -o /dev/null -H 'Content-Type: application/json' -d '{"name":"Runtipi","connectionType":"socket","socketPath":"/var/run/docker.sock"}' $$api/environments
           curl -fsS -o /dev/null -X PUT -H 'Content-Type: application/json' -d '{"authEnabled":true}' $$api/auth/settings
         esac
