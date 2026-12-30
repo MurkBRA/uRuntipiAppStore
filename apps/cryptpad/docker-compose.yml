@@ -1,0 +1,71 @@
+services:
+  cryptpad:
+    image: cryptpad/cryptpad:version-2026.10.2
+    entrypoint:
+      - /bin/sh
+      - '-ec'
+      - node config/prepare.cjs && exec /bin/bash ./docker-entrypoint.sh node server.js
+    user: ${APP_CONTAINER_USER:-1000:1000}
+    volumes:
+      - ${APP_DATA_DIR}/data/blob:/cryptpad/blob
+      - ${APP_DATA_DIR}/data/block:/cryptpad/block
+      - ${APP_DATA_DIR}/data/app_data:/cryptpad/data
+      - ${APP_DATA_DIR}/data/files:/cryptpad/datastore
+      - ${APP_DATA_DIR}/data/customize:/cryptpad/customize
+      - ${APP_DATA_DIR}/data/onlyoffice-dist:/cryptpad/www/common/onlyoffice/dist
+      - ${APP_DATA_DIR}/data/onlyoffice-conf:/cryptpad/onlyoffice-conf
+      - ${APP_DATA_DIR}/data/config.js:/cryptpad/config/config.js:ro
+      - ${APP_DATA_DIR}/data/infra.js:/cryptpad/config/infra.js:ro
+      - ${APP_DATA_DIR}/data/browser-store.js:/cryptpad/config/browser-store.js:ro
+      - ${APP_DATA_DIR}/data/prepare.cjs:/cryptpad/config/prepare.cjs:ro
+    environment:
+      - UMBREL_MAIN_HOST=${APP_CRYPTPAD_HOST}
+      - UMBREL_SANDBOX_HOST=${APP_CRYPTPAD_SANDBOX_HOST}
+      - UMBREL_APP_PORT=3790
+      - HOME=/tmp
+    depends_on:
+      cryptpad-init-permissions:
+        condition: service_healthy
+    healthcheck:
+      test: curl --fail --silent --output /dev/null http://127.0.0.1:3000/api/config
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 5m
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+    x-runtipi:
+      internal_port: 3000
+      is_main: true
+  cryptpad-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'rm -f /tmp/.init-done && mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ "$$(stat -c ''%u'' /target-2 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2) && mkdir -p /target-3 && ([ "$$(stat -c ''%u'' /target-3 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-3) && mkdir -p /target-4 && ([ "$$(stat -c ''%u'' /target-4 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-4) && mkdir -p /target-5 && ([ "$$(stat -c ''%u'' /target-5 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-5) && mkdir -p /target-6 && ([ "$$(stat -c ''%u'' /target-6 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-6) && touch /tmp/.init-done || exit 1; trap ''exit 0'' TERM INT; while :; do sleep 3600 & wait $$!; done'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/blob:/target-0
+      - ${APP_DATA_DIR}/data/block:/target-1
+      - ${APP_DATA_DIR}/data/app_data:/target-2
+      - ${APP_DATA_DIR}/data/files:/target-3
+      - ${APP_DATA_DIR}/data/customize:/target-4
+      - ${APP_DATA_DIR}/data/onlyoffice-dist:/target-5
+      - ${APP_DATA_DIR}/data/onlyoffice-conf:/target-6
+    healthcheck:
+      test: test -f /tmp/.init-done
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 1s
+      start_interval: 1s
+x-runtipi:
+  schema_version: 2

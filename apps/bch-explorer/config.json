@@ -5,9 +5,9 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "bch-explorer",
-  "description": "Explore the Bitcoin Cash blockchain privately with your own node. Browse blocks, transactions and address histories without sending your lookups to a third-party explorer.",
-  "tipi_version": 6,
-  "version": "a882733329df5bd80b5db9708b445c17de9925c5",
+  "description": "Explore Bitcoin Cash on your own node. Look up any transaction, address or block without sending your searches to a public explorer.",
+  "tipi_version": 7,
+  "version": "5aaa85f134724d4ba8337f5e55d74ef03229787f",
   "categories": [
     "finance"
   ],
@@ -93,7 +93,7 @@
     "amd64"
   ],
   "created_at": 1796300453893,
-  "updated_at": 1798383159562,
+  "updated_at": 1798642781764,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

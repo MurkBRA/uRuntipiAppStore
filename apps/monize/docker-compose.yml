@@ -1,0 +1,84 @@
+services:
+  monize:
+    image: ghcr.io/kenlasko/monize-frontend:1.24.3
+    environment:
+      - INTERNAL_API_URL=http://monize-backend:3001
+      - DISABLE_HTTPS_HEADERS=true
+    depends_on:
+      monize-backend:
+        condition: service_healthy
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    x-runtipi:
+      internal_port: 3000
+      is_main: true
+  monize-backend:
+    image: ghcr.io/kenlasko/monize-backend:1.24.3
+    user: ${APP_CONTAINER_USER:-1000:1000}
+    volumes:
+      - ${APP_DATA_DIR}/data/backups:/data/backups
+    environment:
+      - PORT=3001
+      - DATABASE_HOST=monize-postgres
+      - DATABASE_PORT=5432
+      - DATABASE_NAME=monize
+      - DATABASE_USER=monize
+      - DATABASE_PASSWORD=${APP_MONIZE_POSTGRES_PASSWORD}
+      - JWT_SECRET=${APP_MONIZE_JWT_SECRET}
+      - ENCRYPTION_KEY=${APP_MONIZE_ENCRYPTION_KEY}
+      - PUBLIC_APP_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
+      - CORS_ORIGIN=${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT},https://${LOCAL_DOMAIN}:${APP_PORT},http://${INTERNAL_IP}:${APP_PORT},http://${APP_DOMAIN}
+      - DISABLE_HTTPS_HEADERS=true
+      - UPDATE_CHECK_ENABLED=false
+      - MSN_API_KEY=0QfOX3Vn51YCzitbLaRkTTBadtWpgTN8NZLW0C1SEM
+    depends_on:
+      monize-postgres:
+        condition: service_healthy
+      monize-init-permissions:
+        condition: service_healthy
+    healthcheck:
+      test: node -e 'fetch('\''http://localhost:3001/api/v1/health/live'\'').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))'
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+  monize-postgres:
+    image: postgres:16.16-alpine
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres:/data
+    environment:
+      - POSTGRES_DB=monize
+      - POSTGRES_USER=monize
+      - POSTGRES_PASSWORD=${APP_MONIZE_POSTGRES_PASSWORD}
+      - PGDATA=/data/pgdata
+    healthcheck:
+      test: pg_isready -U monize -d monize
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  monize-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'rm -f /tmp/.init-done && mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && touch /tmp/.init-done || exit 1; trap ''exit 0'' TERM INT; while :; do sleep 3600 & wait $$!; done'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/backups:/target-0
+    healthcheck:
+      test: test -f /tmp/.init-done
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 1s
+      start_interval: 1s
+x-runtipi:
+  schema_version: 2

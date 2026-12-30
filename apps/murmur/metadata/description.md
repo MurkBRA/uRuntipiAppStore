@@ -20,6 +20,8 @@ Add Murmur to your phone's home screen and it feels like a native app. There's a
 
   - **Group chats** - Put several agents in one conversation and let them work together. Mention one with @ to ask just them.
 
+  - **Projects** - Give something bigger, like a product launch or a trip, its own place, where every chat already knows the basics.
+
   - **You stay in charge** - Follow each step as your agents work, and say yes before anything changes.
 
   - **Connect your apps** - Give an agent Notion, Linear, Todoist and more in a tap, or let it manage your Runtipi itself.
@@ -34,7 +36,7 @@ Add Murmur to your phone's home screen and it feels like a native app. There's a
 Call your agents to talk out loud, with voices on your Runtipi, on your ChatGPT plan, or from OpenAI or ElevenLabs. Calls need a secure connection, so Murmur reopens itself over https when you start. Reading replies aloud works everywhere.
 
 ## Links
-- **Upstream Version**: `0.19.0`
+- **Upstream Version**: `0.26.1`
 - **Website**: https://umbrel.com
 - **Source Repository**: https://github.com/getumbrel/murmur
 - **Support**: https://github.com/getumbrel/murmur/issues

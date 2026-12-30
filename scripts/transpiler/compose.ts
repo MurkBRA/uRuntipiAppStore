@@ -362,6 +362,7 @@ export const PRESERVED_UPSTREAM_SERVICE_NAMES: Record<string, string[]> = {
   "miner-sentinel": ["backend", "data-service"],
   nostrudel: ["cors"],
   wavelog: ["wavelog-db"],
+  wazuh: ["wazuh.indexer", "wazuh.manager"],
 };
 
 export interface ServiceLayoutResult {
@@ -594,6 +595,7 @@ export function enforceOneShotRestartPolicies(composeYamlObj: Record<string, any
 export function transpileCompose(params: {
   appId: string;
   appName: string;
+  appVersion?: string;
   manifestPort: number;
   allocatedPort: number;
   umbrelCompose: Record<string, any>;
@@ -608,6 +610,7 @@ export function transpileCompose(params: {
   const {
     appId,
     appName,
+    appVersion,
     manifestPort,
     allocatedPort,
     umbrelCompose,
@@ -702,15 +705,29 @@ export function transpileCompose(params: {
     }
   }
 
-  // Map explicit Umbrel container_name directives to their renamed Runtipi service names
+  // Map explicit Umbrel container_name directives and Docker network aliases to their renamed Runtipi service names
   const containerNameMap: Record<string, string> = {};
+  const keptFinalNames = new Set(Object.values(serviceRenameMap));
   for (const key of keptServiceKeys) {
     const rawSvc = rawServices[key];
-    if (rawSvc && typeof rawSvc.container_name === "string" && rawSvc.container_name.trim()) {
+    const finalKey = serviceRenameMap[key];
+    if (!rawSvc || !finalKey) continue;
+    if (typeof rawSvc.container_name === "string" && rawSvc.container_name.trim()) {
       const cName = rawSvc.container_name.trim();
-      const finalKey = serviceRenameMap[key];
-      if (finalKey && cName !== finalKey) {
+      if (cName !== finalKey) {
         containerNameMap[cName] = finalKey;
+      }
+    }
+    if (rawSvc.networks && typeof rawSvc.networks === "object" && !Array.isArray(rawSvc.networks)) {
+      for (const netCfg of Object.values(rawSvc.networks)) {
+        const aliases = (netCfg as any)?.aliases;
+        if (!Array.isArray(aliases)) continue;
+        for (const aliasRaw of aliases) {
+          const alias = String(aliasRaw || "").trim();
+          if (alias && alias !== finalKey && !keptFinalNames.has(alias) && !serviceRenameMap[alias]) {
+            containerNameMap[alias] = finalKey;
+          }
+        }
       }
     }
   }
@@ -773,13 +790,18 @@ export function transpileCompose(params: {
       out = out.replaceAll(`${appId}_tor_server_1`, "127.0.0.1");
     }
 
-    // Replace explicit Umbrel container_name in URLs/URIs -> renamed service
+    // Replace explicit Umbrel container_name and network aliases in URLs/URIs and host:port refs -> renamed service
     for (const [cName, finalKey] of Object.entries(containerNameMap)) {
+      const escapedName = cName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const urlHostRegex = new RegExp(
-        `((?:https?|postgres|postgresql|mysql|redis|mongodb|grpc|wss?):\\/\\/(?:[^@\\/\\s"']+@)?)${cName}((?::\\d+)?(?:\\/|["'\\s]|$))`,
+        `((?:https?|postgres|postgresql|mysql|redis|mongodb|grpc|wss?):\\/\\/(?:[^@\\/\\s"']+@)?)${escapedName}((?::\\d+)?(?:\\/|["'\\s]|$))`,
         "g",
       );
       out = out.replace(urlHostRegex, `$1${finalKey}$2`);
+      if (!opts?.isImageRef) {
+        const bareHostPortRegex = new RegExp(`(^|[\\s=,;@"'])${escapedName}(:\\d{2,5})(?=$|[\\s,;/"'])`, "g");
+        out = out.replace(bareHostPortRegex, `$1${finalKey}$2`);
+      }
     }
 
     // 2b. Rewrite cross-app Umbrel container DNS names (<otherAppId>_<service>_1 -> Runtipi service name)
@@ -819,33 +841,39 @@ export function transpileCompose(params: {
       "$1://${LOCAL_DOMAIN}:${APP_PORT}",
     );
 
-    // 4. Replace Umbrel platform paths & variables (handling both ${VAR}, ${VAR:-default}, and $VAR)
+    // 4. Replace Umbrel platform paths & variables (handling ${VAR}, ${VAR:-default}, and $VAR while preserving escaped $$VAR)
     out = out
       .replace(
-        /(?:\$\{UMBREL_ROOT(?::-[^}]*)?\}|\$UMBREL_ROOT)\/data\/storage\/downloads/g,
+        /(?:\$\{UMBREL_ROOT(?::-[^}]*)?\}|(?<!\$)\$UMBREL_ROOT)\/data\/storage\/downloads/g,
         "${APP_DATA_DIR}/data/downloads",
       )
-      .replace(/\$\{UMBREL_ROOT(?::-[^}]*)?\}|\$UMBREL_ROOT\b/g, "${APP_DATA_DIR}/data")
-      .replace(/\$\{EXPORTS_APP_DATA_DIR(?::-[^}]*)?\}|\$EXPORTS_APP_DATA_DIR\b/g, "${APP_DATA_DIR}/data")
-      .replace(/\$\{EXPORTS_APP_DIR(?::-[^}]*)?\}|\$EXPORTS_APP_DIR\b/g, "${APP_DATA_DIR}/data")
-      .replace(/\$\{EXPORTS_DATA_ROOT(?::-[^}]*)?\}|\$EXPORTS_DATA_ROOT\b/g, "${APP_DATA_DIR}/data")
-      .replace(/\$\{EXPORTS_TOR_DATA_DIR(?::-[^}]*)?\}|\$EXPORTS_TOR_DATA_DIR\b/g, "${APP_DATA_DIR}/data/tor")
-      .replace(/\$\{TOR_DATA_DIR(?::-[^}]*)?\}|\$TOR_DATA_DIR\b/g, "${APP_DATA_DIR}/data/tor")
-      .replace(/\$\{DEVICE_DOMAIN_NAME(?::-[^}]*)?\}|\$DEVICE_DOMAIN_NAME\b/g, "${APP_DOMAIN}")
-      .replace(/\$\{DEVICE_HOSTNAME(?::-[^}]*)?\}|\$DEVICE_HOSTNAME\b/g, "${LOCAL_DOMAIN}")
+      .replace(/\$\{UMBREL_ROOT(?::-[^}]*)?\}|(?<!\$)\$UMBREL_ROOT\b/g, "${APP_DATA_DIR}/data")
+      .replace(/\$\{EXPORTS_APP_DATA_DIR(?::-[^}]*)?\}|(?<!\$)\$EXPORTS_APP_DATA_DIR\b/g, "${APP_DATA_DIR}/data")
+      .replace(/\$\{EXPORTS_APP_DIR(?::-[^}]*)?\}|(?<!\$)\$EXPORTS_APP_DIR\b/g, "${APP_DATA_DIR}/data")
+      .replace(/\$\{EXPORTS_DATA_ROOT(?::-[^}]*)?\}|(?<!\$)\$EXPORTS_DATA_ROOT\b/g, "${APP_DATA_DIR}/data")
+      .replace(/\$\{EXPORTS_TOR_DATA_DIR(?::-[^}]*)?\}|(?<!\$)\$EXPORTS_TOR_DATA_DIR\b/g, "${APP_DATA_DIR}/data/tor")
+      .replace(/\$\{TOR_DATA_DIR(?::-[^}]*)?\}|(?<!\$)\$TOR_DATA_DIR\b/g, "${APP_DATA_DIR}/data/tor")
+      .replace(/\$\{DEVICE_DOMAIN_NAME(?::-[^}]*)?\}|(?<!\$)\$DEVICE_DOMAIN_NAME\b/g, "${APP_DOMAIN}")
+      .replace(/\$\{DEVICE_HOSTNAME(?::-[^}]*)?\}|(?<!\$)\$DEVICE_HOSTNAME\b/g, "${LOCAL_DOMAIN}")
       .replace(/\b(?:umbrel|admin)@umbrel\.local\b/gi, "admin@tipi.local")
       .replace(/(?<!@)\bumbrel\.local\b/g, "${LOCAL_DOMAIN}")
-      .replace(/\$\{APP_HIDDEN_SERVICE(?::-[^}]*)?\}|\$APP_HIDDEN_SERVICE\b/g, "${APP_DOMAIN}")
-      .replace(/\$\{APP_PROXY_PORT(?::-[^}]*)?\}|\$APP_PROXY_PORT\b/g, String(allocatedPort))
+      .replace(/\$\{APP_HIDDEN_SERVICE(?::-[^}]*)?\}|(?<!\$)\$APP_HIDDEN_SERVICE\b/g, "${APP_DOMAIN}")
+      .replace(/\$\{APP_PROXY_PORT(?::-[^}]*)?\}|(?<!\$)\$APP_PROXY_PORT\b/g, String(allocatedPort))
       .replace(
-        /\$\{APP_[A-Za-z0-9_]+_LOCAL_URLS(?::-[^}]*)?\}|\$APP_[A-Za-z0-9_]+_LOCAL_URLS\b/g,
+        /\$\{APP_[A-Za-z0-9_]+_LOCAL_URLS(?::-[^}]*)?\}|(?<!\$)\$APP_[A-Za-z0-9_]+_LOCAL_URLS\b/g,
         "http://${INTERNAL_IP}:${APP_PORT}",
       )
-      .replace(/\$\{ips_with_port(?::-[^}]*)?\}|\$ips_with_port\b/g, "http://${INTERNAL_IP}:${APP_PORT}")
-      .replace(/\$\{local_urls(?::-[^}]*)?\}|\$local_urls\b/g, "http://${INTERNAL_IP}:${APP_PORT}")
-      .replace(/\$\{NETWORK_IP(?::-[^}]*)?\}|\$NETWORK_IP\b/g, "${INTERNAL_IP}")
-      .replace(/\$\{APP_[A-Za-z0-9_]+_LOCAL_IPS(?::-[^}]*)?\}|\$APP_[A-Za-z0-9_]+_LOCAL_IPS\b/g, "${INTERNAL_IP}")
-      .replace(/\$\{local_ips(?::-[^}]*)?\}|\$local_ips\b/g, "${INTERNAL_IP}");
+      .replace(/\$\{ips_with_port(?::-[^}]*)?\}|(?<!\$)\$ips_with_port\b/g, "http://${INTERNAL_IP}:${APP_PORT}")
+      .replace(/\$\{local_urls(?::-[^}]*)?\}|(?<!\$)\$local_urls\b/g, "http://${INTERNAL_IP}:${APP_PORT}")
+      .replace(/\$\{NETWORK_IP(?::-[^}]*)?\}|(?<!\$)\$NETWORK_IP\b/g, "${INTERNAL_IP}")
+      .replace(
+        /\$\{APP_[A-Za-z0-9_]+_LOCAL_IPS(?::-[^}]*)?\}|(?<!\$)\$APP_[A-Za-z0-9_]+_LOCAL_IPS\b/g,
+        "${INTERNAL_IP}",
+      )
+      .replace(/\$\{local_ips(?::-[^}]*)?\}|(?<!\$)\$local_ips\b/g, "${INTERNAL_IP}");
+    if (appVersion) {
+      out = out.replace(/\$\{APP_VERSION(?::-[^}]*)?\}|(?<!\$)\$APP_VERSION\b/g, appVersion);
+    }
 
     // 4b. Replace user-facing capitalized "Umbrel" / "umbrelOS" branding in non-image, non-URL strings
     // (e.g. LNBITS_SITE_TITLE, POOL_IDENTIFIER, POOL_SIGNATURE, init log messages) while keeping
@@ -1050,7 +1078,10 @@ export function transpileCompose(params: {
       svc.stdinOpen = raw.stdin_open;
     }
 
-    if (typeof raw.read_only === "boolean") {
+    const hasTmpfs =
+      (Array.isArray(raw.tmpfs) && raw.tmpfs.length > 0) ||
+      (typeof raw.tmpfs === "string" && raw.tmpfs.trim().length > 0);
+    if (typeof raw.read_only === "boolean" && !(raw.read_only && hasTmpfs)) {
       svc.readOnly = raw.read_only;
     }
 
@@ -1075,7 +1106,7 @@ export function transpileCompose(params: {
 
     if (typeof raw.entrypoint === "string" && raw.entrypoint.trim()) {
       svc.entrypoint = transformString(raw.entrypoint.trim());
-    } else if (Array.isArray(raw.entrypoint) && raw.entrypoint.length > 0) {
+    } else if (Array.isArray(raw.entrypoint)) {
       svc.entrypoint = raw.entrypoint.map((e: any) => transformString(String(e)));
     }
 
@@ -1227,8 +1258,8 @@ export function transpileCompose(params: {
           transformedEnv.push({ key: entry.key, value: `\${${formVar}:-${defaultHosts}}` });
           continue;
         } else if (
-          // Only rewrite bare service or container name if the env variable key explicitly represents a host or IP
-          /^(?:HOST|PGHOST|.*_(?:HOST|IP))$/i.test(entry.key) &&
+          // Only rewrite bare service or container name if the env variable key explicitly represents a host, IP, seed, address, or server
+          /^(?:HOST|PGHOST|.*_(?:HOST|IP|SEEDS|ADDR|SERVER))$/i.test(entry.key) &&
           (containerNameMap[trimmed] || (serviceRenameMap[trimmed] && serviceRenameMap[trimmed] !== trimmed))
         ) {
           rawVal = containerNameMap[trimmed] || serviceRenameMap[trimmed];
@@ -1446,8 +1477,17 @@ export function transpileCompose(params: {
         testStr = transformString(raw.healthcheck.test.trim());
       } else if (Array.isArray(raw.healthcheck.test)) {
         const arr = raw.healthcheck.test.map((x: any) => String(x));
-        if (arr[0] === "CMD-SHELL" || arr[0] === "CMD") {
+        if (arr[0] === "CMD-SHELL") {
           testStr = transformString(arr.slice(1).join(" ").trim());
+        } else if (arr[0] === "CMD") {
+          const quotedArgs = arr.slice(1).map((part: string) => {
+            const transformed = transformString(part);
+            if (transformed === "" || /[^A-Za-z0-9_./:=?@%+,^~-]/.test(transformed)) {
+              return `'${transformed.replace(/'/g, "'\\''")}'`;
+            }
+            return transformed;
+          });
+          testStr = quotedArgs.join(" ").trim();
         } else if (arr[0] === "NONE") {
           testStr = "";
         } else {
@@ -1661,9 +1701,9 @@ export function transpileCompose(params: {
     transpiledServices[0].addToMainNetwork = true;
   }
 
-  // Ensure non-root storage/database containers (e.g. pgsty/silo, timescale/timescaledb-ha, baked-in UID 1000 apps) have 1000:1000 ownership on mounted directories
+  // Ensure non-root storage/database containers (e.g. pgsty/silo, timescale/timescaledb-ha, elasticsearch, baked-in UID 1000 apps) have 1000:1000 ownership on mounted directories
   const NON_ROOT_STORAGE_IMAGE_RE =
-    /(?:^|\/)(?:pgsty\/silo|timescale\/timescaledb-ha|block\/buzz|endurain-project\/endurain|satsale\/satsale|cryptoadvance\/specter-desktop|vulpemventures\/oceand|tdex-network\/tdexd|ibz\/usocial|aivm23\/valorgrid)(?::|$)/i;
+    /(?:^|\/)(?:pgsty\/silo|timescale\/timescaledb-ha|elasticsearch|elastic\/elasticsearch|elastic\/kibana|block\/buzz|endurain-project\/endurain|satsale\/satsale|cryptoadvance\/specter-desktop|vulpemventures\/oceand|tdex-network\/tdexd|ibz\/usocial|aivm23\/valorgrid)(?::|$)/i;
   const EXTENSIONLESS_CONFIG_NAMES = new Set(["torrc", "Caddyfile", "Dockerfile", "Procfile"]);
   const hasExistingInit = transpiledServices.some(
     (s) =>

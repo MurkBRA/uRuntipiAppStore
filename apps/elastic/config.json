@@ -1,0 +1,63 @@
+{
+  "name": "Elastic",
+  "available": true,
+  "port": 5601,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "elastic",
+  "description": "Elastic is the home of Elasticsearch and Kibana. Elasticsearch stores and searches your logs, metrics and other data. Kibana is the web interface where you explore that data, build dashboards and investigate security events.",
+  "tipi_version": 1,
+  "version": "9.6.0",
+  "categories": [
+    "network",
+    "security"
+  ],
+  "short_desc": "Search, logs and security monitoring with Elasticsearch and Kibana",
+  "author": "Elastic",
+  "source": "https://github.com/elastic/elasticsearch",
+  "website": "https://www.elastic.co",
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Elastic kibana password",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_ELASTIC_KIBANA_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Elastic saved objects key",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_ELASTIC_SAVED_OBJECTS_KEY"
+    },
+    {
+      "type": "random",
+      "label": "Elastic session key",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_ELASTIC_SESSION_KEY"
+    },
+    {
+      "type": "random",
+      "label": "Elastic reporting key",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_ELASTIC_REPORTING_KEY"
+    },
+    {
+      "type": "random",
+      "label": "Elastic password",
+      "min": 32,
+      "env_variable": "APP_PASSWORD"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1798642704079,
+  "updated_at": 1798642764079,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

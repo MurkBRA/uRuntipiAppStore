@@ -1,5 +1,30 @@
 services:
   openthread-border-router:
+    image: caddy:2.11.9-alpine
+    user: ${APP_CONTAINER_USER:-1000:1000}
+    volumes:
+      - ${APP_DATA_DIR}/data/Caddyfile:/etc/caddy/Caddyfile:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    x-runtipi:
+      internal_port: 8080
+      is_main: true
+  openthread-border-router-setup:
+    image: python:3.12-alpine
+    command:
+      - python3
+      - /app/server.py
+    volumes:
+      - ${APP_DATA_DIR}/data/server.py:/app/server.py:ro
+      - ${APP_DATA_DIR}/data:/data
+      - /dev:/dev:ro
+    environment:
+      - SETUP_HOST=0.0.0.0
+      - SETUP_PORT=17586
+      - OTBR_REST_PORT=8083
+    network_mode: host
+    stop_grace_period: 10s
+  openthread-border-router-server:
     image: ghcr.io/ownbee/hass-otbr-docker:v0.5.0
     entrypoint:
       - /bin/bash
@@ -31,8 +56,8 @@ services:
         # Record the settings we are launching with so the wizard can tell when
         # the live border router matches the saved config (vs. a pending restart).
         cat "$$SETTINGS" > /data/.applied 2>/dev/null || true
-        find / -type f -name app.js -path '*frontend/res/js/*' 2>/dev/null \
-          | xargs -r sed -i "s/restServerPort = '8081'/restServerPort = '$${OTBR_REST_PORT:-8081}'/"
+        # Keep dashboard API calls on the same authenticated origin over HTTP and HTTPS.
+        sed -i 's/ipAddr = formatRestAddr(.*);/ipAddr = window.location.host;/' /opt/otbr-*/share/otbr-web/frontend/res/js/app.js
         # s6-overlay must run as PID 1, so exec it. A background watcher restarts
         # the container when settings change: it asks s6 to shut down with a
         # non-zero exit code (via s6's container-results file), which restart:
@@ -54,29 +79,14 @@ services:
       - ${APP_DATA_DIR}/data:/data
       - /dev:/dev
     environment:
+      - OTBR_WEB=1
+      - OTBR_WEB_INTERFACE=0.0.0.0
       - OTBR_WEB_PORT=7587
       - OTBR_REST_PORT=8083
     depends_on:
       - openthread-border-router-setup
+    network_mode: host
     privileged: true
     stop_grace_period: 1m
-    x-runtipi:
-      internal_port: 7586
-      is_main: true
-  openthread-border-router-setup:
-    image: python:3.12-alpine
-    command:
-      - python3
-      - /app/server.py
-    volumes:
-      - ${APP_DATA_DIR}/data/server.py:/app/server.py:ro
-      - ${APP_DATA_DIR}/data:/data
-      - /dev:/dev:ro
-    environment:
-      - SETUP_PORT=7586
-      - OTBR_WEB_PORT=7587
-      - OTBR_REST_PORT=8083
-    network_mode: host
-    stop_grace_period: 10s
 x-runtipi:
   schema_version: 2

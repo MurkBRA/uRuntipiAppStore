@@ -505,6 +505,7 @@ export async function runSync(options: SyncRunOptions = {}) {
         const transpiled = transpileCompose({
           appId,
           appName: String(manifest.name || appId),
+          appVersion: manifest.version !== undefined ? String(manifest.version) : undefined,
           manifestPort: Number(manifest.port) || allocatedPort,
           allocatedPort,
           umbrelCompose,
@@ -563,6 +564,7 @@ export async function runSync(options: SyncRunOptions = {}) {
             referencedTemplates: transpiled.referencedTemplates,
             knownExternalAppIds,
             containerNameMap: transpiled.containerNameMap,
+            allocatedPort,
           });
 
           const hasExistingApp = !isNew && fs.existsSync(existingConfigPath) && fs.existsSync(existingLogoPath);

@@ -1,0 +1,18 @@
+{
+    admin off
+}
+
+:8080 {
+    handle_path /dashboard/* {
+        reverse_proxy host.docker.internal:7587
+    }
+
+    # The dashboard uses same-origin API calls over HTTP and HTTPS.
+    handle /api/* {
+        reverse_proxy host.docker.internal:8083
+    }
+
+    handle {
+        reverse_proxy host.docker.internal:17586
+    }
+}

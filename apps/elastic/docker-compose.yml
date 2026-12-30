@@ -1,0 +1,109 @@
+services:
+  elastic:
+    image: elastic/kibana:9.6.0
+    volumes:
+      - ${APP_DATA_DIR}/data/kibana:/usr/share/kibana/data
+      - ${APP_DATA_DIR}/data/kibana.yml:/usr/share/kibana/config/kibana.yml:ro
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elastic-elasticsearch:9200
+      - ELASTICSEARCH_USERNAME=kibana_system
+      - ELASTICSEARCH_PASSWORD=${APP_ELASTIC_KIBANA_PASSWORD}
+      - XPACK_SECURITY_ENCRYPTIONKEY=${APP_ELASTIC_SESSION_KEY}
+      - XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY=${APP_ELASTIC_SAVED_OBJECTS_KEY}
+      - XPACK_REPORTING_ENCRYPTIONKEY=${APP_ELASTIC_REPORTING_KEY}
+    depends_on:
+      elastic-setup:
+        condition: service_completed_successfully
+      elastic-init-permissions:
+        condition: service_healthy
+    healthcheck:
+      test: curl -s -I http://localhost:5601 | grep -q 'HTTP/1.1 302 Found'
+      interval: 10s
+      timeout: 10s
+      retries: 60
+    x-runtipi:
+      internal_port: 5601
+      is_main: true
+  elastic-elasticsearch:
+    image: elastic/elasticsearch:9.6.0
+    ports:
+      - 9200:9200/tcp
+    volumes:
+      - ${APP_DATA_DIR}/data/elasticsearch:/usr/share/elasticsearch/data
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=true
+      - ELASTIC_PASSWORD=${APP_PASSWORD}
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+      - node.store.allow_mmap=false
+    depends_on:
+      elastic-init-permissions:
+        condition: service_healthy
+    healthcheck:
+      test: curl -s http://localhost:9200 | grep -q 'missing authentication credentials'
+      interval: 10s
+      timeout: 10s
+      retries: 60
+  elastic-setup:
+    image: elastic/elasticsearch:9.6.0
+    entrypoint:
+      - /bin/bash
+      - '-c'
+      - |
+        set -eo pipefail
+        es=http://elastic-elasticsearch:9200
+        # Each step only runs until it has succeeded once, so this still passes after you change the elastic password.
+        # --retry: on first start Elasticsearch can answer 503 for a few seconds after its health check passes.
+        curl -fs -o /dev/null -u "kibana_system:$$KIBANA_PASSWORD" "$$es/_security/_authenticate" || curl -fsS --retry 10 --retry-delay 3 -u "elastic:$$ELASTIC_PASSWORD" -X POST -H "Content-Type: application/json" -d "{\"password\":\"$$KIBANA_PASSWORD\"}" "$$es/_security/user/kibana_system/_password"
+        [ -s /setup/fleet-server-token ] || curl -fsS --retry 10 --retry-delay 3 -u "elastic:$$ELASTIC_PASSWORD" -X POST "$$es/_security/service/elastic/fleet-server/credential/token" | grep -o '"value":"[^"]*"' | cut -d '"' -f 4 | tr -d '\n' > /setup/fleet-server-token
+    volumes:
+      - ${APP_DATA_DIR}/data/setup:/setup
+    environment:
+      - ELASTIC_PASSWORD=${APP_PASSWORD}
+      - KIBANA_PASSWORD=${APP_ELASTIC_KIBANA_PASSWORD}
+    depends_on:
+      elastic-elasticsearch:
+        condition: service_healthy
+      elastic-init-permissions:
+        condition: service_healthy
+    restart: 'no'
+  elastic-fleet-server:
+    image: elastic/elastic-agent:9.6.0
+    hostname: fleet-server
+    ports:
+      - 8220:8220/tcp
+    volumes:
+      - ${APP_DATA_DIR}/data/fleet-server:/state
+      - ${APP_DATA_DIR}/data/setup:/setup:ro
+    environment:
+      - FLEET_SERVER_ENABLE=1
+      - FLEET_SERVER_ELASTICSEARCH_HOST=http://elastic-elasticsearch:9200
+      - FLEET_SERVER_SERVICE_TOKEN_PATH=/setup/fleet-server-token
+      - FLEET_SERVER_POLICY_ID=fleet-server-policy
+      - STATE_PATH=/state
+    depends_on:
+      elastic:
+        condition: service_healthy
+    extra_hosts:
+      - host.docker.internal:host-gateway
+  elastic-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'rm -f /tmp/.init-done && mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-1) && mkdir -p /target-2 && ([ "$$(stat -c ''%u'' /target-2 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-2) && touch /tmp/.init-done || exit 1; trap ''exit 0'' TERM INT; while :; do sleep 3600 & wait $$!; done'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/kibana:/target-0
+      - ${APP_DATA_DIR}/data/elasticsearch:/target-1
+      - ${APP_DATA_DIR}/data/setup:/target-2
+    healthcheck:
+      test: test -f /tmp/.init-done
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 1s
+      start_interval: 1s
+x-runtipi:
+  schema_version: 2

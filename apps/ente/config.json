@@ -1,0 +1,76 @@
+{
+  "name": "Ente Photos",
+  "available": true,
+  "port": 4280,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "ente",
+  "description": "Ente Photos automatically backs up the photos and videos on your phone and computer, and lets you browse them, organize them into albums and share them with your household. Everything is encrypted on your device before it is stored, and search and face recognition run in Ente's apps on your own devices. There is no storage limit other than the free space on your Runtipi.",
+  "tipi_version": 3,
+  "version": "b8e87d0",
+  "categories": [
+    "utilities",
+    "data"
+  ],
+  "short_desc": "Automatic backup for your photos and videos",
+  "author": "Ente",
+  "source": "https://github.com/ente/ente",
+  "website": "https://ente.com",
+  "uid": 1000,
+  "gid": 1000,
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Ente Photos ente db password",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_ENTE_DB_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Ente Photos ente storage password",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_ENTE_STORAGE_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Ente Photos ente encryption key",
+      "min": 32,
+      "encoding": "base64",
+      "env_variable": "APP_ENTE_ENCRYPTION_KEY"
+    },
+    {
+      "type": "random",
+      "label": "Ente Photos ente hash key",
+      "min": 64,
+      "encoding": "base64",
+      "env_variable": "APP_ENTE_HASH_KEY"
+    },
+    {
+      "type": "random",
+      "label": "Ente Photos ente jwt secret",
+      "min": 32,
+      "encoding": "base64",
+      "env_variable": "APP_ENTE_JWT_SECRET"
+    },
+    {
+      "type": "text",
+      "label": "Container User (UID:GID)",
+      "hint": "Process user and group ID (UID:GID). Keep 1000:1000 unless custom host permissions are required.",
+      "required": false,
+      "default": "1000:1000",
+      "regex": "^[0-9]+(:[0-9]+)?$",
+      "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
+      "env_variable": "APP_CONTAINER_USER"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1798642707040,
+  "updated_at": 1798642930430,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

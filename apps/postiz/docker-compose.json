@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "postiz",
+      "image": "ghcr.io/gitroomhq/postiz-app:v2.31.0",
+      "isMain": true,
+      "internalPort": 5000,
+      "command": [
+        "sh",
+        "-ec",
+        "node /opt/umbrel/nginx.cjs > /run/postiz-nginx.conf\nnginx -c /run/postiz-nginx.conf\n./node_modules/.bin/prisma db push --schema ./libraries/nestjs-libraries/src/database/prisma/schema.prisma\nexec pm2-runtime /opt/umbrel/ecosystem.config.js\n"
+      ],
+      "environment": [
+        {
+          "key": "POSTIZ_LAN_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "JWT_SECRET",
+          "value": "${APP_SEED}"
+        },
+        {
+          "key": "DATABASE_URL",
+          "value": "postgresql://postiz:${APP_POSTIZ_DB_PASSWORD}@postiz-postgres:5432/postiz"
+        },
+        {
+          "key": "REDIS_URL",
+          "value": "redis://postiz-redis:6379"
+        },
+        {
+          "key": "TEMPORAL_ADDRESS",
+          "value": "postiz-temporal:7233"
+        },
+        {
+          "key": "TEMPORAL_NAMESPACE",
+          "value": "default"
+        },
+        {
+          "key": "BACKEND_INTERNAL_URL",
+          "value": "http://127.0.0.1:3000"
+        },
+        {
+          "key": "IS_GENERAL",
+          "value": "true"
+        },
+        {
+          "key": "STORAGE_PROVIDER",
+          "value": "local"
+        },
+        {
+          "key": "UPLOAD_DIRECTORY",
+          "value": "/uploads"
+        },
+        {
+          "key": "NEXT_PUBLIC_UPLOAD_DIRECTORY",
+          "value": "/uploads"
+        },
+        {
+          "key": "NEXT_PUBLIC_UPLOAD_STATIC_DIRECTORY",
+          "value": "/uploads"
+        },
+        {
+          "key": "RUN_CRON",
+          "value": "true"
+        },
+        {
+          "key": "API_LIMIT",
+          "value": "90"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/postiz/config",
+          "containerPath": "/config"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/postiz/uploads",
+          "containerPath": "/uploads"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/ecosystem.config.js",
+          "containerPath": "/opt/umbrel/ecosystem.config.js",
+          "readOnly": true
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/launch.html",
+          "containerPath": "/opt/umbrel/launch.html",
+          "readOnly": true
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/nginx.cjs",
+          "containerPath": "/opt/umbrel/nginx.cjs",
+          "readOnly": true
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/origin.cjs",
+          "containerPath": "/opt/umbrel/origin.cjs",
+          "readOnly": true
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/umbrel-https.js",
+          "containerPath": "/opt/umbrel/umbrel-https.js",
+          "readOnly": true
+        }
+      ],
+      "healthCheck": {
+        "test": "node -e 'Promise.all([\n  ['\\''http://127.0.0.1:5000/auth/login'\\''],\n  ['\\''http://127.0.0.1:5000/api/auth/can-register'\\'', body => typeof body.register === '\\''boolean'\\''],\n  ['\\''http://127.0.0.1:3002/health/status'\\'', body => body.status === '\\''ok'\\'']\n].map(async ([url, validate]) => {\n  const response = await fetch(url, {signal: AbortSignal.timeout(8000)});\n  if (!response.ok || (validate && !validate(await response.json()))) throw Error(url);\n})).catch(() => process.exit(1))'",
+        "interval": "30s",
+        "timeout": "10s",
+        "retries": 5,
+        "startPeriod": "3m"
+      },
+      "dependsOn": {
+        "postiz-postgres": {
+          "condition": "service_healthy"
+        },
+        "postiz-redis": {
+          "condition": "service_healthy"
+        },
+        "postiz-temporal": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "postiz-postgres",
+      "image": "postgres:17-alpine",
+      "environment": [
+        {
+          "key": "POSTGRES_USER",
+          "value": "postiz"
+        },
+        {
+          "key": "POSTGRES_PASSWORD",
+          "value": "${APP_POSTIZ_DB_PASSWORD}"
+        },
+        {
+          "key": "POSTGRES_DB",
+          "value": "postiz"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/postgres",
+          "containerPath": "/var/lib/postgresql/data"
+        }
+      ],
+      "healthCheck": {
+        "test": "pg_isready -U postiz -d postiz",
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 10
+      }
+    },
+    {
+      "name": "postiz-redis",
+      "image": "redis:7.2-alpine",
+      "command": [
+        "redis-server",
+        "--appendonly",
+        "yes"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/redis",
+          "containerPath": "/data"
+        }
+      ],
+      "healthCheck": {
+        "test": "redis-cli ping | grep -q PONG",
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 10
+      }
+    },
+    {
+      "name": "postiz-temporal-elasticsearch",
+      "image": "elasticsearch:7.17.27",
+      "environment": [
+        {
+          "key": "discovery.type",
+          "value": "single-node"
+        },
+        {
+          "key": "xpack.security.enabled",
+          "value": "false"
+        },
+        {
+          "key": "node.store.allow_mmap",
+          "value": "false"
+        },
+        {
+          "key": "ingest.geoip.downloader.enabled",
+          "value": "false"
+        },
+        {
+          "key": "ES_JAVA_OPTS",
+          "value": "-Xms256m -Xmx256m"
+        },
+        {
+          "key": "cluster.routing.allocation.disk.watermark.low",
+          "value": "512mb"
+        },
+        {
+          "key": "cluster.routing.allocation.disk.watermark.high",
+          "value": "256mb"
+        },
+        {
+          "key": "cluster.routing.allocation.disk.watermark.flood_stage",
+          "value": "128mb"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/temporal/elasticsearch",
+          "containerPath": "/usr/share/elasticsearch/data"
+        }
+      ],
+      "healthCheck": {
+        "test": "curl -fsS 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s'",
+        "interval": "10s",
+        "timeout": "10s",
+        "retries": 12,
+        "startPeriod": "60s"
+      },
+      "dependsOn": {
+        "postiz-init-permissions": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "postiz-temporal-postgres",
+      "image": "postgres:16-alpine",
+      "environment": [
+        {
+          "key": "POSTGRES_USER",
+          "value": "temporal"
+        },
+        {
+          "key": "POSTGRES_PASSWORD",
+          "value": "${APP_POSTIZ_TEMPORAL_DB_PASSWORD}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/temporal/postgres",
+          "containerPath": "/var/lib/postgresql/data"
+        }
+      ],
+      "healthCheck": {
+        "test": "pg_isready -U temporal",
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 10
+      }
+    },
+    {
+      "name": "postiz-temporal",
+      "image": "temporalio/auto-setup:1.28.1",
+      "environment": [
+        {
+          "key": "DB",
+          "value": "postgres12"
+        },
+        {
+          "key": "DB_PORT",
+          "value": "5432"
+        },
+        {
+          "key": "POSTGRES_USER",
+          "value": "temporal"
+        },
+        {
+          "key": "POSTGRES_PWD",
+          "value": "${APP_POSTIZ_TEMPORAL_DB_PASSWORD}"
+        },
+        {
+          "key": "POSTGRES_SEEDS",
+          "value": "postiz-temporal-postgres"
+        },
+        {
+          "key": "DYNAMIC_CONFIG_FILE_PATH",
+          "value": "config/dynamicconfig/development-sql.yaml"
+        },
+        {
+          "key": "ENABLE_ES",
+          "value": "true"
+        },
+        {
+          "key": "ES_SEEDS",
+          "value": "postiz-temporal-elasticsearch"
+        },
+        {
+          "key": "ES_VERSION",
+          "value": "v7"
+        },
+        {
+          "key": "TEMPORAL_NAMESPACE",
+          "value": "default"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/development-sql.yaml",
+          "containerPath": "/etc/temporal/config/dynamicconfig/development-sql.yaml",
+          "readOnly": true
+        }
+      ],
+      "healthCheck": {
+        "test": "temporal operator cluster health --address postiz-temporal:7233",
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 15,
+        "startPeriod": "45s"
+      },
+      "dependsOn": {
+        "postiz-temporal-postgres": {
+          "condition": "service_healthy"
+        },
+        "postiz-temporal-elasticsearch": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "postiz-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "rm -f /tmp/.init-done && mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo 1000:1000 | cut -d: -f1)\" ] || chown -R 1000:1000 /target-0) && touch /tmp/.init-done || exit 1; trap 'exit 0' TERM INT; while :; do sleep 3600 & wait $$!; done"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/temporal/elasticsearch",
+          "containerPath": "/target-0"
+        }
+      ],
+      "healthCheck": {
+        "test": "test -f /tmp/.init-done",
+        "interval": "30s",
+        "timeout": "5s",
+        "retries": 3,
+        "startPeriod": "1s",
+        "startInterval": "1s"
+      }
+    }
+  ]
+}

@@ -1,57 +1,131 @@
 services:
   wazuh:
-    image: wazuh/wazuh-dashboard:4.14.11
+    image: wazuh/wazuh-dashboard:5.0.0
     hostname: wazuh.dashboard
     volumes:
-      - ${APP_DATA_DIR}/data/dashboard/config:/usr/share/wazuh-dashboard/data/wazuh/config
-      - ${APP_DATA_DIR}/data/dashboard/custom:/usr/share/wazuh-dashboard/plugins/wazuh/public/assets/custom
-      - ${APP_DATA_DIR}/data/certs:/usr/share/wazuh-dashboard/certs:ro
-      - ${APP_DATA_DIR}/data/opensearch_dashboards.yml:/usr/share/wazuh-dashboard/config/opensearch_dashboards.yml:ro
+      - ${APP_DATA_DIR}/data/v5/dashboard/config:/usr/share/wazuh-dashboard/config
+      - ${APP_DATA_DIR}/data/v5/dashboard/custom:/usr/share/wazuh-dashboard/plugins/wazuh/public/assets/custom
     environment:
-      - WAZUH_API_URL=https://wazuh-wazuh.manager
-      - DASHBOARD_USERNAME=kibanaserver
-      - DASHBOARD_PASSWORD=Tipi.${APP_WAZUH_DASHBOARD_PASSWORD}
-      - API_USERNAME=wazuh-wui
-      - API_PASSWORD=Tipi.${APP_WAZUH_API_PASSWORD}
+      - SERVER_HOST=0.0.0.0
+      - SERVER_PORT=5601
+      - SERVER_SSL_ENABLED=false
+      - OPENSEARCH_HOSTS=https://wazuh.indexer:9200
+      - WAZUH_API_URL=https://wazuh.manager
+      - WAZUH_INDEXER_KIBANASERVER_PASSWORD=${APP_WAZUH_DASHBOARD_PASSWORD}
+      - WAZUH_MANAGER_WUI_PASSWORD=${APP_WAZUH_WUI_PASSWORD}
     depends_on:
+      wazuh-wazuh.dashboard-init:
+        condition: service_completed_successfully
       wazuh-wazuh.indexer-users:
         condition: service_completed_successfully
-      wazuh-wazuh.manager:
-        condition: service_started
+      wazuh.manager:
+        condition: service_healthy
+    healthcheck:
+      test: curl -fs -o /dev/null http://localhost:5601/app/login
+      interval: 20s
+      timeout: 10s
+      retries: 15
+      start_period: 60s
     x-runtipi:
       internal_port: 5601
       is_main: true
-  wazuh-wazuh.certs-generator:
-    image: wazuh/wazuh-certs-generator:0.0.5
-    command:
-      - ([ -f /certificates/root-ca.pem ] || /entrypoint.sh) && mkdir -p /dashboard-data/config /dashboard-data/custom && chown -R 1000:1000 /certificates /indexer-data /dashboard-data && chmod -R a+rX /certificates
+  wazuh-wazuh.prepare:
+    image: wazuh/wazuh-manager:5.0.0
     entrypoint:
-      - /bin/sh
-      - '-c'
-    user: '0:0'
+      - /bin/bash
+      - '-ec'
+      - |
+        set -o pipefail
+        umask 077
+        mkdir -p /state/ca /state/certs/indexer /state/certs/dashboard /state/manager/etc /state/indexer
+        chown 0:0 /state/ca
+        chmod 700 /state/ca
+        if [ ! -f /state/manager/etc/wazuh-manager.conf ]; then
+          cp -a /var/wazuh-manager/data_tmp/permanent/etc/wazuh-manager/. /state/manager/etc/
+        fi
+        mkdir -p /state/manager/etc/ca /state/manager/etc/certs /state/manager/data
+        if [ -z "$$(find /state/manager/data -mindepth 1 -print -quit)" ]; then
+          cp -a /var/wazuh-manager/data/. /state/manager/data/
+        fi
+        if [ ! -f /state/ca/root-ca.pem ]; then
+          openssl req -x509 -newkey rsa:3072 -nodes -sha256 -days 3650 \
+            -subj '/C=US/L=California/O=Wazuh/OU=Wazuh/CN=Runtipi Wazuh CA' \
+            -keyout /state/ca/root-ca-key.pem -out /state/ca/root-ca.pem
+        fi
+        issue() {
+          local name="$$1" directory="$$2" filename="$$3" san="$$4"
+          if [ ! -f "$$directory/$$filename.pem" ]; then
+            openssl req -new -newkey rsa:3072 -nodes \
+              -subj "/C=US/L=California/O=Wazuh/OU=Wazuh/CN=$$name" \
+              -keyout "$$directory/$$filename-key.pem" -out /state/ca/request.csr
+            printf 'basicConstraints=CA:FALSE\nkeyUsage=digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth,clientAuth\nsubjectAltName=%s\n' "$$san" > /state/ca/extensions
+            openssl x509 -req -sha256 -days 3650 -in /state/ca/request.csr \
+              -CA /state/ca/root-ca.pem -CAkey /state/ca/root-ca-key.pem -CAcreateserial \
+              -extfile /state/ca/extensions -out "$$directory/$$filename.pem"
+          fi
+          chown 0:101 "$$directory/$$filename.pem" "$$directory/$$filename-key.pem"
+          chmod 640 "$$directory/$$filename.pem" "$$directory/$$filename-key.pem"
+        }
+        issue wazuh.indexer /state/certs/indexer indexer 'DNS:wazuh.indexer,DNS:localhost,IP:127.0.0.1'
+        issue admin /state/certs/indexer admin 'DNS:admin'
+        issue wazuh.dashboard /state/certs/dashboard dashboard 'DNS:wazuh.dashboard,DNS:localhost,IP:127.0.0.1'
+        issue wazuh.manager /state/manager/etc/certs apid 'DNS:wazuh.manager,DNS:localhost,IP:127.0.0.1'
+        # Agents must reach the manager by a name or IP in this certificate,
+        # so reissue it whenever the Runtipi's addresses change.
+        remoted_san="DNS:wazuh.manager,DNS:localhost,IP:127.0.0.1"; [ -n "$$WAZUH_DOMAIN_NAME" ] && remoted_san="$$remoted_san,DNS:$$WAZUH_DOMAIN_NAME"; [ -n "$$WAZUH_HOSTNAME" ] && [ "$$WAZUH_HOSTNAME" != "$$WAZUH_DOMAIN_NAME" ] && remoted_san="$$remoted_san,DNS:$$WAZUH_HOSTNAME"
+        for ip in $$LOCAL_IPS; do
+          if [[ "$$ip" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$$ ]]; then remoted_san="$$remoted_san,IP:$$ip"; fi
+        done
+        if [ "$$(cat /state/manager/etc/certs/remoted.san 2>/dev/null)" != "$$remoted_san" ]; then
+          rm -f /state/manager/etc/certs/remoted.pem /state/manager/etc/certs/remoted-key.pem
+        fi
+        issue wazuh.manager /state/manager/etc/certs remoted "$$remoted_san"
+        printf '%s' "$$remoted_san" > /state/manager/etc/certs/remoted.san
+        for target in /state/certs/indexer/root-ca.pem /state/certs/dashboard/indexer-ca.pem /state/certs/dashboard/manager-ca.pem /state/manager/etc/ca/root-ca.pem /state/manager/etc/certs/root-ca.pem /state/manager/etc/certs/indexer-ca.pem; do
+          install -o 0 -g 101 -m 640 /state/ca/root-ca.pem "$$target"
+        done
+        chmod 750 /state/certs/indexer /state/certs/dashboard /state/manager/etc/certs
+        chown 0:101 /state/certs/indexer /state/certs/dashboard /state/manager/etc/certs
+        chown 0:0 /state/manager/etc/ca /state/manager/etc/ca/root-ca.pem
+        chmod 700 /state/manager/etc/ca
+        chmod 600 /state/manager/etc/ca/root-ca.pem
+        chown 101:101 /state/indexer
+        chmod 750 /state/indexer
+        rm -f /state/ca/request.csr /state/ca/extensions
+        echo 'Fresh Wazuh 5 storage and certificates prepared.'
     volumes:
-      - ${APP_DATA_DIR}/data/certs:/certificates
-      - ${APP_DATA_DIR}/data/certs.yml:/config/certs.yml:ro
-      - ${APP_DATA_DIR}/data/indexer:/indexer-data
-      - ${APP_DATA_DIR}/data/dashboard:/dashboard-data
+      - ${APP_DATA_DIR}/data/v5:/state
     environment:
-      - CERT_TOOL_VERSION=4.14
+      - WAZUH_DOMAIN_NAME=${APP_DOMAIN}
+      - WAZUH_HOSTNAME=${LOCAL_DOMAIN}
+      - LOCAL_IPS=${INTERNAL_IP}
     restart: 'no'
-  wazuh-wazuh.indexer:
-    image: wazuh/wazuh-indexer:4.14.11
+  wazuh.indexer:
+    image: wazuh/wazuh-indexer:5.0.0
     hostname: wazuh.indexer
     volumes:
-      - ${APP_DATA_DIR}/data/indexer:/var/lib/wazuh-indexer
-      - ${APP_DATA_DIR}/data/certs:/usr/share/wazuh-indexer/config/certs:ro
-      - ${APP_DATA_DIR}/data/opensearch.yml:/usr/share/wazuh-indexer/config/opensearch.yml:ro
-      - ${APP_DATA_DIR}/data/internal_users.yml:/usr/share/wazuh-indexer/config/opensearch-security/internal_users.yml:ro
+      - ${APP_DATA_DIR}/data/v5/indexer:/var/lib/wazuh-indexer
+      - ${APP_DATA_DIR}/data/v5/certs/indexer:/usr/share/wazuh-indexer/config/certs:ro
     environment:
-      - OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g
+      - OPENSEARCH_JAVA_OPTS=-Xms2g -Xmx2g
+      - node.store.allow_mmap=false
+      - cluster.routing.allocation.disk.threshold_enabled=false
+      - bootstrap.memory_lock=true
+      - network.host=0.0.0.0
+      - node.name=wazuh.indexer
+      - cluster.initial_cluster_manager_nodes=wazuh.indexer
+      - discovery.seed_hosts=wazuh.indexer
+      - node.max_local_storage_nodes=1
+      - plugins.security.allow_default_init_securityindex=true
+      - NODES_DN=CN=wazuh.indexer,OU=Wazuh,O=Wazuh,L=California,C=US
+      - WAZUH_INDEXER_ADMIN_PASSWORD=${APP_WAZUH_BOOTSTRAP_PASSWORD}
+      - WAZUH_INDEXER_KIBANASERVER_PASSWORD=${APP_WAZUH_DASHBOARD_PASSWORD}
+      - WAZUH_INDEXER_MANAGER_PASSWORD=${APP_WAZUH_INDEXER_MANAGER_PASSWORD}
     depends_on:
-      wazuh-wazuh.certs-generator:
+      wazuh-wazuh.prepare:
         condition: service_completed_successfully
     healthcheck:
-      test: curl -fks --cert config/certs/admin.pem --key config/certs/admin-key.pem https://localhost:9200/_cluster/health
+      test: curl -fks https://localhost:9200/_plugins/_security/health | grep -q '"status":"UP"'
       interval: 20s
       timeout: 10s
       retries: 15
@@ -64,7 +138,7 @@ services:
         soft: 65536
         hard: 65536
   wazuh-wazuh.indexer-users:
-    image: wazuh/wazuh-indexer:4.14.11
+    image: wazuh/wazuh-indexer:5.0.0
     entrypoint:
       - /bin/bash
       - '-c'
@@ -73,7 +147,7 @@ services:
         put_user() {
           local i
           for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
-            if curl -fsS --cacert /certs/root-ca.pem --cert /certs/admin.pem --key /certs/admin-key.pem -X PUT -H "Content-Type: application/json" -d "$$2" "https://wazuh-wazuh.indexer:9200/_plugins/_security/api/internalusers/$$1"; then
+            if curl -fsS --cacert /certs/root-ca.pem --cert /certs/admin.pem --key /certs/admin-key.pem -X PUT -H "Content-Type: application/json" -d "$$2" "https://wazuh.indexer:9200/_plugins/_security/api/internalusers/$$1"; then
               echo
               return 0
             fi
@@ -82,59 +156,45 @@ services:
           return 1
         }
         put_user admin "{\"password\": \"$$ADMIN_PASSWORD\", \"backend_roles\": [\"admin\"]}"
-        put_user kibanaserver "{\"password\": \"$$DASHBOARD_PASSWORD\"}"
     volumes:
-      - ${APP_DATA_DIR}/data/certs:/certs:ro
+      - ${APP_DATA_DIR}/data/v5/certs/indexer:/certs:ro
     environment:
       - ADMIN_PASSWORD=Tipi.${APP_PASSWORD}
-      - DASHBOARD_PASSWORD=Tipi.${APP_WAZUH_DASHBOARD_PASSWORD}
     depends_on:
-      wazuh-wazuh.indexer:
+      wazuh.indexer:
         condition: service_healthy
     restart: 'no'
-  wazuh-wazuh.manager:
-    image: wazuh/wazuh-manager:4.14.11
-    entrypoint:
-      - /bin/bash
-      - '-c'
-      - |
-        if [ -e /var/ossec/etc/ossec.conf ]; then
-          rm -rf /wazuh-config-mount
-        else
-          mkdir -p /wazuh-config-mount/etc && cp /wazuh-default/ossec.conf /wazuh-config-mount/etc/ossec.conf
-        fi
-        exec /init
+  wazuh.manager:
+    image: wazuh/wazuh-manager:5.0.0
     hostname: wazuh.manager
     ports:
       - 1514:1514/tcp
       - 1515:1515/tcp
+      - 1517:1517/tcp
     volumes:
-      - ${APP_DATA_DIR}/data/manager/api-configuration:/var/ossec/api/configuration
-      - ${APP_DATA_DIR}/data/manager/etc:/var/ossec/etc
-      - ${APP_DATA_DIR}/data/manager/logs:/var/ossec/logs
-      - ${APP_DATA_DIR}/data/manager/queue:/var/ossec/queue
-      - ${APP_DATA_DIR}/data/manager/multigroups:/var/ossec/var/multigroups
-      - ${APP_DATA_DIR}/data/manager/integrations:/var/ossec/integrations
-      - ${APP_DATA_DIR}/data/manager/active-response:/var/ossec/active-response/bin
-      - ${APP_DATA_DIR}/data/manager/agentless:/var/ossec/agentless
-      - ${APP_DATA_DIR}/data/manager/wodles:/var/ossec/wodles
-      - ${APP_DATA_DIR}/data/filebeat/etc:/etc/filebeat
-      - ${APP_DATA_DIR}/data/filebeat/var:/var/lib/filebeat
-      - ${APP_DATA_DIR}/data/certs:/etc/wazuh-certs:ro
-      - ${APP_DATA_DIR}/data/ossec.conf:/wazuh-default/ossec.conf:ro
+      - ${APP_DATA_DIR}/data/v5/manager/etc:/etc/wazuh-manager
+      - ${APP_DATA_DIR}/data/v5/manager/api-configuration:/var/wazuh-manager/api/configuration
+      - ${APP_DATA_DIR}/data/v5/manager/logs:/var/wazuh-manager/logs
+      - ${APP_DATA_DIR}/data/v5/manager/queue:/var/wazuh-manager/queue
+      - ${APP_DATA_DIR}/data/v5/manager/multigroups:/var/wazuh-manager/var/multigroups
+      - ${APP_DATA_DIR}/data/v5/manager/data:/var/wazuh-manager/data
     environment:
-      - INDEXER_URL=https://wazuh-wazuh.indexer:9200
-      - INDEXER_USERNAME=admin
-      - INDEXER_PASSWORD=Tipi.${APP_PASSWORD}
-      - FILEBEAT_SSL_VERIFICATION_MODE=full
-      - SSL_CERTIFICATE_AUTHORITIES=/etc/wazuh-certs/root-ca-manager.pem
-      - SSL_CERTIFICATE=/etc/wazuh-certs/wazuh.manager.pem
-      - SSL_KEY=/etc/wazuh-certs/wazuh.manager-key.pem
-      - API_USERNAME=wazuh-wui
-      - API_PASSWORD=Tipi.${APP_WAZUH_API_PASSWORD}
+      - WAZUH_INDEXER_HOSTS=wazuh.indexer:9200
+      - WAZUH_NODE_NAME=manager
+      - WAZUH_CLUSTER_NODES=wazuh.manager
+      - WAZUH_CLUSTER_BIND_ADDR=wazuh.manager
+      - WAZUH_INDEXER_MANAGER_PASSWORD=${APP_WAZUH_INDEXER_MANAGER_PASSWORD}
+      - WAZUH_MANAGER_API_PASSWORD=${APP_WAZUH_API_PASSWORD}
+      - WAZUH_MANAGER_WUI_PASSWORD=${APP_WAZUH_WUI_PASSWORD}
     depends_on:
       wazuh-wazuh.indexer-users:
         condition: service_completed_successfully
+    healthcheck:
+      test: /var/wazuh-manager/bin/wazuh-manager-control status
+      interval: 20s
+      timeout: 10s
+      retries: 15
+      start_period: 60s
     ulimits:
       memlock:
         soft: -1
@@ -142,5 +202,27 @@ services:
       nofile:
         soft: 655360
         hard: 655360
+    stop_grace_period: 120s
+  wazuh-wazuh.dashboard-init:
+    image: wazuh/wazuh-dashboard:5.0.0
+    entrypoint:
+      - /bin/bash
+      - '-ec'
+      - |
+        if [ ! -f /config/opensearch_dashboards.yml ]; then
+          cp -a /usr/share/wazuh-dashboard/config/. /config/
+        fi
+        mkdir -p /config/certs
+        cp /certs/indexer-ca.pem /certs/manager-ca.pem /certs/dashboard.pem /certs/dashboard-key.pem /config/certs/
+        chown 0:101 /config /config/certs /config/opensearch_dashboards.yml /config/certs/*.pem
+        chmod 750 /config /config/certs
+        chmod 640 /config/opensearch_dashboards.yml /config/certs/*.pem
+    volumes:
+      - ${APP_DATA_DIR}/data/v5/dashboard/config:/config
+      - ${APP_DATA_DIR}/data/v5/certs/dashboard:/certs:ro
+    depends_on:
+      wazuh-wazuh.prepare:
+        condition: service_completed_successfully
+    restart: 'no'
 x-runtipi:
   schema_version: 2

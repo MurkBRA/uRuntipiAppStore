@@ -1,0 +1,61 @@
+{
+  "name": "Monize",
+  "available": true,
+  "port": 3663,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "monize",
+  "description": "Monize is a personal finance manager built as a replacement for Microsoft Money and Quicken. It keeps your full financial picture on your own Runtipi: checking and savings accounts, credit cards, loans, mortgages, brokerage accounts, crypto wallets and assets, in any mix of currencies.",
+  "tipi_version": 2,
+  "version": "1.24.3",
+  "categories": [
+    "finance"
+  ],
+  "short_desc": "Track every account, bill and investment in one place",
+  "author": "Ken Lasko",
+  "source": "https://github.com/kenlasko/monize",
+  "website": "https://www.monize.net",
+  "uid": 1000,
+  "gid": 1000,
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Monize postgres password",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_MONIZE_POSTGRES_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Monize jwt secret",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_MONIZE_JWT_SECRET"
+    },
+    {
+      "type": "random",
+      "label": "Monize encryption key",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_MONIZE_ENCRYPTION_KEY"
+    },
+    {
+      "type": "text",
+      "label": "Container User (UID:GID)",
+      "hint": "Process user and group ID (UID:GID). Keep 1000:1000 unless custom host permissions are required.",
+      "required": false,
+      "default": "1000:1000",
+      "regex": "^[0-9]+(:[0-9]+)?$",
+      "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
+      "env_variable": "APP_CONTAINER_USER"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1798642701214,
+  "updated_at": 1798642859946,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

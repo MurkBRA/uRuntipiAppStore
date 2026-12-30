@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "monize",
+      "image": "ghcr.io/kenlasko/monize-frontend:1.24.3",
+      "isMain": true,
+      "internalPort": 3000,
+      "environment": [
+        {
+          "key": "INTERNAL_API_URL",
+          "value": "http://monize-backend:3001"
+        },
+        {
+          "key": "DISABLE_HTTPS_HEADERS",
+          "value": "true"
+        }
+      ],
+      "dependsOn": {
+        "monize-backend": {
+          "condition": "service_healthy"
+        }
+      },
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ]
+    },
+    {
+      "name": "monize-backend",
+      "image": "ghcr.io/kenlasko/monize-backend:1.24.3",
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "environment": [
+        {
+          "key": "PORT",
+          "value": 3001
+        },
+        {
+          "key": "DATABASE_HOST",
+          "value": "monize-postgres"
+        },
+        {
+          "key": "DATABASE_PORT",
+          "value": 5432
+        },
+        {
+          "key": "DATABASE_NAME",
+          "value": "monize"
+        },
+        {
+          "key": "DATABASE_USER",
+          "value": "monize"
+        },
+        {
+          "key": "DATABASE_PASSWORD",
+          "value": "${APP_MONIZE_POSTGRES_PASSWORD}"
+        },
+        {
+          "key": "JWT_SECRET",
+          "value": "${APP_MONIZE_JWT_SECRET}"
+        },
+        {
+          "key": "ENCRYPTION_KEY",
+          "value": "${APP_MONIZE_ENCRYPTION_KEY}"
+        },
+        {
+          "key": "PUBLIC_APP_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "CORS_ORIGIN",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN},http://${LOCAL_DOMAIN}:${APP_PORT},https://${LOCAL_DOMAIN}:${APP_PORT},http://${INTERNAL_IP}:${APP_PORT},http://${APP_DOMAIN}"
+        },
+        {
+          "key": "DISABLE_HTTPS_HEADERS",
+          "value": "true"
+        },
+        {
+          "key": "UPDATE_CHECK_ENABLED",
+          "value": "false"
+        },
+        {
+          "key": "MSN_API_KEY",
+          "value": "0QfOX3Vn51YCzitbLaRkTTBadtWpgTN8NZLW0C1SEM"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/backups",
+          "containerPath": "/data/backups"
+        }
+      ],
+      "healthCheck": {
+        "test": "node -e 'fetch('\\''http://localhost:3001/api/v1/health/live'\\'').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))'",
+        "interval": "30s",
+        "timeout": "10s",
+        "retries": 3,
+        "startPeriod": "40s"
+      },
+      "dependsOn": {
+        "monize-postgres": {
+          "condition": "service_healthy"
+        },
+        "monize-init-permissions": {
+          "condition": "service_healthy"
+        }
+      },
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ]
+    },
+    {
+      "name": "monize-postgres",
+      "image": "postgres:16.16-alpine",
+      "environment": [
+        {
+          "key": "POSTGRES_DB",
+          "value": "monize"
+        },
+        {
+          "key": "POSTGRES_USER",
+          "value": "monize"
+        },
+        {
+          "key": "POSTGRES_PASSWORD",
+          "value": "${APP_MONIZE_POSTGRES_PASSWORD}"
+        },
+        {
+          "key": "PGDATA",
+          "value": "/data/pgdata"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/postgres",
+          "containerPath": "/data"
+        }
+      ],
+      "healthCheck": {
+        "test": "pg_isready -U monize -d monize",
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 5,
+        "startPeriod": "30s"
+      }
+    },
+    {
+      "name": "monize-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "rm -f /tmp/.init-done && mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && touch /tmp/.init-done || exit 1; trap 'exit 0' TERM INT; while :; do sleep 3600 & wait $$!; done"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/backups",
+          "containerPath": "/target-0"
+        }
+      ],
+      "healthCheck": {
+        "test": "test -f /tmp/.init-done",
+        "interval": "30s",
+        "timeout": "5s",
+        "retries": 3,
+        "startPeriod": "1s",
+        "startInterval": "1s"
+      }
+    }
+  ]
+}
