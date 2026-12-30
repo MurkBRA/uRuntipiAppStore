@@ -42,9 +42,9 @@ configure_bridge_firewall() {
     local bridge="${1}"
     local subnet="${2}"
 
-    # This DIND sidecar runs in Umbrel's host network namespace, so Docker's
+    # This DIND sidecar runs in Runtipi's host network namespace, so Docker's
     # default iptables management would rewrite host-global DOCKER chains that
-    # Umbrel apps and their dependencies rely on. dockerd is started with
+    # Runtipi apps and their dependencies rely on. dockerd is started with
     # --iptables=false to avoid that, and we add only the forwarding/NAT rules
     # required for each nested bridge network.
     iptables -C FORWARD -i "${bridge}" -j ACCEPT 2>/dev/null || iptables -A FORWARD -i "${bridge}" -j ACCEPT
@@ -134,7 +134,7 @@ DOCKER_READY_TIMEOUT_SECONDS=180
 
 echo "Starting dockerd in background..."
 
-# Cleanup in case of a direct run or bad shutdown. The Umbrel pre-start hook also
+# Cleanup in case of a direct run or bad shutdown. The Runtipi pre-start hook also
 # removes persistent DIND runtime state before this container starts.
 rm -f /data/docker.pid
 rm -f "${DOCKER_SOCKET}"

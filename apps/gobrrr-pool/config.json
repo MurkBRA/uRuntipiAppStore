@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "gobrrr-pool",
   "description": "Go Brrr Pool is a self-hosted solo Bitcoin mining pool powered by ckpool-solo. Connect your miners directly to your own node and keep 100% of block rewards. No third-party pool, no KYC, no fees, no middleman.",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "1.2.4",
   "categories": [
     "finance"
@@ -35,7 +35,7 @@
       "type": "text",
       "label": "Bitcoin RPC Username",
       "required": false,
-      "default": "umbrel",
+      "default": "runtipi",
       "env_variable": "APP_BITCOIN_RPC_USER"
     },
     {
@@ -58,7 +58,7 @@
     "amd64"
   ],
   "created_at": 1792501497005,
-  "updated_at": 1794674798255,
+  "updated_at": 1798383159562,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

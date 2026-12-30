@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "fedimint-gateway",
   "description": "The Fedimint Lightning Gateway is an ecash wallet that connects Fedimint users to the broader Lightning Network. Operators can earn fees by providing outbound and inbound Lightning liquidity via their existing LND node. # Key Characteristics  - Trust Model: Just like a Lightning node, a Lightning Gateway is not a custodian of the payments it is routing. Lightning Gateways should trust the federations they provide liquidity services to, but users do not need to trust the Lightning Gateway.",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "v0.13.1",
   "categories": [
     "finance"
@@ -56,7 +56,7 @@
       "type": "text",
       "label": "Bitcoin RPC Username",
       "required": false,
-      "default": "umbrel",
+      "default": "runtipi",
       "env_variable": "APP_BITCOIN_RPC_USER"
     },
     {
@@ -94,7 +94,7 @@
     "amd64"
   ],
   "created_at": 1792501495732,
-  "updated_at": 1796300514529,
+  "updated_at": 1798383159562,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

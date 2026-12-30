@@ -14,7 +14,7 @@ In essence, copyparty is not just a file server but a flexible and elegant file 
 
 ## Default Credentials
 - **Username**: `admin`
-- **Password**: `umbrel`
+- **Password**: `runtipi`
 
 ## Links
 - **Upstream Version**: `1.20.29`

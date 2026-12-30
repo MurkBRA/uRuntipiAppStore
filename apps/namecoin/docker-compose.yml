@@ -5,7 +5,7 @@ services:
     environment:
       - NAMECOIND_HOST=namecoin-namecoind
       - NAMECOIND_RPC_PORT=8336
-      - NAMECOIND_RPC_USER=umbrel
+      - NAMECOIND_RPC_USER=runtipi
       - NAMECOIND_RPC_PASS=${APP_NAMECOIN_RPC_PASS}
       - PORT=18080
       - P2P_PORT=8334
@@ -26,7 +26,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/namecoind:/data/.namecoin
     environment:
-      - NAMECOIN_RPC_USER=umbrel
+      - NAMECOIN_RPC_USER=runtipi
       - NAMECOIN_RPC_PASS=${APP_NAMECOIN_RPC_PASS}
       - NAMECOIND_IP=0.0.0.0
       - P2P_PORT=8334

@@ -83,6 +83,22 @@ export function sanitizeUmbrelDescriptionText(
   if (!text) return text;
   let out = text;
 
+  // Replace placeholder <your-umbrel-host> tokens (even inside ws:// or http:// URLs)
+  out = out.replace(/<your-umbrel-host>/gi, "<your-runtipi-host>");
+
+  // Replace http(s)://umbrel(:port)? local/Tailscale placeholder URLs (never touching umbrel.com or other domains)
+  out = out.replace(/(https?:\/\/)umbrel(?::(\d+))?(?=[/\s,;)\]]|\.(?!\w)|$)/gi, (_match, proto, portStr) => {
+    if (portStr) {
+      const portNum = Number.parseInt(portStr, 10);
+      const finalPort = portNum === manifestPort ? allocatedPort : portNum;
+      return `${proto}runtipi:${finalPort}`;
+    }
+    return `${proto}runtipi`;
+  });
+
+  // Rewrite Poznote's local MCP setup page path from /umbrel-mcp.php -> /runtipi-mcp.php
+  out = out.replace(/\/umbrel-mcp\.php\b/gi, "/runtipi-mcp.php");
+
   // Replace umbrel.local:<port> (when not part of an email address like umbrel@umbrel.local)
   // Also translates manifestPort -> allocatedPort if the port was reallocated for Runtipi
   out = out.replace(/(?<!@)\bumbrel\.local:(\d+)/gi, (_match, portStr) => {
@@ -281,6 +297,15 @@ export function buildRuntipiConfigAndDescription(params: {
       "- **Session Secret Key**: Configured automatically via the `APP_SECRET_KEY` field in your Runtipi app configuration.",
     ];
     mdSections.push(credLines.join("\n"));
+  } else if (umbrelManifest.id === "urbit") {
+    mdSections.push(
+      [
+        "## Default Credentials",
+        "- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration (password-only login).",
+      ].join("\n"),
+    );
+  } else if (umbrelManifest.id === "datum") {
+    mdSections.push(["## Default Credentials", "- **Username**: `admin`", "- **Password**: `runtipi`"].join("\n"));
   } else if (
     defaultUser ||
     defaultPass ||
@@ -310,18 +335,28 @@ export function buildRuntipiConfigAndDescription(params: {
           "- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.",
         );
       } else if (defaultPass) {
-        credLines.push(`- **Password**: \`${defaultPass}\``);
+        const normalizedPass = defaultPass.toLowerCase() === "umbrel" ? "runtipi" : defaultPass;
+        credLines.push(`- **Password**: \`${normalizedPass}\``);
       }
       credLines.push(
         "- *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*",
       );
     } else {
       if (defaultUser) {
-        const normalizedUser = /^(?:umbrel|admin)@umbrel\.local$/i.test(defaultUser) ? "admin@tipi.local" : defaultUser;
-        credLines.push(`- **Username**: \`${normalizedUser}\``);
+        const normalizedUser = /^(?:umbrel|admin)@umbrel\.local$/i.test(defaultUser)
+          ? "admin@tipi.local"
+          : defaultUser.toLowerCase() === "umbrel"
+            ? "runtipi"
+            : defaultUser;
+        if (umbrelManifest.id === "btc-rpc-explorer") {
+          credLines.push(`- **Username**: \`${normalizedUser}\` (any username is accepted)`);
+        } else {
+          credLines.push(`- **Username**: \`${normalizedUser}\``);
+        }
       }
       if (defaultPass) {
-        credLines.push(`- **Password**: \`${defaultPass}\``);
+        const normalizedPass = defaultPass.toLowerCase() === "umbrel" ? "runtipi" : defaultPass;
+        credLines.push(`- **Password**: \`${normalizedPass}\``);
       } else if (hasUserDefinedAppPassword) {
         credLines.push(
           "- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.",

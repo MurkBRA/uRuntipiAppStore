@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""First-run setup wizard for the OpenThread Border Router Umbrel app.
+"""First-run setup wizard for the OpenThread Border Router Runtipi app.
 
-Rendered by Umbrel's app template pass into server.py during install/update.
+Rendered by Runtipi's app template pass into server.py during install/update.
 Avoid shell-style environment variable markers in this source.
 """
 
@@ -124,11 +124,11 @@ def ipv6_status(iface):
     default_route = has_default_ipv6_route()
     return [
         (
-            "IPv6 on the Umbrel host",
+            "IPv6 on the Runtipi host",
             host_enabled,
             "Kernel IPv6 is enabled."
             if host_enabled
-            else "IPv6 is disabled on this host. Enable it in your Umbrel/OS "
+            else "IPv6 is disabled on this host. Enable it in your Runtipi "
             "network settings, then restart this app.",
         ),
         (

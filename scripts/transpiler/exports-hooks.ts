@@ -740,11 +740,16 @@ export function parseUmbrelExports(exportsContent: string, appName: string): Par
     }
 
     // Normalize Umbrel export-time paths (including default/required modifiers like ${EXPORTS_APP_DATA_DIR:-...} or ${EXPORTS_APP_DIR:?})
-    const normalizedVal = unquoted
+    let normalizedVal = unquoted
       .replace(/\$\{EXPORTS_APP_DATA_DIR(?::[?-][^}]*)?\}|\$EXPORTS_APP_DATA_DIR\b/g, "${APP_DATA_DIR}/data")
       .replace(/\$\{EXPORTS_APP_DIR(?::[?-][^}]*)?\}|\$EXPORTS_APP_DIR\b/g, "${APP_DATA_DIR}/data")
       .replace(/\$\{EXPORTS_DATA_ROOT(?::[?-][^}]*)?\}|\$EXPORTS_DATA_ROOT\b/g, "${APP_DATA_DIR}/data")
       .replace(/\$\{EXPORTS_TOR_DATA_DIR(?::[?-][^}]*)?\}|\$EXPORTS_TOR_DATA_DIR\b/g, "${APP_DATA_DIR}/data/tor");
+
+    // Replace default "umbrel" RPC/service usernames in upstream exports with "runtipi"
+    if (/(?:USER|USERNAME)$/i.test(varName) && normalizedVal.trim().toLowerCase() === "umbrel") {
+      normalizedVal = "runtipi";
+    }
 
     seenVars.add(varName);
     staticExports[varName] = normalizedVal;
@@ -815,6 +820,29 @@ export function copyAndPrepareAppDataFiles(
 
     if (opts.isHtml) {
       out = out.replace(/(?<!@)\bumbrel\.local\b/gi, "<IP-DO-SERVIDOR>");
+    }
+
+    // Replace user-facing Umbrel platform branding in data/ config, template, UI, and script files
+    // while preserving external URLs (https?://...) and lowercase internal file paths (e.g. umbrel-lnd.conf).
+    out = out
+      .split(/(https?:\/\/[^\s"'<>)\]]+)/g)
+      .map((part, idx) => {
+        if (idx % 2 === 1) return part;
+        return part
+          .replace(/\b(?:umbrelOS|umbrel\s*os)\b/gi, "Runtipi")
+          .replace(/\bUmbrel\/OS\b/g, "Runtipi")
+          .replace(/(?<![A-Za-z0-9])Umbrel('s)?(?![A-Za-z0-9])/g, (_m, suffix) => (suffix ? "Runtipi's" : "Runtipi"));
+      })
+      .join("");
+
+    if (appId === "copyparty" && opts.targetRelInData === "config/config.conf") {
+      out = out.replace(/^([ \t]*admin:\s*)umbrel\b/gm, "$1runtipi");
+    }
+    if (appId === "datum" && opts.targetRelInData === "settings/datum_gateway_config.json") {
+      out = out.replace(/("admin_password"\s*:\s*)"umbrel"/g, '$1"runtipi"');
+    }
+    if (appId === "poznote" && path.posix.basename(opts.targetRelInData) === "runtipi-mcp.php") {
+      out = out.replaceAll("umbrel-mcp.php", "runtipi-mcp.php").replaceAll("UMBREL_MCP_TOKEN", "RUNTIPI_MCP_TOKEN");
     }
 
     // Tor SocksPolicy does not accept DNS hostnames; use private Docker bridge CIDRs instead
@@ -916,6 +944,9 @@ export function copyAndPrepareAppDataFiles(
       if (isTemplate && !referencedTemplates?.has(entry.name)) {
         targetRelInData = targetRelInData.slice(0, -".template".length);
       }
+      if (appId === "poznote" && targetRelInData === "umbrel-mcp.php") {
+        targetRelInData = "runtipi-mcp.php";
+      }
 
       const fullDestPath = path.join(destDataRoot, targetRelInData);
       fs.mkdirSync(path.dirname(fullDestPath), { recursive: true });
@@ -923,7 +954,7 @@ export function copyAndPrepareAppDataFiles(
       const stat = fs.statSync(fullSrcPath);
       const isTextFile =
         isTemplate ||
-        /\.(conf|yml|yaml|json|sh|env|ini|toml|xml|py|js|php|html|css|sql|txt)$/i.test(fullDestPath) ||
+        /\.(conf|yml|yaml|json|sh|env|ini|toml|xml|py|js|php|html|css|sql|txt|example)$/i.test(fullDestPath) ||
         path.posix.basename(targetRelInData) === "torrc" ||
         path.posix.basename(targetRelInData) === "Caddyfile";
 

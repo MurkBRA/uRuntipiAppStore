@@ -37,7 +37,7 @@ services:
       - API_SECURE=false
       - ENABLE_SOLO=true
       - ENABLE_PROXY=false
-      - POOL_IDENTIFIER="Public Pool on Umbrel"
+      - POOL_IDENTIFIER="Public Pool on Runtipi"
     stop_grace_period: 30s
     x-runtipi:
       add_to_main_network: true

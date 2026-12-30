@@ -35,7 +35,7 @@ services:
 
         # Step 2: render ckpool.conf FRESH from the committed template every run.
         # Rationale: the Bitcoin RPC host/port/credentials and ZMQ endpoint are
-        # Umbrel-provided exports that can change across updates or node
+        # Runtipi-provided exports that can change across updates or node
         # reconfiguration. The previous "generate once, preserve forever"
         # approach left ckpool pinned to stale connection details if those
         # exports ever changed. We now regenerate the connection fields each
@@ -65,11 +65,11 @@ services:
         # the payout address), so replacing an older one loses nothing.
         if [ ! -f "$$TPL" ] || ! grep -q '"_lonestrike_tpl_version" : 3' "$$TPL"; then
           echo "[init-permissions] seeding/upgrading template (v3: SV2, 30 s refresh)" >&2
-          printf '{\n  "_lonestrike_tpl_version" : 3,\n  "btcd" : [\n    {\n      "url" : "__BITCOIN_RPC_HOST__:__BITCOIN_RPC_PORT__",\n      "auth" : "__BITCOIN_RPC_USER__",\n      "pass" : "__BITCOIN_RPC_PASS__"\n    }\n  ],\n  "btcaddress" : "__BTC_ADDR__",\n  "btcsig" : "LoneStrike on Umbrel/",\n  "blockpoll" : 50,\n  "update_interval" : 30,\n  "serverurl" : [\n    "0.0.0.0:3333",\n    "0.0.0.0:3334",\n    "0.0.0.0:4334"\n  ],\n  "sv2url" : [\n    "0.0.0.0:3336"\n  ],\n  "sv2_authority_key" : "/etc/ckpool/sv2_authority.key",\n  "sv2_static_key" : "/etc/ckpool/sv2_static.key",\n  "mindiff" : 1,\n  "startdiff" : 10000,\n  "maxdiff" : 0,\n  "highdiff" : 500000,\n  "logdir" : "/var/log/ckpool",\n  "zmqblock" : "__BITCOIN_ZMQ_HASHBLOCK__"\n}\n' > "$$TPL"
+          printf '{\n  "_lonestrike_tpl_version" : 3,\n  "btcd" : [\n    {\n      "url" : "__BITCOIN_RPC_HOST__:__BITCOIN_RPC_PORT__",\n      "auth" : "__BITCOIN_RPC_USER__",\n      "pass" : "__BITCOIN_RPC_PASS__"\n    }\n  ],\n  "btcaddress" : "__BTC_ADDR__",\n  "btcsig" : "LoneStrike on Runtipi/",\n  "blockpoll" : 50,\n  "update_interval" : 30,\n  "serverurl" : [\n    "0.0.0.0:3333",\n    "0.0.0.0:3334",\n    "0.0.0.0:4334"\n  ],\n  "sv2url" : [\n    "0.0.0.0:3336"\n  ],\n  "sv2_authority_key" : "/etc/ckpool/sv2_authority.key",\n  "sv2_static_key" : "/etc/ckpool/sv2_static.key",\n  "mindiff" : 1,\n  "startdiff" : 10000,\n  "maxdiff" : 0,\n  "highdiff" : 500000,\n  "logdir" : "/var/log/ckpool",\n  "zmqblock" : "__BITCOIN_ZMQ_HASHBLOCK__"\n}\n' > "$$TPL"
         fi
 
         # Substitute placeholders with live values using awk index()/substr()
-        # LITERAL splicing (NOT sed or gsub): the RPC password is Umbrel
+        # LITERAL splicing (NOT sed or gsub): the RPC password is Runtipi
         # auto-generated and may contain | & / \ which corrupt regex-based
         # replacers. index()/substr() treats the replacement as an opaque
         # literal. Tmp file + atomic mv so ckpool never reads a half-written conf.
@@ -213,7 +213,7 @@ services:
       - BITCOIN_RPC_USER=${APP_BITCOIN_RPC_USER}
       - BITCOIN_RPC_PASS=${APP_BITCOIN_RPC_PASS}
       - BITCOIN_ZMQ_HASHBLOCK=tcp://${APP_BITCOIN_NODE_IP}:${APP_BITCOIN_ZMQ_HASHBLOCK_PORT}
-      - POOL_SIGNATURE=LoneStrike on Umbrel/
+      - POOL_SIGNATURE=LoneStrike on Runtipi/
       - START_DIFFICULTY=10000
       - MIN_DIFFICULTY=1
       - MAX_DIFFICULTY=0

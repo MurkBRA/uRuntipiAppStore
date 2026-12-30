@@ -18,7 +18,7 @@
         },
         {
           "key": "NAMECOIND_RPC_USER",
-          "value": "umbrel"
+          "value": "runtipi"
         },
         {
           "key": "NAMECOIND_RPC_PASS",
@@ -57,7 +57,7 @@
       "environment": [
         {
           "key": "NAMECOIN_RPC_USER",
-          "value": "umbrel"
+          "value": "runtipi"
         },
         {
           "key": "NAMECOIN_RPC_PASS",

@@ -14,7 +14,7 @@ Run all of Freeport, the decentralized peer-to-peer marketplace for rides, servi
 
 Running your own node makes your community independent of any central server. VAPID keys are generated and persisted automatically on first run.
 
-The bundled web app connects to Freeport's public relays and hosted notification service, so it works immediately. The embedded relay (ws://<your-Runtipi-host>:1989) can be added by other Nostr clients, and the MCP endpoint for AI agents is at http://<your-umbrel-host>:1988/mcp.
+The bundled web app connects to Freeport's public relays and hosted notification service, so it works immediately. The embedded relay (ws://<your-runtipi-host>:1989) can be added by other Nostr clients, and the MCP endpoint for AI agents is at http://<your-runtipi-host>:1988/mcp.
 
 Privacy: analytics and crash reporting are off by default in this build and can be turned on in Settings > About. When location access is off, the web app looks up your approximate region once from your IP address (via ipwho.is or ipapi.co), and area names are looked up with OpenStreetMap's Nominatim.
 

@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "urbit-bitcoin-connector",
   "description": "Urbit has a native Bitcoin wallet that you can connect to a full node via an intermediary, called a provider. Providers run a piece of backend software called %btc-provider that communicates with a full node with bitcoind and electrs, as well as a custome Node Express proxy to translate RPC calls between TCP and HTTP. This app will install the Express proxy and configure it to point at your Runtipi's Bitcoin full node. Using this, you can configure a Bitcoin provider on a ship (even one running on your Runtipi) and configure it, or other ships to point their wallets at it.",
-  "tipi_version": 2,
+  "tipi_version": 3,
   "version": "latest",
   "categories": [
     "finance"
@@ -49,7 +49,7 @@
       "type": "text",
       "label": "Bitcoin RPC Username",
       "required": false,
-      "default": "umbrel",
+      "default": "runtipi",
       "env_variable": "APP_BITCOIN_RPC_USER"
     },
     {
@@ -63,7 +63,7 @@
       "type": "text",
       "label": "Bitcoin RPC Auth Line (rpcauth)",
       "required": false,
-      "default": "umbrel:ab803582c122e9ab25dece2fb5aa83f5$b1fd6770a6dc64ca33ce25f45f64cb2cfda0be03e0698fc8e858388205fb1dd8",
+      "default": "runtipi:ab803582c122e9ab25dece2fb5aa83f5$2b4c4cd95b8de0e9499c4ec723fae9b8c7c41a8a1f3ac857b286987688704d60",
       "env_variable": "APP_BITCOIN_RPC_AUTH"
     }
   ],
@@ -72,7 +72,7 @@
     "amd64"
   ],
   "created_at": 1792501512095,
-  "updated_at": 1794005949709,
+  "updated_at": 1798383159562,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

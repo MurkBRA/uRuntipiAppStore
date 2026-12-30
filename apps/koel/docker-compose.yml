@@ -8,7 +8,7 @@ services:
         touch /var/www/html/.env
         chown www-data:www-data /var/www/html/storage/app/public/images /var/www/html/storage/search-indexes
         # Koel creates its first admin with the same password on every install (KoelIsCool). Run Koel's
-        # init before Apache starts, then swap that password for the Umbrel app password unless the user
+        # init before Apache starts, then swap that password for the Runtipi app password unless the user
         # has changed it, so the default login is never reachable. The image's entrypoint runs init again.
         runuser -u www-data -- /usr/local/bin/koel-init
         runuser -u www-data -- env XDG_CONFIG_HOME=/tmp php artisan tinker --execute '
@@ -16,7 +16,7 @@ services:
           if ($$admin && Hash::check(App\Models\User::FIRST_ADMIN_PASSWORD, $$admin->password)) {
               $$admin->password = getenv("KOEL_ADMIN_PASSWORD");
               $$admin->save();
-              echo "Set the Koel admin password to the Umbrel app password\n";
+              echo "Set the Koel admin password to the Runtipi app password\n";
           }' || echo "Could not check the Koel admin password"
         exec /usr/local/bin/koel-entrypoint apache2-foreground
     volumes:

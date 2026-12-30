@@ -130,9 +130,9 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
         if (f.env_variable === "APP_BITCOIN_KNOTS_RPC_USER") {
           return {
             type: "text",
-            label: f.label || "Bitcoin Knots RPC user",
+            label: "Bitcoin Knots RPC Username",
             required: false,
-            default: "umbrel",
+            default: "runtipi",
             env_variable: "APP_BITCOIN_KNOTS_RPC_USER",
           };
         }
@@ -410,7 +410,7 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
           return {
             ...f,
             default: 8080,
-            hint: "Internal HTTP port of your Mempool container on tipi_main_network (8080 for official Runtipi Mempool, 3006 for Umbrel).",
+            hint: "Internal HTTP port of your Mempool container on tipi_main_network (8080 for official Runtipi Mempool, 3006 for custom Mempool setups).",
           };
         }
         return f;
@@ -919,6 +919,31 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
           ...prevDeps,
           "torq-db": { condition: "service_healthy" },
         };
+      }
+    },
+  },
+  canary: {
+    modifyFormFields: (fields) =>
+      fields.map((f) =>
+        f.env_variable === "APP_CANARY_RUNTIPI_NTFY_URL"
+          ? {
+              ...f,
+              label: "Canary Wallet Ntfy URL",
+            }
+          : f,
+      ),
+  },
+  poznote: {
+    modifyService: (serviceName, service) => {
+      if (serviceName === "poznote" && Array.isArray(service.volumes)) {
+        for (const vol of service.volumes) {
+          if (vol?.hostPath === "${APP_DATA_DIR}/data/umbrel-mcp.php") {
+            vol.hostPath = "${APP_DATA_DIR}/data/runtipi-mcp.php";
+          }
+          if (vol?.containerPath === "/var/www/html/public/umbrel-mcp.php") {
+            vol.containerPath = "/var/www/html/public/runtipi-mcp.php";
+          }
+        }
       }
     },
   },

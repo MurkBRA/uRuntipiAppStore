@@ -38,7 +38,7 @@
         },
         {
           "key": "RPC_USER",
-          "value": "umbrel"
+          "value": "runtipi"
         },
         {
           "key": "RPC_PASS",
@@ -82,7 +82,7 @@
         "-port=8335",
         "-rpcbind=0.0.0.0",
         "-rpcallowip=0.0.0.0/0",
-        "-rpcuser=umbrel",
+        "-rpcuser=runtipi",
         "-rpcpassword=${APP_BITCOIN_CASH_NODE_RPC_PASS}",
         "-rpcworkqueue=512",
         "-rpcthreads=64",

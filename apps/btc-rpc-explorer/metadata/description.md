@@ -9,7 +9,7 @@ It comes with a network summary dashboard, detailed view of blocks, transactions
 It's time to appreciate the "fullness" of your node.
 
 ## Default Credentials
-- **Username**: `umbrel`
+- **Username**: `runtipi` (any username is accepted)
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
 
 ## Inter-App Connections

@@ -22,8 +22,8 @@
           "containerPath": "/var/www/html/data"
         },
         {
-          "hostPath": "${APP_DATA_DIR}/data/umbrel-mcp.php",
-          "containerPath": "/var/www/html/public/umbrel-mcp.php",
+          "hostPath": "${APP_DATA_DIR}/data/runtipi-mcp.php",
+          "containerPath": "/var/www/html/public/runtipi-mcp.php",
           "readOnly": true
         }
       ],
