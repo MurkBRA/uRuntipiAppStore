@@ -2,17 +2,21 @@
 
 > A lightweight self-hosted (micro)blog
 
-bloglite (formerly fx) is a minimal Twitter/Bluesky-like (micro)blogging service you can self-host. It runs in just a few megabytes of memory.
+bloglite (formerly fx) is your own small blog, as quick to post to as social media. Type in the box on your homepage, press Publish, and the post is up. There are no likes, no comments and no algorithm, just your posts with the newest first.
 
-Write and edit posts directly in the browser, from desktop or mobile, and see the result within seconds. Use it as a public notebook for notes, code snippets, recipes and links.
+Use it as a public notebook for notes, code snippets, recipes and links, and find any of it again with the built-in search.
 
-- Write posts in Markdown with built-in syntax highlighting
-- Math expressions using LaTeX syntax
-- Upload files and images to embed in posts
-- Built-in search, RSS feed and sitemap
-- Backup API that exports posts, files and settings as plain text
+- Write, preview and edit posts in the browser, from desktop or mobile
+- Format posts in Markdown, with tables, highlighted code and LaTeX math
+- Upload images and files to embed in posts
+- Share any post with its own link
+- Let readers follow along by RSS, with a sitemap for search engines
+- Turn on dark mode for readers whose devices use it
+- Export your posts as plain text, along with your files and settings, through the backup API
 
-Posts can be read by anyone who can reach the app, without an Runtipi login. Log in with the credentials shown by Runtipi to write.
+bloglite is made for a single author and runs in just a few megabytes of memory.
+
+Posts and uploaded files can be read by anyone who can reach the app, without an Runtipi login. To write, log in with the credentials shown by Runtipi.
 
 ## Default Credentials
 - **Username**: `admin`

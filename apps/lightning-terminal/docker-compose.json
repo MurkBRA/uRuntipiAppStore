@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "lightning-terminal",
-      "image": "lightninglabs/lightning-terminal:v0.17.11",
+      "image": "lightninglabs/lightning-terminal:v0.18.0",
       "isMain": true,
       "internalPort": 3004,
       "addToMainNetwork": true,

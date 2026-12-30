@@ -1,8 +1,14 @@
 # Snort
 
-> Fast Nostr UI
+> A Nostr client that picks up where you left off
 
-Snort is a client for Nostr that is built using React, designed to be fast and lightweight while still offering a wide range of features.  Our focus is on providing users with an easy-to-use interface to interact with the Nostr network, making it accessible to all types of users.  With its clean and intuitive design, Snort makes it simple to navigate the Nostr network and access its features, allowing users to efficiently manage their data.
+Snort is an app for Nostr, a social network that lives on many independent servers, called relays, instead of with one company.
+
+Follow people, post, reply, and share photos and polls. When you come back, a line in your feed marks the last post you read, so you can start from there. Worth a look suggests posts from outside your feed and tells you which people you follow tipped them or joined in.
+
+Connect a Lightning wallet to send small bitcoin tips, called zaps, on posts you like. Send encrypted messages to one person or a group, read long articles, and switch between several accounts.
+
+Already on Nostr? Sign in with a browser extension, a remote signer or your key. If you're new, create an account in the app.
 
 ## Links
 - **Upstream Version**: `v0.5.6`

@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "seafile",
-      "image": "seafileltd/seafile-mc:14.0.9",
+      "image": "seafileltd/seafile-mc:14.0.12",
       "isMain": true,
       "internalPort": 80,
       "environment": [
@@ -141,7 +141,7 @@
     },
     {
       "name": "seafile-seadoc",
-      "image": "seafileltd/sdoc-server:2.0.9",
+      "image": "seafileltd/sdoc-server:2.0.15",
       "environment": [
         {
           "key": "DB_HOST",

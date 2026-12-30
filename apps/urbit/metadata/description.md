@@ -1,12 +1,17 @@
 # Urbit
 
-> Run Urbit on your Runtipi
+> Chat, share and run apps on a network of personal servers
 
-Urbit is a personal server for self-sovereign personal & networked computing. Nock, a functional combinator, is built into Hoon, a system programming language, used to implement Arvo, a deterministic operating system, that communicates over Ames, a decentralized, encrypted P2P network.
+Urbit is a personal server with its own identity and its own network. You get one name that works as your username, address and login, and your server connects to other people's over an encrypted peer-to-peer network.
 
-This app helps you boot and manage Urbit instances on your Runtipi. It provides a simple management GUI, start and stop operations, and passes your +code through the interface.
+This app starts and manages Urbit on your Runtipi, then opens it in your browser.
 
-If you are interested in purchasing an L2 planet checkout: subject.network/buy
+  - Chat with friends and groups in Tlon, with photo galleries and notebooks for longer writing
+  - Install apps straight from the people who publish them, and open them all with one login
+  - Start with a free, disposable name (a comet), or upload the keyfile for a name you own (a planet)
+  - Bring an existing Urbit over by uploading its archive
+
+It runs one Urbit at a time. To buy a planet, visit subject.network/buy
 
 Credit to ~timluc-miptev, ~master-forwex, ~sipsen-pilser & ~rivpyl-sidfyl
 

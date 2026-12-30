@@ -1,23 +1,22 @@
 # Torq
 
-> Scalable Node Management Software
+> Lightning node management and automation
 
-Operating a Lightning node requires a lot of work. You need to monitor your channels, rebalance them, keep track of your fees and much more.
+Torq helps you run a Lightning node without checking on it all day. See every channel in one place, find out which ones earn, and let workflows do the routine work.
 
-With Torq, you can collect and analyze your data with increasingly advanced tools.
+Workflows are rules you draw. Choose what starts one, such as a schedule or a change in a channel's balance, then add filters and connect the actions you want. Torq can change fees, rebalance, tag, open or close channels, or send you a message. Do a dry run first, then switch it on.
 
-Features:
-- Advanced decision engine for automation. Create your own logic visually through workflows.
-- Notifications via Telegram, Discord and Slack (with advanced logic and templating)
-- Fast even with more than 1000 channels.
-- Advanced charts and visualizations of aggregated forwarding statistics
-- Manage multiple nodes at once.
-- Filter, sort and group data
-- Stores all events from your node including HTLC events, fee rate changes and channel enable/disable events
-- Store custom table views configurations for quickly finding the right information
-- Fetch and analyse data from any point in time
-- Navigate through time (days, weeks, months) to track your progress
-- Tag channels and nodes with custom labels (Exchange, Routing node, Sink, Source, or anything else)
+You can also:
+
+- See the balance, fees and tags of every channel in one table
+- See which channels your payments come in and go out through, and what each one earns
+- Get alerts on Telegram, Discord, Slack or by email, in your own words
+- Tag channels and peers, then use those tags in your workflows
+- Filter and sort any table, and save the views you use most
+- Look back over any period since you installed Torq
+- Send payments, create invoices and manage your on-chain coins
+
+The free plan covers one node with up to 300 channels and 10 BTC of capacity. Larger setups need a paid plan from Torq.
 
 ## Inter-App Connections
 

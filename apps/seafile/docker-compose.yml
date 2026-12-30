@@ -1,6 +1,6 @@
 services:
   seafile:
-    image: seafileltd/seafile-mc:14.0.9
+    image: seafileltd/seafile-mc:14.0.12
     volumes:
       - ${APP_DATA_DIR}/data/seafile-data:/shared
     environment:
@@ -46,7 +46,7 @@ services:
     image: memcached:1.6.42
     entrypoint: memcached -m 256
   seafile-seadoc:
-    image: seafileltd/sdoc-server:2.0.9
+    image: seafileltd/sdoc-server:2.0.15
     ports:
       - 8921:80/tcp
     volumes:

@@ -1,6 +1,6 @@
 services:
   notediscovery:
-    image: ghcr.io/gamosoft/notediscovery:0.36.5
+    image: ghcr.io/gamosoft/notediscovery:0.37.0
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data:/app/data
@@ -8,7 +8,7 @@ services:
       notediscovery-init-permissions:
         condition: service_healthy
     healthcheck:
-      test: python -c import urllib.request; urllib.request.urlopen('http://localhost:8000/health')
+      test: python -c 'import urllib.request; urllib.request.urlopen('\''http://localhost:8000/health'\'')'
       interval: 60s
       timeout: 3s
       retries: 3

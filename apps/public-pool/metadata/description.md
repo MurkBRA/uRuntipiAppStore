@@ -2,11 +2,20 @@
 
 > Fully Open Source Solo Bitcoin Mining Pool
 
-Public Pool is an open-source, solo Bitcoin mining application that lets you run your own pool using your own node. Instead of relying on centralized pools, Public Pool enables your mining hardware to submit work to your personal setup, ensuring that you have full control over your mining operation. If you successfully mine a block, you receive the entire block reward. No splitting with other miners. No fees. No middleman.
+Public Pool is an open source solo Bitcoin mining pool that works with your own Bitcoin node. Point your miners at it, from a Bitaxe or NerdMiner to a full-size ASIC. If one of them finds a block, the whole reward is paid straight to your Bitcoin address. There are no pool fees, and the app never holds your coins.
 
-On Runtipi, Public Pool is automatically configured to work with your Bitcoin node—no extra setup required. Simply install the app, and it's ready to go.
+To connect a miner, enter the details shown on the app's home page:
+- Stratum address: <IP-DO-SERVIDOR>, port 2018
+- Username: your Bitcoin address, then a dot and a name for the miner
+- Password: x
 
-To start mining, just point your mining hardware to your Public Pool instance using the stratum details provided in the app. Monitor your total hashrate, track individual miners, and receive rewards directly to your chosen Bitcoin address. Mine independently and help strengthen Bitcoin's decentralization.
+If a miner can't reach <IP-DO-SERVIDOR>, use your Runtipi's IP address instead.
+
+Enter your address in the app to see every miner by name, with its hashrate, best difficulty and uptime. A 24-hour chart shows your total hashrate and the average time to a block at that speed.
+
+Friends and family can mine on your pool too. Each uses their own Bitcoin address and gets their own dashboard, and whoever finds a block keeps all of it.
+
+Blocks found through this app are tagged "Public Pool on Runtipi" on the blockchain, and several already have been.
 
 ## Inter-App Connections
 

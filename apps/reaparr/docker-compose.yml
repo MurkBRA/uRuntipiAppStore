@@ -1,0 +1,21 @@
+services:
+  reaparr:
+    image: reaparr/reaparr:1.0.0
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/Config
+      - ${APP_DATA_DIR}/data/downloads:/downloads
+      - ${APP_DATA_DIR}/data/downloads/music:/Music
+      - ${APP_DATA_DIR}/data/downloads/photos:/Photos
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - LOG_LEVEL=Information
+      - REAPARR_DOWNLOADS_PATH=/downloads/reaparr
+      - REAPARR_MOVIES_PATH=/downloads/movies
+      - REAPARR_TVSHOWS_PATH=/downloads/shows
+      - REAPARR_OTHER_PATH=/downloads/videos
+    x-runtipi:
+      internal_port: 7000
+      is_main: true
+x-runtipi:
+  schema_version: 2

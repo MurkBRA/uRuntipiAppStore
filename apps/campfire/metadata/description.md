@@ -1,24 +1,27 @@
 # Campfire
 
-> Self-hosted chat for teams
+> Simple team chat without a subscription
 
-Campfire is a web-based chat application for teams. Run your own private chat server with all the features you need.
+Campfire is group chat with the basics done right: rooms, direct messages, mentions, file sharing and search. It is free and open source, with no per-user fees, and your messages and files are stored on your Runtipi.
 
 Features:
-  - Multiple chat rooms with access controls
-  - Direct messages between users
-  - File attachments with image and video previews
-  - Search across all messages
-  - Web Push notifications
-  - @mentions to notify specific users
-  - API with support for bot integrations
-  - Modern, responsive web interface
-  - Self-hosted and privacy-focused
+  - Open rooms for everyone, closed rooms for the people you choose
+  - Pings: direct messages with one person or a small group
+  - Invite people with one link or a QR code
+  - Import channels, people and messages from Slack or Discord
+  - Boosts: quick replies with an emoji or up to 16 characters
+  - 56 built-in sound effects, from a fanfare to a sad trombone
+  - Photos, videos and files with previews
+  - Search across every room you belong to
+  - Your own logo, custom emoji and CSS
+  - Light and dark mode, on desktop and mobile browsers
+  - Bots and webhooks for connecting other apps
 
-On first launch, you'll be guided through creating an admin account. This admin can then invite other users and manage rooms and permissions.
+
+The first account you create is the administrator, who manages people, bots and settings.
 
 ## Links
-- **Upstream Version**: `1.7.0`
+- **Upstream Version**: `1.11.0`
 - **Website**: https://once.com/campfire
 - **Source Repository**: https://github.com/basecamp/once-campfire
 - **Support**: https://github.com/basecamp/once-campfire/issues

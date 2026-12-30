@@ -2,24 +2,26 @@
 
 > Manage your TP-Link Omada network from your Runtipi
 
-⚠️ Omada Controller needs at least 2 GB of free memory.
+Omada Controller is TP-Link's free software for running a network built with Omada access points, switches and routers. Manage all of them from your Runtipi, without buying a hardware controller or paying for a cloud subscription.
 
-Omada Controller (also called Omada Network) is TP-Link's free software controller for Omada access points, switches and routers. It lets you adopt, configure and monitor all of your Omada devices from one place, without a hardware controller or a cloud subscription.
+Omada devices on the same local network as your Runtipi are found automatically. Adopt them from the Devices page, set up your Wi-Fi once, and every access point gets it.
 
-On first launch you can create a local account, or sign in with a TP-Link ID if you want to use Omada's optional Cloud Access and mobile app remotely.
+What you can do:
 
-Omada devices on the same local network as your Runtipi are discovered automatically and can be adopted from the Devices page.
+- See your whole network on a live map, from the internet line down to every phone and TV
+- Set up separate Wi-Fi networks for home, guests and smart devices, and switch them off on a schedule
+- See who is connected, how strong their signal is and how much data they use, then block a device or limit its speed
+- Upload a floor plan and simulate your Wi-Fi coverage before you mount an access point
+- Let guests online with a login page or printed vouchers that expire
+- Update firmware, schedule reboots and back up your settings
+- Manage several sites, such as a home and an office, from the same controller
 
-Features:
+You can use a local account, or sign in with a TP-Link ID if you want remote access through Omada's cloud and mobile app. Some features, such as VPN, need an Omada router.
 
-- Central management for Omada access points, JetStream switches and Omada gateways
-- Live network topology, dashboards and client insights
-- Guest Wi-Fi with captive portals and vouchers
-- Firmware updates, scheduled reboots and backups for all devices
-- Multi-site management from a single controller
+Omada Controller needs at least 2 GB of free memory.
 
 ## Links
-- **Upstream Version**: `6.3.0.112`
+- **Upstream Version**: `6.4.0.53`
 - **Website**: https://www.omadanetworks.com
 - **Source Repository**: https://github.com/mbentley/docker-omada-controller
 - **Support**: https://community.tp-link.com/en/business/forum/582

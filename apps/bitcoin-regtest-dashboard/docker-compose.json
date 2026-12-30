@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "bitcoin-regtest-dashboard",
-      "image": "coreylphillips/bitcoin-regtest-dashboard:v1.1.0",
+      "image": "coreylphillips/bitcoin-regtest-dashboard:v1.2.0",
       "isMain": true,
       "internalPort": 3000,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
@@ -56,10 +56,11 @@
     },
     {
       "name": "bitcoin-regtest-dashboard-bitcoin",
-      "image": "ghcr.io/getumbrel/docker-bitcoind:v31.1",
+      "image": "ghcr.io/getumbrel/docker-bitcoind:v32.1",
       "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "stopGracePeriod": "1m",
       "command": [
-        "rm -f /data/.bitcoin/regtest/.ready\nbitcoind -regtest \\\n  -server=1 \\\n  -rpcbind=0.0.0.0 \\\n  -rpcallowip=0.0.0.0/0 \\\n  -rpcport=18443 \\\n  -txindex=1 \\\n  -fallbackfee=0.00001 \\\n  -disablewallet=0 \\\n  -zmqpubrawblock=tcp://0.0.0.0:28332 \\\n  -zmqpubrawtx=tcp://0.0.0.0:28333 &\nBITCOIND_PID=$$!\nwhile [ ! -f /data/.bitcoin/regtest/.cookie ]; do sleep 1; done\nchmod 755 /data/.bitcoin/regtest\nchmod 644 /data/.bitcoin/regtest/.cookie\nchmod 644 /data/.bitcoin/regtest/debug.log 2>/dev/null || true\nsleep 2\nbitcoin-cli -regtest -rpccookiefile=/data/.bitcoin/regtest/.cookie createwallet \"regtest_wallet\" 2>/dev/null || \\\n  bitcoin-cli -regtest -rpccookiefile=/data/.bitcoin/regtest/.cookie loadwallet \"regtest_wallet\" 2>/dev/null || true\nbitcoin-cli -regtest -rpccookiefile=/data/.bitcoin/regtest/.cookie -rpcwallet=regtest_wallet -generate 1 >/dev/null 2>&1 || true\ntouch /data/.bitcoin/regtest/.ready\nwhile kill -0 $$BITCOIND_PID 2>/dev/null; do\n  chmod 755 /data/.bitcoin/regtest 2>/dev/null\n  chmod 644 /data/.bitcoin/regtest/.cookie 2>/dev/null\n  chmod 644 /data/.bitcoin/regtest/debug.log 2>/dev/null\n  sleep 5\ndone &\nwait $$BITCOIND_PID\n"
+        "rm -f /data/.bitcoin/regtest/.ready\n# Time travel (POST /api/time) can leave the chain ahead of the real clock, and\n# bitcoind refuses to start more than 2 hours behind its own chain. The loop\n# below records the newest block time, so start with the clock moved there.\nTIP_TIME_FILE=/data/.bitcoin/regtest/.tip_time\nsave_tip_time() {\n  TIP_TIME=$$(bitcoin-cli -regtest -rpcclienttimeout=5 -rpccookiefile=/data/.bitcoin/regtest/.cookie getblockchaininfo 2>/dev/null | sed -n 's/^  \"time\": \\([0-9]*\\).*/\\1/p')\n  [ -n \"$$TIP_TIME\" ] && echo \"$$TIP_TIME\" > $$TIP_TIME_FILE.$$1 && mv $$TIP_TIME_FILE.$$1 $$TIP_TIME_FILE\n}\nMOCKTIME_ARG=\"\"\nTIP_TIME=$$(cat $$TIP_TIME_FILE 2>/dev/null || echo 0)\n[ \"$$TIP_TIME\" -gt $$(($$(date +%s) + 3600)) ] 2>/dev/null && MOCKTIME_ARG=\"-mocktime=$$TIP_TIME\"\nbitcoind -regtest $$MOCKTIME_ARG \\\n  -server=1 \\\n  -rpcbind=0.0.0.0 \\\n  -rpcallowip=0.0.0.0/0 \\\n  -rpcport=18443 \\\n  -txindex=1 \\\n  -fallbackfee=0.00001 \\\n  -disablewallet=0 \\\n  -zmqpubrawblock=tcp://0.0.0.0:28332 \\\n  -zmqpubrawtx=tcp://0.0.0.0:28333 \\\n  -zmqpubsequence=tcp://0.0.0.0:28334 &\nBITCOIND_PID=$$!\n# Docker signals this shell, not bitcoind. Pass it on, otherwise bitcoind is\n# killed before it saves the chain and recent blocks are lost on restart.\ntrap 'save_tip_time trap; kill -TERM $$BITCOIND_PID 2>/dev/null' TERM INT\nwhile [ ! -f /data/.bitcoin/regtest/.cookie ]; do sleep 1; done\nchmod 755 /data/.bitcoin/regtest\nchmod 644 /data/.bitcoin/regtest/.cookie\nchmod 644 /data/.bitcoin/regtest/debug.log 2>/dev/null || true\nsleep 2\nbitcoin-cli -regtest -rpccookiefile=/data/.bitcoin/regtest/.cookie createwallet \"regtest_wallet\" 2>/dev/null || \\\n  bitcoin-cli -regtest -rpccookiefile=/data/.bitcoin/regtest/.cookie loadwallet \"regtest_wallet\" 2>/dev/null || true\nbitcoin-cli -regtest -rpccookiefile=/data/.bitcoin/regtest/.cookie -rpcwallet=regtest_wallet -generate 1 >/dev/null 2>&1 || true\ntouch /data/.bitcoin/regtest/.ready\nwhile kill -0 $$BITCOIND_PID 2>/dev/null; do\n  chmod 755 /data/.bitcoin/regtest 2>/dev/null\n  chmod 644 /data/.bitcoin/regtest/.cookie 2>/dev/null\n  chmod 644 /data/.bitcoin/regtest/debug.log 2>/dev/null\n  save_tip_time loop\n  sleep 5\ndone &\n# A signal interrupts wait, so keep waiting until bitcoind has really exited\nwait $$BITCOIND_PID; EXIT_CODE=$$?\nwhile kill -0 $$BITCOIND_PID 2>/dev/null; do wait $$BITCOIND_PID; EXIT_CODE=$$?; done\nexit $$EXIT_CODE\n"
       ],
       "entrypoint": [
         "/bin/sh",

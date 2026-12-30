@@ -1,0 +1,19 @@
+services:
+  zwave-js-ui:
+    image: zwavejs/zwave-js-ui:11.28.1
+    ports:
+      - 13000:3000/tcp
+    volumes:
+      - ${APP_DATA_DIR}/data:/usr/src/app/store
+      - ${APP_DATA_DIR}/data/zwave-settings.json:/usr/src/app/zwave-settings.json:ro
+      - /dev:/dev:ro
+    environment:
+      - ZWAVE_EXTERNAL_SETTINGS=/usr/src/app/zwave-settings.json
+      - FORCE_DISABLE_SSL=true
+      - TRUST_PROXY=1
+    stop_grace_period: 30s
+    x-runtipi:
+      internal_port: 8091
+      is_main: true
+x-runtipi:
+  schema_version: 2

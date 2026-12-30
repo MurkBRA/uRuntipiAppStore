@@ -1,27 +1,22 @@
 # JupyterLab
 
-> Next-generation web interface for interactive computing and data science
+> Write and run Python in notebooks, with charts and notes on the same page
 
-JupyterLab is a next-generation web-based user interface for Project Jupyter. 
+JupyterLab opens Jupyter notebooks, pages that run your code. Write a few lines of Python, run them, and the answer, table or chart appears right underneath. Add notes, images and math in between, so the whole idea stays on one page you can run again whenever you like.
 
-It enables you to work with documents and activities such as Jupyter notebooks, text editors, terminals, and custom components in a flexible, integrated, and extensible manner. You can arrange multiple documents and activities side by side in the work area using tabs and splitters.
+Open a CSV as a table and explore it in a notebook beside it. Drag tabs to arrange notebooks, text files, a console and a terminal side by side. When something goes wrong, the built-in debugger pauses on any line and shows the value of each variable.
 
-Key features and workflows include:
-  - Code Consoles for interactive code execution and linking to a notebook kernel.
-  - Kernel-backed documents that allow code in any text file (Markdown, Python, LaTeX) to be run interactively.
-  - Mirrored cell outputs for simple dashboards.
-  - Multiple views of documents with different editors or viewers (e.g., live preview of Markdown or CSV).
-  - A unified model for viewing and handling data formats (images, CSV, JSON, PDF, Vega, etc.).
-  - Customizable keyboard shortcuts and an extensible architecture.
+JupyterLab also previews Markdown as you type and opens images, JSON and PDF files.
 
+Python 3 is included, but libraries such as pandas and Matplotlib are not. Add them from inside a notebook with %pip install.
 
-JupyterLab uses the same notebook document format as the classic Jupyter Notebook.
+Libraries you install are removed when the app restarts or updates, so you will need to install them again.
 
 ## Default Credentials
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
 
 ## Links
-- **Upstream Version**: `v4.6.7`
+- **Upstream Version**: `v4.7.0-patch.1`
 - **Website**: https://jupyterlab.readthedocs.io/en/latest/
 - **Source Repository**: https://github.com/jupyterlab/jupyterlab
 - **Support**: https://github.com/jupyterlab/jupyterlab/issues

@@ -35,6 +35,8 @@ services:
       - MINIO_ENDPOINT_SSL=0
       - MINIO_ROOT_USER=umbrel
       - MINIO_ROOT_PASSWORD=${APP_PASSWORD}
+      - APP_VERSION=v1.5.3
+      - NUM_PROXIES=2
       - SECRET_KEY=${APP_SEED}
       - LIVE_SERVER_SECRET_KEY=${APP_SEED}
       - USE_X_FORWARDED_HOST=1
@@ -88,6 +90,8 @@ services:
       - MINIO_ENDPOINT_SSL=0
       - MINIO_ROOT_USER=umbrel
       - MINIO_ROOT_PASSWORD=${APP_PASSWORD}
+      - APP_VERSION=v1.5.3
+      - NUM_PROXIES=2
       - SECRET_KEY=${APP_SEED}
       - LIVE_SERVER_SECRET_KEY=${APP_SEED}
       - USE_X_FORWARDED_HOST=1
@@ -138,6 +142,8 @@ services:
       - MINIO_ENDPOINT_SSL=0
       - MINIO_ROOT_USER=umbrel
       - MINIO_ROOT_PASSWORD=${APP_PASSWORD}
+      - APP_VERSION=v1.5.3
+      - NUM_PROXIES=2
       - SECRET_KEY=${APP_SEED}
       - LIVE_SERVER_SECRET_KEY=${APP_SEED}
       - USE_X_FORWARDED_HOST=1
@@ -158,7 +164,7 @@ services:
       plane-init-permissions:
         condition: service_healthy
   plane-api:
-    image: makeplane/plane-backend:v1.5.1
+    image: makeplane/plane-backend:v1.5.3
     user: ${APP_CONTAINER_USER:-1000:1000}
     environment:
       - NGINX_PORT=8762
@@ -183,6 +189,8 @@ services:
       - MINIO_ENDPOINT_SSL=0
       - MINIO_ROOT_USER=umbrel
       - MINIO_ROOT_PASSWORD=${APP_PASSWORD}
+      - APP_VERSION=v1.5.3
+      - NUM_PROXIES=2
       - SECRET_KEY=${APP_SEED}
       - LIVE_SERVER_SECRET_KEY=${APP_SEED}
       - USE_X_FORWARDED_HOST=1
@@ -207,7 +215,7 @@ services:
       plane-rabbitmq:
         condition: service_started
   plane-worker:
-    image: makeplane/plane-backend:v1.5.1
+    image: makeplane/plane-backend:v1.5.3
     command:
       - sh
       - '-c'
@@ -236,6 +244,8 @@ services:
       - MINIO_ENDPOINT_SSL=0
       - MINIO_ROOT_USER=umbrel
       - MINIO_ROOT_PASSWORD=${APP_PASSWORD}
+      - APP_VERSION=v1.5.3
+      - NUM_PROXIES=2
       - SECRET_KEY=${APP_SEED}
       - LIVE_SERVER_SECRET_KEY=${APP_SEED}
       - USE_X_FORWARDED_HOST=1
@@ -260,7 +270,7 @@ services:
       plane-rabbitmq:
         condition: service_started
   plane-beat-worker:
-    image: makeplane/plane-backend:v1.5.1
+    image: makeplane/plane-backend:v1.5.3
     command:
       - sh
       - '-c'
@@ -289,6 +299,8 @@ services:
       - MINIO_ENDPOINT_SSL=0
       - MINIO_ROOT_USER=umbrel
       - MINIO_ROOT_PASSWORD=${APP_PASSWORD}
+      - APP_VERSION=v1.5.3
+      - NUM_PROXIES=2
       - SECRET_KEY=${APP_SEED}
       - LIVE_SERVER_SECRET_KEY=${APP_SEED}
       - USE_X_FORWARDED_HOST=1
@@ -315,7 +327,7 @@ services:
       plane-migrator:
         condition: service_completed_successfully
   plane-migrator:
-    image: makeplane/plane-backend:v1.5.1
+    image: makeplane/plane-backend:v1.5.3
     command:
       - sh
       - '-c'
@@ -344,6 +356,8 @@ services:
       - MINIO_ENDPOINT_SSL=0
       - MINIO_ROOT_USER=umbrel
       - MINIO_ROOT_PASSWORD=${APP_PASSWORD}
+      - APP_VERSION=v1.5.3
+      - NUM_PROXIES=2
       - SECRET_KEY=${APP_SEED}
       - LIVE_SERVER_SECRET_KEY=${APP_SEED}
       - USE_X_FORWARDED_HOST=1
@@ -365,11 +379,7 @@ services:
         condition: service_healthy
     restart: 'no'
   plane-web:
-    image: makeplane/plane-frontend:v1.5.1
-    command:
-      - sh
-      - '-c'
-      - sed 's/events 300$$/events 3000/' /etc/caddy/Caddyfile > /tmp/Caddyfile && exec caddy run --config /tmp/Caddyfile
+    image: makeplane/plane-frontend:v1.5.3
     environment:
       - NGINX_PORT=8762
       - LISTEN_HTTP_PORT=8762
@@ -393,6 +403,8 @@ services:
       - MINIO_ENDPOINT_SSL=0
       - MINIO_ROOT_USER=umbrel
       - MINIO_ROOT_PASSWORD=${APP_PASSWORD}
+      - APP_VERSION=v1.5.3
+      - NUM_PROXIES=2
       - SECRET_KEY=${APP_SEED}
       - LIVE_SERVER_SECRET_KEY=${APP_SEED}
       - USE_X_FORWARDED_HOST=1
@@ -412,7 +424,7 @@ services:
     depends_on:
       - plane-api
   plane-live:
-    image: makeplane/plane-live:v1.5.1
+    image: makeplane/plane-live:v1.5.3
     user: ${APP_CONTAINER_USER:-1000:1000}
     environment:
       - NGINX_PORT=8762
@@ -437,6 +449,8 @@ services:
       - MINIO_ENDPOINT_SSL=0
       - MINIO_ROOT_USER=umbrel
       - MINIO_ROOT_PASSWORD=${APP_PASSWORD}
+      - APP_VERSION=v1.5.3
+      - NUM_PROXIES=2
       - SECRET_KEY=${APP_SEED}
       - LIVE_SERVER_SECRET_KEY=${APP_SEED}
       - USE_X_FORWARDED_HOST=1
@@ -457,7 +471,7 @@ services:
       - plane-api
     stop_grace_period: 30s
   plane-space:
-    image: makeplane/plane-space:v1.5.1
+    image: makeplane/plane-space:v1.5.3
     user: ${APP_CONTAINER_USER:-1000:1000}
     environment:
       - NGINX_PORT=8762
@@ -482,6 +496,8 @@ services:
       - MINIO_ENDPOINT_SSL=0
       - MINIO_ROOT_USER=umbrel
       - MINIO_ROOT_PASSWORD=${APP_PASSWORD}
+      - APP_VERSION=v1.5.3
+      - NUM_PROXIES=2
       - SECRET_KEY=${APP_SEED}
       - LIVE_SERVER_SECRET_KEY=${APP_SEED}
       - USE_X_FORWARDED_HOST=1
@@ -507,11 +523,7 @@ services:
       retries: 3
       start_period: 10s
   plane-admin:
-    image: makeplane/plane-admin:v1.5.1
-    command:
-      - sh
-      - '-c'
-      - sed 's/events 300$$/events 3000/' /etc/caddy/Caddyfile > /tmp/Caddyfile && exec caddy run --config /tmp/Caddyfile
+    image: makeplane/plane-admin:v1.5.3
     environment:
       - NGINX_PORT=8762
       - LISTEN_HTTP_PORT=8762
@@ -535,6 +547,8 @@ services:
       - MINIO_ENDPOINT_SSL=0
       - MINIO_ROOT_USER=umbrel
       - MINIO_ROOT_PASSWORD=${APP_PASSWORD}
+      - APP_VERSION=v1.5.3
+      - NUM_PROXIES=2
       - SECRET_KEY=${APP_SEED}
       - LIVE_SERVER_SECRET_KEY=${APP_SEED}
       - USE_X_FORWARDED_HOST=1

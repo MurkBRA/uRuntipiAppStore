@@ -1,0 +1,37 @@
+services:
+  pigallery2:
+    image: bpatrik/pigallery2:4.0.0
+    user: ${APP_CONTAINER_USER:-1000:1000}
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/app/data/config
+      - ${APP_DATA_DIR}/data/db:/app/data/db
+      - ${APP_DATA_DIR}/data/cache:/app/data/tmp
+    environment:
+      - Users-enforcedUsers=[{"name":"admin","role":"Admin","password":"${APP_PASSWORD}"}]
+    depends_on:
+      pigallery2-init-permissions:
+        condition: service_healthy
+    x-runtipi:
+      internal_port: 80
+      is_main: true
+  pigallery2-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'rm -f /tmp/.init-done && mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ "$$(stat -c ''%u'' /target-1 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ "$$(stat -c ''%u'' /target-2 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2) && touch /tmp/.init-done || exit 1; trap ''exit 0'' TERM INT; while :; do sleep 3600 & wait $$!; done'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/target-0
+      - ${APP_DATA_DIR}/data/db:/target-1
+      - ${APP_DATA_DIR}/data/cache:/target-2
+    healthcheck:
+      test: test -f /tmp/.init-done
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 1s
+      start_interval: 1s
+x-runtipi:
+  schema_version: 2

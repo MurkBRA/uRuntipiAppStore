@@ -1,6 +1,6 @@
 services:
   dropgate-server:
-    image: willtda/dropgate-server:3.0.13
+    image: willtda/dropgate-server:3.0.14
     volumes:
       - ${APP_DATA_DIR}/data/uploads:/usr/src/app/uploads
     environment:

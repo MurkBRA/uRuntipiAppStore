@@ -1,20 +1,20 @@
 # Namecoin ElectrumX
 
-> An Electrum server for Namecoin with name script indexing and Protocol v1.4.3 support
+> Look up Namecoin names and balances on your own server
 
-Namecoin ElectrumX is a high-performance Electrum protocol server for the Namecoin blockchain. It connects to your Namecoin Core full node and indexes the blockchain into an efficient database, allowing Electrum-NMC wallet clients to connect and query transaction history, balances, and name data without running a full node themselves.
+Look up Namecoin names, balances and transaction history on your own server. Namecoin ElectrumX reads the blockchain from your Namecoin Core node, builds an index of it, and answers requests from light wallets such as Electrum-NMC, so they don't need a full copy of the chain.
 
-This release implements Electrum Protocol v1.4.3, which introduces 1-block name update confirmation via scriptSig chaining. Name updates now take effect in roughly 10 minutes instead of the previous 2 hours, significantly improving the user experience for .bit domain management.
+A public Electrum server can see your IP address, the addresses in your wallet and the names you look up. With your own server, your wallet can ask your Runtipi instead.
 
 Key features:
 
-- Full Electrum protocol server for Namecoin (TCP, SSL, WS, and WSS)
-- Name script indexing for .bit domain lookups
-- AuxPoW support with checkpointed truncation for efficient sync
-- Protocol v1.4.3 with 1-block name update confirmation
-- LevelDB database engine for fast indexing
-- Tor hidden services for private remote access
-- Low resource usage once synced
+- Indexes transactions and names from the whole Namecoin blockchain, including .bit domains
+- Connects to wallets at home over TCP, SSL, WebSocket and secure WebSocket
+- Reachable away from home over Tor
+- Dashboard with sync progress, active sessions and the addresses to connect to
+- Supports Electrum Protocol v1.4.3, with trimmed AuxPoW headers so wallets download less
+
+The first index takes a while to build, and wallets can connect once it's complete. In Electrum-NMC, go to Tools, Network, Server and enter your Runtipi's address with port 50012 (SSL).
 
 ## Inter-App Connections
 

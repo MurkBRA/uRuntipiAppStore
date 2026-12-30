@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "peartune",
+      "image": "ghcr.io/peerloomllc/peartune-host:0.2.61",
+      "isMain": true,
+      "internalPort": 8741,
+      "stopGracePeriod": "1m",
+      "environment": [
+        {
+          "key": "PEARTUNE_PASSWORD",
+          "value": "${APP_PASSWORD}"
+        },
+        {
+          "key": "PEARTUNE_CAST_PORT",
+          "value": "8743"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data",
+          "containerPath": "/data"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/downloads/music",
+          "containerPath": "/music",
+          "readOnly": true
+        }
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ]
+    }
+  ]
+}

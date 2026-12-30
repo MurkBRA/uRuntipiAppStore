@@ -1,0 +1,143 @@
+services:
+  lonestrike-cash:
+    image: ghcr.io/danhaus93-ops/solostrike-ui:v3.9.30
+    environment:
+      - API_HOST=lonestrike-cash-api
+      - LS_COIN=bch
+      - LS_APP_VERSION=1.5.18
+    depends_on:
+      - lonestrike-cash-api
+    security_opt:
+      - no-new-privileges:true
+    x-runtipi:
+      internal_port: 8080
+      add_to_main_network: true
+      is_main: true
+  lonestrike-cash-init-permissions:
+    image: alpine:3.25.0
+    command:
+      - sh
+      - '-ec'
+      - |
+        mkdir -p /data/pool/config /data/pool/logs /data/sv2 /data/lonestrike
+        chown 1000:1000 /data/pool/config /data/sv2 /data/lonestrike
+        # asicseer creates 0750 stats and per-height share directories.
+        # Give the API group read access, including on future heights.
+        find /data/pool/logs -maxdepth 1 -type d -exec chgrp 1000 {} +
+        chmod 2750 /data/pool/logs
+        # As in LoneStrike, make Pulse and the alias registry opt-in.
+        if [ ! -e /data/lonestrike/config.json ]; then
+          printf '%s\n' '{"privacy":{"pulse":false,"registry":false}}' > /data/lonestrike/config.json
+          chown 1000:1000 /data/lonestrike/config.json
+        fi
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    x-runtipi:
+      add_to_main_network: true
+    restart: 'no'
+  lonestrike-cash-api:
+    image: ghcr.io/danhaus93-ops/solostrike-api:v3.9.30
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    environment:
+      - NODE_ENV=production
+      - LS_COIN=bch
+      - LS_APP_VERSION=1.5.18
+      - APP_PASSWORD=${APP_PASSWORD}
+      - CONFIG_DIR=/data/lonestrike
+      - CASH_POOL_DIR=/data/pool
+      - CASH_SV2_DIR=/data/sv2
+      - CKPOOL_LOG_DIR=/data/pool/logs
+      - CASH_ENGINE_URL=http://lonestrike-cash-dashboard:3000
+      - BITCOIN_RPC_HOST=${APP_BITCOIN_CASH_NODE_NODE_IP}
+      - BITCOIN_RPC_PORT=${APP_BITCOIN_CASH_NODE_RPC_PORT}
+      - BITCOIN_RPC_USER=${APP_BITCOIN_CASH_NODE_RPC_USER}
+      - BITCOIN_RPC_PASS=${APP_BITCOIN_CASH_NODE_RPC_PASS}
+      - BITCOIN_ZMQ_HASHBLOCK=tcp://${APP_BITCOIN_CASH_NODE_NODE_IP}:${APP_BITCOIN_CASH_NODE_ZMQ_HASHBLOCK_PORT}
+      - STRATUM_PORT=3383
+      - STRATUM_PORT_SV2=33333
+      - STRATUM_CHECK_HOST=lonestrike-cash-pool
+      - STRATUM_SV2_CHECK_HOST=lonestrike-cash-sv2-pool
+    depends_on:
+      lonestrike-cash-init-permissions:
+        condition: service_completed_successfully
+      lonestrike-cash-dashboard:
+        condition: service_started
+    healthcheck:
+      test: wget -qO- --timeout=5 http://localhost:3001/api/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+    x-runtipi:
+      add_to_main_network: true
+  lonestrike-cash-pool:
+    image: ghcr.io/danhaus93-ops/asicseer-pool:82ec2fcd533088b0086c986829d8e075332133c2
+    ports:
+      - 3383:3333/tcp
+    volumes:
+      - ${APP_DATA_DIR}/data/pool:/pool
+    environment:
+      - RPC_HOST=${APP_BITCOIN_CASH_NODE_NODE_IP}
+      - RPC_PORT=${APP_BITCOIN_CASH_NODE_RPC_PORT}
+      - RPC_USER=${APP_BITCOIN_CASH_NODE_RPC_USER}
+      - RPC_PASS=${APP_BITCOIN_CASH_NODE_RPC_PASS}
+      - ZMQ_ENDPOINT=tcp://${APP_BITCOIN_CASH_NODE_NODE_IP}:${APP_BITCOIN_CASH_NODE_ZMQ_HASHBLOCK_PORT}
+    depends_on:
+      lonestrike-cash-init-permissions:
+        condition: service_completed_successfully
+    stop_grace_period: 30s
+    x-runtipi:
+      add_to_main_network: true
+  lonestrike-cash-dashboard:
+    image: ghcr.io/danhaus93-ops/solostrike-cash-dashboard:0becb5b7044e53720f4a30461d564892da88c9cb
+    volumes:
+      - ${APP_DATA_DIR}/data/pool:/pool
+      - ${APP_DATA_DIR}/data/sv2:/sv2
+    environment:
+      - POOL_LOGDIR=/pool/logs
+      - STRATUM_HOST=${APP_DOMAIN}
+      - STRATUM_PORT=3383
+      - RPC_HOST=${APP_BITCOIN_CASH_NODE_NODE_IP}
+      - RPC_PORT=${APP_BITCOIN_CASH_NODE_RPC_PORT}
+      - RPC_USER=${APP_BITCOIN_CASH_NODE_RPC_USER}
+      - RPC_PASS=${APP_BITCOIN_CASH_NODE_RPC_PASS}
+      - APP_VERSION=v1.5.18
+      - SV2_MON_URL=http://lonestrike-cash-sv2-pool:9090
+      - APP_PASSWORD=${APP_PASSWORD}
+    depends_on:
+      - lonestrike-cash-pool
+    x-runtipi:
+      add_to_main_network: true
+  lonestrike-cash-sv2-bridge:
+    image: ghcr.io/danhaus93-ops/bchn-sv2-bridge:82ec2fcd533088b0086c986829d8e075332133c2
+    volumes:
+      - ${APP_DATA_DIR}/data/sv2:/data
+    environment:
+      - BCHN_RPC_URL=http://${APP_BITCOIN_CASH_NODE_NODE_IP}:${APP_BITCOIN_CASH_NODE_RPC_PORT}
+      - BCHN_RPC_USER=${APP_BITCOIN_CASH_NODE_RPC_USER}
+      - BCHN_RPC_PASS=${APP_BITCOIN_CASH_NODE_RPC_PASS}
+      - TP_PORT=8443
+      - SV2_DATA=/data
+      - ZMQ_ADDR=tcp://${APP_BITCOIN_CASH_NODE_NODE_IP}:${APP_BITCOIN_CASH_NODE_ZMQ_HASHBLOCK_PORT}
+      - PYTHONUNBUFFERED=1
+    x-runtipi:
+      add_to_main_network: true
+  lonestrike-cash-sv2-pool:
+    image: ghcr.io/danhaus93-ops/lonestrike-sv2-pool:0db46c67c28e35aeeecd26f2ed42981d21a470e9
+    ports:
+      - 33333:33333/tcp
+    volumes:
+      - ${APP_DATA_DIR}/data/sv2:/data
+    environment:
+      - BRIDGE_ADDR=lonestrike-cash-sv2-bridge:8443
+    depends_on:
+      - lonestrike-cash-sv2-bridge
+    x-runtipi:
+      add_to_main_network: true
+x-runtipi:
+  schema_version: 2

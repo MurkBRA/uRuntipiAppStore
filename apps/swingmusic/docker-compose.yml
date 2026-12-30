@@ -1,6 +1,6 @@
 services:
   swingmusic:
-    image: ghcr.io/swingmx/swingmusic:v3.0.0
+    image: ghcr.io/swingmx/swingmusic:v3.1.0
     volumes:
       - ${APP_DATA_DIR}/data/config:/config
       - ${APP_DATA_DIR}/data/music:/music

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "reaparr",
+      "image": "reaparr/reaparr:1.0.0",
+      "isMain": true,
+      "internalPort": 7000,
+      "environment": [
+        {
+          "key": "PUID",
+          "value": "1000"
+        },
+        {
+          "key": "PGID",
+          "value": "1000"
+        },
+        {
+          "key": "LOG_LEVEL",
+          "value": "Information"
+        },
+        {
+          "key": "REAPARR_DOWNLOADS_PATH",
+          "value": "/downloads/reaparr"
+        },
+        {
+          "key": "REAPARR_MOVIES_PATH",
+          "value": "/downloads/movies"
+        },
+        {
+          "key": "REAPARR_TVSHOWS_PATH",
+          "value": "/downloads/shows"
+        },
+        {
+          "key": "REAPARR_OTHER_PATH",
+          "value": "/downloads/videos"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/config",
+          "containerPath": "/Config"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/downloads",
+          "containerPath": "/downloads"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/downloads/music",
+          "containerPath": "/Music"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/downloads/photos",
+          "containerPath": "/Photos"
+        }
+      ]
+    }
+  ]
+}

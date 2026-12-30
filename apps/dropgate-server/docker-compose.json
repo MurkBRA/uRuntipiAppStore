@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "dropgate-server",
-      "image": "willtda/dropgate-server:3.0.13",
+      "image": "willtda/dropgate-server:3.0.14",
       "isMain": true,
       "internalPort": 52443,
       "stopGracePeriod": "1m",

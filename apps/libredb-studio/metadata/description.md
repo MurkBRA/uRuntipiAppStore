@@ -1,6 +1,6 @@
 # LibreDB Studio
 
-> Self-hosted SQL IDE you open in a browser
+> Query and explore PostgreSQL, MySQL, MongoDB and many more databases
 
 LibreDB Studio is a database IDE that runs on your Runtipi and opens in your browser. There's nothing to install on your computer, and your databases never need to be reachable from the internet.
 
@@ -15,7 +15,7 @@ AI features are optional and work with Gemini, OpenAI, the Ollama app on your Ru
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
 
 ## Links
-- **Upstream Version**: `1.3.0`
+- **Upstream Version**: `2.7.0`
 - **Website**: https://libredb.org
 - **Source Repository**: https://github.com/libredb/libredb-studio
 - **Support**: https://github.com/libredb/libredb-studio/issues

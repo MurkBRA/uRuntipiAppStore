@@ -110,6 +110,14 @@
           "value": "${APP_PASSWORD}"
         },
         {
+          "key": "APP_VERSION",
+          "value": "v1.5.3"
+        },
+        {
+          "key": "NUM_PROXIES",
+          "value": 2
+        },
+        {
           "key": "SECRET_KEY",
           "value": "${APP_SEED}"
         },
@@ -291,6 +299,14 @@
           "value": "${APP_PASSWORD}"
         },
         {
+          "key": "APP_VERSION",
+          "value": "v1.5.3"
+        },
+        {
+          "key": "NUM_PROXIES",
+          "value": 2
+        },
+        {
           "key": "SECRET_KEY",
           "value": "${APP_SEED}"
         },
@@ -462,6 +478,14 @@
           "value": "${APP_PASSWORD}"
         },
         {
+          "key": "APP_VERSION",
+          "value": "v1.5.3"
+        },
+        {
+          "key": "NUM_PROXIES",
+          "value": 2
+        },
+        {
           "key": "SECRET_KEY",
           "value": "${APP_SEED}"
         },
@@ -547,7 +571,7 @@
     },
     {
       "name": "plane-api",
-      "image": "makeplane/plane-backend:v1.5.1",
+      "image": "makeplane/plane-backend:v1.5.3",
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "environment": [
         {
@@ -639,6 +663,14 @@
           "value": "${APP_PASSWORD}"
         },
         {
+          "key": "APP_VERSION",
+          "value": "v1.5.3"
+        },
+        {
+          "key": "NUM_PROXIES",
+          "value": 2
+        },
+        {
           "key": "SECRET_KEY",
           "value": "${APP_SEED}"
         },
@@ -717,7 +749,7 @@
     },
     {
       "name": "plane-worker",
-      "image": "makeplane/plane-backend:v1.5.1",
+      "image": "makeplane/plane-backend:v1.5.3",
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "command": [
         "sh",
@@ -814,6 +846,14 @@
           "value": "${APP_PASSWORD}"
         },
         {
+          "key": "APP_VERSION",
+          "value": "v1.5.3"
+        },
+        {
+          "key": "NUM_PROXIES",
+          "value": 2
+        },
+        {
           "key": "SECRET_KEY",
           "value": "${APP_SEED}"
         },
@@ -892,7 +932,7 @@
     },
     {
       "name": "plane-beat-worker",
-      "image": "makeplane/plane-backend:v1.5.1",
+      "image": "makeplane/plane-backend:v1.5.3",
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "command": [
         "sh",
@@ -989,6 +1029,14 @@
           "value": "${APP_PASSWORD}"
         },
         {
+          "key": "APP_VERSION",
+          "value": "v1.5.3"
+        },
+        {
+          "key": "NUM_PROXIES",
+          "value": 2
+        },
+        {
           "key": "SECRET_KEY",
           "value": "${APP_SEED}"
         },
@@ -1070,7 +1118,7 @@
     },
     {
       "name": "plane-migrator",
-      "image": "makeplane/plane-backend:v1.5.1",
+      "image": "makeplane/plane-backend:v1.5.3",
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "command": [
         "sh",
@@ -1167,6 +1215,14 @@
           "value": "${APP_PASSWORD}"
         },
         {
+          "key": "APP_VERSION",
+          "value": "v1.5.3"
+        },
+        {
+          "key": "NUM_PROXIES",
+          "value": 2
+        },
+        {
           "key": "SECRET_KEY",
           "value": "${APP_SEED}"
         },
@@ -1239,12 +1295,7 @@
     },
     {
       "name": "plane-web",
-      "image": "makeplane/plane-frontend:v1.5.1",
-      "command": [
-        "sh",
-        "-c",
-        "sed 's/events 300$$/events 3000/' /etc/caddy/Caddyfile > /tmp/Caddyfile && exec caddy run --config /tmp/Caddyfile"
-      ],
+      "image": "makeplane/plane-frontend:v1.5.3",
       "environment": [
         {
           "key": "NGINX_PORT",
@@ -1335,6 +1386,14 @@
           "value": "${APP_PASSWORD}"
         },
         {
+          "key": "APP_VERSION",
+          "value": "v1.5.3"
+        },
+        {
+          "key": "NUM_PROXIES",
+          "value": 2
+        },
+        {
           "key": "SECRET_KEY",
           "value": "${APP_SEED}"
         },
@@ -1405,7 +1464,7 @@
     },
     {
       "name": "plane-live",
-      "image": "makeplane/plane-live:v1.5.1",
+      "image": "makeplane/plane-live:v1.5.3",
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "stopGracePeriod": "30s",
       "environment": [
@@ -1498,6 +1557,14 @@
           "value": "${APP_PASSWORD}"
         },
         {
+          "key": "APP_VERSION",
+          "value": "v1.5.3"
+        },
+        {
+          "key": "NUM_PROXIES",
+          "value": 2
+        },
+        {
           "key": "SECRET_KEY",
           "value": "${APP_SEED}"
         },
@@ -1568,7 +1635,7 @@
     },
     {
       "name": "plane-space",
-      "image": "makeplane/plane-space:v1.5.1",
+      "image": "makeplane/plane-space:v1.5.3",
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "environment": [
         {
@@ -1660,6 +1727,14 @@
           "value": "${APP_PASSWORD}"
         },
         {
+          "key": "APP_VERSION",
+          "value": "v1.5.3"
+        },
+        {
+          "key": "NUM_PROXIES",
+          "value": 2
+        },
+        {
           "key": "SECRET_KEY",
           "value": "${APP_SEED}"
         },
@@ -1737,12 +1812,7 @@
     },
     {
       "name": "plane-admin",
-      "image": "makeplane/plane-admin:v1.5.1",
-      "command": [
-        "sh",
-        "-c",
-        "sed 's/events 300$$/events 3000/' /etc/caddy/Caddyfile > /tmp/Caddyfile && exec caddy run --config /tmp/Caddyfile"
-      ],
+      "image": "makeplane/plane-admin:v1.5.3",
       "environment": [
         {
           "key": "NGINX_PORT",
@@ -1831,6 +1901,14 @@
         {
           "key": "MINIO_ROOT_PASSWORD",
           "value": "${APP_PASSWORD}"
+        },
+        {
+          "key": "APP_VERSION",
+          "value": "v1.5.3"
+        },
+        {
+          "key": "NUM_PROXIES",
+          "value": 2
         },
         {
           "key": "SECRET_KEY",

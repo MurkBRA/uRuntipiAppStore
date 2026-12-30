@@ -1,18 +1,20 @@
 # Nostr Relay
 
-> Backup all your Nostr activity with your private relay
+> Back up everything you post on Nostr
 
-Introducing Nostr Relay — an official app by Runtipi.
+Nostr is a social network that no single company runs. Your posts live on servers called relays, and public relays can shut down, block you or delete old posts. Nostr Relay is a relay of your own, so there's always a copy at home.
 
-Step 1. Connect your Nostr client (e.g., Damus, Amethyst) to your private relay for seamless backup of all Nostr activity. In Damus, add your Relay URL via Menu > Relays.
+Save new posts: add your Relay URL to a Nostr app such as Damus or Amethyst, then keep posting as usual.
 
-Tip: Install Tailscale on your Runtipi and your devices for an uninterrupted connection between your clients and your relay, even when you're away from your home network. Enable Tailscale's MagicDNS and use ws://Runtipi:4848 as your Relay URL.
+Bring back old posts: tap the globe icon and enter your public Nostr ID (your npub or NIP-05 address). Nostr Relay copies what you've already posted from public relays, and keeps collecting new posts from them in case your app can't reach your relay.
 
-Step 2. Tap the globe icon on the top to back up past Nostr activity from your public relays and ensure uninterrupted future backups, even if the connection between your private relay and Nostr client is disrupted.
+See it all in one place: your total posts, reactions, reposts and encrypted DMs, and a list of the latest ones. Two widgets put your newest activity on your Runtipi home screen.
 
-That's it! Your past and future Nostr activity will be now backed up to your private relay.
+Photos and videos in your posts are saved as links, not as files.
 
-Nostr Relay is powered by the open source nostr-rs-relay project — a Rust implementation of Nostr relay. It currently supports the entire relay protocol, including NIP-01, NIP-02, NIP-03, NIP-05, NIP-09, NIP-11, NIP-12, NIP-15, NIP-16, NIP-20, NIP-22, NIP-26, NIP-28, and NIP-33.
+To stay connected away from home, install Tailscale on your Runtipi and your phone, turn on MagicDNS, and use ws://Runtipi:4848 as your Relay URL.
+
+Powered by the open source nostr-rs-relay project. Supports NIPs 1, 2, 9, 11, 12, 15, 16, 20, 22, 33 and 40.
 
 ## Links
 - **Upstream Version**: `1.2.1-patch.1`

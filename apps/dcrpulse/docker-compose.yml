@@ -41,7 +41,7 @@ services:
       dcrpulse-init-permissions:
         condition: service_healthy
     healthcheck:
-      test: 'sh -c curl -k -u ${APP_SEED}:${APP_SEED} -H ''Content-Type: application/json'' -d ''{"jsonrpc":"1.0","method":"getinfo","params":[],"id":1}'' https://127.0.0.1:9109 || exit 1'
+      test: 'sh -c ''curl -k -u ${APP_SEED}:${APP_SEED} -H ''\''''Content-Type: application/json''\'''' -d ''\''''{"jsonrpc":"1.0","method":"getinfo","params":[],"id":1}''\'''' https://127.0.0.1:9109 || exit 1'''
       interval: 30s
       timeout: 10s
       retries: 5
@@ -68,7 +68,7 @@ services:
       dcrpulse-init-permissions:
         condition: service_healthy
     healthcheck:
-      test: sh -c nc -z 127.0.0.1 9110 && nc -z 127.0.0.1 9111 || exit 1
+      test: sh -c 'nc -z 127.0.0.1 9110 && nc -z 127.0.0.1 9111 || exit 1'
       interval: 10s
       timeout: 5s
       retries: 3
