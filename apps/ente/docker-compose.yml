@@ -1,0 +1,100 @@
+services:
+  ente:
+    image: ghcr.io/ente/web:b8e87d0b705a6c0ca19d0719e94adc4424da4c03
+    entrypoint: sh -c 'ENTE_API_ORIGIN="http://$$SERVER_ADDRESS:4281" exec /docker-entrypoint.sh nginx -g "daemon off;"'
+    ports:
+      - 4283:3002/tcp
+    volumes:
+      - ${APP_DATA_DIR}/data/https-redirect.conf:/etc/nginx/conf.d/https-redirect.conf:ro
+    environment:
+      - SERVER_ADDRESS=${APP_DOMAIN}
+    x-runtipi:
+      internal_port: 3100
+      is_main: true
+  ente-museum:
+    image: ghcr.io/ente/server:0ff1d2c49460a197e041035aceab44a4a1b1a132
+    command: sh -c 'ENTE_S3_B2_EU_CEN_ENDPOINT="$$SERVER_ADDRESS:4282" ENTE_APPS_PUBLIC_ALBUMS="http://$$SERVER_ADDRESS:4283" ENTE_JWT_SECRET="$(printf %s "$$ENTE_JWT_SECRET" | tr +/ -_)" exec ./museum'
+    user: ${APP_CONTAINER_USER:-1000:1000}
+    ports:
+      - 4281:8080/tcp
+    environment:
+      - SERVER_ADDRESS=${APP_DOMAIN}
+      - ENTE_DB_HOST=ente-postgres
+      - ENTE_DB_USER=ente
+      - ENTE_DB_PASSWORD=${APP_ENTE_DB_PASSWORD}
+      - ENTE_S3_ARE_LOCAL_BUCKETS=true
+      - ENTE_S3_B2_EU_CEN_KEY=ente
+      - ENTE_S3_B2_EU_CEN_SECRET=${APP_ENTE_STORAGE_PASSWORD}
+      - ENTE_S3_B2_EU_CEN_REGION=eu-central-2
+      - ENTE_S3_B2_EU_CEN_BUCKET=b2-eu-cen
+      - ENTE_KEY_ENCRYPTION=${APP_ENTE_ENCRYPTION_KEY}
+      - ENTE_KEY_HASH=${APP_ENTE_HASH_KEY}
+      - ENTE_JWT_SECRET=${APP_ENTE_JWT_SECRET}
+      - ENTE_INTERNAL_HARDCODED_OTT_LOCAL_DOMAIN_SUFFIX=@tipi.local
+      - ENTE_INTERNAL_HARDCODED_OTT_LOCAL_DOMAIN_VALUE=123456
+    depends_on:
+      ente-postgres:
+        condition: service_healthy
+    extra_hosts:
+      - host.docker.internal:host-gateway
+  ente-postgres:
+    image: postgres:15.20
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=ente
+      - POSTGRES_PASSWORD=${APP_ENTE_DB_PASSWORD}
+      - POSTGRES_DB=ente_db
+    healthcheck:
+      test: pg_isready -q -d ente_db -U ente
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  ente-minio:
+    image: pgsty/silo:RELEASE.2026-12-07T07-00-00Z
+    command: server /data --address ":3200"
+    user: ${APP_CONTAINER_USER:-1000:1000}
+    ports:
+      - 4282:3200/tcp
+    volumes:
+      - ${APP_DATA_DIR}/data/minio:/data
+    environment:
+      - MINIO_ROOT_USER=ente
+      - MINIO_ROOT_PASSWORD=${APP_ENTE_STORAGE_PASSWORD}
+    depends_on:
+      ente-init-permissions:
+        condition: service_healthy
+  ente-quota:
+    image: postgres:15.20
+    command:
+      - sh
+      - '-c'
+      - while true; do psql -qc "UPDATE subscriptions SET storage = 109951162777600 WHERE product_id = 'free' AND storage = 10737418240"; sleep 30; done
+    environment:
+      - PGHOST=ente-postgres
+      - PGUSER=ente
+      - PGPASSWORD=${APP_ENTE_DB_PASSWORD}
+      - PGDATABASE=ente_db
+    depends_on:
+      ente-postgres:
+        condition: service_healthy
+    stop_signal: SIGKILL
+  ente-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'rm -f /tmp/.init-done && mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && touch /tmp/.init-done || exit 1; trap ''exit 0'' TERM INT; while :; do sleep 3600 & wait $$!; done'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/minio:/target-0
+    healthcheck:
+      test: test -f /tmp/.init-done
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 1s
+      start_interval: 1s
+x-runtipi:
+  schema_version: 2

@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "elastic",
+      "image": "elastic/kibana:9.6.0",
+      "isMain": true,
+      "internalPort": 5601,
+      "environment": [
+        {
+          "key": "ELASTICSEARCH_HOSTS",
+          "value": "http://elastic-elasticsearch:9200"
+        },
+        {
+          "key": "ELASTICSEARCH_USERNAME",
+          "value": "kibana_system"
+        },
+        {
+          "key": "ELASTICSEARCH_PASSWORD",
+          "value": "${APP_ELASTIC_KIBANA_PASSWORD}"
+        },
+        {
+          "key": "XPACK_SECURITY_ENCRYPTIONKEY",
+          "value": "${APP_ELASTIC_SESSION_KEY}"
+        },
+        {
+          "key": "XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY",
+          "value": "${APP_ELASTIC_SAVED_OBJECTS_KEY}"
+        },
+        {
+          "key": "XPACK_REPORTING_ENCRYPTIONKEY",
+          "value": "${APP_ELASTIC_REPORTING_KEY}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/kibana",
+          "containerPath": "/usr/share/kibana/data"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/kibana.yml",
+          "containerPath": "/usr/share/kibana/config/kibana.yml",
+          "readOnly": true
+        }
+      ],
+      "healthCheck": {
+        "test": "curl -s -I http://localhost:5601 | grep -q 'HTTP/1.1 302 Found'",
+        "interval": "10s",
+        "timeout": "10s",
+        "retries": 60
+      },
+      "dependsOn": {
+        "elastic-setup": {
+          "condition": "service_completed_successfully"
+        },
+        "elastic-init-permissions": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "elastic-elasticsearch",
+      "image": "elastic/elasticsearch:9.6.0",
+      "environment": [
+        {
+          "key": "discovery.type",
+          "value": "single-node"
+        },
+        {
+          "key": "xpack.security.enabled",
+          "value": "true"
+        },
+        {
+          "key": "ELASTIC_PASSWORD",
+          "value": "${APP_PASSWORD}"
+        },
+        {
+          "key": "ES_JAVA_OPTS",
+          "value": "-Xms1g -Xmx1g"
+        },
+        {
+          "key": "node.store.allow_mmap",
+          "value": "false"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/elasticsearch",
+          "containerPath": "/usr/share/elasticsearch/data"
+        }
+      ],
+      "addPorts": [
+        {
+          "hostPort": 9200,
+          "containerPort": 9200,
+          "tcp": true
+        }
+      ],
+      "healthCheck": {
+        "test": "curl -s http://localhost:9200 | grep -q 'missing authentication credentials'",
+        "interval": "10s",
+        "timeout": "10s",
+        "retries": 60
+      },
+      "dependsOn": {
+        "elastic-init-permissions": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "elastic-setup",
+      "image": "elastic/elasticsearch:9.6.0",
+      "entrypoint": [
+        "/bin/bash",
+        "-c",
+        "set -eo pipefail\nes=http://elastic-elasticsearch:9200\n# Each step only runs until it has succeeded once, so this still passes after you change the elastic password.\n# --retry: on first start Elasticsearch can answer 503 for a few seconds after its health check passes.\ncurl -fs -o /dev/null -u \"kibana_system:$$KIBANA_PASSWORD\" \"$$es/_security/_authenticate\" || curl -fsS --retry 10 --retry-delay 3 -u \"elastic:$$ELASTIC_PASSWORD\" -X POST -H \"Content-Type: application/json\" -d \"{\\\"password\\\":\\\"$$KIBANA_PASSWORD\\\"}\" \"$$es/_security/user/kibana_system/_password\"\n[ -s /setup/fleet-server-token ] || curl -fsS --retry 10 --retry-delay 3 -u \"elastic:$$ELASTIC_PASSWORD\" -X POST \"$$es/_security/service/elastic/fleet-server/credential/token\" | grep -o '\"value\":\"[^\"]*\"' | cut -d '\"' -f 4 | tr -d '\\n' > /setup/fleet-server-token\n"
+      ],
+      "environment": [
+        {
+          "key": "ELASTIC_PASSWORD",
+          "value": "${APP_PASSWORD}"
+        },
+        {
+          "key": "KIBANA_PASSWORD",
+          "value": "${APP_ELASTIC_KIBANA_PASSWORD}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/setup",
+          "containerPath": "/setup"
+        }
+      ],
+      "dependsOn": {
+        "elastic-elasticsearch": {
+          "condition": "service_healthy"
+        },
+        "elastic-init-permissions": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "elastic-fleet-server",
+      "image": "elastic/elastic-agent:9.6.0",
+      "hostname": "fleet-server",
+      "environment": [
+        {
+          "key": "FLEET_SERVER_ENABLE",
+          "value": "1"
+        },
+        {
+          "key": "FLEET_SERVER_ELASTICSEARCH_HOST",
+          "value": "http://elastic-elasticsearch:9200"
+        },
+        {
+          "key": "FLEET_SERVER_SERVICE_TOKEN_PATH",
+          "value": "/setup/fleet-server-token"
+        },
+        {
+          "key": "FLEET_SERVER_POLICY_ID",
+          "value": "fleet-server-policy"
+        },
+        {
+          "key": "STATE_PATH",
+          "value": "/state"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/fleet-server",
+          "containerPath": "/state"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/setup",
+          "containerPath": "/setup",
+          "readOnly": true
+        }
+      ],
+      "addPorts": [
+        {
+          "hostPort": 8220,
+          "containerPort": 8220,
+          "tcp": true
+        }
+      ],
+      "dependsOn": {
+        "elastic": {
+          "condition": "service_healthy"
+        }
+      },
+      "extraHosts": [
+        "host.docker.internal:host-gateway"
+      ]
+    },
+    {
+      "name": "elastic-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "rm -f /tmp/.init-done && mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo 1000:1000 | cut -d: -f1)\" ] || chown -R 1000:1000 /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo 1000:1000 | cut -d: -f1)\" ] || chown -R 1000:1000 /target-1) && mkdir -p /target-2 && ([ \"$$(stat -c '%u' /target-2 2>/dev/null)\" = \"$$(echo 1000:1000 | cut -d: -f1)\" ] || chown -R 1000:1000 /target-2) && touch /tmp/.init-done || exit 1; trap 'exit 0' TERM INT; while :; do sleep 3600 & wait $$!; done"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/kibana",
+          "containerPath": "/target-0"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/elasticsearch",
+          "containerPath": "/target-1"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/setup",
+          "containerPath": "/target-2"
+        }
+      ],
+      "healthCheck": {
+        "test": "test -f /tmp/.init-done",
+        "interval": "30s",
+        "timeout": "5s",
+        "retries": 3,
+        "startPeriod": "1s",
+        "startInterval": "1s"
+      }
+    }
+  ]
+}

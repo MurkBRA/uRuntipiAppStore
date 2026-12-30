@@ -1,0 +1,163 @@
+services:
+  postiz:
+    image: ghcr.io/gitroomhq/postiz-app:v2.31.0
+    command:
+      - sh
+      - '-ec'
+      - |
+        node /opt/umbrel/nginx.cjs > /run/postiz-nginx.conf
+        nginx -c /run/postiz-nginx.conf
+        ./node_modules/.bin/prisma db push --schema ./libraries/nestjs-libraries/src/database/prisma/schema.prisma
+        exec pm2-runtime /opt/umbrel/ecosystem.config.js
+    volumes:
+      - ${APP_DATA_DIR}/data/postiz/config:/config
+      - ${APP_DATA_DIR}/data/postiz/uploads:/uploads
+      - ${APP_DATA_DIR}/data/ecosystem.config.js:/opt/umbrel/ecosystem.config.js:ro
+      - ${APP_DATA_DIR}/data/launch.html:/opt/umbrel/launch.html:ro
+      - ${APP_DATA_DIR}/data/nginx.cjs:/opt/umbrel/nginx.cjs:ro
+      - ${APP_DATA_DIR}/data/origin.cjs:/opt/umbrel/origin.cjs:ro
+      - ${APP_DATA_DIR}/data/umbrel-https.js:/opt/umbrel/umbrel-https.js:ro
+    environment:
+      - POSTIZ_LAN_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
+      - JWT_SECRET=${APP_SEED}
+      - DATABASE_URL=postgresql://postiz:${APP_POSTIZ_DB_PASSWORD}@postiz-postgres:5432/postiz
+      - REDIS_URL=redis://postiz-redis:6379
+      - TEMPORAL_ADDRESS=postiz-temporal:7233
+      - TEMPORAL_NAMESPACE=default
+      - BACKEND_INTERNAL_URL=http://127.0.0.1:3000
+      - IS_GENERAL=true
+      - STORAGE_PROVIDER=local
+      - UPLOAD_DIRECTORY=/uploads
+      - NEXT_PUBLIC_UPLOAD_DIRECTORY=/uploads
+      - NEXT_PUBLIC_UPLOAD_STATIC_DIRECTORY=/uploads
+      - RUN_CRON=true
+      - API_LIMIT=90
+    depends_on:
+      postiz-postgres:
+        condition: service_healthy
+      postiz-redis:
+        condition: service_healthy
+      postiz-temporal:
+        condition: service_healthy
+    healthcheck:
+      test: |-
+        node -e 'Promise.all([
+          ['\''http://127.0.0.1:5000/auth/login'\''],
+          ['\''http://127.0.0.1:5000/api/auth/can-register'\'', body => typeof body.register === '\''boolean'\''],
+          ['\''http://127.0.0.1:3002/health/status'\'', body => body.status === '\''ok'\'']
+        ].map(async ([url, validate]) => {
+          const response = await fetch(url, {signal: AbortSignal.timeout(8000)});
+          if (!response.ok || (validate && !validate(await response.json()))) throw Error(url);
+        })).catch(() => process.exit(1))'
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 3m
+    x-runtipi:
+      internal_port: 5000
+      is_main: true
+  postiz-postgres:
+    image: postgres:17-alpine
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=postiz
+      - POSTGRES_PASSWORD=${APP_POSTIZ_DB_PASSWORD}
+      - POSTGRES_DB=postiz
+    healthcheck:
+      test: pg_isready -U postiz -d postiz
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  postiz-redis:
+    image: redis:7.2-alpine
+    command:
+      - redis-server
+      - '--appendonly'
+      - 'yes'
+    volumes:
+      - ${APP_DATA_DIR}/data/redis:/data
+    healthcheck:
+      test: redis-cli ping | grep -q PONG
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  postiz-temporal-elasticsearch:
+    image: elasticsearch:7.17.27
+    volumes:
+      - ${APP_DATA_DIR}/data/temporal/elasticsearch:/usr/share/elasticsearch/data
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - node.store.allow_mmap=false
+      - ingest.geoip.downloader.enabled=false
+      - ES_JAVA_OPTS=-Xms256m -Xmx256m
+      - cluster.routing.allocation.disk.watermark.low=512mb
+      - cluster.routing.allocation.disk.watermark.high=256mb
+      - cluster.routing.allocation.disk.watermark.flood_stage=128mb
+    depends_on:
+      postiz-init-permissions:
+        condition: service_healthy
+    healthcheck:
+      test: curl -fsS 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s'
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 60s
+  postiz-temporal-postgres:
+    image: postgres:16-alpine
+    volumes:
+      - ${APP_DATA_DIR}/data/temporal/postgres:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=temporal
+      - POSTGRES_PASSWORD=${APP_POSTIZ_TEMPORAL_DB_PASSWORD}
+    healthcheck:
+      test: pg_isready -U temporal
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  postiz-temporal:
+    image: temporalio/auto-setup:1.28.1
+    volumes:
+      - ${APP_DATA_DIR}/data/development-sql.yaml:/etc/temporal/config/dynamicconfig/development-sql.yaml:ro
+    environment:
+      - DB=postgres12
+      - DB_PORT=5432
+      - POSTGRES_USER=temporal
+      - POSTGRES_PWD=${APP_POSTIZ_TEMPORAL_DB_PASSWORD}
+      - POSTGRES_SEEDS=postiz-temporal-postgres
+      - DYNAMIC_CONFIG_FILE_PATH=config/dynamicconfig/development-sql.yaml
+      - ENABLE_ES=true
+      - ES_SEEDS=postiz-temporal-elasticsearch
+      - ES_VERSION=v7
+      - TEMPORAL_NAMESPACE=default
+    depends_on:
+      postiz-temporal-postgres:
+        condition: service_healthy
+      postiz-temporal-elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: temporal operator cluster health --address postiz-temporal:7233
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 45s
+  postiz-init-permissions:
+    image: busybox:1.37
+    command:
+      - 'rm -f /tmp/.init-done && mkdir -p /target-0 && ([ "$$(stat -c ''%u'' /target-0 2>/dev/null)" = "$$(echo 1000:1000 | cut -d: -f1)" ] || chown -R 1000:1000 /target-0) && touch /tmp/.init-done || exit 1; trap ''exit 0'' TERM INT; while :; do sleep 3600 & wait $$!; done'
+    entrypoint:
+      - /bin/sh
+      - '-c'
+    user: '0:0'
+    volumes:
+      - ${APP_DATA_DIR}/data/temporal/elasticsearch:/target-0
+    healthcheck:
+      test: test -f /tmp/.init-done
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 1s
+      start_interval: 1s
+x-runtipi:
+  schema_version: 2

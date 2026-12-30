@@ -18,6 +18,7 @@ export interface CopyDataFilesOptions {
   referencedTemplates?: Set<string>;
   knownExternalAppIds?: Set<string>;
   containerNameMap?: Record<string, string>;
+  allocatedPort?: number;
 }
 
 const IGNORED_PACKAGE_ROOT_FILES = new Set([
@@ -802,21 +803,27 @@ export function copyAndPrepareAppDataFiles(
       return full;
     });
 
-    // Interpolate resolved static export variables inside .template files while leaving nginx/PHP variables intact
+    // Interpolate resolved static export variables and APP_PROXY_PORT inside .template files while leaving nginx/PHP variables intact
     if (opts.isTemplate) {
       out = out.replace(/\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\}|\$([A-Za-z_][A-Za-z0-9_]*)/g, (full, b, _, p) => {
         const varName = b || p;
         if (varName && Object.prototype.hasOwnProperty.call(staticMap, varName)) {
           return staticMap[varName];
         }
+        if (varName === "APP_PROXY_PORT" && options?.allocatedPort !== undefined) {
+          return String(options.allocatedPort);
+        }
         return full;
       });
     }
 
     out = out
-      .replace(/\$\{?APP_HIDDEN_SERVICE\}?/g, "localhost")
-      .replace(/\$\{?DEVICE_DOMAIN_NAME\}?/g, "localhost")
-      .replace(/\$\{?DEVICE_HOSTNAME\}?/g, "localhost");
+      .replace(/(?<!\$)\$\{?APP_HIDDEN_SERVICE\}?/g, "localhost")
+      .replace(/(?<!\$)\$\{?DEVICE_DOMAIN_NAME\}?/g, "localhost")
+      .replace(/(?<!\$)\$\{?DEVICE_HOSTNAME\}?/g, "localhost");
+    if (options?.allocatedPort !== undefined) {
+      out = out.replace(/(?<!\$)\$\{?APP_PROXY_PORT\}?\b/g, String(options.allocatedPort));
+    }
 
     if (opts.isHtml) {
       out = out.replace(/(?<!@)\bumbrel\.local\b/gi, "<IP-DO-SERVIDOR>");
@@ -858,6 +865,19 @@ export function copyAndPrepareAppDataFiles(
           "SocksPolicy accept 192.168.0.0/16",
         ].join("\n");
       });
+    }
+
+    if (appId === "opencloud" && targetBase === "nginx.conf") {
+      out = out
+        .replace(/if\s*\(\$http_host\s*!=[\s\S]*?\n\s*\}\n/m, "")
+        .replace(/if\s*\(\$http_x_forwarded_proto\s*!=[\s\S]*?\n\s*\}\n/m, "")
+        .replace(/proxy_set_header\s+X-Forwarded-Proto\s+https;/g, "proxy_set_header X-Forwarded-Proto $scheme;")
+        .replace(/proxy_set_header\s+Host\s+"[^"]+";/g, "proxy_set_header Host $http_host;")
+        .replace(/proxy_set_header\s+X-Forwarded-Host\s+"[^"]+";/g, "proxy_set_header X-Forwarded-Host $http_host;");
+    }
+
+    if (appId === "openthread-border-router" && targetBase === "Caddyfile") {
+      out = out.replace(/\$\{?GATEWAY_IP\}?/g, "host.docker.internal");
     }
 
     if (appId === "wazuh") {

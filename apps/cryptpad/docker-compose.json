@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "cryptpad",
+      "image": "cryptpad/cryptpad:version-2026.10.2",
+      "isMain": true,
+      "internalPort": 3000,
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "stopGracePeriod": "30s",
+      "entrypoint": [
+        "/bin/sh",
+        "-ec",
+        "node config/prepare.cjs && exec /bin/bash ./docker-entrypoint.sh node server.js"
+      ],
+      "environment": [
+        {
+          "key": "UMBREL_MAIN_HOST",
+          "value": "${APP_CRYPTPAD_HOST}"
+        },
+        {
+          "key": "UMBREL_SANDBOX_HOST",
+          "value": "${APP_CRYPTPAD_SANDBOX_HOST}"
+        },
+        {
+          "key": "UMBREL_APP_PORT",
+          "value": "3790"
+        },
+        {
+          "key": "HOME",
+          "value": "/tmp"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/blob",
+          "containerPath": "/cryptpad/blob"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/block",
+          "containerPath": "/cryptpad/block"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/app_data",
+          "containerPath": "/cryptpad/data"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/files",
+          "containerPath": "/cryptpad/datastore"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/customize",
+          "containerPath": "/cryptpad/customize"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/onlyoffice-dist",
+          "containerPath": "/cryptpad/www/common/onlyoffice/dist"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/onlyoffice-conf",
+          "containerPath": "/cryptpad/onlyoffice-conf"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/config.js",
+          "containerPath": "/cryptpad/config/config.js",
+          "readOnly": true
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/infra.js",
+          "containerPath": "/cryptpad/config/infra.js",
+          "readOnly": true
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/browser-store.js",
+          "containerPath": "/cryptpad/config/browser-store.js",
+          "readOnly": true
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/prepare.cjs",
+          "containerPath": "/cryptpad/config/prepare.cjs",
+          "readOnly": true
+        }
+      ],
+      "healthCheck": {
+        "test": "curl --fail --silent --output /dev/null http://127.0.0.1:3000/api/config",
+        "interval": "30s",
+        "timeout": "10s",
+        "retries": 5,
+        "startPeriod": "5m"
+      },
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ],
+      "ulimits": {
+        "nofile": {
+          "soft": 65536,
+          "hard": 65536
+        }
+      },
+      "dependsOn": {
+        "cryptpad-init-permissions": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "cryptpad-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "rm -f /tmp/.init-done && mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ \"$$(stat -c '%u' /target-2 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2) && mkdir -p /target-3 && ([ \"$$(stat -c '%u' /target-3 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-3) && mkdir -p /target-4 && ([ \"$$(stat -c '%u' /target-4 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-4) && mkdir -p /target-5 && ([ \"$$(stat -c '%u' /target-5 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-5) && mkdir -p /target-6 && ([ \"$$(stat -c '%u' /target-6 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-6) && touch /tmp/.init-done || exit 1; trap 'exit 0' TERM INT; while :; do sleep 3600 & wait $$!; done"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/blob",
+          "containerPath": "/target-0"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/block",
+          "containerPath": "/target-1"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/app_data",
+          "containerPath": "/target-2"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/files",
+          "containerPath": "/target-3"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/customize",
+          "containerPath": "/target-4"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/onlyoffice-dist",
+          "containerPath": "/target-5"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/onlyoffice-conf",
+          "containerPath": "/target-6"
+        }
+      ],
+      "healthCheck": {
+        "test": "test -f /tmp/.init-done",
+        "interval": "30s",
+        "timeout": "5s",
+        "retries": 3,
+        "startPeriod": "1s",
+        "startInterval": "1s"
+      }
+    }
+  ]
+}

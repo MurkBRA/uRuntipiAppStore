@@ -1,6 +1,6 @@
 services:
   bch-explorer:
-    image: ghcr.io/danhaus93-ops/bch-explorer-frontend:a882733329df5bd80b5db9708b445c17de9925c5
+    image: ghcr.io/danhaus93-ops/bch-explorer-frontend:5aaa85f134724d4ba8337f5e55d74ef03229787f
     command: ./wait-for bch-explorer-db:3306 --timeout=720 -- nginx -g 'daemon off;'
     user: ${APP_CONTAINER_USER:-1000:1000}
     environment:
@@ -16,8 +16,12 @@ services:
       add_to_main_network: true
       is_main: true
   bch-explorer-api:
-    image: ghcr.io/danhaus93-ops/bch-explorer-backend:a882733329df5bd80b5db9708b445c17de9925c5
-    command: ./wait-for-it.sh bch-explorer-db:3306 --timeout=720 --strict -- ./start.sh
+    image: ghcr.io/danhaus93-ops/bch-explorer-backend:5aaa85f134724d4ba8337f5e55d74ef03229787f
+    command:
+      - node -e "const fs=require('node:fs'),p='/backend/package/index.js';if(fs.existsSync(p)){const s=fs.readFileSync(p,'utf8');const re=/logger_1\.default\.err\([^\n]*Failed to retreive pools-v2\.json sha[^;]*;[\s\S]*?return process\.exit\(1\);/;const n=s.replace(re,'logger_1.default.warn(String.fromCharCode(70,97,105,108,101,100,32,116,111,32,114,101,116,114,105,101,118,101,32,112,111,111,108,115,45,118,50,46,106,115,111,110,32,115,104,97,32,111,110,32,115,116,97,114,116,117,112));');if(n!==s)fs.writeFileSync(p,n);}" && exec ./wait-for-it.sh bch-explorer-db:3306 --timeout=720 --strict -- ./start.sh
+    entrypoint:
+      - sh
+      - '-c'
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data/cache:/backend/cache

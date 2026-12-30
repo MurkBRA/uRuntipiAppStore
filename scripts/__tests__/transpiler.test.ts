@@ -2439,7 +2439,7 @@ export AFTER_IF="top_level_keyword if then fi"
       "Tipi.${APP_WAZUH_DASHBOARD_PASSWORD}",
     );
     expect(usersSvc?.entrypoint?.[2]).toContain("for i in 1 2 3");
-    const mgrSvc = wazuhRes.composeJson.services.find((s: any) => s.name === "wazuh-wazuh.manager");
+    const mgrSvc = wazuhRes.composeJson.services.find((s: any) => s.name === "wazuh.manager");
     expect(mgrSvc?.environment?.find((e: any) => e.key === "INDEXER_PASSWORD")?.value).toBe("Tipi.${APP_PASSWORD}");
     expect(mgrSvc?.environment?.find((e: any) => e.key === "API_PASSWORD")?.value).toBe(
       "Tipi.${APP_WAZUH_API_PASSWORD}",
@@ -2465,13 +2465,13 @@ export AFTER_IF="top_level_keyword if then fi"
       copyAndPrepareAppDataFiles(srcDir, destDir, "wazuh", wazuhRes.serviceRenameMap);
       const renderedCerts = fs.readFileSync(path.join(destDir, "data", "certs.yml"), "utf8");
       expect(renderedCerts).toContain("name: wazuh.indexer");
-      expect(renderedCerts).toContain("ip: wazuh-wazuh.indexer");
-      expect(renderedCerts).toContain("ip: wazuh-wazuh.manager");
+      expect(renderedCerts).toContain("ip: wazuh.indexer");
+      expect(renderedCerts).toContain("ip: wazuh.manager");
       expect(renderedCerts).toContain("ip: wazuh.dashboard");
       const renderedDash = fs.readFileSync(path.join(destDir, "data", "opensearch_dashboards.yml"), "utf8");
-      expect(renderedDash).toContain("https://wazuh-wazuh.indexer:9200");
+      expect(renderedDash).toContain("https://wazuh.indexer:9200");
       const renderedOssec = fs.readFileSync(path.join(destDir, "data", "ossec.conf"), "utf8");
-      expect(renderedOssec).toContain("<host>https://wazuh-wazuh.indexer:9200</host>");
+      expect(renderedOssec).toContain("<host>https://wazuh.indexer:9200</host>");
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
@@ -3715,6 +3715,77 @@ export AFTER_IF="top_level_keyword if then fi"
       expect(pozOut).toContain("Restart Poznote from Runtipi");
     } finally {
       fs.rmSync(tmpData, { recursive: true, force: true });
+    }
+  });
+
+  it("handles empty entrypoint, read_only+tmpfs, APP_VERSION, $$ escapes, network aliases, *_SEEDS, CMD healthchecks, ES init-permissions, and APP_PROXY_PORT templates", () => {
+    const res = transpileCompose({
+      appId: "demo-fixes",
+      appName: "Demo Fixes",
+      appVersion: "1.2.3",
+      manifestPort: 8080,
+      allocatedPort: 9090,
+      umbrelCompose: {
+        services: {
+          web: {
+            image: "example/web:1.2.3",
+            entrypoint: [],
+            read_only: true,
+            tmpfs: ["/tmp:mode=1777"],
+            command: ["sh", "-c", "echo $$DEVICE_DOMAIN_NAME && echo ${APP_VERSION}"],
+            environment: {
+              APP_VER: "${APP_VERSION}",
+              DB_URL: "postgresql://u:p@demo-db:5432/db",
+              POSTGRES_SEEDS: "db-seed",
+            },
+            healthcheck: {
+              test: ["CMD", "node", "-e", "fetch('http://localhost:3000').then(r => process.exit(r.ok ? 0 : 1))"],
+            },
+          },
+          db: {
+            image: "postgres:16-alpine",
+            networks: { backend: { aliases: ["demo-db"] } },
+          },
+          "db-seed": {
+            image: "elasticsearch:7.17.27",
+            volumes: ["${APP_DATA_DIR}/data/es:/usr/share/elasticsearch/data"],
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+
+    const web = res.composeJson.services.find((s: any) => s.name === "demo-fixes");
+    expect(web?.entrypoint).toEqual([]);
+    expect(web?.readOnly).toBeUndefined();
+    expect(web?.command?.[2]).toBe("echo $$DEVICE_DOMAIN_NAME && echo 1.2.3");
+    expect(web?.environment?.find((e: any) => e.key === "APP_VER")?.value).toBe("1.2.3");
+    expect(web?.environment?.find((e: any) => e.key === "DB_URL")?.value).toBe(
+      "postgresql://u:p@demo-fixes-db:5432/db",
+    );
+    expect(web?.environment?.find((e: any) => e.key === "POSTGRES_SEEDS")?.value).toBe("demo-fixes-db-seed");
+    expect(web?.healthCheck?.test).toContain(
+      "'fetch('\\''http://localhost:3000'\\'').then(r => process.exit(r.ok ? 0 : 1))'",
+    );
+
+    const esSvc = res.composeJson.services.find((s: any) => s.name === "demo-fixes-db-seed");
+    expect(esSvc?.dependsOn?.["demo-fixes-init-permissions"]).toEqual({ condition: "service_healthy" });
+
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-fixes-data-"));
+    try {
+      const srcDir = path.join(tmpDir, "src");
+      const destDir = path.join(tmpDir, "dest");
+      fs.mkdirSync(srcDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(srcDir, "nginx.conf.template"),
+        "proxy_set_header Host localhost:${APP_PROXY_PORT};\n",
+      );
+      copyAndPrepareAppDataFiles(srcDir, destDir, "opencloud", { web: "opencloud-web" }, { allocatedPort: 9090 });
+      expect(fs.readFileSync(path.join(destDir, "data", "nginx.conf"), "utf8")).not.toContain("APP_PROXY_PORT");
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
 });

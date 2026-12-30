@@ -5,14 +5,14 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "wazuh",
-  "description": "Wazuh is a free and open source security platform that unifies XDR and SIEM protection for endpoints and cloud workloads.",
-  "tipi_version": 5,
-  "version": "4.14.11",
+  "description": "Wazuh is a free and open source security platform that watches over your computers and servers. Install its small agent on each Windows, macOS or Linux machine, and they all report to your Runtipi, where one dashboard shows you what needs attention.",
+  "tipi_version": 8,
+  "version": "5.0.0",
   "categories": [
     "network",
     "security"
   ],
-  "short_desc": "Unified XDR and SIEM protection for endpoints and cloud workloads",
+  "short_desc": "Know when something's wrong on any of your computers",
   "author": "Wazuh",
   "source": "https://github.com/wazuh/wazuh",
   "website": "https://wazuh.com",
@@ -23,6 +23,27 @@
       "min": 32,
       "encoding": "hex",
       "env_variable": "APP_WAZUH_DASHBOARD_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Wazuh bootstrap password",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_WAZUH_BOOTSTRAP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Wazuh indexer manager password",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_WAZUH_INDEXER_MANAGER_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Wazuh wui password",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "APP_WAZUH_WUI_PASSWORD"
     },
     {
       "type": "random",
@@ -43,7 +64,7 @@
     "amd64"
   ],
   "created_at": 1796304574464,
-  "updated_at": 1798226631042,
+  "updated_at": 1798643399035,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

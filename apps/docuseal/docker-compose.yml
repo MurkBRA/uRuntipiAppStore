@@ -1,6 +1,6 @@
 services:
   docuseal:
-    image: docuseal/docuseal:3.4.2
+    image: docuseal/docuseal:3.4.4
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data/app:/data/docuseal
@@ -8,7 +8,7 @@ services:
       - DATABASE_URL=postgresql://docusealuser:docusealpass@docuseal-db:5432/docuseal?sslmode=disable
     depends_on:
       docuseal-db:
-        condition: service_started
+        condition: service_healthy
       docuseal-init-permissions:
         condition: service_healthy
     stop_grace_period: 1m
@@ -23,6 +23,12 @@ services:
       - POSTGRES_DB=docuseal
       - POSTGRES_USER=docusealuser
       - POSTGRES_PASSWORD=docusealpass
+    healthcheck:
+      test: pg_isready -U docusealuser -d docuseal
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
   docuseal-init-permissions:
     image: busybox:1.37
     command:

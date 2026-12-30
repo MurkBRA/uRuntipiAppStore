@@ -1,0 +1,57 @@
+{
+  "name": "CryptPad",
+  "available": true,
+  "port": 3790,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "cryptpad",
+  "description": "Write documents together in real time, plan projects on Kanban boards, collect answers with forms, and sketch on whiteboards and diagrams. Everything is encrypted in your browser before it is saved, so your Runtipi only stores encrypted data it cannot read. Share a link with view or edit access, or keep documents and folders together in CryptDrive.",
+  "tipi_version": 1,
+  "version": "2026.10.2",
+  "categories": [
+    "utilities",
+    "data"
+  ],
+  "short_desc": "An all-in-one encrypted workspace for your team",
+  "author": "XWiki SAS",
+  "source": "https://github.com/cryptpad/cryptpad",
+  "website": "https://cryptpad.org/",
+  "url_suffix": "/umbrel-open.html",
+  "https": true,
+  "uid": 1000,
+  "gid": 1000,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Container User (UID:GID)",
+      "hint": "Process user and group ID (UID:GID). Keep 1000:1000 unless custom host permissions are required.",
+      "required": false,
+      "default": "1000:1000",
+      "regex": "^[0-9]+(:[0-9]+)?$",
+      "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
+      "env_variable": "APP_CONTAINER_USER"
+    },
+    {
+      "type": "text",
+      "label": "CryptPad app cryptpad host",
+      "required": false,
+      "default": "${APP_DOMAIN}",
+      "env_variable": "APP_CRYPTPAD_HOST"
+    },
+    {
+      "type": "text",
+      "label": "CryptPad app cryptpad sandbox host",
+      "required": false,
+      "default": "${LOCAL_DOMAIN}",
+      "env_variable": "APP_CRYPTPAD_SANDBOX_HOST"
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1798642698244,
+  "updated_at": 1798642758244,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

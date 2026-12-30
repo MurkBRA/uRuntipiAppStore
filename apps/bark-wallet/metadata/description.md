@@ -1,17 +1,19 @@
 # Bark Wallet
 
-> One wallet for Lightning, Ark, and on-chain
+> One bitcoin wallet for Lightning, Ark, and on-chain
 
-Send and receive bitcoin across Lightning, Ark, and on-chain from a single, simple wallet. Bark Wallet is self-custodial with no channels to open or liquidity to manage. Just install the wallet and start making payments.
+Bark Wallet is a simple, self-custodial bitcoin wallet for sending and receiving over Lightning, Ark, and on-chain. Use it as your everyday Lightning wallet, with no channels to open and no liquidity to manage.
 
-Powered by Bark, Second's implementation of the Ark protocol. Bitcoin is held in your Ark balance and can be spent instantly across any of the supported protocols.
+Powered by Bark, Second's implementation of the Ark protocol. Your Ark balance can be spent instantly over Ark or Lightning, or sent on-chain.
 
-- **Pays to anything:** LNURL, BOLT 11, BOLT 12, BIP 321, you name it.
-- **Low fees:** Competitive Lightning fees, and Ark payments are free.
-- **Micropayments:** Send as little as a single sat over Ark for free, or via Lightning with standard routing fees.
-- **Branta-verified recipients:** Confirm payment details against Branta whenever recipients have it set up.
-- **Automatic refreshes:** Ark balances need periodic refreshes; Bark Wallet handles them in the background.
-- **Always in control:** Trigger an emergency exit at any time to move your balance on-chain, even if the Ark server is offline.
+- **One QR code to get paid:** Share a single code for Ark and on-chain, and enter an amount to include Lightning.
+- **Pays almost anything:** Lightning invoices and addresses, LNURL, BOLT 12 offers, BIP 321 links, and Ark and on-chain addresses.
+- **Free Ark payments:** Send as little as a single sat over Ark for free.
+- **Clear Lightning fees:** Pay a small percentage with a 20 sat minimum, routing included. You see the fee before you send.
+- **Verified recipients:** When a recipient is registered with Branta, you see their name before you pay, and a warning if the details don't match.
+- **Automatic refreshes:** Ark balances need periodic refreshes, and Bark Wallet handles them in the background.
+- **Always in control:** Start an emergency exit to move your balance on-chain, even if the Ark server is offline. On-chain fees apply.
+- **Organized and private:** Add labels and tags to payments, and hide your balances with discreet mode.
 
 Proudly open source, built as a reference implementation for developers. Fork the code and ship your own.
 
@@ -19,7 +21,7 @@ Proudly open source, built as a reference implementation for developers. Fork th
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
 
 ## Links
-- **Upstream Version**: `0.12.0-patch.1`
+- **Upstream Version**: `0.14.1`
 - **Website**: https://second.tech
 - **Source Repository**: https://gitlab.com/ark-bitcoin/bark-web
 - **Support**: https://gitlab.com/ark-bitcoin/bark-web/-/issues

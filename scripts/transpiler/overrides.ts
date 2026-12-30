@@ -280,18 +280,26 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
     },
   },
   wazuh: {
-    modifyService: (serviceName, service) => {
+    modifyService: (serviceName, service, origKey) => {
       if (Array.isArray(service.environment)) {
+        const COMPLEX_PASSWORD_KEYS = new Set([
+          "API_PASSWORD",
+          "DASHBOARD_PASSWORD",
+          "ADMIN_PASSWORD",
+          "INDEXER_PASSWORD",
+          "WAZUH_INDEXER_ADMIN_PASSWORD",
+          "WAZUH_INDEXER_KIBANASERVER_PASSWORD",
+          "WAZUH_INDEXER_MANAGER_PASSWORD",
+          "WAZUH_MANAGER_API_PASSWORD",
+          "WAZUH_MANAGER_WUI_PASSWORD",
+        ]);
         for (const entry of service.environment) {
-          if (entry.key === "API_PASSWORD" && entry.value === "${APP_WAZUH_API_PASSWORD}") {
-            entry.value = "Tipi.${APP_WAZUH_API_PASSWORD}";
-          } else if (entry.key === "DASHBOARD_PASSWORD" && entry.value === "${APP_WAZUH_DASHBOARD_PASSWORD}") {
-            entry.value = "Tipi.${APP_WAZUH_DASHBOARD_PASSWORD}";
-          } else if (
-            (entry.key === "ADMIN_PASSWORD" || entry.key === "INDEXER_PASSWORD") &&
-            entry.value === "${APP_PASSWORD}"
+          if (
+            COMPLEX_PASSWORD_KEYS.has(entry.key) &&
+            typeof entry.value === "string" &&
+            /^\$\{APP_[A-Z0-9_]+\}$/.test(entry.value)
           ) {
-            entry.value = "Tipi.${APP_PASSWORD}";
+            entry.value = `Tipi.${entry.value}`;
           }
         }
       }
@@ -316,7 +324,32 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
         service.command = [
           "([ -f /certificates/root-ca.pem ] || /entrypoint.sh) && mkdir -p /dashboard-data/config /dashboard-data/custom && chown -R 1000:1000 /certificates /indexer-data /dashboard-data && chmod -R a+rX /certificates",
         ];
+      } else if (serviceName === "wazuh-wazuh.prepare" || origKey === "wazuh.prepare") {
+        // Rename DEVICE_DOMAIN_NAME / DEVICE_HOSTNAME to avoid $DEVICE_* lint leaks in bash scripts,
+        // and guard against empty values producing invalid "DNS:," SAN entries.
+        if (Array.isArray(service.environment)) {
+          service.environment = service.environment.map((entry: any) => {
+            if (entry.key === "DEVICE_DOMAIN_NAME") return { ...entry, key: "WAZUH_DOMAIN_NAME" };
+            if (entry.key === "DEVICE_HOSTNAME") return { ...entry, key: "WAZUH_HOSTNAME" };
+            return entry;
+          });
+        }
+        if (Array.isArray(service.entrypoint)) {
+          service.entrypoint = service.entrypoint.map((part: any) =>
+            typeof part === "string"
+              ? part.replace(
+                  'remoted_san="DNS:wazuh.manager,DNS:localhost,IP:127.0.0.1,DNS:$$DEVICE_DOMAIN_NAME,DNS:$$DEVICE_HOSTNAME"',
+                  () =>
+                    'remoted_san="DNS:wazuh.manager,DNS:localhost,IP:127.0.0.1"; [ -n "$$WAZUH_DOMAIN_NAME" ] && remoted_san="$$remoted_san,DNS:$$WAZUH_DOMAIN_NAME"; [ -n "$$WAZUH_HOSTNAME" ] && [ "$$WAZUH_HOSTNAME" != "$$WAZUH_DOMAIN_NAME" ] && remoted_san="$$remoted_san,DNS:$$WAZUH_HOSTNAME"',
+                )
+              : part,
+          );
+        }
       } else if (serviceName === "wazuh-wazuh.indexer-users") {
+        const indexerHost = String(service.entrypoint || "").includes("https://wazuh.indexer:9200")
+          ? "wazuh.indexer"
+          : "wazuh-wazuh.indexer";
+        const isV5 = indexerHost === "wazuh.indexer";
         service.entrypoint = [
           "/bin/bash",
           "-c",
@@ -325,7 +358,7 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
             "put_user() {",
             "  local i",
             "  for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do",
-            '    if curl -fsS --cacert /certs/root-ca.pem --cert /certs/admin.pem --key /certs/admin-key.pem -X PUT -H "Content-Type: application/json" -d "$$2" "https://wazuh-wazuh.indexer:9200/_plugins/_security/api/internalusers/$$1"; then',
+            `    if curl -fsS --cacert /certs/root-ca.pem --cert /certs/admin.pem --key /certs/admin-key.pem -X PUT -H "Content-Type: application/json" -d "$$2" "https://${indexerHost}:9200/_plugins/_security/api/internalusers/$$1"; then`,
             "      echo",
             "      return 0",
             "    fi",
@@ -334,7 +367,7 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
             "  return 1",
             "}",
             'put_user admin "{\\"password\\": \\"$$ADMIN_PASSWORD\\", \\"backend_roles\\": [\\"admin\\"]}"',
-            'put_user kibanaserver "{\\"password\\": \\"$$DASHBOARD_PASSWORD\\"}"',
+            ...(isV5 ? [] : ['put_user kibanaserver "{\\"password\\": \\"$$DASHBOARD_PASSWORD\\"}"']),
             "",
           ].join("\n"),
         ];
@@ -943,6 +976,141 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
           if (vol?.containerPath === "/var/www/html/public/umbrel-mcp.php") {
             vol.containerPath = "/var/www/html/public/runtipi-mcp.php";
           }
+        }
+      }
+    },
+  },
+  formicaio: {
+    modifyFormFields: (fields) => fields.filter((f) => f.env_variable !== "GATEWAY_IP"),
+    modifyService: (serviceName, service, origKey) => {
+      if (serviceName === "formicaio" || origKey === "proxy") {
+        if (Array.isArray(service.environment)) {
+          service.environment = service.environment.map((entry: any) =>
+            entry.key === "FORMICAIO_ADDR" ? { ...entry, value: "host.docker.internal:3000" } : entry,
+          );
+        }
+        const hosts = Array.isArray(service.extraHosts) ? [...service.extraHosts] : [];
+        if (!hosts.includes("host.docker.internal:host-gateway")) {
+          hosts.push("host.docker.internal:host-gateway");
+        }
+        service.extraHosts = hosts;
+      } else if (serviceName === "formicaio-app" || origKey === "app") {
+        if (Array.isArray(service.environment)) {
+          service.environment = service.environment.map((entry: any) =>
+            entry.key === "LEPTOS_SITE_ADDR" ? { ...entry, value: "0.0.0.0:3000" } : entry,
+          );
+        }
+      }
+    },
+  },
+  "openthread-border-router": {
+    modifyFormFields: (fields) => fields.filter((f) => f.env_variable !== "GATEWAY_IP"),
+    modifyService: (serviceName, service, origKey) => {
+      if (serviceName === "openthread-border-router" || origKey === "proxy") {
+        const hosts = Array.isArray(service.extraHosts) ? [...service.extraHosts] : [];
+        if (!hosts.includes("host.docker.internal:host-gateway")) {
+          hosts.push("host.docker.internal:host-gateway");
+        }
+        service.extraHosts = hosts;
+      } else if (serviceName === "openthread-border-router-setup" || origKey === "setup") {
+        if (Array.isArray(service.environment)) {
+          service.environment = service.environment.map((entry: any) =>
+            entry.key === "SETUP_HOST" ? { ...entry, value: "0.0.0.0" } : entry,
+          );
+        }
+      } else if (serviceName === "openthread-border-router-server" || origKey === "server") {
+        if (Array.isArray(service.environment)) {
+          service.environment = service.environment.map((entry: any) =>
+            entry.key === "OTBR_WEB_INTERFACE" ? { ...entry, value: "0.0.0.0" } : entry,
+          );
+        }
+      }
+    },
+  },
+  docuseal: {
+    modifyService: (serviceName, service, origKey) => {
+      if (serviceName === "docuseal-db" || origKey === "db") {
+        service.healthCheck = {
+          test: "pg_isready -U docusealuser -d docuseal",
+          interval: "5s",
+          timeout: "5s",
+          retries: 20,
+          startPeriod: "10s",
+        };
+      }
+      if (serviceName === "docuseal" || origKey === "server") {
+        const prevDeps =
+          service.dependsOn && typeof service.dependsOn === "object" && !Array.isArray(service.dependsOn)
+            ? service.dependsOn
+            : {};
+        service.dependsOn = {
+          ...prevDeps,
+          "docuseal-db": { condition: "service_healthy" },
+        };
+      }
+    },
+  },
+  ente: {
+    modifyService: (serviceName, service, origKey) => {
+      if (serviceName === "ente-museum" || origKey === "museum") {
+        if (typeof service.command === "string" && service.command.includes("exec ./museum")) {
+          if (!service.command.includes("ENTE_JWT_SECRET=")) {
+            service.command = service.command.replace(
+              "exec ./museum",
+              () => 'ENTE_JWT_SECRET="$(printf %s "$$ENTE_JWT_SECRET" | tr +/ -_)" exec ./museum',
+            );
+          }
+        }
+        if (Array.isArray(service.environment)) {
+          service.environment = service.environment.map((entry: any) =>
+            entry.key === "ENTE_INTERNAL_HARDCODED_OTT_LOCAL_DOMAIN_SUFFIX" &&
+            typeof entry.value === "string" &&
+            entry.value.toLowerCase() === "@umbrel.local"
+              ? { ...entry, value: "@tipi.local" }
+              : entry,
+          );
+        }
+      }
+    },
+  },
+  opencloud: {
+    staticEnvOverrides: {
+      APP_OPENCLOUD_HOST: "localhost",
+    },
+    modifyService: (serviceName, service, origKey) => {
+      if (serviceName === "opencloud-web" || origKey === "web") {
+        if (Array.isArray(service.environment)) {
+          service.environment = service.environment
+            .filter((entry: any) => entry.key !== "SSL_CERT_FILE")
+            .map((entry: any) => (entry.key === "OC_URL" ? { ...entry, value: "https://${APP_DOMAIN}" } : entry));
+        }
+        if (Array.isArray(service.volumes)) {
+          service.volumes = service.volumes.filter((v: any) => v?.containerPath !== "/run/umbrel-ca.pem");
+        }
+      }
+    },
+  },
+  cryptpad: {
+    staticEnvOverrides: {
+      APP_CRYPTPAD_HOST: "${APP_DOMAIN}",
+      APP_CRYPTPAD_SANDBOX_HOST: "${LOCAL_DOMAIN}",
+    },
+  },
+  "bch-explorer": {
+    modifyService: (serviceName, service, origKey) => {
+      if ((serviceName === "bch-explorer-api" || origKey === "api") && typeof service.command === "string") {
+        const origCmd = service.command.trim();
+        if (!origCmd.includes("Failed to retrieve pools-v2.json sha on startup")) {
+          const patchScript = [
+            "const fs=require('node:fs'),p='/backend/package/index.js';",
+            "if(fs.existsSync(p)){",
+            "const s=fs.readFileSync(p,'utf8');",
+            "const re=/logger_1\\.default\\.err\\([^\\n]*Failed to retreive pools-v2\\.json sha[^;]*;[\\s\\S]*?return process\\.exit\\(1\\);/;",
+            "const n=s.replace(re,'logger_1.default.warn(String.fromCharCode(70,97,105,108,101,100,32,116,111,32,114,101,116,114,105,101,118,101,32,112,111,111,108,115,45,118,50,46,106,115,111,110,32,115,104,97,32,111,110,32,115,116,97,114,116,117,112));');",
+            "if(n!==s)fs.writeFileSync(p,n);}",
+          ].join("");
+          service.entrypoint = ["sh", "-c"];
+          service.command = [`node -e "${patchScript}" && exec ${origCmd}`];
         }
       }
     },

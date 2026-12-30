@@ -5,9 +5,9 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "openthread-border-router",
-  "description": "OpenThread Border Router (OTBR) lets you bridge a Thread mesh network to your local Wi-Fi/Ethernet network using a Thread radio dongle. It enables Home Assistant and Matter-over-Thread devices (locks, sensors, plugs, thermostats) to communicate with your smart home stack without relying on a vendor-specific hub like Apple HomePod, Google Nest Hub, or Amazon eero.",
-  "tipi_version": 4,
-  "version": "0.5.0",
+  "description": "Thread is the low-power wireless network inside many newer smart home devices, such as locks, sensors, lights, plugs and thermostats. These devices can't join your Wi-Fi by themselves. They need a Thread border router to reach the rest of your home.",
+  "tipi_version": 5,
+  "version": "2.11.9-alpine",
   "categories": [
     "automation"
   ],
@@ -15,12 +15,26 @@
   "author": "ownbee",
   "source": "https://github.com/ownbee/hass-otbr-docker",
   "website": "https://github.com/ownbee/hass-otbr-docker",
+  "uid": 1000,
+  "gid": 1000,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Container User (UID:GID)",
+      "hint": "Process user and group ID (UID:GID). Keep 1000:1000 unless custom host permissions are required.",
+      "required": false,
+      "default": "1000:1000",
+      "regex": "^[0-9]+(:[0-9]+)?$",
+      "pattern_error": "Must be a numeric UID:GID (e.g. 1000:1000) or numeric UID (e.g. 1000)",
+      "env_variable": "APP_CONTAINER_USER"
+    }
+  ],
   "supported_architectures": [
     "arm64",
     "amd64"
   ],
   "created_at": 1792501504379,
-  "updated_at": 1798383159562,
+  "updated_at": 1798642773040,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

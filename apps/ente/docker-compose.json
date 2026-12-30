@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "ente",
+      "image": "ghcr.io/ente/web:b8e87d0b705a6c0ca19d0719e94adc4424da4c03",
+      "isMain": true,
+      "internalPort": 3100,
+      "entrypoint": "sh -c 'ENTE_API_ORIGIN=\"http://$$SERVER_ADDRESS:4281\" exec /docker-entrypoint.sh nginx -g \"daemon off;\"'",
+      "environment": [
+        {
+          "key": "SERVER_ADDRESS",
+          "value": "${APP_DOMAIN}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/https-redirect.conf",
+          "containerPath": "/etc/nginx/conf.d/https-redirect.conf",
+          "readOnly": true
+        }
+      ],
+      "addPorts": [
+        {
+          "hostPort": 4283,
+          "containerPort": 3002,
+          "tcp": true
+        }
+      ]
+    },
+    {
+      "name": "ente-museum",
+      "image": "ghcr.io/ente/server:0ff1d2c49460a197e041035aceab44a4a1b1a132",
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "command": "sh -c 'ENTE_S3_B2_EU_CEN_ENDPOINT=\"$$SERVER_ADDRESS:4282\" ENTE_APPS_PUBLIC_ALBUMS=\"http://$$SERVER_ADDRESS:4283\" ENTE_JWT_SECRET=\"$(printf %s \"$$ENTE_JWT_SECRET\" | tr +/ -_)\" exec ./museum'",
+      "environment": [
+        {
+          "key": "SERVER_ADDRESS",
+          "value": "${APP_DOMAIN}"
+        },
+        {
+          "key": "ENTE_DB_HOST",
+          "value": "ente-postgres"
+        },
+        {
+          "key": "ENTE_DB_USER",
+          "value": "ente"
+        },
+        {
+          "key": "ENTE_DB_PASSWORD",
+          "value": "${APP_ENTE_DB_PASSWORD}"
+        },
+        {
+          "key": "ENTE_S3_ARE_LOCAL_BUCKETS",
+          "value": "true"
+        },
+        {
+          "key": "ENTE_S3_B2_EU_CEN_KEY",
+          "value": "ente"
+        },
+        {
+          "key": "ENTE_S3_B2_EU_CEN_SECRET",
+          "value": "${APP_ENTE_STORAGE_PASSWORD}"
+        },
+        {
+          "key": "ENTE_S3_B2_EU_CEN_REGION",
+          "value": "eu-central-2"
+        },
+        {
+          "key": "ENTE_S3_B2_EU_CEN_BUCKET",
+          "value": "b2-eu-cen"
+        },
+        {
+          "key": "ENTE_KEY_ENCRYPTION",
+          "value": "${APP_ENTE_ENCRYPTION_KEY}"
+        },
+        {
+          "key": "ENTE_KEY_HASH",
+          "value": "${APP_ENTE_HASH_KEY}"
+        },
+        {
+          "key": "ENTE_JWT_SECRET",
+          "value": "${APP_ENTE_JWT_SECRET}"
+        },
+        {
+          "key": "ENTE_INTERNAL_HARDCODED_OTT_LOCAL_DOMAIN_SUFFIX",
+          "value": "@tipi.local"
+        },
+        {
+          "key": "ENTE_INTERNAL_HARDCODED_OTT_LOCAL_DOMAIN_VALUE",
+          "value": "123456"
+        }
+      ],
+      "addPorts": [
+        {
+          "hostPort": 4281,
+          "containerPort": 8080,
+          "tcp": true
+        }
+      ],
+      "dependsOn": {
+        "ente-postgres": {
+          "condition": "service_healthy"
+        }
+      },
+      "extraHosts": [
+        "host.docker.internal:host-gateway"
+      ]
+    },
+    {
+      "name": "ente-postgres",
+      "image": "postgres:15.20",
+      "environment": [
+        {
+          "key": "POSTGRES_USER",
+          "value": "ente"
+        },
+        {
+          "key": "POSTGRES_PASSWORD",
+          "value": "${APP_ENTE_DB_PASSWORD}"
+        },
+        {
+          "key": "POSTGRES_DB",
+          "value": "ente_db"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/postgres",
+          "containerPath": "/var/lib/postgresql/data"
+        }
+      ],
+      "healthCheck": {
+        "test": "pg_isready -q -d ente_db -U ente",
+        "interval": "5s",
+        "timeout": "5s",
+        "retries": 30
+      }
+    },
+    {
+      "name": "ente-minio",
+      "image": "pgsty/silo:RELEASE.2026-12-07T07-00-00Z",
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "command": "server /data --address \":3200\"",
+      "environment": [
+        {
+          "key": "MINIO_ROOT_USER",
+          "value": "ente"
+        },
+        {
+          "key": "MINIO_ROOT_PASSWORD",
+          "value": "${APP_ENTE_STORAGE_PASSWORD}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/minio",
+          "containerPath": "/data"
+        }
+      ],
+      "addPorts": [
+        {
+          "hostPort": 4282,
+          "containerPort": 3200,
+          "tcp": true
+        }
+      ],
+      "dependsOn": {
+        "ente-init-permissions": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "ente-quota",
+      "image": "postgres:15.20",
+      "stopSignal": "SIGKILL",
+      "command": [
+        "sh",
+        "-c",
+        "while true; do psql -qc \"UPDATE subscriptions SET storage = 109951162777600 WHERE product_id = 'free' AND storage = 10737418240\"; sleep 30; done"
+      ],
+      "environment": [
+        {
+          "key": "PGHOST",
+          "value": "ente-postgres"
+        },
+        {
+          "key": "PGUSER",
+          "value": "ente"
+        },
+        {
+          "key": "PGPASSWORD",
+          "value": "${APP_ENTE_DB_PASSWORD}"
+        },
+        {
+          "key": "PGDATABASE",
+          "value": "ente_db"
+        }
+      ],
+      "dependsOn": {
+        "ente-postgres": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "ente-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "rm -f /tmp/.init-done && mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && touch /tmp/.init-done || exit 1; trap 'exit 0' TERM INT; while :; do sleep 3600 & wait $$!; done"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/minio",
+          "containerPath": "/target-0"
+        }
+      ],
+      "healthCheck": {
+        "test": "test -f /tmp/.init-done",
+        "interval": "30s",
+        "timeout": "5s",
+        "retries": 3,
+        "startPeriod": "1s",
+        "startInterval": "1s"
+      }
+    }
+  ]
+}

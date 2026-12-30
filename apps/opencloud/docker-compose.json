@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "opencloud",
+      "image": "nginxinc/nginx-unprivileged:1.30.6-alpine",
+      "isMain": true,
+      "internalPort": 8080,
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "command": [
+        "-g",
+        "daemon off;"
+      ],
+      "entrypoint": [
+        "nginx"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/nginx.conf",
+          "containerPath": "/etc/nginx/nginx.conf",
+          "readOnly": true
+        }
+      ],
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ]
+    },
+    {
+      "name": "opencloud-web",
+      "image": "opencloudeu/opencloud-rolling:9.3.0",
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "stopGracePeriod": "1m",
+      "command": [
+        "umask 077\nif [ ! -e /etc/opencloud/opencloud.yaml ]; then\n  # Never initialize a new identity over existing data without its config.\n  existing_data=\"$$(find /var/lib/opencloud -mindepth 1 -maxdepth 1 ! -name .gitkeep ! -name lost+found -print)\"\n  if [ -n \"$$existing_data\" ]; then\n    echo \"OpenCloud storage already contains data. Restore its matching configuration before starting the server.\" >&2\n    exit 1\n  fi\n  opencloud init --insecure=false --config-path /etc/opencloud --quiet\nfi\nexec opencloud server\n"
+      ],
+      "entrypoint": [
+        "/bin/sh",
+        "-ec"
+      ],
+      "environment": [
+        {
+          "key": "OC_URL",
+          "value": "https://${APP_DOMAIN}"
+        },
+        {
+          "key": "OC_CONFIG_DIR",
+          "value": "/etc/opencloud"
+        },
+        {
+          "key": "OC_BASE_DATA_PATH",
+          "value": "/var/lib/opencloud"
+        },
+        {
+          "key": "OC_INSECURE",
+          "value": "false"
+        },
+        {
+          "key": "PROXY_HTTP_ADDR",
+          "value": "0.0.0.0:9200"
+        },
+        {
+          "key": "PROXY_TLS",
+          "value": "false"
+        },
+        {
+          "key": "IDM_ADMIN_PASSWORD",
+          "value": "${APP_PASSWORD}"
+        },
+        {
+          "key": "IDM_CREATE_DEMO_USERS",
+          "value": "false"
+        },
+        {
+          "key": "OC_EXCLUDE_RUN_SERVICES",
+          "value": "thumbnails"
+        },
+        {
+          "key": "WEBDAV_THUMBNAILS_GENERATOR_URL",
+          "value": "http://opencloud-thumbnails:9186"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/config",
+          "containerPath": "/etc/opencloud"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/files",
+          "containerPath": "/var/lib/opencloud"
+        }
+      ],
+      "healthCheck": {
+        "test": "opencloud proxy health",
+        "interval": "30s",
+        "timeout": "10s",
+        "retries": 5,
+        "startPeriod": "90s"
+      },
+      "dependsOn": {
+        "opencloud-thumbnails": {
+          "condition": "service_healthy"
+        },
+        "opencloud-init-permissions": {
+          "condition": "service_healthy"
+        }
+      },
+      "extraHosts": [
+        "localhost:host-gateway"
+      ]
+    },
+    {
+      "name": "opencloud-thumbnails",
+      "image": "opencloudeu/opencloud-rolling:9.3.0",
+      "user": "${APP_CONTAINER_USER:-1000:1000}",
+      "command": [
+        "thumbnails",
+        "server"
+      ],
+      "environment": [
+        {
+          "key": "THUMBNAILS_HTTP_ADDR",
+          "value": "0.0.0.0:9186"
+        },
+        {
+          "key": "MICRO_REGISTRY",
+          "value": "memory"
+        }
+      ],
+      "healthCheck": {
+        "test": "opencloud thumbnails health",
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 10,
+        "startPeriod": "10s"
+      },
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ]
+    },
+    {
+      "name": "opencloud-init-permissions",
+      "image": "busybox:1.37",
+      "user": "0:0",
+      "entrypoint": [
+        "/bin/sh",
+        "-c"
+      ],
+      "command": [
+        "rm -f /tmp/.init-done && mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && touch /tmp/.init-done || exit 1; trap 'exit 0' TERM INT; while :; do sleep 3600 & wait $$!; done"
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/config",
+          "containerPath": "/target-0"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/files",
+          "containerPath": "/target-1"
+        }
+      ],
+      "healthCheck": {
+        "test": "test -f /tmp/.init-done",
+        "interval": "30s",
+        "timeout": "5s",
+        "retries": 3,
+        "startPeriod": "1s",
+        "startInterval": "1s"
+      }
+    }
+  ]
+}
