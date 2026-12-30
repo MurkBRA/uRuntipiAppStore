@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "bassin",
-      "image": "ghcr.io/blockdyor/bassin-ui:4eaec46",
+      "image": "ghcr.io/blockdyor/bassin-ui:5cfae74",
       "isMain": true,
       "internalPort": 8080,
       "addToMainNetwork": true,
@@ -81,7 +81,7 @@
     },
     {
       "name": "bassin-ckpool",
-      "image": "ghcr.io/blockdyor/docker-ckpool-solo:v1.9.0-1",
+      "image": "ghcr.io/blockdyor/docker-ckpool-solo:v1.9.0-2",
       "addToMainNetwork": true,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "stopGracePeriod": "30s",

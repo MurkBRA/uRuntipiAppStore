@@ -1115,4 +1115,25 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
       }
     },
   },
+  dockhand: {
+    modifyService: (serviceName, service, origKey) => {
+      if ((serviceName === "dockhand-login-setup" || origKey === "login-setup") && Array.isArray(service.entrypoint)) {
+        service.entrypoint = service.entrypoint.map((part: any) =>
+          typeof part === "string" ? part.replaceAll('"username":"umbrel"', '"username":"runtipi"') : part,
+        );
+      }
+    },
+  },
+  "hermes-agent": {
+    modifyFormFields: (fields) =>
+      fields.map((f) =>
+        f.env_variable === "GATEWAY_IP"
+          ? {
+              ...f,
+              default: "172.17.0.1",
+              hint: "Docker bridge gateway IP used for internal login checks (typically 172.17.0.1 on Linux/Runtipi).",
+            }
+          : f,
+      ),
+  },
 };

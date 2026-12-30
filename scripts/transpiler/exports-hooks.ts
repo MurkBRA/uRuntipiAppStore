@@ -838,7 +838,8 @@ export function copyAndPrepareAppDataFiles(
         return part
           .replace(/\b(?:umbrelOS|umbrel\s*os)\b/gi, "Runtipi")
           .replace(/\bUmbrel\/OS\b/g, "Runtipi")
-          .replace(/(?<![A-Za-z0-9])Umbrel('s)?(?![A-Za-z0-9])/g, (_m, suffix) => (suffix ? "Runtipi's" : "Runtipi"));
+          .replace(/(?<![A-Za-z0-9])Umbrel('s)?(?![A-Za-z0-9])/g, (_m, suffix) => (suffix ? "Runtipi's" : "Runtipi"))
+          .replace(/\b(a)n\s+(Runtipi\b)/gi, "$1 $2");
       })
       .join("");
 
@@ -911,6 +912,7 @@ export function copyAndPrepareAppDataFiles(
           'record.set("password", "umbrel-pocketbase")',
           'record.set("password", $os.getenv("APP_PASSWORD") || "tipi-pocketbase")',
         )
+        .replaceAll('"umbrel-pocketbase"', '"tipi-pocketbase"')
         .replace(
           'findAuthRecordByEmail("_superusers", "umbrel@umbrel.local")',
           'findAuthRecordByEmail("_superusers", $os.getenv("PB_ADMIN_EMAIL") || "admin@tipi.local")',

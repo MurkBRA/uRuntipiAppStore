@@ -2,15 +2,15 @@
 
 > Track your Bitcoin wallets privately
 
-Track your Bitcoin wallets privately from your own Runtipi.
+See the balance of all your Bitcoin wallets in one place, checked by your own node.
 
-Monitor Bitcoin wallet balances privately using XPUB, YPUB, or ZPUB.
+Add each wallet with its public key (xpub, ypub or zpub). bitBalance works out its addresses, looks them up, and shows what each wallet holds, its share of the total, and your combined balance in BTC and US dollars. A chart shows how it all splits.
 
-Connects to your local Electrs server for maximum privacy, without relying on third-party APIs.
+bitBalance is watch-only. It can see your balances, but it can't spend your bitcoin, and it never needs a seed phrase or private key.
 
-Stop checking balances on block explorers. Your wallets. Your node. Your privacy.
+Balances come from the Electrs server on your Runtipi, so you don't have to paste your keys or addresses into a block explorer or portfolio site. Press Refresh whenever you want to check them again. The Bitcoin price comes from mempool.space.
 
-Supports multiple wallets, automatic gap limit scanning, and real-time balance updates directly from your Runtipi node.
+Works with Legacy, Nested SegWit and Native SegWit wallets. Taproot and multisig wallets aren't supported.
 
 ## Inter-App Connections
 

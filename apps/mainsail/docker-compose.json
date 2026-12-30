@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "mainsail",
-      "image": "ghcr.io/mainsail-crew/mainsail:v2.19.0",
+      "image": "ghcr.io/mainsail-crew/mainsail:v2.20.0",
       "isMain": true,
       "internalPort": 80,
       "stopGracePeriod": "1m",

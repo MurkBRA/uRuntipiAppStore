@@ -1,15 +1,24 @@
 # Habitica
 
-> An RPG for your life
+> Turn your to-do list into a role-playing game
 
-Habitica is a productivity app that blends task management with elements of role-playing games to create an engaging and motivating experience. By turning everyday tasks and goals into quests, users are encouraged to complete them in exchange for rewards like experience points, gold, and in-game items. Habitica allows users to set up various types of tasks, such as daily habits, to-do lists, and long-term goals. As users complete tasks, they level up their avatars, unlock new features, and earn rewards, which can include customization options for their characters or even virtual pets.
+Habitica is a habit tracker and to-do list that works like a role-playing game. Finish a task in real life and your character earns experience and gold. Miss a daily task and they lose health.
 
-One of Habitica's key features is its focus on habit-building and personal growth. The app tracks progress over time, helping users develop good habits and break bad ones. The gamified nature of Habitica makes it more enjoyable to stay on top of tasks, as users get the satisfaction of seeing their avatars grow stronger and earn in-game achievements for completing real-world tasks.
+To let friends without your Runtipi password join you, right-click Habitica on your Runtipi home screen, open Settings and turn off "Require Runtipi login". Anyone who can reach the app's address can then also create an account.
 
-Beyond individual use, Habitica offers social features like joining groups and participating in challenges with friends or a wider community. This adds a layer of accountability and fosters a sense of camaraderie, making it easier to stay motivated. Overall, Habitica transforms mundane tasks into a more interactive and fun experience, encouraging users to work toward their goals while enjoying the journey.
+Keep habits, daily routines, one-off to-dos and your own rewards side by side on one page. Spend gold on armor and weapons, or on treats you set yourself, like a night off from cooking.
+
+As you play, you can:
+
+- Level up and choose a class: Warrior, Mage, Healer or Rogue
+- Collect eggs and potions, hatch them into pets, and raise the pets into mounts you can ride
+- Form a party with family or friends and fight bosses together, where every finished task deals damage
+- Set up challenges so everyone works on the same goals
+
+This community-made version includes Habitica's subscriber perks for every account at no cost, and gems can be bought with the gold you earn. It is separate from habitica.com, so accounts there don't carry over and the official Habitica phone apps can't connect to it.
 
 ## Links
-- **Upstream Version**: `5.53.1`
+- **Upstream Version**: `5.55.4`
 - **Website**: https://habitica.com/
 - **Source Repository**: https://github.com/HabitRPG/habitica
 - **Support**: https://github.com/HabitRPG/habitica/issues

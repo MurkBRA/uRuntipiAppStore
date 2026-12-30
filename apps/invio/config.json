@@ -5,24 +5,17 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "invio",
-  "description": "Invio is a self-hosted invoicing without the bloat. A fast, minimalist, and privacy-friendly invoicing system built for freelancers and small teams who want control, not clutter.",
-  "tipi_version": 5,
-  "version": "2.6.0",
+  "description": "Invio is a simple invoicing app for freelancers and small teams. Write an invoice, send your client a link, and see at a glance what's paid, what's outstanding and what's overdue.",
+  "tipi_version": 6,
+  "version": "2.7.2",
   "categories": [
     "finance"
   ],
-  "short_desc": "Invio is a self-hosted invoicing app without the bloat",
+  "short_desc": "Simple quotes and invoices for freelancers and small teams",
   "author": "kittendevv",
   "source": "https://github.com/kittendevv/invio",
   "website": "https://github.com/kittendevv/invio",
   "form_fields": [
-    {
-      "type": "random",
-      "label": "Invio seed",
-      "min": 64,
-      "encoding": "hex",
-      "env_variable": "APP_SEED"
-    },
     {
       "type": "text",
       "label": "Invio Admin Username",
@@ -35,6 +28,13 @@
       "label": "Invio Admin Password",
       "required": true,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Invio seed",
+      "min": 64,
+      "encoding": "hex",
+      "env_variable": "APP_SEED"
     }
   ],
   "supported_architectures": [
@@ -42,7 +42,7 @@
     "amd64"
   ],
   "created_at": 1792501498429,
-  "updated_at": 1798337336892,
+  "updated_at": 1798643869810,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

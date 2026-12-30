@@ -14,6 +14,10 @@
         {
           "key": "WEB_AUDIO",
           "value": "1"
+        },
+        {
+          "key": "KEEP_APP_RUNNING",
+          "value": "1"
         }
       ],
       "volumes": [

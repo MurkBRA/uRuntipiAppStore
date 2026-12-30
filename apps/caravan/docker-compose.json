@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "caravan",
-      "image": "caravanbitcoin/coordinator:1.19.2",
+      "image": "caravanbitcoin/coordinator:1.20.1",
       "isMain": true,
       "internalPort": 80
     }

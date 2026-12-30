@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "brave",
-      "image": "ghcr.io/linuxserver/brave:1.100.62-ls149",
+      "image": "ghcr.io/linuxserver/brave:1.101.68-ls154",
       "isMain": true,
       "internalPort": 3000,
       "shmSize": "1gb",

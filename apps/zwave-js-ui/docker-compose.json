@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "zwave-js-ui",
+      "image": "zwavejs/zwave-js-ui:11.28.1",
+      "isMain": true,
+      "internalPort": 8091,
+      "stopGracePeriod": "30s",
+      "environment": [
+        {
+          "key": "ZWAVE_EXTERNAL_SETTINGS",
+          "value": "/usr/src/app/zwave-settings.json"
+        },
+        {
+          "key": "FORCE_DISABLE_SSL",
+          "value": "true"
+        },
+        {
+          "key": "TRUST_PROXY",
+          "value": "1"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data",
+          "containerPath": "/usr/src/app/store"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/zwave-settings.json",
+          "containerPath": "/usr/src/app/zwave-settings.json",
+          "readOnly": true
+        },
+        {
+          "hostPath": "/dev",
+          "containerPath": "/dev",
+          "readOnly": true
+        }
+      ],
+      "addPorts": [
+        {
+          "hostPort": 13000,
+          "containerPort": 3000,
+          "tcp": true
+        }
+      ]
+    }
+  ]
+}

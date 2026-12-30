@@ -1,10 +1,23 @@
 # ThunderHub
 
-> Take full control of your Lightning node
+> Manage your Lightning node's channels, fees and payments
 
-ThunderHub allows you to take full control of your Lightning node with a slick and awesome UI. Explore all the options that ThunderHub has to offer, from sending and receiving Lightning payments, to checking your node's health statistics, and even more advanced options like channel rebalancing and multi-path lightning payments.
+ThunderHub is a control panel for your Lightning node. It brings your channels, fees, payments and earnings together, so you can see how your node is doing and make changes without the command line.
 
-Managing and monitoring your node has never been easier with transaction reports, graphs and a huge assortment of different features all bundled inside of this great tool.
+See how much you can send and receive on every channel. Open and close channels, set fees on one channel or on all of them at once, and buy inbound liquidity from the Amboss marketplace when you need more room to receive.
+
+Track what your node earns by day, week, month and year, and see which peers bring in the most.
+
+Send and receive over Lightning or on-chain, pay Lightning Addresses, and split larger payments across several paths.
+
+You can also:
+
+  - Build a dashboard from the widgets you use most
+  - Download, verify and restore channel backups
+  - View your on-chain transactions and coins
+  - Sign and verify messages with your node
+  - Create macaroons to give other apps limited access
+  - Turn on two-factor sign-in
 
 ## Default Credentials
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
@@ -15,6 +28,6 @@ This package integrates with **lightning** on the Runtipi shared network (`tipi_
 
 ## Links
 - **Upstream Version**: `0.19.1`
-- **Website**: https://thunderhub.io/
+- **Website**: https://github.com/apotdevin/thunderhub
 - **Source Repository**: https://github.com/apotdevin/thunderhub
 - **Support**: https://t.me/thunderhub

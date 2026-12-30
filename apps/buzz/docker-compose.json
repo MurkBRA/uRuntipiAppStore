@@ -172,7 +172,7 @@
         }
       ],
       "healthCheck": {
-        "test": "bash -c [ -s /data/settings/relay.env ] || exit 0; exec 3<>/dev/tcp/127.0.0.1/8080; printf 'GET /_readiness HTTP/1.1\\r\\nHost: 127.0.0.1\\r\\nConnection: close\\r\\n\\r\\n' >&3; head -n 1 <&3 | grep -q ' 200 '",
+        "test": "bash -c '[ -s /data/settings/relay.env ] || exit 0; exec 3<>/dev/tcp/127.0.0.1/8080; printf '\\''GET /_readiness HTTP/1.1\\r\\nHost: 127.0.0.1\\r\\nConnection: close\\r\\n\\r\\n'\\'' >&3; head -n 1 <&3 | grep -q '\\'' 200 '\\'''",
         "interval": "10s",
         "timeout": "5s",
         "retries": 12,

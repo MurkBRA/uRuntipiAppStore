@@ -1,19 +1,20 @@
 # Syslog-ng
 
-> Centralized syslog server with real-time web UI
+> Collect logs from every device on your network
 
-Syslog-ng is a flexible, highly scalable syslog server that collects logs from all your network devices. It supports both BSD (RFC3164) and IETF (RFC5424) syslog formats, making it compatible with virtually any router, switch, access point, or server.
+Syslog-ng is a syslog server that collects the logs from your router, switches, access points, NAS, servers and other network gear, and shows them together in one live list in your browser. When something drops out or restarts, you can look back at what happened, even if the device has wiped its own log.
 
-Includes a real-time log viewer with search and filtering capabilities, accessible through your browser.
-
-Simply configure your network devices to send syslog messages to your Runtipi's IP address on UDP port 514 or TCP port 601.
+To connect a device, find its syslog or remote logging setting and enter your Runtipi's IP address with UDP port 514.
 
 Features:
-  - Supports BSD/RFC3164 format (used by most routers including Ubiquiti, Alta Labs, etc.)
-  - Supports IETF/RFC5424 format
-  - UDP 514 and TCP 601 listeners
-  - Real-time web UI with search and filtering
-  - Persistent log storage
+  - Works with devices that send standard syslog, in both the older BSD format (RFC 3164) and the newer IETF format (RFC 5424)
+  - See new messages the moment they arrive
+  - Search the messages from every device at once
+  - Set up your own columns, then filter by device or program
+  - Export messages as JSON or CSV
+  - Also accepts TCP on port 601, from senders that use octet-counted framing (RFC 6587)
+
+Every message is saved to log files on your Runtipi. The viewer shows up to 1,000 of the messages received since it last started.
 
 ## Default Credentials
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.

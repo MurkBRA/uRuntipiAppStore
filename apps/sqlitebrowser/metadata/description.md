@@ -1,23 +1,23 @@
 # SQLite Browser
 
-> A database browser for SQLite
+> Browse, edit and query SQLite databases
 
-DB Browser for SQLite (DB4S) is a high quality, visual, open source tool to create, design, and edit database files compatible with SQLite.
+DB Browser for SQLite opens SQLite database files and shows what's inside in a familiar, spreadsheet-like view. Browse and edit your data without writing SQL, or use the built-in SQL editor when you need more.
 
-DB4S is for users and developers who want to create, search, and edit databases. DB4S uses a familiar spreadsheet-like interface, so complicated SQL commands do not have to be learned.
+Nothing is saved until you choose Write Changes, and Revert Changes undoes everything since the last save.
 
-Controls and wizards are available for users to:
-- Create and compact database files
-- Create, define, modify and delete tables
-- Create, define, and delete indexes
-- Browse, edit, add, and delete records
-- Search records
-- Import and export records as text
-- Import and export tables from/to CSV files
-- Import and export databases from/to SQL dump files
-- Issue SQL queries and inspect the results
-- Examine a log of all SQL commands issued by the application
-- Plot simple graphs based on table or query data
+What you can do:
+- Browse, sort and edit rows, and filter any column by value, range or regular expression
+- Highlight cells that match rules you set
+- View text, JSON, images and binary data stored in a cell
+- Write and run SQL with autocomplete, and keep several queries open in tabs
+- Plot table data and query results as charts
+- Create and change tables, indexes and views
+- Import CSV files and SQL dumps, and export to CSV, JSON or SQL
+- Check, compact and create database files
+- See a log of every SQL command the app runs
+
+To bring in a file from your computer, open the sidebar on the left edge of the screen, then choose Files and Upload Files. Use Download Files to get it back.
 
 ## Links
 - **Upstream Version**: `3.13.1-patch.2`

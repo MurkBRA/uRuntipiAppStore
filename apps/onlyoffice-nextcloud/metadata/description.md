@@ -2,9 +2,11 @@
 
 > Online office for Nextcloud
 
-An online office suite for Nextcloud that enables you to create, edit and collaborate on text documents, spreadsheets and presentations in real time.
+Edit Word, Excel and PowerPoint files right inside Nextcloud. Open a document, spreadsheet or presentation from your files and it opens in a full editor in your browser, then saves back to the same file.
 
-Simply install ONLYOFFICE Docs and follow the in-app instructions to connect it to Nextcloud running on your Runtipi.
+Several people can work on the same file at once and see each other's changes as they type. Comment, reply, and track changes to accept or reject later. Build spreadsheets with formulas, charts and pivot tables, present slides with animations and transitions, and make PDF forms for others to fill in.
+
+After installing, open ONLYOFFICE Docs for the short steps that connect it to the Nextcloud app on your Runtipi.
 
 ## Inter-App Connections
 

@@ -2,20 +2,25 @@
 
 > Expose your services easily and securely
 
-Expose your apps to the internet easily and securely.
+Nginx Proxy Manager gives the apps on your Runtipi their own web addresses, such as photos.yourdomain.com, with HTTPS. You fill in a short form for each app and never have to touch an Nginx config file.
 
-⚠️ Be cautious when exposing apps to the public internet. Ensure they have proper security, such as login protection, and avoid exposing sensitive apps without adequate safeguards.
+It sits between your router and your apps. When someone opens one of your addresses, it sends them to the right app, whether that app runs on your Runtipi or on another device on your network.
 
-🔧 Nginx Proxy Manager uses port 40080 for HTTP (unsecured) traffic and port 40443 for HTTPS (secured) traffic. To make your apps accessible from the public internet, you will need to set up port forwarding on your router. Forward external port 80 (HTTP) to internal port 40080 and external port 443 (HTTPS) to internal port 40443.
+What you can do:
+- Point a domain or subdomain at any app
+- Get free Let's Encrypt certificates that renew automatically, including wildcard certificates, or upload your own
+- Ask for a username and password before an app opens, or only allow certain IP addresses
+- Redirect one address to another
+- Send different paths on the same address to different apps
+- Add other users, choose what each one can see or change, and review every change in the audit log
+- Add your own Nginx settings to any address
 
-🔍 Features:
+Setting it up:
+1. Point your domain to your home's public IP address.
+2. On your router, forward external port 80 to port 40080 on your Runtipi, and external port 443 to port 40443.
+3. Add a proxy host. For an app on your Runtipi, enter <IP-DO-SERVIDOR> as the forward hostname and the app's port as the forward port.
 
-  - Beautiful and Secure Admin Interface based on Tabler
-  - Easily create forwarding domains, redirections, streams and 404 hosts without knowing anything about Nginx
-  - Free SSL using Let's Encrypt or provide your own custom SSL certificates
-  - Access Lists and basic HTTP Authentication for your hosts
-  - Advanced Nginx configuration available for super users
-  - User management, permissions and audit log
+Anything you add here can be reached from the public internet once those ports are open. Only expose apps that have their own login, or protect them with an access list.
 
 ## Links
 - **Upstream Version**: `2.17.1`

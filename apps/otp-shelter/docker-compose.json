@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "otp-shelter",
+      "image": "ghcr.io/egzola/otp-shelter:1.0.2",
+      "isMain": true,
+      "internalPort": 3713,
+      "user": "0:0",
+      "stopGracePeriod": "1m",
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "chmod 0644 /app/package.json /app/server.js /app/public/*\nexec su node -c 'exec node server.js'\n"
+      ],
+      "environment": [
+        {
+          "key": "PORT",
+          "value": 3713
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data",
+          "containerPath": "/data"
+        }
+      ],
+      "capAdd": [
+        "SETGID",
+        "SETUID"
+      ],
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ]
+    }
+  ]
+}

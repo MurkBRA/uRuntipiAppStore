@@ -1,0 +1,27 @@
+{
+  "name": "OTP-Shelter",
+  "available": true,
+  "port": 3713,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "otp-shelter",
+  "description": "OTP-Shelter is an authenticator app, like Google Authenticator or Authy, that you open in your browser. It keeps the secrets behind your two-factor login codes in an encrypted vault on your Runtipi, so they aren't tied to one phone or stored in someone else's cloud.",
+  "tipi_version": 1,
+  "version": "1.0.2",
+  "categories": [
+    "utilities",
+    "data"
+  ],
+  "short_desc": "Keep your two-factor codes in an encrypted vault on your Runtipi",
+  "author": "egzola",
+  "source": "https://github.com/egzola/otp-shelter",
+  "website": "https://github.com/egzola/otp-shelter",
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1798643811829,
+  "updated_at": 1798643871829,
+  "$schema": "../app-info-schema.json",
+  "min_tipi_version": "4.7.0"
+}

@@ -1,21 +1,25 @@
 # RoboSats
 
-> Simple and Private Bitcoin P2P Exchange
+> Buy and sell bitcoin privately with other people
 
-RoboSats is a simple and private app to exchange bitcoin for national currencies.  Robosats simplifies the P2P user experience and uses lightning hold invoices to  minimize custody and trust requirements. The deterministically generated robot  avatars help users stick to best privacy practices.
+RoboSats is a P2P exchange for buying and selling bitcoin directly with other people over the Lightning Network. There is no account and no ID check. You trade as a robot, with a name and a face the app makes for you.
 
-Features:
+How a trade works:
+- Browse the offers or post your own, with a payment method such as Revolut, Instant SEPA, PayPal, PIX or cash in person.
+- Both sides lock a small bond, usually 3% of the trade. Cheat or walk away and you can lose it.
+- The seller's bitcoin is locked in escrow before the buyer pays.
+- You sort out the payment in an end-to-end encrypted chat. Once the seller confirms it has arrived, the bitcoin is released.
 
-- Privacy focused: your robot avatar is deterministically generated, no need for registration.
-- More than 10 languages available and over 60 fiat currencies
-- Safe: simply lock a lightning hodl invoice and show you are real and committed.
-- No data collection. Your communication with your peer is PGP encrypted, only you can read it.
-- Lightning fast: the average sovereign trade finishes in ~ 8 minutes. Faster than a single block confirmation!
-- Fully collateralized escrow: your peer is always committed and cannot run away with the funds.
-- Strong incentives system: attempts of cheating are penalized with the slashing of the Sats in the fidelity bond.
-- Guides and video tutorials available at https://learn.robosats.org/watch/en
+What you get:
+- A new robot for every trade, all restored from one Garage Key
+- 78 national currencies and more than 90 payment methods
+- Trading fees of about 0.2% in total, shared between the two sides
+- Offers from several independent coordinators in one order book, reached over Tor
+- Payouts over Lightning, or on-chain for an extra fee
 
-You can join other cool Robots and get community support at https://t.me/robosats telegram group.
+You need a Lightning wallet that supports hold invoices. Each trade is hosted by a coordinator, who runs the escrow and settles disputes, so check its ratings before you trade.
+
+⚠️ Back up your Garage Key. Without it you can't get back to your robots or a trade in progress.
 
 ## Links
 - **Upstream Version**: `v0.8.9-alpha`

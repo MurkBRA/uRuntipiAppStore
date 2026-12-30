@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "miniweed-tunnel",
+      "image": "ghcr.io/miniweed/umbrel-tunnel-web:1.7.4",
+      "isMain": true,
+      "internalPort": 3016,
+      "stopGracePeriod": "30s",
+      "environment": [
+        {
+          "key": "DATA_DIR",
+          "value": "/data"
+        },
+        {
+          "key": "CADDYFILE_PATH",
+          "value": "/caddy-data/Caddyfile"
+        },
+        {
+          "key": "WG_API_HOST",
+          "value": "miniweed-tunnel-wg"
+        },
+        {
+          "key": "WG_API_TOKEN",
+          "value": "${APP_MINIWEED_TUNNEL_WG_TOKEN}"
+        },
+        {
+          "key": "PORT",
+          "value": "3016"
+        },
+        {
+          "key": "APP_SEED",
+          "value": "${APP_SEED}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data",
+          "containerPath": "/data"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/caddy/data",
+          "containerPath": "/caddy-data"
+        }
+      ],
+      "capAdd": [
+        "DAC_OVERRIDE"
+      ],
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ]
+    },
+    {
+      "name": "miniweed-tunnel-caddy",
+      "image": "caddy:2.11.9-alpine",
+      "stopGracePeriod": "30s",
+      "command": [
+        "sh",
+        "-c",
+        "until [ -s /data/caddy/Caddyfile ] && wget -q --header=\"x-wg-api-token: $$WG_API_TOKEN\" -O - http://127.0.0.1:8080/status >/dev/null 2>&1; do\n  echo \"[caddy] Waiting for Caddyfile and WireGuard API...\"\n  sleep 2\ndone\nexec caddy run --config /data/caddy/Caddyfile --adapter caddyfile --watch\n"
+      ],
+      "environment": [
+        {
+          "key": "XDG_DATA_HOME",
+          "value": "/data/caddy"
+        },
+        {
+          "key": "WG_API_TOKEN",
+          "value": "${APP_MINIWEED_TUNNEL_WG_TOKEN}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/caddy/data",
+          "containerPath": "/data/caddy"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/caddy/config",
+          "containerPath": "/config"
+        }
+      ],
+      "dependsOn": [
+        "miniweed-tunnel-wg"
+      ],
+      "capAdd": [
+        "NET_BIND_SERVICE",
+        "DAC_OVERRIDE"
+      ],
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ]
+    },
+    {
+      "name": "miniweed-tunnel-wg",
+      "image": "ghcr.io/miniweed/umbrel-tunnel-wg:1.0.6",
+      "stopGracePeriod": "30s",
+      "environment": [
+        {
+          "key": "WG_API_TOKEN",
+          "value": "${APP_MINIWEED_TUNNEL_WG_TOKEN}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/wg",
+          "containerPath": "/data",
+          "readOnly": true
+        }
+      ],
+      "capAdd": [
+        "NET_ADMIN"
+      ],
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ],
+      "sysctls": {
+        "net.ipv4.conf.all.src_valid_mark": 1
+      }
+    }
+  ]
+}

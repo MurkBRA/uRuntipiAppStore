@@ -1,14 +1,22 @@
 # Frigate
 
-> A complete and local NVR
+> Security cameras with private, local AI
 
-A complete and local NVR designed for Home Assistant with AI object detection.  Uses OpenCV and Tensorflow to perform realtime object detection locally for IP cameras.
+Frigate records your security cameras around the clock and uses AI on your own hardware to recognize people, cars, animals, and more. You get alerts for what matters instead of every shadow and swaying branch.
 
-🛠️ SET-UP
+Everything it sees is sorted into alerts and detections, so you can catch up on a whole day in minutes. Your footage is stored on your Runtipi, with no cloud account or subscription.
 
-- You can configure your cameras directly within the Frigate app, there is no need to manually edit the configuration files.
+- Watch all your cameras live on one dashboard
+- Review alerts and detections on a timeline, with 24/7 recordings behind them
+- Search your footage by describing what you saw
+- Recognize faces and license plates, and name the ones you know
+- Draw zones so that only the places you care about trigger alerts
+- Export clips and group them into cases
+- Works with Home Assistant over MQTT
 
-- Sign in to Frigate with username `admin` and the "default app password" displayed on Frigate's page in the app store (shown after install). The same default app password is also used as your RTSP password if needed.
+Add your IP cameras in the app's settings, with no configuration files to edit. Object detection, recording, search, and face and license plate recognition are off until you turn them on there. An Intel GPU or a supported AI accelerator is recommended for object detection.
+
+The default password is also your RTSP password.
 
 ## Default Credentials
 - **Username**: `admin`

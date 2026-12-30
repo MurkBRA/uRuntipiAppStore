@@ -1,20 +1,20 @@
 # Remmina
 
-> Remote access screen and file sharing
+> Remote access to your other computers in one browser tab
 
-Use other desktops remotely, from a tiny screen or large monitors.
+Remmina is a remote desktop app. It shows the screen of another computer in your browser, and you control it with your own mouse and keyboard.
 
-- RDP, VNC, SPICE, X2Go, SSH, WWW (HTTP protocol) and EXEC network protocols are supported.
+Save each computer once and it stays in your list, where you can group and search them. Open several at a time in tabs, or drag a tab out to see two desktops side by side.
 
-- Written in GTK, with a port to Qt underway.
+- Windows PCs connect over RDP, Macs and Linux computers over VNC
+- Servers open in a terminal over SSH
+- SFTP lets you browse a server's files and download them
+- SPICE and X2Go connections are supported too
+- A connection can go through an SSH tunnel
 
-- Released as "remmina" (the main program) and "remmina-plugins".
+Remote access has to be turned on at the other end first. On Windows that's Remote Desktop, which Home editions can't host. On a Mac, turn on Screen Sharing and set a password for VNC viewers. On Linux, set up a VNC or RDP server.
 
-- Remmina is copylefted libre software.
-
-What is libre software?
-
-The ability to use, see, modify, and share with all. Requiring sharing on equal terms is what (additionally) makes it copyleft, meaning none of these software freedoms can be taken away.
+Files you download over SFTP are saved inside Remmina, not on the device you're using.
 
 ## Links
 - **Upstream Version**: `1.4.43`

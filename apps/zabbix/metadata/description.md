@@ -1,29 +1,31 @@
 # Zabbix
 
-> The all-in-one, open-source solution that lets you monitor anything
+> Monitor your servers, network and websites in one place
 
-⚠️ Zabbix may take a few minutes to initialize after installation. Please be patient.
+Zabbix is network and server monitoring software. It watches your servers, network devices, apps and websites, shows their health on one dashboard and lets you know when something needs attention.
 
-An enterprise-class, open-source distributed monitoring solution that's designed to monitor the performance and availability of network devices, servers, services, and other IT resources. Zabbix is a flexible solution that can monitor anything from a simple, standalone application to a large-scale environment, with features including:
-  - Resource discovery: Discover network entities, server resources, and onboard/offboard devices. Use out-of-the-box integrations (templates) to monitor anything form a low-level device to a SAAS service.
-  - Metric acquisition: Use an agent or agent-less approach for metric acquisition from any source - devices, sensors, operating systems, virtualization platforms, container platforms like Docker, Kubernetes, cloud infrastructures, databases, webpages, Java ecosystems, application servers, API endpoints, business applications, and many more.
-  - Root cause analysis and problem detection: Count on high-performance, real-time problem detection that correlates both existing and incoming problems and performs root cause analyses.
-  - Incidents, alerts, and notifications: Receive an alert when an issue is triggered (proactively or post-mortem) in the ecosystem. Use multiple messaging channels (including Slack, JIRA, Microsoft Teams, email or text messages) to get notified about the different types of events occurring in your environment.
-  - "Single pane of glass" overview: Visualize collected data and monitoring events in graphs, lists, geomaps, and network topology maps.
-  - Multitenancy and distributed monitoring: Enjoy the convenience of one monitoring solution for multiple data centers, departments, and organizations, and monitor remote locations behind firewalls with remote command execution capability.
-  - Unparalleled flexibility: Adapt Zabbix to your needs and utilize built-in functionalities, including the ability to stream metrics and events over HTTP, reporting, auditing, security, service SLA calculations, and many more.
+It collects numbers such as CPU load, disk space, temperature, network traffic and response times, and keeps the history so you can see trends over weeks and months. When a value crosses a limit, Zabbix opens a problem and ranks it by severity, all the way up to Disaster, so you know what to fix first.
+
+390 templates are included, so you don't have to start from scratch. They cover Linux, Windows, macOS, Proxmox VE, Docker, Nextcloud, TrueNAS CORE, OPNsense, pfSense, MikroTik, APC UPS and many more. Zabbix reads devices through its own small agent, SNMP, HTTP or a simple ping.
+
+You can also:
+  - Build dashboards from graphs, gauges, maps and honeycomb views
+  - Scan your network to find devices
+  - Send alerts to Telegram, Discord, Slack, Pushover, email and other services
+  - Set uptime targets for the services you rely on and report on them
 
 
-⚙️ Configuration:
-
-The Zabbix Agent listens on port 10050. To monitor the Zabbix server itself, navigate to Monitoring > Hosts within Zabbix, and modify the "Zabbix server" host by adding the DNS name "zabbix-zabbix-agent" and toggling the "Connect to DNS" option.
+Setting up:
+  - The first start can take a few minutes while the database is prepared.
+  - To get data from the built-in agent, go to Data collection > Hosts and open "Zabbix server". Set the agent's DNS name to zabbix-zabbix-agent, choose DNS under "Connect to" and click Update. This agent can't see your Runtipi's disks or Docker containers.
+  - Alerts are off at first. Enable a channel under Alerts > Media types, add it to your user, then enable the action under Alerts > Actions > Trigger actions.
 
 ## Default Credentials
 - **Username**: `Admin`
 - **Password**: `zabbix`
 
 ## Links
-- **Upstream Version**: `8.0.0`
+- **Upstream Version**: `8.0.1`
 - **Website**: https://www.zabbix.com/
 - **Source Repository**: https://github.com/zabbix/zabbix
 - **Support**: https://www.zabbix.com/support

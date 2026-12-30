@@ -1,27 +1,27 @@
 # Dropgate Server
 
-> Self-hosted, privacy-first file sharing with hosted upload and P2P transfer
+> Encrypted file sharing with single-use links
 
-**Dropgate** is a modern, privacy-respecting file sharing system designed to be easy to self-host and easy to use.
+Dropgate Server lets you send files from your own server instead of a file sharing website. Drop them in, get a link or QR code, and the other person downloads them in their browser. They don't need an app or an account.
 
-Dropgate supports **two ways to transfer files**:
-  - **Hosted upload (classic mode)** — you upload to your server, share a link, and the server holds the file temporarily.
-  - **Direct transfer (P2P)** — the file can move device-to-device, with the server only helping peers find each other.
+There are two ways to send:
+  - **Standard:** your Runtipi holds the files until they are downloaded. They are encrypted in your browser first, and the key is part of the link, so your Runtipi only stores scrambled data.
+  - **Direct Transfer:** the files go from your browser to theirs and are never stored on your Runtipi. Share a short code, link or QR code, and keep the page open until it finishes.
 
 
-In today's world, privacy and anonymity are more important than ever. Dropgate was built to make **secure file sharing accessible**, **transparent**, and **fully self-hostable** — whether on a home NAS, a VPS, or in Docker.
+Uploads can be up to 100 MB in total. Anything bigger switches to Direct Transfer by itself.
 
-Features
-  - **End-to-End Encryption (E2EE)** – Encrypt on the sender device, decrypt on the recipient device. Encryption keys never need to reach the server.
-  - **Privacy First** – No analytics, no tracking, and no logging of file contents.
-  - **Share Links That “Just Work”** – Simple links for recipients that expire based on download count or lifetime.
-  - **Direct Transfer (P2P)** – Great for big files or “zero-storage” sharing (when enabled).
-  - **Built-in Web UI** – Send and receive from a browser, no install required.
-  - **Configurable Server Controls** – Tune size limits, rate limits, retention, and storage caps.
-  - **Self-Host Ready** – Works behind common reverse proxies and tunnels.
+
+  - Links work for one download and expire after 24 hours at most
+  - Send several files under one link, to download one by one or as a ZIP
+  - The other person sees the file name, size and encryption before they download
+  - No analytics or tracking
+
+
+The upload page and the links open without your Runtipi password, for anyone who can reach your Runtipi. To send to people outside your home, make Dropgate reachable to them first, for example with the Cloudflare Tunnel app.
 
 ## Links
-- **Upstream Version**: `3.0.13-patch.1`
+- **Upstream Version**: `3.0.14`
 - **Website**: https://diamonddigital.dev/projects/dropgate
 - **Source Repository**: https://github.com/diamonddigitaldev/Dropgate
 - **Support**: https://github.com/diamonddigitaldev/Dropgate/issues

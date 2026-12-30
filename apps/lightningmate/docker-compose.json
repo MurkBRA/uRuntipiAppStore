@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "lightningmate",
-      "image": "ghcr.io/opensourceminers/lightningmate:v0.9.1",
+      "image": "ghcr.io/opensourceminers/lightningmate:v0.10.1",
       "isMain": true,
       "internalPort": 3001,
       "addToMainNetwork": true,

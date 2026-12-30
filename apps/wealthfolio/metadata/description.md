@@ -1,13 +1,23 @@
 # Wealthfolio
 
-> Private investment portfolio tracking
+> Track investments, net worth and spending in private
 
-Wealthfolio is an open source investment portfolio tracker for monitoring holdings, accounts, performance, and market activity from your own server. It is designed for private wealth tracking, with a browser-based dashboard and local SQLite storage for portfolio data.
+Wealthfolio brings your investments, net worth, spending and retirement plan together in one private place. It is open source, and you can use all of this without an online account, a subscription or sharing your bank login.
 
-Use Wealthfolio to keep a self-hosted view of your investments without sending portfolio details to a third-party tracking service. It supports portfolio and account management, performance views, market data workflows, and a focused web interface for personal finance monitoring.
+- Follow every account and holding, and compare your performance with a benchmark
+- Work out your net worth, including property, vehicles, cash and loans
+- See where your money goes with categories, budgets, payees and upcoming bills
+- Plan your retirement, find out the age you can stop working and test the plan against bad markets
+- Save towards goals such as a home, a car or an education
+- Set a target mix for your portfolio and see what to buy or sell to get back to it
+- Hide every amount on screen in one tap
+
+Add transactions yourself or import CSV, Excel, OFX and QFX statements from your bank or broker. Spending is off at first, and you can turn it on in Settings.
+
+To keep prices up to date, Wealthfolio looks up the symbols you hold with market data providers such as Yahoo Finance. Automatic brokerage sync and syncing between devices need Wealthfolio Connect, an optional paid service. The built-in assistant works with a local model through Ollama, or with your own key from a provider such as OpenAI or Anthropic.
 
 ## Links
-- **Upstream Version**: `3.13.1`
+- **Upstream Version**: `3.14.1`
 - **Website**: https://wealthfolio.app/
 - **Source Repository**: https://github.com/wealthfolio/wealthfolio
 - **Support**: https://github.com/wealthfolio/wealthfolio/issues

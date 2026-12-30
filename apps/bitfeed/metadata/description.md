@@ -2,11 +2,15 @@
 
 > A beautiful mempool visualizer and block explorer
 
-A self-hosted version of Bitfeed - the open source mempool visualizer & block explorer available at https://bitfeed.live.
+Watch Bitcoin happen, one square at a time. Every square is a real transaction arriving at your node. Bigger squares move more bitcoin, and their color shifts from orange to turquoise as they wait. When a new block is found, its transactions leap out of the pile and pack together.
 
-Watch as new transactions drop into your node's mempool, before being packaged into newly mined blocks.
+- Hover over any square to see its value, size and fee rate
+- Click one to see where its coins came from and where they went
+- Highlight up to five addresses or transactions in their own colors
+- Search by transaction ID, block hash or block height, and look back through past blocks
+- Size squares by value or by vbytes, color them by age or by fee rate, and pick light or dark mode
 
-Monitor Bitcoin network activity, explore blocks and transactions, or simply enjoy a soothing Bitcoin screensaver.
+Or just leave it running. It makes a very calm screensaver.
 
 ## Inter-App Connections
 

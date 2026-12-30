@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "appsmith",
-      "image": "appsmith/appsmith-ce:v2.7.3",
+      "image": "appsmith/appsmith-ce:v2.8.4",
       "isMain": true,
       "internalPort": 80,
       "environment": [

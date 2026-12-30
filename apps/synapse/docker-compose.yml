@@ -1,6 +1,6 @@
 services:
   synapse:
-    image: matrixdotorg/synapse:v1.167.0
+    image: matrixdotorg/synapse:v1.167.1
     command:
       - '-c'
       - |

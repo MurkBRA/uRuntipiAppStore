@@ -2,12 +2,14 @@
 
 > A shared whiteboard, notes, markdown and todos in real time
 
-Lively is an open source realtime collaboration framework, a self-hosted alternative to Liveblocks. This app bundles four collaborative tools that run entirely on your Runtipi: a shared whiteboard, a Notion-style block editor, a live markdown editor, and a shared todo list.
+Lively gives your household or team four tools you can all work in at the same time, with everyone's edits and named cursors showing up live.
 
-- Live cursors and presence
-- Undo and redo
-- Conflict-free editing (CRDTs)
-- No accounts, no cloud, your data stays home
+- Whiteboard: an infinite canvas with sticky notes, shapes, connectors, freehand drawing and frames. Make as many boards as you like.
+- Notes: a block editor with headings, to-do lists, tables, highlights and code blocks.
+- Markdown: a markdown editor with syntax highlighting and a tab for each file.
+- Todo: a shared task list that everyone adds to and ticks off live.
+
+There are no sign-ups: people type a name to join. Edits from several people merge without conflicts, and everything is saved on your Runtipi.
 
 Lively uses your Runtipi login, so anyone you collaborate with needs to be able to sign in to your Runtipi, for example on your local network or over a VPN such as Tailscale.
 

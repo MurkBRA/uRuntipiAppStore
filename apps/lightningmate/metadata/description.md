@@ -2,19 +2,36 @@
 
 > Profit-aware management & autopilot for your Lightning node
 
-Lightning Mate manages your Lightning node so you don't have to babysit it. It connects automatically to your Runtipi Lightning (LND) node and asks three short questions the first time you open it: what the node is for, how much the app may use, and what that will do.
+Lightning Mate shows you what your Lightning node earns and what it needs, and can handle the routine work for you. It works with the LND node in Runtipi's Lightning Node app.
 
-The start page says what needs you today. Click any node for its details: how its channel is doing, what it earned, what each side charges and its place in the network, or how it scores as a peer if you are thinking of opening a channel. Every setting is still there for those who want it, under Advanced.
 
-See what each channel earned, a routing report, and a Profit & Loss overview (routing revenue against every cost). Get scored channel-peer suggestions from the network graph and open channels in a click, plus a node health score.
+The overview tells you if anything needs your attention, scores the health of your node, and shows your real profit: routing and lease income minus the cost of opening, closing and rebalancing channels.
 
-Flip on the Autopilot and the node tunes its own pricing, runs only profitable rebalances, and opens channels to top peers, on recommended settings with safe caps and cooldowns.
 
-Buy and sell channel liquidity on the Amboss Magma marketplace right inside the app: purchase inbound, list your own offer, and let the Autopilot fulfil orders, opening channels to buyers within your capital, channel-size and on-chain reserve caps. Amboss decides which seller gets an order.
+**Autopilot**
 
-LSP mode (experimental) turns your node into a Lightning Service Provider: wallets speaking the open LSPS1 standard (bLIP-51) can buy inbound channels from you directly, priced automatically, paid via a hold invoice that only settles once the channel is opening, refunded automatically on any failure. Off by default.
+Nothing runs until you switch it on. You can automate each part separately, pick a strategy, set limits and pause them all at once.
 
-Lightning Mate signs in with the per-app password Runtipi generates for it (shown when you open the app), so no other app on your server can read your node or move your funds.
+- Fees: adjusts what each channel charges
+- Rebalancing: refills channels only when the profit check passes, within a daily budget
+- New channels: opens channels to well-placed peers with your on-chain funds, up to a fee rate you set
+- Selling: fulfils orders for channels you sell on Amboss Magma
+
+
+**Also included**
+
+- Every channel at a glance, with your side, their side, fees and earnings
+- Scored suggestions for channels to open, and channels that earn too little to keep
+- Earnings trends and routing reports
+- A Lightning and on-chain wallet
+- Buying and selling of channel liquidity on the Amboss Magma marketplace
+
+
+**Good to know**
+
+- Magma needs an Amboss account and API key, and Amboss decides which seller gets an order
+- The developer takes a 1% service fee on completed channel sales. Routing and purchases have no service fee
+- LSP mode, which sells channels directly to compatible wallets, is experimental and off by default
 
 ## Default Credentials
 - **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
@@ -24,7 +41,7 @@ Lightning Mate signs in with the per-app password Runtipi generates for it (show
 This package integrates with **lightning** on the Runtipi shared network (`tipi_main_network`). You can customize the target hostnames, ports, and RPC credentials in the install form fields.
 
 ## Links
-- **Upstream Version**: `0.9.1`
+- **Upstream Version**: `0.10.1`
 - **Website**: https://opensourceminers.de
 - **Source Repository**: https://github.com/opensourceminers/lightningmate
 - **Support**: https://github.com/opensourceminers/lightningmate/issues

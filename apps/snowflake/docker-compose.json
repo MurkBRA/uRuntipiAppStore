@@ -17,7 +17,7 @@
     },
     {
       "name": "snowflake-proxy",
-      "image": "thetorproject/snowflake-proxy:v2.15.4",
+      "image": "thetorproject/snowflake-proxy:v2.15.5",
       "stopGracePeriod": "1m",
       "command": "-log /data/snowflake.log -verbose",
       "volumes": [

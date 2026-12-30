@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "rocketchat",
-      "image": "rocketchat/rocket.chat:9.1.0",
+      "image": "rocketchat/rocket.chat:9.1.2",
       "isMain": true,
       "internalPort": 3000,
       "environment": [

@@ -2,8 +2,8 @@ services:
   perplexica:
     image: itzcrazykns1337/vane:v1.12.2
     volumes:
-      - ${APP_DATA_DIR}/data/app_data:/home/perplexica/data
-      - ${APP_DATA_DIR}/data/uploads:/home/perplexica/uploads
+      - ${APP_DATA_DIR}/data/app_data:/home/vane/data
+      - ${APP_DATA_DIR}/data/uploads:/home/vane/uploads
     x-runtipi:
       internal_port: 3000
       is_main: true

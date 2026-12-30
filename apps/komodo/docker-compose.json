@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "komodo",
-      "image": "ghcr.io/moghtech/komodo-core:2.3.4",
+      "image": "ghcr.io/moghtech/komodo-core:2.4.0",
       "isMain": true,
       "internalPort": 9120,
       "user": "${APP_CONTAINER_USER:-1000:1000}",
@@ -109,6 +109,18 @@
         {
           "hostPath": "${APP_DATA_DIR}/data/keys",
           "containerPath": "/config/keys"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/action-cache",
+          "containerPath": "/action-cache"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/repo-cache",
+          "containerPath": "/repo-cache"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/syncs",
+          "containerPath": "/syncs"
         }
       ],
       "dependsOn": {
@@ -125,7 +137,7 @@
     },
     {
       "name": "komodo-docker",
-      "image": "docker:28.3.0-dind",
+      "image": "docker:27.2.0-dind",
       "networkMode": "host",
       "privileged": true,
       "stopGracePeriod": "1m",
@@ -206,7 +218,7 @@
     },
     {
       "name": "komodo-periphery",
-      "image": "ghcr.io/moghtech/komodo-periphery:2.3.4",
+      "image": "ghcr.io/moghtech/komodo-periphery:2.4.0",
       "environment": [
         {
           "key": "COMPOSE_KOMODO_IMAGE_TAG",
@@ -223,6 +235,10 @@
         {
           "key": "PERIPHERY_ROOT_DIRECTORY",
           "value": "/etc/komodo"
+        },
+        {
+          "key": "PERIPHERY_PRIVATE_KEY",
+          "value": "file:/etc/komodo/keys/periphery.key"
         },
         {
           "key": "PERIPHERY_PASSKEYS",
@@ -273,7 +289,7 @@
         "-c"
       ],
       "command": [
-        "rm -f /tmp/.init-done && mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ \"$$(stat -c '%u' /target-2 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2) && touch /tmp/.init-done || exit 1; trap 'exit 0' TERM INT; while :; do sleep 3600 & wait $$!; done"
+        "rm -f /tmp/.init-done && mkdir -p /target-0 && ([ \"$$(stat -c '%u' /target-0 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-0) && mkdir -p /target-1 && ([ \"$$(stat -c '%u' /target-1 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-1) && mkdir -p /target-2 && ([ \"$$(stat -c '%u' /target-2 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-2) && mkdir -p /target-3 && ([ \"$$(stat -c '%u' /target-3 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-3) && mkdir -p /target-4 && ([ \"$$(stat -c '%u' /target-4 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-4) && mkdir -p /target-5 && ([ \"$$(stat -c '%u' /target-5 2>/dev/null)\" = \"$$(echo ${APP_CONTAINER_USER:-1000:1000} | cut -d: -f1)\" ] || chown -R ${APP_CONTAINER_USER:-1000:1000} /target-5) && touch /tmp/.init-done || exit 1; trap 'exit 0' TERM INT; while :; do sleep 3600 & wait $$!; done"
       ],
       "volumes": [
         {
@@ -285,8 +301,20 @@
           "containerPath": "/target-1"
         },
         {
-          "hostPath": "${APP_DATA_DIR}/data/ferretdb",
+          "hostPath": "${APP_DATA_DIR}/data/action-cache",
           "containerPath": "/target-2"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/repo-cache",
+          "containerPath": "/target-3"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/syncs",
+          "containerPath": "/target-4"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/ferretdb",
+          "containerPath": "/target-5"
         }
       ],
       "healthCheck": {
