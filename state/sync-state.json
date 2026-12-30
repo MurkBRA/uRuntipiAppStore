@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026-12-30T15:02:20.766Z",
+  "last_synced_at": "2026-12-30T15:10:09.156Z",
   "apps": {
     "adventurelog": {
       "tipi_version": 5,
@@ -2130,11 +2130,11 @@
       "upstream_hash": "d523af936ddf6c0cf008d73e3a04c224fe0bdf1ba9a3f252a3acd1c6677aacf3"
     },
     "wazuh": {
-      "tipi_version": 7,
+      "tipi_version": 8,
       "version": "5.0.0",
       "port": 8402,
       "created_at": 1796304574464,
-      "updated_at": 1798642869014,
+      "updated_at": 1798643399035,
       "upstream_hash": "8c469b0e8651647c7c5f52678957702ee48a2e4c80cbf1ced1a6a0d703b144bf"
     },
     "ziit": {
@@ -2226,11 +2226,11 @@
       "upstream_hash": "672033db199cbe315c934480ca598fff29cd8867f1002a57222f834048962d57"
     },
     "opencloud": {
-      "tipi_version": 1,
+      "tipi_version": 2,
       "version": "1.30.6-alpine",
       "port": 8844,
       "created_at": 1798642689603,
-      "updated_at": 1798642749603,
+      "updated_at": 1798643395580,
       "upstream_hash": "4733e5780b23f66536d0ccd502f0ca378f617f405f93d940fa185d848974c74a"
     },
     "postiz": {

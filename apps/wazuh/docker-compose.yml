@@ -11,8 +11,8 @@ services:
       - SERVER_SSL_ENABLED=false
       - OPENSEARCH_HOSTS=https://wazuh.indexer:9200
       - WAZUH_API_URL=https://wazuh.manager
-      - WAZUH_INDEXER_KIBANASERVER_PASSWORD=${APP_WAZUH_DASHBOARD_PASSWORD}
-      - WAZUH_MANAGER_WUI_PASSWORD=${APP_WAZUH_WUI_PASSWORD}
+      - WAZUH_INDEXER_KIBANASERVER_PASSWORD=Tipi.${APP_WAZUH_DASHBOARD_PASSWORD}
+      - WAZUH_MANAGER_WUI_PASSWORD=Tipi.${APP_WAZUH_WUI_PASSWORD}
     depends_on:
       wazuh-wazuh.dashboard-init:
         condition: service_completed_successfully
@@ -118,9 +118,9 @@ services:
       - node.max_local_storage_nodes=1
       - plugins.security.allow_default_init_securityindex=true
       - NODES_DN=CN=wazuh.indexer,OU=Wazuh,O=Wazuh,L=California,C=US
-      - WAZUH_INDEXER_ADMIN_PASSWORD=${APP_WAZUH_BOOTSTRAP_PASSWORD}
-      - WAZUH_INDEXER_KIBANASERVER_PASSWORD=${APP_WAZUH_DASHBOARD_PASSWORD}
-      - WAZUH_INDEXER_MANAGER_PASSWORD=${APP_WAZUH_INDEXER_MANAGER_PASSWORD}
+      - WAZUH_INDEXER_ADMIN_PASSWORD=Tipi.${APP_WAZUH_BOOTSTRAP_PASSWORD}
+      - WAZUH_INDEXER_KIBANASERVER_PASSWORD=Tipi.${APP_WAZUH_DASHBOARD_PASSWORD}
+      - WAZUH_INDEXER_MANAGER_PASSWORD=Tipi.${APP_WAZUH_INDEXER_MANAGER_PASSWORD}
     depends_on:
       wazuh-wazuh.prepare:
         condition: service_completed_successfully
@@ -183,9 +183,9 @@ services:
       - WAZUH_NODE_NAME=manager
       - WAZUH_CLUSTER_NODES=wazuh.manager
       - WAZUH_CLUSTER_BIND_ADDR=wazuh.manager
-      - WAZUH_INDEXER_MANAGER_PASSWORD=${APP_WAZUH_INDEXER_MANAGER_PASSWORD}
-      - WAZUH_MANAGER_API_PASSWORD=${APP_WAZUH_API_PASSWORD}
-      - WAZUH_MANAGER_WUI_PASSWORD=${APP_WAZUH_WUI_PASSWORD}
+      - WAZUH_INDEXER_MANAGER_PASSWORD=Tipi.${APP_WAZUH_INDEXER_MANAGER_PASSWORD}
+      - WAZUH_MANAGER_API_PASSWORD=Tipi.${APP_WAZUH_API_PASSWORD}
+      - WAZUH_MANAGER_WUI_PASSWORD=Tipi.${APP_WAZUH_WUI_PASSWORD}
     depends_on:
       wazuh-wazuh.indexer-users:
         condition: service_completed_successfully

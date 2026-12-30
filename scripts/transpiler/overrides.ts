@@ -282,16 +282,24 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
   wazuh: {
     modifyService: (serviceName, service, origKey) => {
       if (Array.isArray(service.environment)) {
+        const COMPLEX_PASSWORD_KEYS = new Set([
+          "API_PASSWORD",
+          "DASHBOARD_PASSWORD",
+          "ADMIN_PASSWORD",
+          "INDEXER_PASSWORD",
+          "WAZUH_INDEXER_ADMIN_PASSWORD",
+          "WAZUH_INDEXER_KIBANASERVER_PASSWORD",
+          "WAZUH_INDEXER_MANAGER_PASSWORD",
+          "WAZUH_MANAGER_API_PASSWORD",
+          "WAZUH_MANAGER_WUI_PASSWORD",
+        ]);
         for (const entry of service.environment) {
-          if (entry.key === "API_PASSWORD" && entry.value === "${APP_WAZUH_API_PASSWORD}") {
-            entry.value = "Tipi.${APP_WAZUH_API_PASSWORD}";
-          } else if (entry.key === "DASHBOARD_PASSWORD" && entry.value === "${APP_WAZUH_DASHBOARD_PASSWORD}") {
-            entry.value = "Tipi.${APP_WAZUH_DASHBOARD_PASSWORD}";
-          } else if (
-            (entry.key === "ADMIN_PASSWORD" || entry.key === "INDEXER_PASSWORD") &&
-            entry.value === "${APP_PASSWORD}"
+          if (
+            COMPLEX_PASSWORD_KEYS.has(entry.key) &&
+            typeof entry.value === "string" &&
+            /^\$\{APP_[A-Z0-9_]+\}$/.test(entry.value)
           ) {
-            entry.value = "Tipi.${APP_PASSWORD}";
+            entry.value = `Tipi.${entry.value}`;
           }
         }
       }
@@ -1074,9 +1082,7 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
         if (Array.isArray(service.environment)) {
           service.environment = service.environment
             .filter((entry: any) => entry.key !== "SSL_CERT_FILE")
-            .map((entry: any) =>
-              entry.key === "OC_URL" ? { ...entry, value: "${APP_PROTOCOL:-http}://${APP_DOMAIN}" } : entry,
-            );
+            .map((entry: any) => (entry.key === "OC_URL" ? { ...entry, value: "https://${APP_DOMAIN}" } : entry));
         }
         if (Array.isArray(service.volumes)) {
           service.volumes = service.volumes.filter((v: any) => v?.containerPath !== "/run/umbrel-ca.pem");

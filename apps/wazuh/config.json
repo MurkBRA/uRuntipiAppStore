@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "wazuh",
   "description": "Wazuh is a free and open source security platform that watches over your computers and servers. Install its small agent on each Windows, macOS or Linux machine, and they all report to your Runtipi, where one dashboard shows you what needs attention.",
-  "tipi_version": 7,
+  "tipi_version": 8,
   "version": "5.0.0",
   "categories": [
     "network",
@@ -64,7 +64,7 @@
     "amd64"
   ],
   "created_at": 1796304574464,
-  "updated_at": 1798642869014,
+  "updated_at": 1798643399035,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -39,7 +39,7 @@ services:
       - ${APP_DATA_DIR}/data/config:/etc/opencloud
       - ${APP_DATA_DIR}/data/files:/var/lib/opencloud
     environment:
-      - OC_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
+      - OC_URL=https://${APP_DOMAIN}
       - OC_CONFIG_DIR=/etc/opencloud
       - OC_BASE_DATA_PATH=/var/lib/opencloud
       - OC_INSECURE=false

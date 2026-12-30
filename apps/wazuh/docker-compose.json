@@ -30,11 +30,11 @@
         },
         {
           "key": "WAZUH_INDEXER_KIBANASERVER_PASSWORD",
-          "value": "${APP_WAZUH_DASHBOARD_PASSWORD}"
+          "value": "Tipi.${APP_WAZUH_DASHBOARD_PASSWORD}"
         },
         {
           "key": "WAZUH_MANAGER_WUI_PASSWORD",
-          "value": "${APP_WAZUH_WUI_PASSWORD}"
+          "value": "Tipi.${APP_WAZUH_WUI_PASSWORD}"
         }
       ],
       "volumes": [
@@ -146,15 +146,15 @@
         },
         {
           "key": "WAZUH_INDEXER_ADMIN_PASSWORD",
-          "value": "${APP_WAZUH_BOOTSTRAP_PASSWORD}"
+          "value": "Tipi.${APP_WAZUH_BOOTSTRAP_PASSWORD}"
         },
         {
           "key": "WAZUH_INDEXER_KIBANASERVER_PASSWORD",
-          "value": "${APP_WAZUH_DASHBOARD_PASSWORD}"
+          "value": "Tipi.${APP_WAZUH_DASHBOARD_PASSWORD}"
         },
         {
           "key": "WAZUH_INDEXER_MANAGER_PASSWORD",
-          "value": "${APP_WAZUH_INDEXER_MANAGER_PASSWORD}"
+          "value": "Tipi.${APP_WAZUH_INDEXER_MANAGER_PASSWORD}"
         }
       ],
       "volumes": [
@@ -242,15 +242,15 @@
         },
         {
           "key": "WAZUH_INDEXER_MANAGER_PASSWORD",
-          "value": "${APP_WAZUH_INDEXER_MANAGER_PASSWORD}"
+          "value": "Tipi.${APP_WAZUH_INDEXER_MANAGER_PASSWORD}"
         },
         {
           "key": "WAZUH_MANAGER_API_PASSWORD",
-          "value": "${APP_WAZUH_API_PASSWORD}"
+          "value": "Tipi.${APP_WAZUH_API_PASSWORD}"
         },
         {
           "key": "WAZUH_MANAGER_WUI_PASSWORD",
-          "value": "${APP_WAZUH_WUI_PASSWORD}"
+          "value": "Tipi.${APP_WAZUH_WUI_PASSWORD}"
         }
       ],
       "volumes": [

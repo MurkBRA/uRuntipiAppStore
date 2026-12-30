@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "opencloud",
   "description": "Store documents and photos on your Runtipi, sync them across devices, and organize team projects in shared Spaces. Invite people to a Space or share a link with a password and an expiration date. Roll a file back to an earlier version, or restore it from Deleted files.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "1.30.6-alpine",
   "categories": [
     "utilities",
@@ -42,7 +42,7 @@
     "amd64"
   ],
   "created_at": 1798642689603,
-  "updated_at": 1798642749603,
+  "updated_at": 1798643395580,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

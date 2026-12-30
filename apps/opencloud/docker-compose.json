@@ -43,7 +43,7 @@
       "environment": [
         {
           "key": "OC_URL",
-          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+          "value": "https://${APP_DOMAIN}"
         },
         {
           "key": "OC_CONFIG_DIR",
