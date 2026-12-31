@@ -11,7 +11,7 @@ With Saifa, users can effortlessly create new invoices using a straightforward R
 This system is crafted to streamline operations and facilitate a smoother transaction experience on the Lightning Network, making it an essential tool for developers looking to optimize their applications for better performance and user satisfaction.
 
 ## Default Credentials
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Inter-App Connections
 

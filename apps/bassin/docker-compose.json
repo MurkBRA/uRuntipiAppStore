@@ -11,7 +11,7 @@
       "environment": [
         {
           "key": "BASSIN_CONFIG_TOKEN",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         }
       ],
       "volumes": [

@@ -70,7 +70,7 @@
         },
         {
           "key": "ADMIN_PASSWORD",
-          "value": "readur2024"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         }
       ],
       "volumes": [

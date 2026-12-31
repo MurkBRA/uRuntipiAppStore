@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "elastic",
   "description": "Elastic is the home of Elasticsearch and Kibana. Elasticsearch stores and searches your logs, metrics and other data. Kibana is the web interface where you explore that data, build dashboards and investigate security events.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "9.6.0",
   "categories": [
     "network",
@@ -46,10 +46,17 @@
       "env_variable": "APP_ELASTIC_REPORTING_KEY"
     },
     {
-      "type": "random",
-      "label": "Elastic password",
-      "min": 32,
+      "type": "password",
+      "label": "Elastic Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Elastic Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -57,7 +64,7 @@
     "amd64"
   ],
   "created_at": 1798642704079,
-  "updated_at": 1798642764079,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

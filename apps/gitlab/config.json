@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "gitlab",
   "description": "GitLab is a complete home for software projects that you host yourself. Git repositories, issues, code review and CI/CD pipelines share one workflow, so a piece of work can go from first idea to release without switching tools.",
-  "tipi_version": 9,
+  "tipi_version": 10,
   "version": "19.7.0",
   "categories": [
     "development"
@@ -17,10 +17,17 @@
   "website": "https://about.gitlab.com",
   "form_fields": [
     {
-      "type": "random",
-      "label": "GitLab password",
-      "min": 32,
+      "type": "password",
+      "label": "GitLab Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "GitLab Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -28,7 +35,7 @@
     "amd64"
   ],
   "created_at": 1792501496766,
-  "updated_at": 1798643869181,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -13,7 +13,7 @@ It is handy on your own too. Pages open in Firefox on your Runtipi instead of on
 To sign in, pick a display name and use the password shown in Neko's app settings. To invite guests, set a guest password in Neko's settings under Advanced → Environment variables (Runtipi 2.0 or later). Everyone shares the same browser, so guests can use any website you are signed in to. Bookmarks and sign-ins are not kept when the app updates.
 
 ## Default Credentials
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## WebRTC Networking
 - **LAN access**: Out of the box, Neko configures `NEKO_WEBRTC_UDPMUX=52000` (matching the single exposed `52000/udp` port) and `NEKO_WEBRTC_NAT1TO1=${INTERNAL_IP}` so WebRTC works directly on your local network.

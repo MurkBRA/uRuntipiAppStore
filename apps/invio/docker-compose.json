@@ -38,11 +38,11 @@
       "environment": [
         {
           "key": "ADMIN_USER",
-          "value": "${ADMIN_USER}"
+          "value": "${ADMIN_USER:-tipi}"
         },
         {
           "key": "ADMIN_PASS",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "JWT_SECRET",

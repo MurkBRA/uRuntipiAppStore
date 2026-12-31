@@ -6,7 +6,7 @@ services:
       - ${APP_DATA_DIR}/data/tor/control:/tor-control:ro
       - ${APP_DATA_DIR}/data/tor/site:/site-socket
     environment:
-      - PAGES_ADMIN_PASSWORD=${APP_PASSWORD}
+      - PAGES_ADMIN_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
       - APP_HIDDEN_SERVICE=${APP_DOMAIN}
       - DEVICE_DOMAIN_NAME=${APP_DOMAIN}
       - PAGES_PUBLIC_PORT=8377

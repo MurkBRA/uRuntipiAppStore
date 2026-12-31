@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "lightningmate",
   "description": "Lightning Mate shows you what your Lightning node earns and what it needs, and can handle the routine work for you. It works with the LND node in Runtipi's Lightning Node app.",
-  "tipi_version": 7,
+  "tipi_version": 8,
   "version": "0.10.1",
   "categories": [
     "finance"
@@ -51,10 +51,17 @@
       "env_variable": "APP_BITCOIN_NETWORK"
     },
     {
-      "type": "random",
-      "label": "Lightning Mate password",
-      "min": 32,
+      "type": "password",
+      "label": "Lightning Mate Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Lightning Mate Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     },
     {
       "type": "random",
@@ -90,7 +97,7 @@
     "amd64"
   ],
   "created_at": 1792501500297,
-  "updated_at": 1798643870486,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

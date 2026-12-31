@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "pocketbase",
   "description": "PocketBase gives the app you're building everything it needs behind the scenes: a database, user sign-in, file storage and a ready-made API. It's all one small program with one dashboard, so there is very little to set up or look after.",
-  "tipi_version": 5,
+  "tipi_version": 6,
   "version": "0.40.6",
   "categories": [
     "development"
@@ -20,15 +20,23 @@
     {
       "type": "password",
       "label": "PocketBase Admin Password",
-      "required": true,
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "PocketBase Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     },
     {
       "type": "email",
       "label": "PocketBase Admin Email",
-      "required": true,
-      "default": "admin@tipi.local",
-      "env_variable": "PB_ADMIN_EMAIL"
+      "required": false,
+      "default": "tipi@tipi.local",
+      "env_variable": "PB_ADMIN_EMAIL",
+      "hint": "Optional. Leave blank to use default email \"tipi@tipi.local\"."
     }
   ],
   "supported_architectures": [
@@ -36,7 +44,7 @@
     "amd64"
   ],
   "created_at": 1792501505593,
-  "updated_at": 1798657864631,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

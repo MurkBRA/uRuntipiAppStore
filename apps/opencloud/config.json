@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "opencloud",
   "description": "Store documents and photos on your Runtipi, sync them across devices, and organize team projects in shared Spaces. Invite people to a Space or share a link with a password and an expiration date. Roll a file back to an earlier version, or restore it from Deleted files.",
-  "tipi_version": 2,
+  "tipi_version": 3,
   "version": "1.30.6-alpine",
   "categories": [
     "utilities",
@@ -31,10 +31,17 @@
       "env_variable": "APP_CONTAINER_USER"
     },
     {
-      "type": "random",
-      "label": "OpenCloud password",
-      "min": 32,
+      "type": "password",
+      "label": "OpenCloud Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "OpenCloud Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -42,7 +49,7 @@
     "amd64"
   ],
   "created_at": 1798642689603,
-  "updated_at": 1798643395580,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

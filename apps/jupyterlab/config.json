@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "jupyterlab",
   "description": "JupyterLab opens Jupyter notebooks, pages that run your code. Write a few lines of Python, run them, and the answer, table or chart appears right underneath. Add notes, images and math in between, so the whole idea stays on one page you can run again whenever you like.",
-  "tipi_version": 7,
+  "tipi_version": 8,
   "version": "lab-4.7.0",
   "categories": [
     "development"
@@ -29,10 +29,17 @@
       "env_variable": "APP_CONTAINER_USER"
     },
     {
-      "type": "random",
-      "label": "JupyterLab password",
-      "min": 32,
+      "type": "password",
+      "label": "JupyterLab Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "JupyterLab Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -40,7 +47,7 @@
     "amd64"
   ],
   "created_at": 1792501498815,
-  "updated_at": 1798643869950,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

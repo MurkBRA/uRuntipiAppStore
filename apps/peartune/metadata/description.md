@@ -17,7 +17,7 @@ That is what makes sharing safe. Your library is not only for your own phones: l
 To get started, open PearTune from your Runtipi home screen, copy the password Runtipi shows you and use it to sign in. Follow the short setup, then scan the QR code it shows with the PearTune app.
 
 ## Default Credentials
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
 - **Upstream Version**: `1.1.15`

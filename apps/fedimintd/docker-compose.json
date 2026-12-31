@@ -38,11 +38,11 @@
         },
         {
           "key": "FM_PASSWORD_UI",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "FM_PASSWORD_API",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         }
       ],
       "volumes": [

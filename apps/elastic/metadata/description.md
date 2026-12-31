@@ -26,7 +26,7 @@ Elastic needs at least 4 GB of free RAM, and the first start takes a few minutes
 
 ## Default Credentials
 - **Username**: `elastic`
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
 - **Upstream Version**: `9.6.0`

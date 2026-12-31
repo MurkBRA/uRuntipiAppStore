@@ -7,7 +7,7 @@ Use sparkkiosk to enable lightning payments from printed QR codes in selfservice
 Log into the dashboard, create a new LNURL, set currency and amount and download QR to print. Monitor latest invoices.
 
 ## Default Credentials
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Inter-App Connections
 

@@ -24,11 +24,11 @@
         },
         {
           "key": "SQUEAKROAD_ADMIN_USERNAME",
-          "value": "${SQUEAKROAD_ADMIN_USERNAME}"
+          "value": "${SQUEAKROAD_ADMIN_USERNAME:-tipi}"
         },
         {
           "key": "SQUEAKROAD_ADMIN_PASSWORD",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "SQUEAKROAD_LND_HOST",

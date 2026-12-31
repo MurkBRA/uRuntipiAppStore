@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "invio",
   "description": "Invio is a simple invoicing app for freelancers and small teams. Write an invoice, send your client a link, and see at a glance what's paid, what's outstanding and what's overdue.",
-  "tipi_version": 6,
+  "tipi_version": 7,
   "version": "2.7.2",
   "categories": [
     "finance"
@@ -19,15 +19,23 @@
     {
       "type": "text",
       "label": "Invio Admin Username",
-      "required": true,
-      "default": "admin",
-      "env_variable": "ADMIN_USER"
+      "required": false,
+      "default": "tipi",
+      "env_variable": "ADMIN_USER",
+      "hint": "Optional. Leave blank to use default username \"tipi\"."
     },
     {
       "type": "password",
       "label": "Invio Admin Password",
-      "required": true,
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Invio Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     },
     {
       "type": "random",
@@ -42,7 +50,7 @@
     "amd64"
   ],
   "created_at": 1792501498429,
-  "updated_at": 1798643869810,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

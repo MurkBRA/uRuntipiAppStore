@@ -15,8 +15,8 @@ Print a QR code for a pot and scan it to open that plant's page. Plants you no l
 Local weather and identifying plants from a photo are optional. They need your own API keys from OpenWeatherMap and Pl@ntNet.
 
 ## Default Credentials
-- **Username (Email)**: Configured via `APP_ADMIN_EMAIL` in your Runtipi app settings (default: `admin@tipi.local`).
-- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- **Username (Email)**: Optional during installation via `APP_ADMIN_EMAIL`. If left blank, defaults to `tipi@tipi.local`.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 - *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links

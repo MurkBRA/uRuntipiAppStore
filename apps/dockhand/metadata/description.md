@@ -20,8 +20,9 @@ A few things to know when running containers on Runtipi:
 Dockhand is free for personal and home use. Businesses need a commercial licence from the developer.
 
 ## Default Credentials
-- **Username**: `runtipi`
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Username**: Optional during installation via `APP_ADMIN_USERNAME`. If left blank, defaults to `tipi`.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
+- *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links
 - **Upstream Version**: `1.0.62`

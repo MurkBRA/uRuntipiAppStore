@@ -16,7 +16,7 @@ To cover the whole network, set your router's DNS server to your Runtipi's IP ad
 
 ## Default Credentials
 - **Username**: `admin`
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
 - **Upstream Version**: `15.6.2`

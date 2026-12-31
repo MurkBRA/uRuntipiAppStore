@@ -6,7 +6,7 @@ services:
       - ${APP_DATA_DIR}/data:/app/data
     environment:
       - STORAGE_PROVIDER=sqlite
-      - ADMIN_PASSWORD=${APP_PASSWORD}
+      - ADMIN_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
       - JWT_SECRET=${APP_LIBREDB_STUDIO_JWT_SECRET}
       - AUTH_COOKIE_SECURE=false
     depends_on:

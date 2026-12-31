@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "manifold-fedimint-guardian",
   "description": "Manifold Fedimint Guardian lets one machine help many communities look after their bitcoin.",
-  "tipi_version": 13,
+  "tipi_version": 14,
   "version": "09b75d1973176e6a12898fdcd9261e626262f001",
   "categories": [
     "finance"
@@ -46,10 +46,17 @@
       "env_variable": "APP_BITCOIN_RPC_PASS"
     },
     {
-      "type": "random",
-      "label": "Manifold Fedimint Guardian admin password",
-      "min": 32,
+      "type": "password",
+      "label": "Manifold Fedimint Guardian Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Manifold Fedimint Guardian Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -57,7 +64,7 @@
     "amd64"
   ],
   "created_at": 1792501501284,
-  "updated_at": 1798643870797,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

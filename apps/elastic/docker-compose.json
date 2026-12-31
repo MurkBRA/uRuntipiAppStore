@@ -72,7 +72,7 @@
         },
         {
           "key": "ELASTIC_PASSWORD",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "ES_JAVA_OPTS",
@@ -119,7 +119,7 @@
       "environment": [
         {
           "key": "ELASTIC_PASSWORD",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "KIBANA_PASSWORD",

@@ -11,7 +11,7 @@ It stores your data scrambled and cannot read it: it never gets the keys to your
 To pair a phone: open PeerLoom Seeder from your Runtipi home screen, copy the password Runtipi shows you and use it to sign in, then choose Pair a device. In your PeerLoom app's seeder settings, scan the code shown (or paste the link) within 5 minutes.
 
 ## Default Credentials
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
 - **Upstream Version**: `1.0.2`

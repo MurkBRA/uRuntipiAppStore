@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "buzz",
   "description": "Buzz is Block's open-source team workspace for people and AI agents, where each community lives on its own Nostr relay. This app runs the relay on your Runtipi, so your community's messages, files, and member list are stored there. Members use the Buzz app on Mac, Windows, Linux, iPhone, or Android. There is no web version.",
-  "tipi_version": 6,
+  "tipi_version": 7,
   "version": "1.1.0",
   "categories": [
     "social"
@@ -71,10 +71,17 @@
       "env_variable": "APP_CONTAINER_USER"
     },
     {
-      "type": "random",
-      "label": "Buzz Relay password",
-      "min": 32,
+      "type": "password",
+      "label": "Buzz Relay Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Buzz Relay Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -82,7 +89,7 @@
     "amd64"
   ],
   "created_at": 1796304572674,
-  "updated_at": 1798643867661,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

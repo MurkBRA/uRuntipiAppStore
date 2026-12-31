@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "pages",
   "description": "Pages turns your Runtipi into a host for static websites. Start from one of nine ready-made templates, import an existing site as a ZIP file, or build one from scratch by uploading and editing HTML, CSS, JavaScript, JSON, Markdown and other text files right in your browser. A live preview shows how each site looks before you share it.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "0.1.3",
   "categories": [
     "development"
@@ -17,10 +17,17 @@
   "website": "https://github.com/dennysubke/pages",
   "form_fields": [
     {
-      "type": "random",
-      "label": "Pages password",
-      "min": 32,
+      "type": "password",
+      "label": "Pages Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Pages Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -28,7 +35,7 @@
     "amd64"
   ],
   "created_at": 1798643811990,
-  "updated_at": 1798643871990,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

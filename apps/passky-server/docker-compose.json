@@ -22,11 +22,11 @@
         },
         {
           "key": "ADMIN_USERNAME",
-          "value": "${ADMIN_USERNAME}"
+          "value": "${ADMIN_USERNAME:-tipi}"
         },
         {
           "key": "ADMIN_PASSWORD",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "CF_TURNSTILE_SITE_KEY",

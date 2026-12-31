@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "jam",
   "description": "⚠️ Jam runs on JoinMarket software that is no longer maintained. Its developers advise against using it because it has known security flaws that won't be fixed. Don't keep more in Jam than you can afford to lose.",
-  "tipi_version": 6,
+  "tipi_version": 7,
   "version": "v0.4.1-clientserver-v0.9.11",
   "categories": [
     "finance"
@@ -19,15 +19,23 @@
     {
       "type": "text",
       "label": "Jam Admin Username",
-      "required": true,
-      "default": "admin",
-      "env_variable": "APP_USER"
+      "required": false,
+      "default": "tipi",
+      "env_variable": "APP_USER",
+      "hint": "Optional. Leave blank to use default username \"tipi\"."
     },
     {
       "type": "password",
       "label": "Jam Admin Password",
-      "required": true,
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Jam Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     },
     {
       "type": "text",
@@ -72,7 +80,7 @@
     "amd64"
   ],
   "created_at": 1792501498620,
-  "updated_at": 1798643869906,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

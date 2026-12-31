@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "usocial",
   "description": "The podcast client and feed reader for your personal server. With Lightning Network support.",
-  "tipi_version": 5,
+  "tipi_version": 6,
   "version": "v0.1.5-buster",
   "categories": [
     "social"
@@ -17,10 +17,17 @@
   "website": "http://usocial.me",
   "form_fields": [
     {
-      "type": "random",
-      "label": "usocial password",
-      "min": 32,
+      "type": "password",
+      "label": "usocial Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "usocial Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     },
     {
       "type": "text",
@@ -49,7 +56,7 @@
     "amd64"
   ],
   "created_at": 1792501512173,
-  "updated_at": 1798256791882,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

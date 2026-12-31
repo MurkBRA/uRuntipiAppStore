@@ -19,7 +19,7 @@ Wazuh needs at least 4 GB of free RAM. The first start takes a few minutes while
 
 ## Default Credentials
 - **Username**: `admin`
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
 - **Upstream Version**: `5.0.0`

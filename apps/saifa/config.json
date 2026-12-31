@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "saifa",
   "description": "Saifa is designed to enhance the interoperability and efficiency of applications interacting with the Lightning Network Daemon (LND).",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "v1.3.2",
   "categories": [
     "finance"
@@ -17,10 +17,17 @@
   "website": "https://github.com/patranakamo",
   "form_fields": [
     {
-      "type": "random",
-      "label": "Saifa password",
-      "min": 32,
+      "type": "password",
+      "label": "Saifa Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Saifa Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     },
     {
       "type": "text",
@@ -57,7 +64,7 @@
     "amd64"
   ],
   "created_at": 1792501507302,
-  "updated_at": 1798339315776,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

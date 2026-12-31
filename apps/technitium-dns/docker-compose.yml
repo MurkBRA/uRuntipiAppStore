@@ -5,7 +5,7 @@ services:
       - ${APP_DATA_DIR}/data:/etc/dns
     environment:
       - DNS_SERVER_DOMAIN=${APP_DOMAIN}
-      - DNS_SERVER_ADMIN_PASSWORD=${APP_PASSWORD}
+      - DNS_SERVER_ADMIN_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
     x-runtipi:
       internal_port: 5380
       is_main: true

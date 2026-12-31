@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "tududi",
   "description": "Tududi is a task and project manager that keeps work, home and family in one place. Type a task the way you'd say it, such as \"Pick up the dry cleaning next fri #errands @Sam\", and Tududi picks out the date, tags, project and person for you.",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "2.1.10",
   "categories": [
     "utilities",
@@ -34,15 +34,23 @@
     {
       "type": "email",
       "label": "Tududi Admin Email",
-      "required": true,
-      "default": "admin@tipi.local",
-      "env_variable": "TUDUDI_USER_EMAIL"
+      "required": false,
+      "default": "tipi@tipi.local",
+      "env_variable": "TUDUDI_USER_EMAIL",
+      "hint": "Optional. Leave blank to use default email \"tipi@tipi.local\"."
     },
     {
       "type": "password",
       "label": "Tududi Admin Password",
-      "required": true,
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Tududi Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -50,7 +58,7 @@
     "amd64"
   ],
   "created_at": 1796728945041,
-  "updated_at": 1798643874199,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

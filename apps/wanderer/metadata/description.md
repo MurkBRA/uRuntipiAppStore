@@ -14,6 +14,11 @@ Share a trail with other people or with a link, print it as a PDF map, or export
 
 Map tiles, route drawing and place search use online services, so they need an internet connection.
 
+## Default Credentials
+- **Username**: Optional during installation via `UPLOAD_USER`. If left blank, defaults to `tipi`.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
+- *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
+
 ## Links
 - **Upstream Version**: `0.21.2`
 - **Website**: https://wanderer.to/

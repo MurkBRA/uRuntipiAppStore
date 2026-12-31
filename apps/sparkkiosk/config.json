@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "sparkkiosk",
   "description": "Use sparkkiosk to enable lightning payments from printed QR codes in selfservice kiosks / cafés or other places where POS interaction is not needed or an option.",
-  "tipi_version": 5,
+  "tipi_version": 6,
   "version": "v1.0.0",
   "categories": [
     "finance"
@@ -51,10 +51,17 @@
       "env_variable": "APP_BITCOIN_NETWORK"
     },
     {
-      "type": "random",
-      "label": "Sparkkiosk password",
-      "min": 32,
+      "type": "password",
+      "label": "Sparkkiosk Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Sparkkiosk Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     },
     {
       "type": "text",
@@ -69,7 +76,7 @@
     "amd64"
   ],
   "created_at": 1792501509576,
-  "updated_at": 1798256791882,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

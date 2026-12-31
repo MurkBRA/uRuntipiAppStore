@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "ride-the-lightning",
   "description": "Ride The Lightning (RTL) is a dashboard for running your Lightning node day to day. Open and balance channels, send and receive payments, follow what you earn from routing, and manage your on-chain funds, all from one place.",
-  "tipi_version": 11,
+  "tipi_version": 12,
   "version": "v0.15.19",
   "categories": [
     "finance"
@@ -30,10 +30,17 @@
       "env_variable": "APP_CONTAINER_USER"
     },
     {
-      "type": "random",
-      "label": "Ride The Lightning password",
-      "min": 32,
+      "type": "password",
+      "label": "Ride The Lightning Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Ride The Lightning Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     },
     {
       "type": "text",
@@ -77,7 +84,7 @@
     "amd64"
   ],
   "created_at": 1792501506848,
-  "updated_at": 1798643872976,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

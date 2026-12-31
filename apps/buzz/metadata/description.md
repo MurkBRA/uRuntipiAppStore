@@ -24,7 +24,7 @@ With your own domain, you can turn on moderation from the app's page, to review 
 Uninstalling deletes the community from your Runtipi, but leaves its tunnel and name in your Cloudflare account, or the buzz machine in Tailscale. Remove them there before installing again.
 
 ## Default Credentials
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
 - **Upstream Version**: `0.3.0`

@@ -2,7 +2,16 @@ import fs from "node:fs";
 import path from "node:path";
 import jsyaml from "js-yaml";
 import { describe, expect, test } from "vitest";
-import { PRESERVED_UPSTREAM_SERVICE_NAMES, isDatabaseImage } from "../../scripts/transpiler/compose.ts";
+import {
+  ADMIN_EMAIL_ENV_VARS,
+  APP_PASSWORD_AUTO_VAR,
+  CONFIGURABLE_USERNAME_ENV_VARS,
+  DEFAULT_ADMIN_EMAIL,
+  DEFAULT_ADMIN_USERNAME,
+  NON_LOGIN_APP_PASSWORD_APPS,
+  PRESERVED_UPSTREAM_SERVICE_NAMES,
+  isDatabaseImage,
+} from "../../scripts/transpiler/compose.ts";
 
 const blacklist = JSON.parse(fs.readFileSync("./blacklist.json", "utf8"));
 const blacklistedUmbrelIds = new Set<string>(blacklist.blacklisted_umbrel_ids || []);
@@ -560,7 +569,7 @@ describe("Umbrel -> Runtipi Port Integrity & Security Suite", () => {
           }
         }
 
-        // 10. Credentials integrity
+        // 10. Credentials integrity & Configurable Install Credentials rule
         if (descMd.includes("Generated automatically via the `APP_PASSWORD` field")) {
           expect(
             configJson.form_fields?.some((f: any) => f.env_variable === "APP_PASSWORD"),
@@ -570,6 +579,59 @@ describe("Umbrel -> Runtipi Port Integrity & Security Suite", () => {
             composeYmlRaw.includes("APP_PASSWORD"),
             `App ${id} promises generated APP_PASSWORD in description.md but does not use APP_PASSWORD in docker-compose.yml`,
           ).toBe(true);
+        }
+
+        const appFields: Array<Record<string, any>> = Array.isArray(configJson.form_fields)
+          ? configJson.form_fields
+          : [];
+        const appPasswordField = appFields.find((f) => f.env_variable === "APP_PASSWORD");
+        if (appPasswordField && !NON_LOGIN_APP_PASSWORD_APPS.has(id)) {
+          expect(appPasswordField.type, `App ${id} must expose APP_PASSWORD as configurable type "password"`).toBe(
+            "password",
+          );
+          expect(
+            Boolean(appPasswordField.required),
+            `App ${id} APP_PASSWORD must be optional (required: false) with random fallback`,
+          ).toBe(false);
+          const autoField = appFields.find((f) => f.env_variable === APP_PASSWORD_AUTO_VAR);
+          expect(autoField?.type, `App ${id} must define ${APP_PASSWORD_AUTO_VAR} as type "random"`).toBe("random");
+          expect(Boolean(autoField?.required), `App ${id} ${APP_PASSWORD_AUTO_VAR} must not be required`).toBe(false);
+          expect(
+            composeYmlRaw.includes(`\${APP_PASSWORD:-\${${APP_PASSWORD_AUTO_VAR}}}`),
+            `App ${id} docker-compose.yml must interpolate \${APP_PASSWORD:-\${${APP_PASSWORD_AUTO_VAR}}}`,
+          ).toBe(true);
+          expect(
+            defaultCredsSection,
+            `App ${id}/metadata/description.md must document APP_PASSWORD and ${APP_PASSWORD_AUTO_VAR}`,
+          ).toContain("`APP_PASSWORD`");
+          expect(
+            defaultCredsSection,
+            `App ${id}/metadata/description.md must document ${APP_PASSWORD_AUTO_VAR} fallback`,
+          ).toContain(`\`${APP_PASSWORD_AUTO_VAR}\``);
+        }
+        for (const field of appFields) {
+          if (CONFIGURABLE_USERNAME_ENV_VARS.has(field.env_variable)) {
+            expect(Boolean(field.required), `App ${id} username field ${field.env_variable} must be optional`).toBe(
+              false,
+            );
+            expect(field.default, `App ${id} username field ${field.env_variable} must default to "tipi"`).toBe(
+              DEFAULT_ADMIN_USERNAME,
+            );
+            expect(
+              defaultCredsSection,
+              `App ${id}/metadata/description.md must document default username "${DEFAULT_ADMIN_USERNAME}"`,
+            ).toContain(`\`${DEFAULT_ADMIN_USERNAME}\``);
+          }
+          if (ADMIN_EMAIL_ENV_VARS.has(field.env_variable)) {
+            expect(Boolean(field.required), `App ${id} email field ${field.env_variable} must be optional`).toBe(false);
+            expect(field.default, `App ${id} email field ${field.env_variable} must default to "tipi@tipi.local"`).toBe(
+              DEFAULT_ADMIN_EMAIL,
+            );
+            expect(
+              defaultCredsSection,
+              `App ${id}/metadata/description.md must document default email "${DEFAULT_ADMIN_EMAIL}"`,
+            ).toContain(`\`${DEFAULT_ADMIN_EMAIL}\``);
+          }
         }
 
         // 11. No broken /curl healthcheck binaries in docker-compose.yml

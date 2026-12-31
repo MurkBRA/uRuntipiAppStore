@@ -11,7 +11,7 @@ services:
       - LND_GRPC_CERT=/lnd/tls.cert
       - LND_GRPC_MACAROON=/lnd/data/chain/bitcoin/${APP_BITCOIN_NETWORK}/admin.macaroon
       - APP_HIDDEN_SERVICE=http://${APP_DOMAIN}
-      - APP_PASSWORD=${APP_PASSWORD}
+      - APP_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
       - APP_DOMAIN=${APP_DOMAIN}
     depends_on:
       sparkkiosk-init-permissions:

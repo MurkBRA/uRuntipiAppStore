@@ -20,7 +20,7 @@ services:
       - ${APP_DATA_DIR}/data/hestia-conf:/usr/local/hestia/conf
       - ${APP_DATA_DIR}/data/backup:/backup
     environment:
-      - APP_PASSWORD=${APP_PASSWORD}
+      - APP_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
     healthcheck:
       test: test -f /usr/local/hestia/data/.admin-password-set && curl -k -fs https://localhost:8083/login/ | grep -q 'name=.user.' && curl -fs -o /dev/null --max-time 5 http://$$(hostname -i | awk '{print $$1}'):80/ || exit 1
       interval: 30s

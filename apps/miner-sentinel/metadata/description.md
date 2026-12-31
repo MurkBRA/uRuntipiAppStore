@@ -18,9 +18,9 @@ It works with Bitaxe, NerdQAxe, NMAxe and NerdNOS miners, and with the Avalon Na
 NerdNOS miners can be monitored, but not controlled or restarted from the app. The history of your miners is stored on your Runtipi.
 
 ## Default Credentials
-- **Username**: Configured via `DJANGO_SUPERUSER_USERNAME` in your Runtipi app settings (default: `admin`).
-- **Email**: Configured via `DJANGO_SUPERUSER_EMAIL` in your Runtipi app settings (default: `admin@tipi.local`).
-- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- **Username**: Optional during installation via `DJANGO_SUPERUSER_USERNAME`. If left blank, defaults to `tipi`.
+- **Email**: Optional during installation via `DJANGO_SUPERUSER_EMAIL`. If left blank, defaults to `tipi@tipi.local`.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 - *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links

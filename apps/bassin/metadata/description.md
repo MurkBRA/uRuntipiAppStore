@@ -10,13 +10,12 @@ No setup, no hassle.
   - Optional Noise-encrypted Stratum V2 (port 3457) and Job Declaration (port 3458, with Bitcoin Core's IPC Mining Interface) can be enabled from Settings → Stratum V2
   - Be part of decentralized mining
 
-
 Check out the FAQ page: https://github.com/blockdyor/bassin/wiki/FAQ
 
 For academic and research purposes only.
 
 ## Default Credentials
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Inter-App Connections
 

@@ -21,7 +21,7 @@ services:
       - MAX_FILE_SIZE_MB=50
       - MEMORY_LIMIT_MB=512
       - CPU_PRIORITY=normal
-      - ADMIN_PASSWORD=readur2024
+      - ADMIN_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
     depends_on:
       readur-postgres:
         condition: service_healthy

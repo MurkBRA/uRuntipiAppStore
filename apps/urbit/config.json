@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "urbit",
   "description": "Urbit is a personal server with its own identity and its own network. You get one name that works as your username, address and login, and your server connects to other people's over an encrypted peer-to-peer network.",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "v4.6",
   "categories": [
     "network"
@@ -18,10 +18,17 @@
   "url_suffix": "/launch",
   "form_fields": [
     {
-      "type": "random",
-      "label": "Urbit password",
-      "min": 32,
+      "type": "password",
+      "label": "Urbit Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Urbit Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -29,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1792501512029,
-  "updated_at": 1798643874458,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "core-lightning-rtl",
   "description": "Ride The Lightning (RTL) is a web interface for running your Core Lightning node day to day. Open and manage channels, send and receive payments, follow every payment you route, and manage your on-chain funds, all from one place.",
-  "tipi_version": 7,
+  "tipi_version": 8,
   "version": "v0.15.19",
   "categories": [
     "finance"
@@ -17,10 +17,17 @@
   "website": "https://github.com/Ride-The-Lightning/RTL",
   "form_fields": [
     {
-      "type": "random",
-      "label": "Ride The Lightning (Core Lightning) password",
-      "min": 32,
+      "type": "password",
+      "label": "Ride The Lightning (Core Lightning) Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Ride The Lightning (Core Lightning) Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     },
     {
       "type": "text",
@@ -49,7 +56,7 @@
     "amd64"
   ],
   "created_at": 1792501493622,
-  "updated_at": 1798643868178,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "lightning-terminal",
   "description": "Lightning Terminal shows how much each of your Lightning channels can send and receive, and gives you the tools to fix the ones that are out of balance. It's made by Lightning Labs, the team behind LND.",
-  "tipi_version": 8,
+  "tipi_version": 9,
   "version": "0.18.0",
   "categories": [
     "finance"
@@ -51,10 +51,17 @@
       "env_variable": "APP_LIGHTNING_NODE_GRPC_PORT"
     },
     {
-      "type": "random",
-      "label": "Lightning Terminal password",
-      "min": 32,
+      "type": "password",
+      "label": "Lightning Terminal Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Lightning Terminal Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     },
     {
       "type": "text",
@@ -69,7 +76,7 @@
     "amd64"
   ],
   "created_at": 1792501500228,
-  "updated_at": 1798643870461,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

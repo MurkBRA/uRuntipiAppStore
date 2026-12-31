@@ -18,7 +18,7 @@ Keep a copy of your item spreadsheet: restarting the app clears the item list, a
 ⚠️ SatSale is early software, and its checkout can miss a payment that has already arrived. This includes every on-chain payment and some Lightning payments. Always check your Lightning node before you ask someone to pay again, and don't use SatSale for large amounts.
 
 ## Default Credentials
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Inter-App Connections
 

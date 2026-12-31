@@ -7,8 +7,8 @@ Squeaknode is a peer-to-peer microblog with posts unlocked by Lightning Network 
 The Squeaknode timeline is ordered by the height of the Bitcoin block hash embedded in each squeak. Each squeak must be signed with the private key of the author. Squeaks can be downloaded from any peer to any peer, but they remain locked until the downloader makes a Lightning payment to decrypt the content.
 
 ## Default Credentials
-- **Username**: Configured via `SQUEAKNODE_WEBADMIN_USERNAME` in your Runtipi app settings (default: `admin`).
-- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- **Username**: Optional during installation via `SQUEAKNODE_WEBADMIN_USERNAME`. If left blank, defaults to `tipi`.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 - *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Inter-App Connections

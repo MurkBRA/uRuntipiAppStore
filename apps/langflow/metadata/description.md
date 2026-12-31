@@ -10,6 +10,9 @@ Models come from providers such as OpenAI, Anthropic and Google, using your own 
 
 When a workflow is ready, use it from other apps through its API, connect it to tools like Claude and Cursor as an MCP server, or embed the chat in a website.
 
+## Default Credentials
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
+
 ## Links
 - **Upstream Version**: `1.14.1`
 - **Website**: https://www.langflow.org/

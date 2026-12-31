@@ -12,7 +12,7 @@ The podcast client and feed reader for your personal server. With Lightning Netw
 - Support for the Podcasting 2.0 value tag, sending Bitcoin payments to podcast creators over the Lightning Network
 
 ## Default Credentials
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Inter-App Connections
 

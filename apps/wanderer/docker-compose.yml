@@ -11,8 +11,8 @@ services:
       - PUBLIC_POCKETBASE_URL=http://wanderer-db:8090
       - PUBLIC_DISABLE_SIGNUP=false
       - UPLOAD_FOLDER=/app/uploads
-      - UPLOAD_USER=admin
-      - UPLOAD_PASSWORD=${APP_PASSWORD}
+      - UPLOAD_USER=${UPLOAD_USER:-tipi}
+      - UPLOAD_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
       - VALHALLA_URL=https://valhalla1.openstreetmap.de
       - NOMINATIM_URL=https://nominatim.openstreetmap.org
       - OVERPASS_API_URL=https://overpass-api.de

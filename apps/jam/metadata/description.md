@@ -19,8 +19,8 @@ Private payments cost more than normal ones, because you pay the people who join
 ⚠️ Write down your seed phrase and password. Without them you can't recover your wallet.
 
 ## Default Credentials
-- **Username**: Configured via `APP_USER` in your Runtipi app settings (default: `admin`).
-- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- **Username**: Optional during installation via `APP_USER`. If left blank, defaults to `tipi`.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 - *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Inter-App Connections

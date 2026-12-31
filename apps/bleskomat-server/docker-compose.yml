@@ -16,7 +16,7 @@ services:
       - BLESKOMAT_SERVER_STORE={"backend":"knex","config":{"client":"postgres","connection":{"host":"bleskomat-server-db","port":5432,"user":"bleskomat_server","password":"moneyprintergobrrr","database":"bleskomat_server"}}}
       - BLESKOMAT_SERVER_COINRATES_DEFAULTS_PROVIDER=coinbase
       - BLESKOMAT_SERVER_ADMIN_WEB=true
-      - BLESKOMAT_SERVER_ADMIN_PASSWORD_PLAINTEXT=${APP_PASSWORD}
+      - BLESKOMAT_SERVER_ADMIN_PASSWORD_PLAINTEXT=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
       - BLESKOMAT_SERVER_ENV_FILEPATH=./data/.env
     depends_on:
       bleskomat-server-db:

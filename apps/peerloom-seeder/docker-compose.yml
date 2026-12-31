@@ -4,7 +4,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data:/data
     environment:
-      - SEEDER_PASSWORD=${APP_PASSWORD}
+      - SEEDER_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
     security_opt:
       - no-new-privileges:true
     stop_grace_period: 1m

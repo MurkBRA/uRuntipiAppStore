@@ -27,7 +27,7 @@ Uninstalling this app permanently deletes its data, including your Taproot Asset
 How to back up: https://community.umbrel.com/t/backing-up-taproot-assets-tapd-data-in-lightning-terminal/14360
 
 ## Default Credentials
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Inter-App Connections
 

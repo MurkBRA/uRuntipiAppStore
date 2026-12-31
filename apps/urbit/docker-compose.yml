@@ -7,7 +7,7 @@ services:
       - ${APP_DATA_DIR}/data/piers:/data/piers
       - ${APP_DATA_DIR}/data/keys:/data/keys
     environment:
-      - APP_PASSWORD=${APP_PASSWORD}
+      - APP_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
     x-runtipi:
       internal_port: 8090
       is_main: true

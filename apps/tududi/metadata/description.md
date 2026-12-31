@@ -13,8 +13,8 @@ Add the people you live or work with. Everyone gets their own sign-in and their 
 Tasks sync both ways with Apple Reminders, tasks.org, Thunderbird and other CalDAV apps, and the interface is available in more than 25 languages.
 
 ## Default Credentials
-- **Username (Email)**: Configured via `TUDUDI_USER_EMAIL` in your Runtipi app settings (default: `admin@tipi.local`).
-- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- **Username (Email)**: Optional during installation via `TUDUDI_USER_EMAIL`. If left blank, defaults to `tipi@tipi.local`.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 - *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links

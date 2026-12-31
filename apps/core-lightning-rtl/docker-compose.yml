@@ -6,7 +6,7 @@ services:
       - ${APP_CORE_LIGHTNING_DATA_DIR}:/root/.lightning:ro
     environment:
       - PORT=3000
-      - APP_PASSWORD=${APP_PASSWORD}
+      - APP_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
       - LN_IMPLEMENTATION=CLN
       - lnImplementation=CLN
       - LN_SERVER_URL=https://${APP_CORE_LIGHTNING_DAEMON_IP}:${CORE_LIGHTNING_REST_PORT}

@@ -6,8 +6,8 @@ services:
       - ${APP_DATA_DIR}/data/uploads:/app/uploads
     environment:
       - ENCRYPTION_KEY=${APP_SEED}
-      - ADMIN_EMAIL=${ADMIN_EMAIL}
-      - ADMIN_PASSWORD=${APP_PASSWORD}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-tipi@tipi.local}
+      - ADMIN_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
       - APP_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
       - COOKIE_SECURE=false
     x-runtipi:

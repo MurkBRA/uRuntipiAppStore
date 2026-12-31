@@ -34,11 +34,11 @@
         },
         {
           "key": "UPLOAD_USER",
-          "value": "admin"
+          "value": "${UPLOAD_USER:-tipi}"
         },
         {
           "key": "UPLOAD_PASSWORD",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "VALHALLA_URL",

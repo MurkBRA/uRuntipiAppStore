@@ -12,7 +12,7 @@ AI features are optional and work with Gemini, OpenAI, the Ollama app on your Ru
 
 ## Default Credentials
 - **Username**: `admin@libredb.org`
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
 - **Upstream Version**: `2.7.0`

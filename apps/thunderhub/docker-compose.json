@@ -12,7 +12,7 @@
       "environment": [
         {
           "key": "MASTER_PASSWORD_OVERRIDE",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "NO_VERSION_CHECK",

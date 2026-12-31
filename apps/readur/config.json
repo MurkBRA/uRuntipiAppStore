@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "readur",
   "description": "Readur is an OCR document manager. It reads your scans, photos and PDFs, then lets you find any of them by the words inside. Search for \"hallway paint\" and up comes the receipt, the paint card and the decorator's invoice, with the matching words highlighted.",
-  "tipi_version": 9,
+  "tipi_version": 10,
   "version": "3.2.0",
   "categories": [
     "utilities",
@@ -35,6 +35,19 @@
       "min": 64,
       "encoding": "hex",
       "env_variable": "APP_SEED"
+    },
+    {
+      "type": "password",
+      "label": "Readur Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
+      "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Readur Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -42,7 +55,7 @@
     "amd64"
   ],
   "created_at": 1792501506499,
-  "updated_at": 1798643872790,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

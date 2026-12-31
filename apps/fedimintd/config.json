@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "fedimintd",
   "description": "Fedimint is an ecash mint. It lets people who trust each other look after bitcoin together for a community, such as a family, a local meetup or a savings group. Each person who helps run it is called a guardian and runs this app. Together, the guardians hold the bitcoin and issue digital cash (ecash) that members keep in a wallet app on their phones.",
-  "tipi_version": 5,
+  "tipi_version": 6,
   "version": "v0.13.1",
   "categories": [
     "finance"
@@ -54,10 +54,17 @@
       "env_variable": "APP_BITCOIN_RPC_PORT"
     },
     {
-      "type": "random",
-      "label": "Fedimint password",
-      "min": 32,
+      "type": "password",
+      "label": "Fedimint Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Fedimint Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -65,7 +72,7 @@
     "amd64"
   ],
   "created_at": 1792501495860,
-  "updated_at": 1798643868937,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

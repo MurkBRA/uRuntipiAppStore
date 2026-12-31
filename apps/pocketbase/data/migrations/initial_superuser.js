@@ -6,14 +6,14 @@ migrate((app) => {
 
   let record = new Record(superusers)
 
-  record.set("email", $os.getenv("PB_ADMIN_EMAIL") || "admin@tipi.local")
+  record.set("email", $os.getenv("PB_ADMIN_EMAIL") || "tipi@tipi.local")
   // Older packages restoring data from a newer template lack the variable.
   record.set("password", $os.getenv("UMBREL_INITIAL_PASSWORD") || "tipi-pocketbase")
 
   app.save(record)
 }, (app) => { // optional revert operation
   try {
-      let record = app.findAuthRecordByEmail("_superusers", $os.getenv("PB_ADMIN_EMAIL") || "admin@tipi.local")
+      let record = app.findAuthRecordByEmail("_superusers", $os.getenv("PB_ADMIN_EMAIL") || "tipi@tipi.local")
       app.delete(record)
   } catch {
       // silent errors (probably already deleted)

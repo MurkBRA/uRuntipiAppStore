@@ -15,7 +15,7 @@ Notes render as you write: tables, callouts, task lists, KaTeX maths, and Mermai
 ZenNotes also includes an MCP server that lets compatible AI assistants search your notes and, if you allow it, comment on or edit them. It is off by default: to turn it on, right-click ZenNotes on your home screen and open Settings > Advanced > Environment variables.
 
 ## Default Credentials
-- **Password**: `${APP_PASSWORD}`
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
 - **Upstream Version**: `2.102.1`

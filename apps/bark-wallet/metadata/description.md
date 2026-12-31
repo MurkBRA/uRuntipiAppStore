@@ -18,7 +18,7 @@ Powered by Bark, Second's implementation of the Ark protocol. Your Ark balance c
 Proudly open source, built as a reference implementation for developers. Fork the code and ship your own.
 
 ## Default Credentials
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
 - **Upstream Version**: `0.14.1`

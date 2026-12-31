@@ -9,11 +9,11 @@
       "environment": [
         {
           "key": "TUDUDI_USER_EMAIL",
-          "value": "${TUDUDI_USER_EMAIL}"
+          "value": "${TUDUDI_USER_EMAIL:-tipi@tipi.local}"
         },
         {
           "key": "TUDUDI_USER_PASSWORD",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "TUDUDI_SESSION_SECRET",

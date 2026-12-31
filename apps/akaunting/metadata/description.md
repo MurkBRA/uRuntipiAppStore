@@ -15,8 +15,8 @@ The free plan covers one company, two users and 1,000 invoices. Akaunting's own 
 You need an API key to create invoices and other records. Get one with a free account at https://akaunting.com and enter it during setup. Akaunting checks your plan with akaunting.com when you add new records, so your Runtipi needs to be online.
 
 ## Default Credentials
-- **Username (Email)**: Configured via `ADMIN_EMAIL` in your Runtipi app settings (default: `admin@tipi.local`).
-- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- **Username (Email)**: Optional during installation via `ADMIN_EMAIL`. If left blank, defaults to `tipi@tipi.local`.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 - *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links

@@ -34,7 +34,7 @@
         },
         {
           "key": "PICSUR_ADMIN_PASSWORD",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "PICSUR_MAX_FILE_SIZE",

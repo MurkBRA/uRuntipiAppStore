@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "influxdb",
   "description": "InfluxDB is a time series database, made for numbers that change over time, such as room temperatures, solar output, power use or server load. It saves every reading with its time, so you can look back on a day or a year. Chronograf, its official web interface, is included and already connected.",
-  "tipi_version": 7,
+  "tipi_version": 8,
   "version": "1.11.4",
   "categories": [
     "development"
@@ -31,15 +31,23 @@
     {
       "type": "text",
       "label": "InfluxDB Admin Username",
-      "required": true,
-      "default": "admin",
-      "env_variable": "INFLUXDB_ADMIN_USER"
+      "required": false,
+      "default": "tipi",
+      "env_variable": "INFLUXDB_ADMIN_USER",
+      "hint": "Optional. Leave blank to use default username \"tipi\"."
     },
     {
       "type": "password",
       "label": "InfluxDB Admin Password",
-      "required": true,
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "InfluxDB Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -47,7 +55,7 @@
     "amd64"
   ],
   "created_at": 1792501498202,
-  "updated_at": 1798643869693,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

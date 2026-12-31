@@ -44,7 +44,7 @@ services:
       - NODE_ENV=production
       - LS_COIN=bch
       - LS_APP_VERSION=1.5.18
-      - APP_PASSWORD=${APP_PASSWORD}
+      - APP_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
       - CONFIG_DIR=/data/lonestrike
       - CASH_POOL_DIR=/data/pool
       - CASH_SV2_DIR=/data/sv2
@@ -108,7 +108,7 @@ services:
       - RPC_PASS=${APP_BITCOIN_CASH_NODE_RPC_PASS}
       - APP_VERSION=v1.5.18
       - SV2_MON_URL=http://lonestrike-cash-sv2-pool:9090
-      - APP_PASSWORD=${APP_PASSWORD}
+      - APP_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
     depends_on:
       - lonestrike-cash-pool
     x-runtipi:

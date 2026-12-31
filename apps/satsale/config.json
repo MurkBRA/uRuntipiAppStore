@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "satsale",
   "description": "Take Bitcoin payments and donations yourself. SatSale gives you a simple checkout and a donation page, and Lightning payments go straight into your own node, with no payment company in between.",
-  "tipi_version": 6,
+  "tipi_version": 7,
   "version": "0.1.13",
   "categories": [
     "finance"
@@ -47,10 +47,17 @@
       "env_variable": "APP_BITCOIN_NETWORK"
     },
     {
-      "type": "random",
-      "label": "SatSale password",
-      "min": 32,
+      "type": "password",
+      "label": "SatSale Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "SatSale Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -58,7 +65,7 @@
     "amd64"
   ],
   "created_at": 1792501507723,
-  "updated_at": 1798643873177,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

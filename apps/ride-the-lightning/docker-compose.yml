@@ -8,7 +8,7 @@ services:
       - ${APP_LIGHTNING_NODE_DATA_DIR}:/lnd:ro
       - ${APP_BITCOIN_DATA_DIR}:/bitcoin:ro
     environment:
-      - APP_PASSWORD=${APP_PASSWORD}
+      - APP_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
       - PORT=3001
       - RTL_CONFIG_PATH=/data
       - DB_DIRECTORY_PATH=/data
