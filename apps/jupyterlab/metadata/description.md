@@ -13,7 +13,7 @@ Python 3 is included, but libraries such as pandas and Matplotlib are not. Add t
 Libraries you install are removed when the app restarts or updates, so you will need to install them again.
 
 ## Default Credentials
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
 - **Upstream Version**: `v4.7.0-patch.1`

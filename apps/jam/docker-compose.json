@@ -31,11 +31,11 @@
         },
         {
           "key": "APP_USER",
-          "value": "${APP_USER}"
+          "value": "${APP_USER:-tipi}"
         },
         {
           "key": "APP_PASSWORD",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "jm_network",

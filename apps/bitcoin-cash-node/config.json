@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "bitcoin-cash-node",
   "description": "Run your own full node for Bitcoin Cash. It downloads the blockchain and checks every block and transaction itself, so you never have to take anyone else's word for a payment. It's powered by Bitcoin Cash Node (BCHN).",
-  "tipi_version": 11,
+  "tipi_version": 12,
   "version": "50d3654258790f2e08f8fa696c7c99e62e88cfa2",
   "categories": [
     "finance"
@@ -50,10 +50,17 @@
       "env_variable": "TOR_PROXY_IP"
     },
     {
-      "type": "random",
-      "label": "Bitcoin Cash Node password",
-      "min": 32,
+      "type": "password",
+      "label": "Bitcoin Cash Node Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Bitcoin Cash Node Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -61,7 +68,7 @@
     "amd64"
   ],
   "created_at": 1792501489860,
-  "updated_at": 1798643867180,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

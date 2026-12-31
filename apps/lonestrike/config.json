@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "lonestrike",
   "description": "LoneStrike is a solo Bitcoin mining pool with a live dashboard. Your miners work on blocks built by your own Bitcoin node, so if one of them ever finds a block, the whole reward goes to your address. There are no pool fees and no middleman.",
-  "tipi_version": 6,
+  "tipi_version": 7,
   "version": "3.9.30",
   "categories": [
     "finance"
@@ -65,10 +65,17 @@
       "env_variable": "APP_CONTAINER_USER"
     },
     {
-      "type": "random",
-      "label": "LoneStrike password",
-      "min": 32,
+      "type": "password",
+      "label": "LoneStrike Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "LoneStrike Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -76,7 +83,7 @@
     "amd64"
   ],
   "created_at": 1796300455351,
-  "updated_at": 1798643870622,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

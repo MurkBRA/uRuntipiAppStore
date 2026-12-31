@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "wazuh",
   "description": "Wazuh is a free and open source security platform that watches over your computers and servers. Install its small agent on each Windows, macOS or Linux machine, and they all report to your Runtipi, where one dashboard shows you what needs attention.",
-  "tipi_version": 8,
+  "tipi_version": 9,
   "version": "5.0.0",
   "categories": [
     "network",
@@ -53,10 +53,17 @@
       "env_variable": "APP_WAZUH_API_PASSWORD"
     },
     {
-      "type": "random",
-      "label": "Wazuh password",
-      "min": 32,
+      "type": "password",
+      "label": "Wazuh Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Wazuh Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -64,7 +71,7 @@
     "amd64"
   ],
   "created_at": 1796304574464,
-  "updated_at": 1798643399035,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

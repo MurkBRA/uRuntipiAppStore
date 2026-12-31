@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "seafile",
   "description": "Seafile is your own cloud storage. Keep documents, photos and work on your Runtipi, in sync on your computers and within reach on your phone.",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "14.0.12",
   "categories": [
     "books",
@@ -28,15 +28,23 @@
     {
       "type": "email",
       "label": "Seafile Admin Email",
-      "required": true,
-      "default": "admin@tipi.local",
-      "env_variable": "INIT_SEAFILE_ADMIN_EMAIL"
+      "required": false,
+      "default": "tipi@tipi.local",
+      "env_variable": "INIT_SEAFILE_ADMIN_EMAIL",
+      "hint": "Optional. Leave blank to use default email \"tipi@tipi.local\"."
     },
     {
       "type": "password",
       "label": "Seafile Admin Password",
-      "required": true,
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Seafile Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -44,7 +52,7 @@
     "amd64"
   ],
   "created_at": 1792501508155,
-  "updated_at": 1798643873278,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

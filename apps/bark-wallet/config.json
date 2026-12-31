@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "bark-wallet",
   "description": "Bark Wallet is a simple, self-custodial bitcoin wallet for sending and receiving over Lightning, Ark, and on-chain. Use it as your everyday Lightning wallet, with no channels to open and no liquidity to manage.",
-  "tipi_version": 8,
+  "tipi_version": 9,
   "version": "0.14.1",
   "categories": [
     "finance"
@@ -24,10 +24,17 @@
       "env_variable": "APP_BARK_WALLET_SESSION_SECRET"
     },
     {
-      "type": "random",
-      "label": "Bark Wallet password",
-      "min": 32,
+      "type": "password",
+      "label": "Bark Wallet Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Bark Wallet Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -35,7 +42,7 @@
     "amd64"
   ],
   "created_at": 1792501488876,
-  "updated_at": 1798642755355,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

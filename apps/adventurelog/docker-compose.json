@@ -90,11 +90,11 @@
         },
         {
           "key": "DJANGO_ADMIN_USERNAME",
-          "value": "${DJANGO_ADMIN_USERNAME}"
+          "value": "${DJANGO_ADMIN_USERNAME:-tipi}"
         },
         {
           "key": "DJANGO_ADMIN_PASSWORD",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "DJANGO_ADMIN_EMAIL",

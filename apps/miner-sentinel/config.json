@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "miner-sentinel",
   "description": "Keep an eye on all your home Bitcoin miners from one dashboard. MinerSentinel tracks the hashrate, temperature, power use and shares of each miner, alerts you when something goes wrong, and can restart a miner that has frozen.",
-  "tipi_version": 8,
+  "tipi_version": 9,
   "version": "1.2.1",
   "categories": [
     "finance"
@@ -26,22 +26,31 @@
     {
       "type": "text",
       "label": "MinerSentinel Admin Username",
-      "required": true,
-      "default": "admin",
-      "env_variable": "DJANGO_SUPERUSER_USERNAME"
+      "required": false,
+      "default": "tipi",
+      "env_variable": "DJANGO_SUPERUSER_USERNAME",
+      "hint": "Optional. Leave blank to use default username \"tipi\"."
     },
     {
       "type": "password",
       "label": "MinerSentinel Admin Password",
-      "required": true,
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "MinerSentinel Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     },
     {
       "type": "email",
       "label": "MinerSentinel Admin Email",
       "required": false,
-      "default": "admin@tipi.local",
-      "env_variable": "DJANGO_SUPERUSER_EMAIL"
+      "default": "tipi@tipi.local",
+      "env_variable": "DJANGO_SUPERUSER_EMAIL",
+      "hint": "Optional. Leave blank to use default email \"tipi@tipi.local\"."
     }
   ],
   "supported_architectures": [
@@ -49,7 +58,7 @@
     "amd64"
   ],
   "created_at": 1792501502104,
-  "updated_at": 1798643870940,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

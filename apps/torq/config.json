@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "torq",
   "description": "Torq helps you run a Lightning node without checking on it all day. See every channel in one place, find out which ones earn, and let workflows do the routine work.",
-  "tipi_version": 5,
+  "tipi_version": 6,
   "version": "2.2.9",
   "categories": [
     "finance"
@@ -29,10 +29,17 @@
       "env_variable": "APP_CONTAINER_USER"
     },
     {
-      "type": "random",
-      "label": "Torq password",
-      "min": 32,
+      "type": "password",
+      "label": "Torq Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Torq Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     },
     {
       "type": "text",
@@ -69,7 +76,7 @@
     "amd64"
   ],
   "created_at": 1792501511508,
-  "updated_at": 1798643874077,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

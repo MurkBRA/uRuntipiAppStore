@@ -8,8 +8,8 @@ Buyers can leave ratings for each completed sale, and the ratings are used to ca
 Warning: This app exposes your Lightning node pubkey. Be careful not to use any other app or invoice that links your Lightning node to your identity or your location.
 
 ## Default Credentials
-- **Username**: Configured via `SQUEAKROAD_ADMIN_USERNAME` in your Runtipi app settings (default: `admin`).
-- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- **Username**: Optional during installation via `SQUEAKROAD_ADMIN_USERNAME`. If left blank, defaults to `tipi`.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 - *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Inter-App Connections

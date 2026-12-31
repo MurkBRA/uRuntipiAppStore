@@ -14,7 +14,7 @@ To use the watch folder, open Files on your Runtipi and go to Apps > Readur > da
 
 ## Default Credentials
 - **Username**: `admin`
-- **Password**: `readur2024`
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
 - **Upstream Version**: `3.2.0`

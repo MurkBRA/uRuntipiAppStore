@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "peartune",
   "description": "Play the music on your Runtipi from anywhere, without exposing your server to the internet.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "0.2.61",
   "categories": [
     "media",
@@ -18,10 +18,17 @@
   "website": "https://peerloomllc.com/peartune/",
   "form_fields": [
     {
-      "type": "random",
-      "label": "PearTune password",
-      "min": 32,
+      "type": "password",
+      "label": "PearTune Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "PearTune Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -29,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1798643812203,
-  "updated_at": 1798643872203,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

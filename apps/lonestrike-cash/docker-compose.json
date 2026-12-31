@@ -65,7 +65,7 @@
         },
         {
           "key": "APP_PASSWORD",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "CONFIG_DIR",
@@ -238,7 +238,7 @@
         },
         {
           "key": "APP_PASSWORD",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         }
       ],
       "volumes": [

@@ -53,11 +53,11 @@
         },
         {
           "key": "INIT_SEAFILE_ADMIN_EMAIL",
-          "value": "${INIT_SEAFILE_ADMIN_EMAIL}"
+          "value": "${INIT_SEAFILE_ADMIN_EMAIL:-tipi@tipi.local}"
         },
         {
           "key": "INIT_SEAFILE_ADMIN_PASSWORD",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "SEAFILE_SERVER_LETSENCRYPT",

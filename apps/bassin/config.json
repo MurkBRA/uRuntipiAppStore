@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "bassin",
   "description": "A zero-fee Bitcoin solo mining pool for Runtipi. Run your own ckPool at home.",
-  "tipi_version": 10,
+  "tipi_version": 11,
   "version": "5cfae74",
   "categories": [
     "finance"
@@ -86,10 +86,17 @@
       "env_variable": "APP_BITCOIN_DATA_DIR"
     },
     {
-      "type": "random",
-      "label": "Bassin password",
-      "min": 32,
+      "type": "password",
+      "label": "Bassin Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Bassin Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -97,7 +104,7 @@
     "amd64"
   ],
   "created_at": 1792501488971,
-  "updated_at": 1798643866949,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

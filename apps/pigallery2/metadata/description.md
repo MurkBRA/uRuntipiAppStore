@@ -21,8 +21,9 @@ Search and faces only cover folders you have already opened. To include everythi
 Sharing links open without a Runtipi login, but only for people who can reach your Runtipi, for example on your home network.
 
 ## Default Credentials
-- **Username**: `admin`
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Username**: Optional during installation via `APP_ADMIN_USERNAME`. If left blank, defaults to `tipi`.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
+- *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links
 - **Upstream Version**: `4.0.0`

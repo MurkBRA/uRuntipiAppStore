@@ -1021,7 +1021,7 @@ export APP_SECRET_KEY="$(openssl rand -hex 16)"
 
     const userField = res.formFields.find((f) => f.env_variable === "APP_ADMIN_USER");
     expect(userField?.type).toBe("text");
-    expect(userField?.default).toBe("admin");
+    expect(userField?.default).toBe("tipi");
 
     const secretField = res.formFields.find((f) => f.env_variable === "APP_SECRET_KEY");
     expect(secretField?.type).toBe("random");
@@ -1758,7 +1758,10 @@ export AFTER_IF="top_level_keyword if then fi"
       },
     ]);
     expect(res.formFields.some((f) => f.env_variable === "APP_PASSWORD")).toBe(true);
-    expect(svc?.environment.find((e: any) => e.key === "BOLT12_PAY_INITIAL_PASSWORD")?.value).toBe("${APP_PASSWORD}");
+    expect(res.formFields.some((f) => f.env_variable === "APP_PASSWORD_AUTO" && f.type === "random")).toBe(true);
+    expect(svc?.environment.find((e: any) => e.key === "BOLT12_PAY_INITIAL_PASSWORD")?.value).toBe(
+      "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}",
+    );
   });
 
   it("converts local entropy variables with bash substring slices into random fields without leaking slice syntax (wazuh)", () => {
@@ -2434,13 +2437,17 @@ export AFTER_IF="top_level_keyword if then fi"
     expect(certsSvc?.volumes?.some((v: any) => v.containerPath === "/dashboard-data")).toBe(true);
     expect(wazuhRes.composeJson.services.some((s: any) => s.name === "wazuh-init-permissions")).toBe(false);
     const usersSvc = wazuhRes.composeJson.services.find((s: any) => s.name === "wazuh-wazuh.indexer-users");
-    expect(usersSvc?.environment?.find((e: any) => e.key === "ADMIN_PASSWORD")?.value).toBe("Tipi.${APP_PASSWORD}");
+    expect(usersSvc?.environment?.find((e: any) => e.key === "ADMIN_PASSWORD")?.value).toBe(
+      "Tipi.${APP_PASSWORD:-${APP_PASSWORD_AUTO}}",
+    );
     expect(usersSvc?.environment?.find((e: any) => e.key === "DASHBOARD_PASSWORD")?.value).toBe(
       "Tipi.${APP_WAZUH_DASHBOARD_PASSWORD}",
     );
     expect(usersSvc?.entrypoint?.[2]).toContain("for i in 1 2 3");
     const mgrSvc = wazuhRes.composeJson.services.find((s: any) => s.name === "wazuh.manager");
-    expect(mgrSvc?.environment?.find((e: any) => e.key === "INDEXER_PASSWORD")?.value).toBe("Tipi.${APP_PASSWORD}");
+    expect(mgrSvc?.environment?.find((e: any) => e.key === "INDEXER_PASSWORD")?.value).toBe(
+      "Tipi.${APP_PASSWORD:-${APP_PASSWORD_AUTO}}",
+    );
     expect(mgrSvc?.environment?.find((e: any) => e.key === "API_PASSWORD")?.value).toBe(
       "Tipi.${APP_WAZUH_API_PASSWORD}",
     );
@@ -2806,9 +2813,16 @@ export AFTER_IF="top_level_keyword if then fi"
     });
     expect(manifoldInit?.image).toBe("busybox:1.37");
     expect(manifoldInit?.user).toBe("0:0");
-    expect(manifoldInit?.environment).toEqual([{ key: "ADMIN_PASSWORD", value: "${APP_PASSWORD}" }]);
+    expect(manifoldInit?.environment).toEqual([
+      { key: "ADMIN_PASSWORD", value: "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}" },
+    ]);
     expect(manifoldInit?.command?.[0]).toContain("chmod 600 /data/.admin-password");
-    expect(manifoldRes.formFields.some((f) => f.env_variable === "APP_PASSWORD" && f.type === "random")).toBe(true);
+    expect(
+      manifoldRes.formFields.some((f) => f.env_variable === "APP_PASSWORD" && f.type === "password" && !f.required),
+    ).toBe(true);
+    expect(manifoldRes.formFields.some((f) => f.env_variable === "APP_PASSWORD_AUTO" && f.type === "random")).toBe(
+      true,
+    );
 
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-manifold-data-"));
     try {
@@ -3186,24 +3200,27 @@ export AFTER_IF="top_level_keyword if then fi"
     expect(minerRes.formFields.find((f) => f.env_variable === "APP_SEED")).toMatchObject({ type: "random" });
     expect(minerRes.formFields.find((f) => f.env_variable === "DJANGO_SUPERUSER_USERNAME")).toMatchObject({
       type: "text",
-      required: true,
-      default: "admin",
+      required: false,
+      default: "tipi",
     });
     expect(minerRes.formFields.find((f) => f.env_variable === "DJANGO_SUPERUSER_EMAIL")).toMatchObject({
       type: "email",
       required: false,
-      default: "admin@tipi.local",
+      default: "tipi@tipi.local",
     });
     expect(minerRes.formFields.find((f) => f.env_variable === "APP_PASSWORD")).toMatchObject({
       type: "password",
-      required: true,
+      required: false,
+    });
+    expect(minerRes.formFields.find((f) => f.env_variable === "APP_PASSWORD_AUTO")).toMatchObject({
+      type: "random",
     });
     const minerBackend = minerRes.composeJson.services.find((s: any) => s.name === "backend");
     expect(minerBackend?.environment?.find((e: any) => e.key === "DJANGO_SUPERUSER_USERNAME")?.value).toBe(
-      "${DJANGO_SUPERUSER_USERNAME}",
+      "${DJANGO_SUPERUSER_USERNAME:-tipi}",
     );
     expect(minerBackend?.environment?.find((e: any) => e.key === "DJANGO_SUPERUSER_EMAIL")?.value).toBe(
-      "${DJANGO_SUPERUSER_EMAIL:-admin@tipi.local}",
+      "${DJANGO_SUPERUSER_EMAIL:-tipi@tipi.local}",
     );
     const minerMeta = buildRuntipiConfigAndDescription({
       appId: "miner-sentinel",
@@ -3221,10 +3238,11 @@ export AFTER_IF="top_level_keyword if then fi"
       updatedAt: 1700000005000,
     });
     expect(minerMeta.descriptionMd).toContain("`DJANGO_SUPERUSER_USERNAME`");
-    expect(minerMeta.descriptionMd).toContain("default: `admin`");
+    expect(minerMeta.descriptionMd).toContain("defaults to `tipi`");
     expect(minerMeta.descriptionMd).toContain("`DJANGO_SUPERUSER_EMAIL`");
-    expect(minerMeta.descriptionMd).toContain("default: `admin@tipi.local`");
-    expect(minerMeta.descriptionMd).toContain("Defined during installation via the `APP_PASSWORD` field");
+    expect(minerMeta.descriptionMd).toContain("defaults to `tipi@tipi.local`");
+    expect(minerMeta.descriptionMd).toContain("Optional during installation via `APP_PASSWORD`");
+    expect(minerMeta.descriptionMd).toContain("`APP_PASSWORD_AUTO`");
     expect(minerMeta.descriptionMd).not.toContain("Username / Email");
 
     // 2. Email-only admin login (tududi/akaunting/hortusfox/pocketbase/seafile)
@@ -3251,12 +3269,15 @@ export AFTER_IF="top_level_keyword if then fi"
     });
     expect(tududiRes.formFields.find((f) => f.env_variable === "TUDUDI_USER_EMAIL")).toMatchObject({
       type: "email",
-      required: true,
-      default: "admin@tipi.local",
+      required: false,
+      default: "tipi@tipi.local",
     });
     expect(tududiRes.formFields.find((f) => f.env_variable === "APP_PASSWORD")).toMatchObject({
       type: "password",
-      required: true,
+      required: false,
+    });
+    expect(tududiRes.formFields.find((f) => f.env_variable === "APP_PASSWORD_AUTO")).toMatchObject({
+      type: "random",
     });
     const tududiMeta = buildRuntipiConfigAndDescription({
       appId: "tududi",
@@ -3275,7 +3296,8 @@ export AFTER_IF="top_level_keyword if then fi"
     });
     expect(tududiMeta.descriptionMd).toContain("Username (Email)");
     expect(tududiMeta.descriptionMd).toContain("`TUDUDI_USER_EMAIL`");
-    expect(tududiMeta.descriptionMd).toContain("Defined during installation via the `APP_PASSWORD` field");
+    expect(tududiMeta.descriptionMd).toContain("Optional during installation via `APP_PASSWORD`");
+    expect(tududiMeta.descriptionMd).toContain("`APP_PASSWORD_AUTO`");
 
     // 3. solidtime keeps SUPER_ADMINS as optional text and clarifies no auto-created user
     const solidtimeRes = transpileCompose({
@@ -3350,25 +3372,28 @@ export AFTER_IF="top_level_keyword if then fi"
     });
     expect(influxRes.formFields.find((f) => f.env_variable === "INFLUXDB_ADMIN_USER")).toMatchObject({
       type: "text",
-      required: true,
-      default: "admin",
+      required: false,
+      default: "tipi",
     });
     expect(influxRes.formFields.find((f) => f.env_variable === "APP_PASSWORD")).toMatchObject({
       type: "password",
-      required: true,
+      required: false,
+    });
+    expect(influxRes.formFields.find((f) => f.env_variable === "APP_PASSWORD_AUTO")).toMatchObject({
+      type: "random",
     });
     expect(
       influxRes.composeJson.services
         .find((s: any) => s.name === "influxdb")
         ?.environment?.find((e: any) => e.key === "INFLUXDB_USERNAME")?.value,
-    ).toBe("${INFLUXDB_ADMIN_USER}");
+    ).toBe("${INFLUXDB_ADMIN_USER:-tipi}");
     expect(
       influxRes.composeJson.services
         .find((s: any) => s.name === "influxdb-influxdb-sidecar")
         ?.environment?.find((e: any) => e.key === "INFLUXDB_ADMIN_USER")?.value,
-    ).toBe("${INFLUXDB_ADMIN_USER}");
+    ).toBe("${INFLUXDB_ADMIN_USER:-tipi}");
 
-    // 6. agora rewrites entrypoint.sh and configures APP_ADMIN_USERNAME + required APP_PASSWORD
+    // 6. agora rewrites entrypoint.sh and configures optional APP_ADMIN_USERNAME (default tipi) + APP_PASSWORD fallback
     const agoraRes = transpileCompose({
       appId: "agora",
       appName: "Agora",
@@ -3390,18 +3415,21 @@ export AFTER_IF="top_level_keyword if then fi"
     });
     expect(agoraRes.formFields.find((f) => f.env_variable === "APP_ADMIN_USERNAME")).toMatchObject({
       type: "text",
-      required: true,
-      default: "admin",
+      required: false,
+      default: "tipi",
     });
     expect(agoraRes.formFields.find((f) => f.env_variable === "APP_PASSWORD")).toMatchObject({
       type: "password",
-      required: true,
+      required: false,
+    });
+    expect(agoraRes.formFields.find((f) => f.env_variable === "APP_PASSWORD_AUTO")).toMatchObject({
+      type: "random",
     });
     expect(
       agoraRes.composeJson.services
         .find((s: any) => s.name === "agora-filebrowser")
         ?.environment?.find((e: any) => e.key === "APP_ADMIN_USERNAME")?.value,
-    ).toBe("${APP_ADMIN_USERNAME}");
+    ).toBe("${APP_ADMIN_USERNAME:-tipi}");
 
     const agoraTmp = fs.mkdtempSync(path.join(os.tmpdir(), "uruntipi-agora-"));
     try {
@@ -3411,7 +3439,7 @@ export AFTER_IF="top_level_keyword if then fi"
       fs.writeFileSync(path.join(agoraSrc, "entrypoint.sh"), "/filebrowser users add umbrel ${APP_PASSWORD}\n");
       copyAndPrepareAppDataFiles(agoraSrc, agoraDest, "agora", agoraRes.serviceRenameMap);
       expect(fs.readFileSync(path.join(agoraDest, "data", "entrypoint.sh"), "utf8")).toContain(
-        '/filebrowser users add "${APP_ADMIN_USERNAME:-admin}" "${APP_PASSWORD}"',
+        '/filebrowser users add "${APP_ADMIN_USERNAME:-tipi}" "${APP_PASSWORD}"',
       );
     } finally {
       fs.rmSync(agoraTmp, { recursive: true, force: true });
@@ -3813,8 +3841,14 @@ export AFTER_IF="top_level_keyword if then fi"
       hasDependencies: false,
     });
     const loginSvc = dockhandRes.composeJson.services.find((s: any) => s.name === "dockhand-login-setup");
-    expect(loginSvc?.entrypoint?.[2]).toContain('"username":"runtipi"');
+    expect(loginSvc?.entrypoint?.[2]).toContain('"username":"${APP_ADMIN_USERNAME:-tipi}"');
+    expect(loginSvc?.entrypoint?.[2]).toContain('"password":"${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"');
     expect(loginSvc?.entrypoint?.[2]).not.toContain('"username":"umbrel"');
+    expect(dockhandRes.formFields.find((f) => f.env_variable === "APP_ADMIN_USERNAME")).toMatchObject({
+      type: "text",
+      required: false,
+      default: "tipi",
+    });
 
     const hermesRes = transpileCompose({
       appId: "hermes-agent",
@@ -3902,7 +3936,7 @@ export AFTER_IF="top_level_keyword if then fi"
       { key: "PUID", value: "1000" },
       { key: "PGID", value: "1000" },
       { key: "NEKO_DESKTOP_SCREEN", value: "1920x1080@30" },
-      { key: "NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD", value: "${APP_PASSWORD}" },
+      { key: "NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD", value: "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}" },
       { key: "NEKO_WEBRTC_UDPMUX", value: "52000" },
       { key: "NEKO_WEBRTC_NAT1TO1", value: "${INTERNAL_IP}" },
       { key: "NEKO_WEBRTC_ICELITE", value: "0" },
@@ -3912,7 +3946,7 @@ export AFTER_IF="top_level_keyword if then fi"
       "PUID=1000",
       "PGID=1000",
       "NEKO_DESKTOP_SCREEN=1920x1080@30",
-      "NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD=${APP_PASSWORD}",
+      "NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}",
       "NEKO_WEBRTC_UDPMUX=52000",
       "NEKO_WEBRTC_NAT1TO1=${INTERNAL_IP}",
       "NEKO_WEBRTC_ICELITE=0",
@@ -3938,5 +3972,93 @@ export AFTER_IF="top_level_keyword if then fi"
     expect(descriptionMd).toContain("## WebRTC Networking");
     expect(descriptionMd).toContain("NEKO_WEBRTC_UDPMUX=52000");
     expect(descriptionMd).toContain("NEKO_WEBRTC_NAT1TO1=${INTERNAL_IP}");
+    expect(descriptionMd).toContain("`APP_PASSWORD_AUTO`");
+  });
+
+  it("enforces configurable install credentials on readur, pigallery2, and wanderer while keeping internal APP_PASSWORD apps random", () => {
+    const readurRes = transpileCompose({
+      appId: "readur",
+      appName: "Readur",
+      manifestPort: 8000,
+      allocatedPort: 8000,
+      umbrelCompose: {
+        services: {
+          readur: {
+            image: "ghcr.io/readur/readur:3.2.0",
+            environment: { ADMIN_PASSWORD: "readur2024" },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(readurRes.formFields.find((f) => f.env_variable === "APP_PASSWORD")).toMatchObject({
+      type: "password",
+      required: false,
+    });
+    expect(readurRes.formFields.find((f) => f.env_variable === "APP_PASSWORD_AUTO")).toMatchObject({
+      type: "random",
+    });
+    expect(
+      readurRes.composeJson.services
+        .find((s: any) => s.name === "readur")
+        ?.environment?.find((e: any) => e.key === "ADMIN_PASSWORD")?.value,
+    ).toBe("${APP_PASSWORD:-${APP_PASSWORD_AUTO}}");
+
+    const piRes = transpileCompose({
+      appId: "pigallery2",
+      appName: "PiGallery2",
+      manifestPort: 80,
+      allocatedPort: 80,
+      umbrelCompose: {
+        services: {
+          pigallery2: {
+            image: "bpatrik/pigallery2:4.0.0",
+            environment: {
+              "Users-enforcedUsers": '[{"name":"admin","role":"Admin","password":"${APP_PASSWORD}"}]',
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(piRes.formFields.find((f) => f.env_variable === "APP_ADMIN_USERNAME")).toMatchObject({
+      type: "text",
+      required: false,
+      default: "tipi",
+    });
+    expect(
+      piRes.composeJson.services
+        .find((s: any) => s.name === "pigallery2")
+        ?.environment?.find((e: any) => e.key === "Users-enforcedUsers")?.value,
+    ).toBe(
+      '[{"name":"${APP_ADMIN_USERNAME:-tipi}","role":"Admin","password":"${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"}]',
+    );
+
+    const appsmithRes = transpileCompose({
+      appId: "appsmith",
+      appName: "Appsmith",
+      manifestPort: 80,
+      allocatedPort: 80,
+      umbrelCompose: {
+        services: {
+          appsmith: {
+            image: "appsmith/appsmith-ce:v1.90",
+            environment: {
+              APPSMITH_ENCRYPTION_PASSWORD: "${APP_PASSWORD}",
+              APPSMITH_ENCRYPTION_SALT: "${APP_PASSWORD}",
+            },
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+    expect(appsmithRes.formFields.find((f) => f.env_variable === "APP_PASSWORD")?.type).toBe("random");
+    expect(appsmithRes.formFields.some((f) => f.env_variable === "APP_PASSWORD_AUTO")).toBe(false);
   });
 });

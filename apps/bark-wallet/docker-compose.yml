@@ -18,7 +18,7 @@ services:
       - UI_AUTH=true
       - UI_PASSWORD_FILE=/tmp/auth/ui_password
       - UI_SESSION_SECRET_FILE=/tmp/auth/ui_session_secret
-      - APP_PASSWORD=${APP_PASSWORD}
+      - APP_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
       - SESSION_SECRET=${APP_BARK_WALLET_SESSION_SECRET}
       - WALLET_DIR=/wallet-data/.bark
       - WALLET_DATA_PATH=/Apps/bark-wallet/data/wallet/.bark/

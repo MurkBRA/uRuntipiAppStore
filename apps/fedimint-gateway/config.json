@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "fedimint-gateway",
   "description": "Fedimint communities use their own digital cash, called ecash. This app connects them to the Lightning Network through your Lightning node, so their members can pay and get paid anywhere Lightning is accepted. When a member pays a Lightning invoice, your node sends the payment and you receive their ecash. When a member gets paid, your node receives the payment and you hand over ecash. You can charge a fee both ways.",
-  "tipi_version": 5,
+  "tipi_version": 6,
   "version": "v0.13.1",
   "categories": [
     "finance"
@@ -25,10 +25,17 @@
       "env_variable": "APP_BITCOIN_NETWORK_ELECTRS"
     },
     {
-      "type": "random",
-      "label": "Fedimint Lightning Gateway password",
-      "min": 32,
+      "type": "password",
+      "label": "Fedimint Lightning Gateway Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Fedimint Lightning Gateway Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     },
     {
       "type": "text",
@@ -94,7 +101,7 @@
     "amd64"
   ],
   "created_at": 1792501495732,
-  "updated_at": 1798643868880,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

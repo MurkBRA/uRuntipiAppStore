@@ -14,7 +14,7 @@ Every page is saved as a plain Markdown file on your Runtipi, so you can read yo
 
 ## Default Credentials
 - **Username**: `admin`
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
 - **Upstream Version**: `0.15.2`

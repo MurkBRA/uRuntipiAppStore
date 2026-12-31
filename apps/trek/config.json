@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "trek",
   "description": "TREK is a travel planner that keeps your whole trip in one place: the day-by-day itinerary, an interactive map, bookings, shared costs, packing lists, and a travel journal. Everyone you invite works on the same plan in real time, so there's no more juggling spreadsheets, screenshots, and group chats.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "5.3.1",
   "categories": [
     "photography",
@@ -28,15 +28,23 @@
     {
       "type": "email",
       "label": "TREK Admin Email",
-      "required": true,
-      "default": "admin@tipi.local",
-      "env_variable": "ADMIN_EMAIL"
+      "required": false,
+      "default": "tipi@tipi.local",
+      "env_variable": "ADMIN_EMAIL",
+      "hint": "Optional. Leave blank to use default email \"tipi@tipi.local\"."
     },
     {
       "type": "password",
       "label": "TREK Admin Password",
-      "required": true,
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "TREK Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -44,7 +52,7 @@
     "amd64"
   ],
   "created_at": 1798643814116,
-  "updated_at": 1798643874116,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

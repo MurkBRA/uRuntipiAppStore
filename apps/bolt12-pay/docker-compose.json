@@ -17,7 +17,7 @@
         },
         {
           "key": "BOLT12_PAY_INITIAL_PASSWORD",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "CONFIG_JSON_PATH",

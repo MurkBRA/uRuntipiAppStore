@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "openhabittracker",
   "description": "OpenHabitTracker is a free, ad-free, open source app for Markdown notes, tasks and habits, with no third-party account and no telemetry. On your Runtipi it is the full web app, ready to use in any browser, and also the sync server: the native OpenHabitTracker apps for Windows, Linux, Android, iOS and macOS log into it and keep all your devices in sync, with all data on your Runtipi.",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "1.2.7",
   "categories": [
     "utilities",
@@ -27,22 +27,31 @@
     {
       "type": "text",
       "label": "OpenHabitTracker Admin Username",
-      "required": true,
-      "default": "admin",
-      "env_variable": "AppSettings__UserName"
+      "required": false,
+      "default": "tipi",
+      "env_variable": "AppSettings__UserName",
+      "hint": "Optional. Leave blank to use default username \"tipi\"."
     },
     {
       "type": "email",
       "label": "OpenHabitTracker Admin Email",
       "required": false,
-      "default": "admin@tipi.local",
-      "env_variable": "AppSettings__Email"
+      "default": "tipi@tipi.local",
+      "env_variable": "AppSettings__Email",
+      "hint": "Optional. Leave blank to use default email \"tipi@tipi.local\"."
     },
     {
       "type": "password",
       "label": "OpenHabitTracker Admin Password",
-      "required": true,
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "OpenHabitTracker Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -50,7 +59,7 @@
     "amd64"
   ],
   "created_at": 1796300455963,
-  "updated_at": 1798643871634,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

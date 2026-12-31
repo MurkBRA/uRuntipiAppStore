@@ -14,11 +14,11 @@
         },
         {
           "key": "INFLUXDB_USERNAME",
-          "value": "${INFLUXDB_ADMIN_USER}"
+          "value": "${INFLUXDB_ADMIN_USER:-tipi}"
         },
         {
           "key": "INFLUXDB_PASSWORD",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         }
       ],
       "volumes": [
@@ -44,11 +44,11 @@
       "environment": [
         {
           "key": "INFLUXDB_ADMIN_USER",
-          "value": "${INFLUXDB_ADMIN_USER}"
+          "value": "${INFLUXDB_ADMIN_USER:-tipi}"
         },
         {
           "key": "INFLUXDB_ADMIN_PASSWORD",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "INFLUXDB_HTTP_AUTH_ENABLED",

@@ -15,7 +15,7 @@ ROMarr finds releases through Prowlarr. For downloads, connect qBittorrent, Tran
 ROMarr includes no games or BIOS files, and it is not affiliated with RomM, Gaseous or Retrom.
 
 ## Default Credentials
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Inter-App Connections
 

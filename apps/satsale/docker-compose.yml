@@ -11,7 +11,7 @@ services:
       - LND_GRPC_PORT=${APP_LIGHTNING_NODE_GRPC_PORT}
       - MACAROON_FILE=/lnd/data/chain/bitcoin/${APP_BITCOIN_NETWORK}/invoice.macaroon
       - TLS_FILE=/lnd/tls.cert
-      - APP_PASSWORD=${APP_PASSWORD}
+      - APP_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
     depends_on:
       satsale-init-permissions:
         condition: service_healthy

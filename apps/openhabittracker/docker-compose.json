@@ -10,15 +10,15 @@
       "environment": [
         {
           "key": "AppSettings__UserName",
-          "value": "${AppSettings__UserName}"
+          "value": "${AppSettings__UserName:-tipi}"
         },
         {
           "key": "AppSettings__Email",
-          "value": "${AppSettings__Email:-admin@tipi.local}"
+          "value": "${AppSettings__Email:-tipi@tipi.local}"
         },
         {
           "key": "AppSettings__Password",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "AppSettings__JwtSecret",

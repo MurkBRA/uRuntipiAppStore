@@ -7,7 +7,7 @@ services:
       - ${APP_DATA_DIR}/data/tailscale-control:/tailscale
       - ${APP_DATA_DIR}/data/cloudflare-control:/cloudflare
     environment:
-      - APP_PASSWORD=${APP_PASSWORD}
+      - APP_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
       - SETUP_SESSION_SECRET=${APP_BUZZ_SETUP_SECRET}
     depends_on:
       buzz-init-permissions:

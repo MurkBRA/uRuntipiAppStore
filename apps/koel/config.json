@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "koel",
   "description": "Koel turns the music files you own into a personal streaming service that looks and feels like the big streaming apps. Browse your collection by artist, album, genre or song, search it instantly, and keep favorites and playlists, including smart playlists that fill themselves from rules you set.",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "10.0.0",
   "categories": [
     "media",
@@ -32,10 +32,17 @@
       "env_variable": "APP_KOEL_DB_PASSWORD"
     },
     {
-      "type": "random",
-      "label": "Koel password",
-      "min": 32,
+      "type": "password",
+      "label": "Koel Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Koel Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -43,7 +50,7 @@
     "amd64"
   ],
   "created_at": 1796728943800,
-  "updated_at": 1798643870142,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

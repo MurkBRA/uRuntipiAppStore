@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "syslog-ng",
   "description": "Syslog-ng is a syslog server that collects the logs from your router, switches, access points, NAS, servers and other network gear, and shows them together in one live list in your browser. When something drops out or restarts, you can look back at what happened, even if the device has wiped its own log.",
-  "tipi_version": 6,
+  "tipi_version": 7,
   "version": "0.17.1",
   "categories": [
     "network"
@@ -29,10 +29,17 @@
       "env_variable": "APP_CONTAINER_USER"
     },
     {
-      "type": "random",
-      "label": "Syslog-ng password",
-      "min": 32,
+      "type": "password",
+      "label": "Syslog-ng Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Syslog-ng Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -40,7 +47,7 @@
     "amd64"
   ],
   "created_at": 1792501510656,
-  "updated_at": 1798643873861,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

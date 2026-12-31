@@ -5,8 +5,8 @@ services:
       - ${APP_DATA_DIR}/data/uploads:/app/uploads
       - ${APP_DATA_DIR}/data/backups:/app/backups
     environment:
-      - TUDUDI_USER_EMAIL=${TUDUDI_USER_EMAIL}
-      - TUDUDI_USER_PASSWORD=${APP_PASSWORD}
+      - TUDUDI_USER_EMAIL=${TUDUDI_USER_EMAIL:-tipi@tipi.local}
+      - TUDUDI_USER_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
       - TUDUDI_SESSION_SECRET=${APP_TUDUDI_SESSION_SECRET}
       - TUDUDI_TRUST_PROXY=true
       - DATABASE_URL=postgres://tududi:${APP_TUDUDI_DB_PASSWORD}@tududi-db:5432/tududi

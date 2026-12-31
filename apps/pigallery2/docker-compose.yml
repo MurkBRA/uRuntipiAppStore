@@ -7,7 +7,7 @@ services:
       - ${APP_DATA_DIR}/data/db:/app/data/db
       - ${APP_DATA_DIR}/data/cache:/app/data/tmp
     environment:
-      - Users-enforcedUsers=[{"name":"admin","role":"Admin","password":"${APP_PASSWORD}"}]
+      - Users-enforcedUsers=[{"name":"${APP_ADMIN_USERNAME:-tipi}","role":"Admin","password":"${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"}]
     depends_on:
       pigallery2-init-permissions:
         condition: service_healthy

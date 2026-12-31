@@ -16,8 +16,8 @@ services:
       - FM_BITCOIND_PASSWORD=${APP_BITCOIN_RPC_PASS}
       - FM_BITCOIND_URL=http://${APP_BITCOIN_NODE_IP}:${APP_BITCOIN_RPC_PORT}
       - FM_BIND_UI=0.0.0.0:8175
-      - FM_PASSWORD_UI=${APP_PASSWORD}
-      - FM_PASSWORD_API=${APP_PASSWORD}
+      - FM_PASSWORD_UI=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
+      - FM_PASSWORD_API=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
     x-runtipi:
       internal_port: 8175
       add_to_main_network: true

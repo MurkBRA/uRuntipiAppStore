@@ -7,7 +7,7 @@ services:
     environment:
       - LOGDY_MODE=follow
       - LOGDY_FOLLOW_FILES=/data/*.log
-      - LOGDY_PASS=${APP_PASSWORD}
+      - LOGDY_PASS=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
     depends_on:
       syslog-ng-syslog:
         condition: service_healthy

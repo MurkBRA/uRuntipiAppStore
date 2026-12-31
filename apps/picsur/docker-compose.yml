@@ -9,7 +9,7 @@ services:
       - PICSUR_DB_USERNAME=picsuruser
       - PICSUR_DB_PASSWORD=picsurpass
       - PICSUR_DB_DATABASE=picsur
-      - PICSUR_ADMIN_PASSWORD=${APP_PASSWORD}
+      - PICSUR_ADMIN_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
       - PICSUR_MAX_FILE_SIZE=128000000000
     depends_on:
       picsur-db:

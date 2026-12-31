@@ -18,7 +18,7 @@ Prices and exchange rates are turned off, because they would have to come from a
 
 ## Default Credentials
 - **Username**: `runtipi` (any username is accepted)
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Inter-App Connections
 

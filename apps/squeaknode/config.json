@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "squeaknode",
   "description": "Squeaknode is a peer-to-peer microblog with posts unlocked by Lightning Network payments. The app allows you to create, view, buy, and sell squeaks. A squeak is a post that can contain up to 280 characters.",
-  "tipi_version": 7,
+  "tipi_version": 8,
   "version": "v0.3.4",
   "categories": [
     "social"
@@ -110,15 +110,23 @@
     {
       "type": "text",
       "label": "Squeaknode Admin Username",
-      "required": true,
-      "default": "admin",
-      "env_variable": "SQUEAKNODE_WEBADMIN_USERNAME"
+      "required": false,
+      "default": "tipi",
+      "env_variable": "SQUEAKNODE_WEBADMIN_USERNAME",
+      "hint": "Optional. Leave blank to use default username \"tipi\"."
     },
     {
       "type": "password",
       "label": "Squeaknode Admin Password",
-      "required": true,
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Squeaknode Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -126,7 +134,7 @@
     "amd64"
   ],
   "created_at": 1792501510000,
-  "updated_at": 1798383159562,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

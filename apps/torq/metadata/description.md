@@ -18,6 +18,9 @@ You can also:
 
 The free plan covers one node with up to 300 channels and 10 BTC of capacity. Larger setups need a paid plan from Torq.
 
+## Default Credentials
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
+
 ## Inter-App Connections
 
 This package integrates with **lightning** on the Runtipi shared network (`tipi_main_network`). You can customize the target hostnames, ports, and RPC credentials in the install form fields.

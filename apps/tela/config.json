@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "tela",
   "description": "tela is a team wiki where every page is plain markdown. Your team writes together in real time, and AI agents such as Claude Code or Cursor can read, create and edit pages too.",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "0.12.6",
   "categories": [
     "utilities",
@@ -41,15 +41,23 @@
     {
       "type": "text",
       "label": "tela Admin Username",
-      "required": true,
-      "default": "admin",
-      "env_variable": "TELA_ADMIN_USERNAME"
+      "required": false,
+      "default": "tipi",
+      "env_variable": "TELA_ADMIN_USERNAME",
+      "hint": "Optional. Leave blank to use default username \"tipi\"."
     },
     {
       "type": "password",
       "label": "tela Admin Password",
-      "required": true,
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "tela Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -57,7 +65,7 @@
     "amd64"
   ],
   "created_at": 1796300456422,
-  "updated_at": 1798643873933,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

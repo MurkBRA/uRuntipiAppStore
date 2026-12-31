@@ -6,8 +6,8 @@ services:
       - ${APP_DATA_DIR}/data/chronograf:/var/lib/chronograf
     environment:
       - INFLUXDB_URL=http://influxdb-influxdb-sidecar:8086
-      - INFLUXDB_USERNAME=${INFLUXDB_ADMIN_USER}
-      - INFLUXDB_PASSWORD=${APP_PASSWORD}
+      - INFLUXDB_USERNAME=${INFLUXDB_ADMIN_USER:-tipi}
+      - INFLUXDB_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
     depends_on:
       influxdb-influxdb-sidecar:
         condition: service_started
@@ -22,8 +22,8 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/influxdb:/var/lib/influxdb
     environment:
-      - INFLUXDB_ADMIN_USER=${INFLUXDB_ADMIN_USER}
-      - INFLUXDB_ADMIN_PASSWORD=${APP_PASSWORD}
+      - INFLUXDB_ADMIN_USER=${INFLUXDB_ADMIN_USER:-tipi}
+      - INFLUXDB_ADMIN_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
       - INFLUXDB_HTTP_AUTH_ENABLED=true
     depends_on:
       influxdb-init-permissions:

@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "picsur",
   "description": "🖼️ Picsur is a lightweight, self-hosted image hosting platform designed for simplicity and control. It allows users to upload, store, and share images directly from their own server, without relying on third-party services. Inspired by the functionality of platforms like Imgur and Pastebin, Picsur focuses on offering a clean and efficient experience for users who need a straightforward way to manage images online.",
-  "tipi_version": 2,
+  "tipi_version": 3,
   "version": "0.5.6",
   "categories": [
     "photography",
@@ -31,10 +31,17 @@
       "env_variable": "APP_CONTAINER_USER"
     },
     {
-      "type": "random",
-      "label": "Picsur password",
-      "min": 32,
+      "type": "password",
+      "label": "Picsur Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Picsur Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -42,7 +49,7 @@
     "amd64"
   ],
   "created_at": 1792501505315,
-  "updated_at": 1794005949507,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

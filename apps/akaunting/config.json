@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "akaunting",
   "description": "Akaunting is accounting software for small businesses and freelancers. Send invoices, record bills and expenses, and see who owes you, what you owe and how much you've made, all on one dashboard.",
-  "tipi_version": 6,
+  "tipi_version": 7,
   "version": "3.3.3",
   "categories": [
     "finance"
@@ -19,15 +19,23 @@
     {
       "type": "email",
       "label": "Akaunting Admin Email",
-      "required": true,
-      "default": "admin@tipi.local",
-      "env_variable": "ADMIN_EMAIL"
+      "required": false,
+      "default": "tipi@tipi.local",
+      "env_variable": "ADMIN_EMAIL",
+      "hint": "Optional. Leave blank to use default email \"tipi@tipi.local\"."
     },
     {
       "type": "password",
       "label": "Akaunting Admin Password",
-      "required": true,
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Akaunting Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -35,7 +43,7 @@
     "amd64"
   ],
   "created_at": 1792501488079,
-  "updated_at": 1798643866606,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

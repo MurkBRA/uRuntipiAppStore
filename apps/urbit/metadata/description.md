@@ -16,7 +16,7 @@ It runs one Urbit at a time. To buy a planet, visit subject.network/buy
 Credit to ~timluc-miptev, ~master-forwex, ~sipsen-pilser & ~rivpyl-sidfyl
 
 ## Default Credentials
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration (password-only login).
+- **Password**: Optional during installation via `APP_PASSWORD` (password-only login). If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
 - **Upstream Version**: `v4.6`

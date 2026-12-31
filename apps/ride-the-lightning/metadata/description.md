@@ -18,7 +18,7 @@ Ride The Lightning (RTL) is a dashboard for running your Lightning node day to d
 Ride The Lightning works with your Lightning Node app (LND). If you run Core Lightning, install Ride The Lightning (Core Lightning) instead.
 
 ## Default Credentials
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Inter-App Connections
 

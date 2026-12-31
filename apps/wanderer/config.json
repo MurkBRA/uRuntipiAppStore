@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "wanderer",
   "description": "Wanderer is a home for your hikes, walks and bike rides. Every trail gets its own page with a map, an elevation profile, photos, waypoints and notes.",
-  "tipi_version": 5,
+  "tipi_version": 6,
   "version": "0.21.2",
   "categories": [
     "books",
@@ -20,6 +20,14 @@
   "uid": 1000,
   "gid": 1000,
   "form_fields": [
+    {
+      "type": "text",
+      "label": "Wanderer Upload Username",
+      "hint": "Optional. Leave blank to use default username \"tipi\".",
+      "required": false,
+      "default": "tipi",
+      "env_variable": "UPLOAD_USER"
+    },
     {
       "type": "random",
       "label": "Wanderer encryption key",
@@ -45,10 +53,17 @@
       "env_variable": "APP_SEED"
     },
     {
-      "type": "random",
-      "label": "Wanderer password",
-      "min": 32,
+      "type": "password",
+      "label": "Wanderer Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Wanderer Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -56,7 +71,7 @@
     "amd64"
   ],
   "created_at": 1794011086166,
-  "updated_at": 1798643874525,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

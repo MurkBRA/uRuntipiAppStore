@@ -17,7 +17,7 @@ Features:
 Every message is saved to log files on your Runtipi. The viewer shows up to 1,000 of the messages received since it last started.
 
 ## Default Credentials
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
 - **Upstream Version**: `4.10.2-1-patch.1`

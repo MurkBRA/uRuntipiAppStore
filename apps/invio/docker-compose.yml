@@ -17,8 +17,8 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data:/app/data
     environment:
-      - ADMIN_USER=${ADMIN_USER}
-      - ADMIN_PASS=${APP_PASSWORD}
+      - ADMIN_USER=${ADMIN_USER:-tipi}
+      - ADMIN_PASS=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
       - JWT_SECRET=${APP_SEED}
       - SESSION_TTL_SECONDS=43200
       - SECURE_HEADERS_DISABLED=false

@@ -13,7 +13,7 @@ Your sites, settings, backups and Onion identities stay on your Runtipi. Pages o
 To use Runtipi's shared Onion address, turn on Remote Tor access in your Runtipi settings.
 
 ## Default Credentials
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
 - **Upstream Version**: `0.1.3`

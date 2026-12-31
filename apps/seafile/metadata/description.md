@@ -19,8 +19,8 @@ Use Seafile in the browser, or with its apps for Windows, macOS, Linux, iPhone a
 Open Seafile at your Runtipi's .local address, for example http://<IP-DO-SERVIDOR>:8920. Uploads, downloads and live documents always use that address, so they won't work on a device that can't reach it, even if Seafile opens through Tailscale or Tor.
 
 ## Default Credentials
-- **Username (Email)**: Configured via `INIT_SEAFILE_ADMIN_EMAIL` in your Runtipi app settings (default: `admin@tipi.local`).
-- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- **Username (Email)**: Optional during installation via `INIT_SEAFILE_ADMIN_EMAIL`. If left blank, defaults to `tipi@tipi.local`.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 - *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links

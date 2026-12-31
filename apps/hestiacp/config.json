@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "hestiacp",
   "description": "Hestia Control Panel turns your Runtipi into a small web host. Add websites, then manage their databases, files, scheduled jobs and backups from one clean web panel, the kind of control panel that usually comes with a rented server.",
-  "tipi_version": 2,
+  "tipi_version": 3,
   "version": "1.8.0.0",
   "categories": [
     "network",
@@ -19,10 +19,17 @@
   "https": true,
   "form_fields": [
     {
-      "type": "random",
-      "label": "Hestia Control Panel password",
-      "min": 32,
+      "type": "password",
+      "label": "Hestia Control Panel Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Hestia Control Panel Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -30,7 +37,7 @@
     "amd64"
   ],
   "created_at": 1796300454978,
-  "updated_at": 1798643869535,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

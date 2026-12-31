@@ -10,7 +10,7 @@
       "environment": [
         {
           "key": "Users-enforcedUsers",
-          "value": "[{\"name\":\"admin\",\"role\":\"Admin\",\"password\":\"${APP_PASSWORD}\"}]"
+          "value": "[{\"name\":\"${APP_ADMIN_USERNAME:-tipi}\",\"role\":\"Admin\",\"password\":\"${APP_PASSWORD:-${APP_PASSWORD_AUTO}}\"}]"
         }
       ],
       "volumes": [

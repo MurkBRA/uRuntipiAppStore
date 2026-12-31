@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "bloglite",
   "description": "bloglite (formerly fx) is your own small blog, as quick to post to as social media. Type in the box on your homepage, press Publish, and the post is up. There are no likes, no comments and no algorithm, just your posts with the newest first.",
-  "tipi_version": 6,
+  "tipi_version": 7,
   "version": "3.1.0",
   "categories": [
     "social"
@@ -30,10 +30,17 @@
       "env_variable": "APP_CONTAINER_USER"
     },
     {
-      "type": "random",
-      "label": "bloglite password",
-      "min": 32,
+      "type": "password",
+      "label": "bloglite Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "bloglite Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -41,7 +48,7 @@
     "amd64"
   ],
   "created_at": 1796300453948,
-  "updated_at": 1798657873306,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

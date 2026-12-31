@@ -202,7 +202,7 @@
       "environment": [
         {
           "key": "ADMIN_PASSWORD",
-          "value": "Tipi.${APP_PASSWORD}"
+          "value": "Tipi.${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         }
       ],
       "volumes": [

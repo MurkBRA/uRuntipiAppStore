@@ -5,7 +5,7 @@ services:
       - ${APP_DATA_DIR}/data:/app/data
     environment:
       - LEAFWIKI_JWT_SECRET=${APP_SEED}
-      - LEAFWIKI_ADMIN_PASSWORD=${APP_PASSWORD}
+      - LEAFWIKI_ADMIN_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
       - LEAFWIKI_ALLOW_INSECURE=true
     x-runtipi:
       internal_port: 8080

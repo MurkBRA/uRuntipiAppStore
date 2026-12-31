@@ -67,7 +67,7 @@
         },
         {
           "key": "IDM_ADMIN_PASSWORD",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "IDM_CREATE_DEMO_USERS",

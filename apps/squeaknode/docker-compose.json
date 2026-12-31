@@ -60,11 +60,11 @@
         },
         {
           "key": "SQUEAKNODE_WEBADMIN_USERNAME",
-          "value": "${SQUEAKNODE_WEBADMIN_USERNAME}"
+          "value": "${SQUEAKNODE_WEBADMIN_USERNAME:-tipi}"
         },
         {
           "key": "SQUEAKNODE_WEBADMIN_PASSWORD",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "SQUEAKNODE_NODE_NETWORK",

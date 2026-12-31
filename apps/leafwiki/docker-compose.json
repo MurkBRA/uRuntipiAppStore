@@ -13,7 +13,7 @@
         },
         {
           "key": "LEAFWIKI_ADMIN_PASSWORD",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "LEAFWIKI_ALLOW_INSECURE",

@@ -22,7 +22,7 @@ GitLab needs a lot of memory. Plan for at least 8 GB of RAM. The first start can
 
 ## Default Credentials
 - **Username**: `root`
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 - **SSH Port**: `2424` (mapped to container port `22`)
 
 ## Links

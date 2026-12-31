@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "leafwiki",
   "description": "LeafWiki is a home for everything you want to find again: how-to guides, house notes, recipes, project docs, a team handbook. Pages live in a tree of sections in the sidebar, and you arrange them by dragging.",
-  "tipi_version": 6,
+  "tipi_version": 7,
   "version": "0.15.2",
   "categories": [
     "utilities",
@@ -25,10 +25,17 @@
       "env_variable": "APP_SEED"
     },
     {
-      "type": "random",
-      "label": "LeafWiki password",
-      "min": 32,
+      "type": "password",
+      "label": "LeafWiki Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "LeafWiki Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -36,7 +43,7 @@
     "amd64"
   ],
   "created_at": 1792501499646,
-  "updated_at": 1798643870301,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

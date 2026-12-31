@@ -720,11 +720,12 @@ export function parseUmbrelExports(exportsContent: string, appName: string): Par
       // Users or emails
       if (/(?:USER|USERNAME|EMAIL|EMAILS)$/i.test(varName)) {
         seenVars.add(varName);
+        const isEmail = /(?:EMAIL|EMAILS)$/i.test(varName);
         formFields.push({
-          type: "text",
+          type: isEmail ? "email" : "text",
           label: humanizeVarName(varName, appName),
           required: false,
-          default: "admin",
+          default: isEmail ? "tipi@tipi.local" : "tipi",
           env_variable: varName,
         });
         continue;
@@ -897,16 +898,21 @@ export function copyAndPrepareAppDataFiles(
     }
 
     if (appId === "agora" && targetBase === "entrypoint.sh") {
-      out = out.replace(
-        "/filebrowser users add umbrel ${APP_PASSWORD}",
-        '/filebrowser users add "${APP_ADMIN_USERNAME:-admin}" "${APP_PASSWORD}"',
-      );
+      out = out
+        .replace(
+          "/filebrowser users add umbrel ${APP_PASSWORD}",
+          '/filebrowser users add "${APP_ADMIN_USERNAME:-tipi}" "${APP_PASSWORD}"',
+        )
+        .replace(
+          '/filebrowser users add "${APP_ADMIN_USERNAME:-admin}" "${APP_PASSWORD}"',
+          '/filebrowser users add "${APP_ADMIN_USERNAME:-tipi}" "${APP_PASSWORD}"',
+        );
     }
     if (appId === "pocketbase") {
       out = out
         .replace(
           'record.set("email", "umbrel@umbrel.local")',
-          'record.set("email", $os.getenv("PB_ADMIN_EMAIL") || "admin@tipi.local")',
+          'record.set("email", $os.getenv("PB_ADMIN_EMAIL") || "tipi@tipi.local")',
         )
         .replace(
           'record.set("password", "umbrel-pocketbase")',
@@ -915,7 +921,7 @@ export function copyAndPrepareAppDataFiles(
         .replaceAll('"umbrel-pocketbase"', '"tipi-pocketbase"')
         .replace(
           'findAuthRecordByEmail("_superusers", "umbrel@umbrel.local")',
-          'findAuthRecordByEmail("_superusers", $os.getenv("PB_ADMIN_EMAIL") || "admin@tipi.local")',
+          'findAuthRecordByEmail("_superusers", $os.getenv("PB_ADMIN_EMAIL") || "tipi@tipi.local")',
         );
     }
     if (appId === "frigate") {

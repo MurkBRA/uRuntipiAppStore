@@ -33,7 +33,7 @@ services:
     environment:
       - discovery.type=single-node
       - xpack.security.enabled=true
-      - ELASTIC_PASSWORD=${APP_PASSWORD}
+      - ELASTIC_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
       - ES_JAVA_OPTS=-Xms1g -Xmx1g
       - node.store.allow_mmap=false
     depends_on:
@@ -59,7 +59,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/setup:/setup
     environment:
-      - ELASTIC_PASSWORD=${APP_PASSWORD}
+      - ELASTIC_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
       - KIBANA_PASSWORD=${APP_ELASTIC_KIBANA_PASSWORD}
     depends_on:
       elastic-elasticsearch:

@@ -78,6 +78,26 @@ export const ADMIN_EMAIL_WITH_SEPARATE_USERNAME_ENV_VARS = new Set([
   "AppSettings__Email",
 ]);
 
+export const DEFAULT_ADMIN_USERNAME = "tipi";
+export const DEFAULT_ADMIN_EMAIL = "tipi@tipi.local";
+export const APP_PASSWORD_AUTO_VAR = "APP_PASSWORD_AUTO";
+
+export const CONFIGURABLE_USERNAME_ENV_VARS = new Set([...ADMIN_USERNAME_ENV_VARS, "UPLOAD_USER"]);
+
+/**
+ * Apps where APP_PASSWORD is used strictly for internal encryption, database,
+ * object storage, or inter-service RPC rather than a user-facing login.
+ */
+export const NON_LOGIN_APP_PASSWORD_APPS = new Set([
+  "appsmith",
+  "elements",
+  "komodo",
+  "krystal-bull",
+  "lawallet-nwc",
+  "plane",
+  "suredbits-wallet",
+]);
+
 const HARDCODED_UMBRELLOCAL_EMAIL_RE = /^(?:umbrel|admin)@umbrel\.local$/i;
 
 export function isDatabaseImage(image: string): boolean {
@@ -1140,23 +1160,17 @@ export function transpileCompose(params: {
           HARDCODED_UMBRELLOCAL_EMAIL_RE.test(trimmed) ||
           (hasAppPassword && ADMIN_EMAIL_ENV_VARS.has(entry.key) && trimmed.length > 0 && !trimmed.includes("$"))
         ) {
-          const defaultEmail =
-            HARDCODED_UMBRELLOCAL_EMAIL_RE.test(trimmed) ||
-            trimmed.toLowerCase() === "umbrel" ||
-            /^umbrel@/i.test(trimmed)
-              ? "admin@tipi.local"
-              : trimmed;
-          const hasSeparateUsername = ADMIN_EMAIL_WITH_SEPARATE_USERNAME_ENV_VARS.has(entry.key);
+          const defaultEmail = DEFAULT_ADMIN_EMAIL;
           ensureFormField({
             type: "email",
             label: `${appName} Admin Email`,
-            required: !hasSeparateUsername,
+            required: false,
             default: defaultEmail,
             env_variable: entry.key,
           });
           transformedEnv.push({
             key: entry.key,
-            value: hasSeparateUsername ? `\${${entry.key}:-${defaultEmail}}` : `\${${entry.key}}`,
+            value: `\${${entry.key}:-${defaultEmail}}`,
           });
           continue;
         } else if (
@@ -1166,15 +1180,15 @@ export function transpileCompose(params: {
         ) {
           const targetVar =
             appId === "influxdb" && entry.key === "INFLUXDB_USERNAME" ? "INFLUXDB_ADMIN_USER" : entry.key;
-          const defaultUsername = trimmed.toLowerCase() === "umbrel" ? "admin" : trimmed;
+          const defaultUsername = DEFAULT_ADMIN_USERNAME;
           ensureFormField({
             type: "text",
             label: `${appName} Admin Username`,
-            required: true,
+            required: false,
             default: defaultUsername,
             env_variable: targetVar,
           });
-          rawVal = `\${${targetVar}}`;
+          rawVal = `\${${targetVar}:-${defaultUsername}}`;
         } else if (
           (entry.key === "ENCRYPTION_KEY" || entry.key.endsWith("_ENCRYPTION_KEY")) &&
           (trimmed === "${APP_PASSWORD}" || trimmed === "$APP_PASSWORD")
@@ -1303,18 +1317,18 @@ export function transpileCompose(params: {
       ensureFormField({
         type: "email",
         label: `${appName} Admin Email`,
-        required: true,
-        default: "admin@tipi.local",
+        required: false,
+        default: DEFAULT_ADMIN_EMAIL,
         env_variable: "PB_ADMIN_EMAIL",
       });
       ensureFormField({
         type: "password",
         label: `${appName} Admin Password`,
-        required: true,
+        required: false,
         env_variable: "APP_PASSWORD",
       });
-      transformedEnv.push({ key: "PB_ADMIN_EMAIL", value: "${PB_ADMIN_EMAIL}" });
-      transformedEnv.push({ key: "APP_PASSWORD", value: "${APP_PASSWORD}" });
+      transformedEnv.push({ key: "PB_ADMIN_EMAIL", value: "${PB_ADMIN_EMAIL:-tipi@tipi.local}" });
+      transformedEnv.push({ key: "APP_PASSWORD", value: "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}" });
     }
     if (appId === "adventurelog" && origKey === "db") {
       const hasPgData = transformedEnv.some((e) => e.key === "PGDATA");
@@ -1847,6 +1861,110 @@ export function transpileCompose(params: {
     }
   }
 
+  let finalFormFields = formFields;
+  if (appOverride?.modifyFormFields) {
+    finalFormFields = appOverride.modifyFormFields(finalFormFields);
+  }
+
+  const isLoginPasswordApp =
+    !NON_LOGIN_APP_PASSWORD_APPS.has(appId) && finalFormFields.some((f) => f.env_variable === "APP_PASSWORD");
+  if (isLoginPasswordApp) {
+    const nextFields: FormFieldInput[] = [];
+    for (const field of finalFormFields) {
+      if (field.env_variable === "APP_PASSWORD") {
+        nextFields.push({
+          type: "password",
+          label: `${appName} Admin Password`,
+          hint: `Optional. Leave blank to use an automatically generated random password stored in ${APP_PASSWORD_AUTO_VAR} (in app.env / container environment).`,
+          required: false,
+          env_variable: "APP_PASSWORD",
+        });
+        if (!finalFormFields.some((f) => f.env_variable === APP_PASSWORD_AUTO_VAR)) {
+          nextFields.push({
+            type: "random",
+            label: `${appName} Auto-Generated Password (fallback if blank)`,
+            min: 32,
+            env_variable: APP_PASSWORD_AUTO_VAR,
+          });
+        }
+      } else if (field.env_variable === APP_PASSWORD_AUTO_VAR) {
+        const cleanAuto: FormFieldInput = { ...field };
+        Reflect.deleteProperty(cleanAuto, "required");
+        nextFields.push(cleanAuto);
+      } else {
+        nextFields.push(field);
+      }
+    }
+    finalFormFields = nextFields;
+  }
+
+  const configurableUserVars: string[] = [];
+  const configurableEmailVars: string[] = [];
+  finalFormFields = finalFormFields.map((field) => {
+    if (CONFIGURABLE_USERNAME_ENV_VARS.has(field.env_variable)) {
+      configurableUserVars.push(field.env_variable);
+      return {
+        ...field,
+        required: false,
+        default: DEFAULT_ADMIN_USERNAME,
+        hint: `Optional. Leave blank to use default username "${DEFAULT_ADMIN_USERNAME}".`,
+      };
+    }
+    if (ADMIN_EMAIL_ENV_VARS.has(field.env_variable)) {
+      configurableEmailVars.push(field.env_variable);
+      return {
+        ...field,
+        required: false,
+        default: DEFAULT_ADMIN_EMAIL,
+        hint: `Optional. Leave blank to use default email "${DEFAULT_ADMIN_EMAIL}".`,
+      };
+    }
+    return field;
+  });
+
+  const rewriteCredentialRefs = (input: string): string => {
+    let next = input;
+    if (isLoginPasswordApp) {
+      next = next.replace(
+        /(?<!\$)(?<!:-)\$\{APP_PASSWORD\}|(?<!\$)\$APP_PASSWORD\b/g,
+        `\${APP_PASSWORD:-\${${APP_PASSWORD_AUTO_VAR}}}`,
+      );
+    }
+    for (const userVar of configurableUserVars) {
+      next = next.replace(
+        new RegExp(`(?<!\\$)(?<!:-)\\$\\{${userVar}\\}|(?<!\\$)\\$${userVar}\\b`, "g"),
+        `\${${userVar}:-${DEFAULT_ADMIN_USERNAME}}`,
+      );
+    }
+    for (const emailVar of configurableEmailVars) {
+      next = next.replace(
+        new RegExp(`(?<!\\$)(?<!:-)\\$\\{${emailVar}\\}|(?<!\\$)\\$${emailVar}\\b`, "g"),
+        `\${${emailVar}:-${DEFAULT_ADMIN_EMAIL}}`,
+      );
+    }
+    return next;
+  };
+
+  if (isLoginPasswordApp || configurableUserVars.length > 0 || configurableEmailVars.length > 0) {
+    for (const svc of transpiledServices) {
+      if (typeof svc.command === "string") svc.command = rewriteCredentialRefs(svc.command);
+      else if (Array.isArray(svc.command)) {
+        svc.command = svc.command.map((c: any) => (typeof c === "string" ? rewriteCredentialRefs(c) : c));
+      }
+      if (typeof svc.entrypoint === "string") svc.entrypoint = rewriteCredentialRefs(svc.entrypoint);
+      else if (Array.isArray(svc.entrypoint)) {
+        svc.entrypoint = svc.entrypoint.map((e: any) => (typeof e === "string" ? rewriteCredentialRefs(e) : e));
+      }
+      if (Array.isArray(svc.environment)) {
+        for (const entry of svc.environment) {
+          if (typeof entry.value === "string") {
+            entry.value = rewriteCredentialRefs(entry.value);
+          }
+        }
+      }
+    }
+  }
+
   const composeJson = {
     schemaVersion: 2,
     services: transpiledServices,
@@ -1866,31 +1984,10 @@ export function transpileCompose(params: {
 
   enforceOneShotRestartPolicies(composeYamlObj);
 
-  let finalFormFields = formFields;
-  const hasConfigurableAdminAccount = finalFormFields.some(
-    (f) =>
-      ADMIN_USERNAME_ENV_VARS.has(f.env_variable) || ADMIN_EMAIL_ENV_VARS.has(f.env_variable) || f.type === "email",
-  );
-  if (hasConfigurableAdminAccount) {
-    finalFormFields = finalFormFields.map((f) =>
-      f.env_variable === "APP_PASSWORD" && f.type === "random"
-        ? {
-            type: "password",
-            label: `${appName} Admin Password`,
-            required: true,
-            env_variable: "APP_PASSWORD",
-          }
-        : f,
-    );
-  }
-  if (appOverride?.modifyFormFields) {
-    finalFormFields = appOverride.modifyFormFields(finalFormFields);
-  }
-
   // Final pass: guarantee no installer form field leaks "umbrel" in label, hint, default, placeholder, pattern_error, or options
   const replaceUmbrelInFieldText = (value: string): string =>
     value
-      .replace(/\b(?:umbrel|admin)@umbrel\.local\b/gi, "admin@tipi.local")
+      .replace(/\b(?:umbrel|admin)@umbrel\.local\b/gi, DEFAULT_ADMIN_EMAIL)
       .replace(/\b(?:umbrelOS|umbrel\s*os)\b/gi, "Runtipi")
       .replace(/(?<![A-Za-z0-9])umbrel('s)?(?![A-Za-z0-9])/gi, (match, suffix) => {
         const base = match.replace(/'s$/i, "");

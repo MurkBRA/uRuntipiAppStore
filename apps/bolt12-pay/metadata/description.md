@@ -10,13 +10,11 @@ The app also has a browser wallet for everyday use. Send and receive over Lightn
 
 For Nostr, it can receive Zaps, host your NIP-05 name and connect other apps through Nostr Wallet Connect, with a spending limit for each one. You can run the built-in relay or use external ones. An optional Android companion app sends encrypted payment notifications.
 
-
 **What you need**
 
 - LND or Phoenixd. LND comes with the Lightning Node app and needs to be synced with an active channel. Phoenixd is not included, so connect one you already run.
 - Your own domain for Lightning addresses and public payment pages. BOLT12 offers work without one. Cloudflare can handle the DNS records and public access for you, but it's optional.
 - LND v0.20.1 or older needs extra settings, covered in the setup guide. Remove them before you update to LND v0.21 or newer.
-
 
 **Good to know**
 
@@ -27,7 +25,6 @@ For Nostr, it can receive Zaps, host your NIP-05 name and connect other apps thr
 
 ⚠️ Never share your Nostr private key (nsec) in support messages, logs or screenshots. Anyone who has it can take over your identity.
 
-
 Setup guide for domains, HTTPS and Cloudflare:
 https://github.com/Alex71btc/lndk-pay/blob/main/README.md#-umbrel-setup
 
@@ -35,7 +32,7 @@ Support the developer:
 https://geyser.fund/project/bolt12pay
 
 ## Default Credentials
-- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
 - **Upstream Version**: `0.4.5.1`

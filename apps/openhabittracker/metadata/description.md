@@ -17,9 +17,9 @@ Habits work without streak guilt: instead of a streak that resets to zero, each 
 - 26 themes with dark and light modes, localized to 20 languages
 
 ## Default Credentials
-- **Username**: Configured via `AppSettings__UserName` in your Runtipi app settings (default: `admin`).
-- **Email**: Configured via `AppSettings__Email` in your Runtipi app settings (default: `admin@tipi.local`).
-- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- **Username**: Optional during installation via `AppSettings__UserName`. If left blank, defaults to `tipi`.
+- **Email**: Optional during installation via `AppSettings__Email`. If left blank, defaults to `tipi@tipi.local`.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 - *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links

@@ -22,9 +22,9 @@ Share the story
 AdventureLog can also pick photos straight from your Immich library.
 
 ## Default Credentials
-- **Username**: Configured via `DJANGO_ADMIN_USERNAME` in your Runtipi app settings (default: `admin`).
-- **Email**: Configured via `DJANGO_ADMIN_EMAIL` in your Runtipi app settings (default: `admin@example.com`).
-- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- **Username**: Optional during installation via `DJANGO_ADMIN_USERNAME`. If left blank, defaults to `tipi`.
+- **Email**: Optional during installation via `DJANGO_ADMIN_EMAIL`. If left blank, defaults to `tipi@tipi.local`.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 - *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links

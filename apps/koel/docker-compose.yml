@@ -34,7 +34,7 @@ services:
       - APP_ENV=production
       - APP_DEBUG=false
       - OPTIMIZE_CONFIG=true
-      - KOEL_ADMIN_PASSWORD=${APP_PASSWORD}
+      - KOEL_ADMIN_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
     depends_on:
       koel-database:
         condition: service_healthy

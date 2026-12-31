@@ -12,7 +12,7 @@ services:
       - ${APP_DATA_DIR}/data/opencode:/home/opencode/
     environment:
       - HOME=/home/opencode
-      - OPENCODE_PASSWORD=${APP_PASSWORD}
+      - OPENCODE_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
     depends_on:
       opencode-init-permissions:
         condition: service_healthy

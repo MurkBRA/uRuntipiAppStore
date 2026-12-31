@@ -11,7 +11,7 @@
       "environment": [
         {
           "key": "GITLAB_OMNIBUS_CONFIG",
-          "value": "external_url '${APP_PROTOCOL:-http}://${APP_DOMAIN}'\ngitlab_rails['initial_root_password'] = '${APP_PASSWORD}'\ngitlab_rails['gitlab_shell_ssh_port'] = 2424\ngitlab_rails['nginx']['listen_port'] = 8929\ngitlab_rails['nginx']['listen_https'] = false"
+          "value": "external_url '${APP_PROTOCOL:-http}://${APP_DOMAIN}'\ngitlab_rails['initial_root_password'] = '${APP_PASSWORD:-${APP_PASSWORD_AUTO}}'\ngitlab_rails['gitlab_shell_ssh_port'] = 2424\ngitlab_rails['nginx']['listen_port'] = 8929\ngitlab_rails['nginx']['listen_https'] = false"
         }
       ],
       "volumes": [

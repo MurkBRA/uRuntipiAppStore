@@ -15,6 +15,20 @@ export interface AppOverride {
 
 export const APP_OVERRIDES: Record<string, AppOverride> = {
   wanderer: {
+    modifyFormFields: (fields) => {
+      if (fields.some((f) => f.env_variable === "UPLOAD_USER")) return fields;
+      return [
+        {
+          type: "text",
+          label: "Wanderer Upload Username",
+          hint: 'Optional. Leave blank to use default username "tipi".',
+          required: false,
+          default: "tipi",
+          env_variable: "UPLOAD_USER",
+        },
+        ...fields,
+      ];
+    },
     modifyService: (serviceName, service) => {
       // wanderer-db uses flomp/wanderer-db which lacks curl (/curl: not found)
       if (serviceName === "wanderer-db") {
@@ -23,6 +37,11 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
       // wanderer web depends on wanderer-db
       if (serviceName === "wanderer" && service.dependsOn?.["wanderer-db"]) {
         service.dependsOn["wanderer-db"] = { condition: "service_started" };
+      }
+      if (serviceName === "wanderer" && Array.isArray(service.environment)) {
+        service.environment = service.environment.map((entry: any) =>
+          entry?.key === "UPLOAD_USER" ? { ...entry, value: "${UPLOAD_USER:-tipi}" } : entry,
+        );
       }
     },
   },
@@ -626,8 +645,11 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
     modifyService: (serviceName, service) => {
       if (serviceName === "agora-filebrowser") {
         const env = Array.isArray(service.environment) ? [...service.environment] : [];
-        if (!env.some((e: any) => e?.key === "APP_ADMIN_USERNAME")) {
-          env.unshift({ key: "APP_ADMIN_USERNAME", value: "${APP_ADMIN_USERNAME}" });
+        const existingIdx = env.findIndex((e: any) => e?.key === "APP_ADMIN_USERNAME");
+        if (existingIdx >= 0) {
+          env[existingIdx] = { key: "APP_ADMIN_USERNAME", value: "${APP_ADMIN_USERNAME:-tipi}" };
+        } else {
+          env.unshift({ key: "APP_ADMIN_USERNAME", value: "${APP_ADMIN_USERNAME:-tipi}" });
         }
         service.environment = env;
       }
@@ -638,7 +660,7 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
           ? {
               type: "password",
               label: "Agora Admin Password",
-              required: true,
+              required: false,
               env_variable: "APP_PASSWORD",
             }
           : f,
@@ -648,8 +670,8 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
         const usernameField: FormFieldInput = {
           type: "text",
           label: "Agora Admin Username",
-          required: true,
-          default: "admin",
+          required: false,
+          default: "tipi",
           env_variable: "APP_ADMIN_USERNAME",
         };
         if (pwdIdx >= 0) next.splice(pwdIdx, 0, usernameField);
@@ -1116,10 +1138,74 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
     },
   },
   dockhand: {
+    modifyFormFields: (fields) => {
+      if (fields.some((f) => f.env_variable === "APP_ADMIN_USERNAME")) return fields;
+      return [
+        {
+          type: "text",
+          label: "Dockhand Admin Username",
+          hint: 'Optional. Leave blank to use default username "tipi".',
+          required: false,
+          default: "tipi",
+          env_variable: "APP_ADMIN_USERNAME",
+        },
+        ...fields,
+      ];
+    },
     modifyService: (serviceName, service, origKey) => {
       if ((serviceName === "dockhand-login-setup" || origKey === "login-setup") && Array.isArray(service.entrypoint)) {
         service.entrypoint = service.entrypoint.map((part: any) =>
-          typeof part === "string" ? part.replaceAll('"username":"umbrel"', '"username":"runtipi"') : part,
+          typeof part === "string"
+            ? part
+                .replaceAll('"username":"umbrel"', '"username":"${APP_ADMIN_USERNAME:-tipi}"')
+                .replaceAll('"username":"runtipi"', '"username":"${APP_ADMIN_USERNAME:-tipi}"')
+            : part,
+        );
+      }
+    },
+  },
+  pigallery2: {
+    modifyFormFields: (fields) => {
+      if (fields.some((f) => f.env_variable === "APP_ADMIN_USERNAME")) return fields;
+      return [
+        {
+          type: "text",
+          label: "PiGallery2 Admin Username",
+          hint: 'Optional. Leave blank to use default username "tipi".',
+          required: false,
+          default: "tipi",
+          env_variable: "APP_ADMIN_USERNAME",
+        },
+        ...fields,
+      ];
+    },
+    modifyService: (serviceName, service) => {
+      if (serviceName === "pigallery2" && Array.isArray(service.environment)) {
+        service.environment = service.environment.map((entry: any) =>
+          entry?.key === "Users-enforcedUsers" && typeof entry.value === "string"
+            ? { ...entry, value: entry.value.replace('"name":"admin"', '"name":"${APP_ADMIN_USERNAME:-tipi}"') }
+            : entry,
+        );
+      }
+    },
+  },
+  readur: {
+    modifyFormFields: (fields) => {
+      if (fields.some((f) => f.env_variable === "APP_PASSWORD")) return fields;
+      return [
+        ...fields,
+        {
+          type: "password",
+          label: "Readur Admin Password",
+          required: false,
+          env_variable: "APP_PASSWORD",
+        },
+      ];
+    },
+    modifyService: (serviceName, service) => {
+      if (serviceName === "readur" && Array.isArray(service.environment)) {
+        service.environment = service.environment.map((entry: any) =>
+          entry?.key === "ADMIN_PASSWORD" ? { ...entry, value: "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}" } : entry,
         );
       }
     },

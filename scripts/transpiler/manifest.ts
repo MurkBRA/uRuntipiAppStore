@@ -1,5 +1,11 @@
 import type { AppCategory } from "@runtipi/common/schemas";
-import { ADMIN_EMAIL_ENV_VARS, ADMIN_USERNAME_ENV_VARS } from "./compose.ts";
+import {
+  ADMIN_EMAIL_ENV_VARS,
+  APP_PASSWORD_AUTO_VAR,
+  CONFIGURABLE_USERNAME_ENV_VARS,
+  DEFAULT_ADMIN_EMAIL,
+  DEFAULT_ADMIN_USERNAME,
+} from "./compose.ts";
 import type { FormFieldInput } from "./contracts.ts";
 
 const CATEGORY_MAP: Record<string, AppCategory[]> = {
@@ -260,11 +266,15 @@ export function buildRuntipiConfigAndDescription(params: {
   const defaultUser = String(umbrelManifest.defaultUsername ?? "").trim();
   const defaultPass = String(umbrelManifest.defaultPassword ?? "").trim();
   const detPass = Boolean(umbrelManifest.deterministicPassword);
-  const adminUsernameField = formFields.find((f) => ADMIN_USERNAME_ENV_VARS.has(f.env_variable));
+  const adminUsernameField = formFields.find((f) => CONFIGURABLE_USERNAME_ENV_VARS.has(f.env_variable));
   const adminEmailField = formFields.find((f) => ADMIN_EMAIL_ENV_VARS.has(f.env_variable) || f.type === "email");
   const appPasswordField = formFields.find((f) => f.env_variable === "APP_PASSWORD");
-  const hasUserDefinedAppPassword = appPasswordField?.type === "password";
+  const appPasswordAutoField = formFields.find((f) => f.env_variable === APP_PASSWORD_AUTO_VAR);
+  const hasAutoFallbackAppPassword = appPasswordField?.type === "password" && appPasswordAutoField?.type === "random";
+  const hasUserDefinedAppPassword = appPasswordField?.type === "password" && !hasAutoFallbackAppPassword;
   const hasGeneratedAppPassword = appPasswordField?.type === "random";
+  const configurablePasswordLine =
+    "- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).";
 
   if (umbrelManifest.id === "librechat") {
     mdSections.push(
@@ -304,7 +314,9 @@ export function buildRuntipiConfigAndDescription(params: {
     mdSections.push(
       [
         "## Default Credentials",
-        "- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration (password-only login).",
+        hasAutoFallbackAppPassword
+          ? "- **Password**: Optional during installation via `APP_PASSWORD` (password-only login). If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment)."
+          : "- **Password**: Generated automatically via the `APP_PASSWORD` field in your Runtipi app configuration (password-only login).",
       ].join("\n"),
     );
   } else if (umbrelManifest.id === "datum") {
@@ -312,7 +324,8 @@ export function buildRuntipiConfigAndDescription(params: {
   } else if (
     defaultUser ||
     defaultPass ||
-    (detPass && hasGeneratedAppPassword) ||
+    (detPass && (hasGeneratedAppPassword || hasAutoFallbackAppPassword)) ||
+    hasAutoFallbackAppPassword ||
     adminUsernameField ||
     adminEmailField
   ) {
@@ -320,16 +333,18 @@ export function buildRuntipiConfigAndDescription(params: {
     if (adminUsernameField || adminEmailField) {
       if (adminUsernameField) {
         credLines.push(
-          `- **Username**: Configured via \`${adminUsernameField.env_variable}\` in your Runtipi app settings (default: \`${adminUsernameField.default || "admin"}\`).`,
+          `- **Username**: Optional during installation via \`${adminUsernameField.env_variable}\`. If left blank, defaults to \`${adminUsernameField.default || DEFAULT_ADMIN_USERNAME}\`.`,
         );
       }
       if (adminEmailField) {
         const emailLabel = adminUsernameField ? "Email" : "Username (Email)";
         credLines.push(
-          `- **${emailLabel}**: Configured via \`${adminEmailField.env_variable}\` in your Runtipi app settings (default: \`${adminEmailField.default || "admin@tipi.local"}\`).`,
+          `- **${emailLabel}**: Optional during installation via \`${adminEmailField.env_variable}\`. If left blank, defaults to \`${adminEmailField.default || DEFAULT_ADMIN_EMAIL}\`.`,
         );
       }
-      if (hasUserDefinedAppPassword) {
+      if (hasAutoFallbackAppPassword) {
+        credLines.push(configurablePasswordLine);
+      } else if (hasUserDefinedAppPassword) {
         credLines.push(
           "- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.",
         );
@@ -357,7 +372,9 @@ export function buildRuntipiConfigAndDescription(params: {
           credLines.push(`- **Username**: \`${normalizedUser}\``);
         }
       }
-      if (defaultPass) {
+      if (hasAutoFallbackAppPassword) {
+        credLines.push(configurablePasswordLine);
+      } else if (defaultPass) {
         const normalizedPass = defaultPass.toLowerCase() === "umbrel" ? "runtipi" : defaultPass;
         credLines.push(`- **Password**: \`${normalizedPass}\``);
       } else if (hasUserDefinedAppPassword) {

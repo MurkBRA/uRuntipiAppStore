@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "langflow",
   "description": "Langflow lets you build your own AI agents and workflows by connecting blocks on a canvas. Pick a model, give it tools and documents, draw the lines between them, then chat with the result to see how it behaves.",
-  "tipi_version": 11,
+  "tipi_version": 12,
   "version": "1.14.1",
   "categories": [
     "ai"
@@ -29,10 +29,17 @@
       "env_variable": "APP_CONTAINER_USER"
     },
     {
-      "type": "random",
-      "label": "Langflow password",
-      "min": 32,
+      "type": "password",
+      "label": "Langflow Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Langflow Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -40,7 +47,7 @@
     "amd64"
   ],
   "created_at": 1792501499589,
-  "updated_at": 1798643870225,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

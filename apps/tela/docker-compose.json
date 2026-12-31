@@ -47,11 +47,11 @@
         },
         {
           "key": "TELA_ADMIN_USERNAME",
-          "value": "${TELA_ADMIN_USERNAME}"
+          "value": "${TELA_ADMIN_USERNAME:-tipi}"
         },
         {
           "key": "TELA_ADMIN_PASSWORD",
-          "value": "${APP_PASSWORD}"
+          "value": "${APP_PASSWORD:-${APP_PASSWORD_AUTO}}"
         },
         {
           "key": "TELA_REGISTRATION_OPEN",

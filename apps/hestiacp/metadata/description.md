@@ -14,7 +14,7 @@ Good to know:
 
 ## Default Credentials
 - **Username**: `admin`
-- **Password**: `${APP_PASSWORD}`
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
 - **Upstream Version**: `1.10.11`

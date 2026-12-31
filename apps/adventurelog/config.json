@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "adventurelog",
   "description": "AdventureLog is a travel log and trip planner in one. Pin the places you've been and the places you want to go, and see your whole world on one map.",
-  "tipi_version": 6,
+  "tipi_version": 7,
   "version": "v0.14.0",
   "categories": [
     "books",
@@ -21,22 +21,31 @@
     {
       "type": "text",
       "label": "AdventureLog Admin Username",
-      "required": true,
-      "default": "admin",
-      "env_variable": "DJANGO_ADMIN_USERNAME"
+      "required": false,
+      "default": "tipi",
+      "env_variable": "DJANGO_ADMIN_USERNAME",
+      "hint": "Optional. Leave blank to use default username \"tipi\"."
     },
     {
       "type": "password",
       "label": "AdventureLog Admin Password",
-      "required": true,
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "AdventureLog Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     },
     {
       "type": "email",
       "label": "AdventureLog Admin Email",
       "required": false,
-      "default": "admin@example.com",
-      "env_variable": "DJANGO_ADMIN_EMAIL"
+      "default": "tipi@tipi.local",
+      "env_variable": "DJANGO_ADMIN_EMAIL",
+      "hint": "Optional. Leave blank to use default email \"tipi@tipi.local\"."
     }
   ],
   "supported_architectures": [
@@ -44,7 +53,7 @@
     "amd64"
   ],
   "created_at": 1792501487646,
-  "updated_at": 1798643866523,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

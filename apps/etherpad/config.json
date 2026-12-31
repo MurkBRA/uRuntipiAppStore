@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "etherpad",
   "description": "Etherpad is a collaborative text editor that everyone can type in at the same time.",
-  "tipi_version": 10,
+  "tipi_version": 11,
   "version": "3.4.0",
   "categories": [
     "utilities",
@@ -18,10 +18,17 @@
   "website": "https://etherpad.org/",
   "form_fields": [
     {
-      "type": "random",
-      "label": "Etherpad password",
-      "min": 32,
+      "type": "password",
+      "label": "Etherpad Admin Password",
+      "hint": "Optional. Leave blank to use an automatically generated random password stored in APP_PASSWORD_AUTO (in app.env / container environment).",
+      "required": false,
       "env_variable": "APP_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Etherpad Auto-Generated Password (fallback if blank)",
+      "min": 32,
+      "env_variable": "APP_PASSWORD_AUTO"
     }
   ],
   "supported_architectures": [
@@ -29,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1792501495648,
-  "updated_at": 1798643868838,
+  "updated_at": 1798727430807,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

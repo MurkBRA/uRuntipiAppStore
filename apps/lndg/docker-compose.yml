@@ -4,7 +4,7 @@ services:
     command:
       - sh
       - '-c'
-      - python initialize.py -net '${APP_BITCOIN_NETWORK}' -rpc '${APP_LIGHTNING_NODE_IP}:${APP_LIGHTNING_NODE_GRPC_PORT}' -pw '${APP_PASSWORD}' -csrf "$${LNDG_CSRF_TRUSTED_ORIGINS}" -wn && python controller.py runserver 0.0.0.0:8889
+      - python initialize.py -net '${APP_BITCOIN_NETWORK}' -rpc '${APP_LIGHTNING_NODE_IP}:${APP_LIGHTNING_NODE_GRPC_PORT}' -pw '${APP_PASSWORD:-${APP_PASSWORD_AUTO}}' -csrf "$${LNDG_CSRF_TRUSTED_ORIGINS}" -wn && python controller.py runserver 0.0.0.0:8889
     volumes:
       - ${APP_LIGHTNING_NODE_DATA_DIR}:/root/.lnd:ro
       - ${APP_DATA_DIR}/data/db:/app/data

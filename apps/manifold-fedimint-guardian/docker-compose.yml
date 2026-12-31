@@ -31,7 +31,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data:/data
     environment:
-      - ADMIN_PASSWORD=${APP_PASSWORD}
+      - ADMIN_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
     restart: 'no'
 x-runtipi:
   schema_version: 2

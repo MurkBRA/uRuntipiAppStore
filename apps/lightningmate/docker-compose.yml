@@ -15,7 +15,7 @@ services:
       - DATA_DIR=/data
       - PORT=3001
       - LM_BIND=0.0.0.0
-      - APP_PASSWORD=${APP_PASSWORD}
+      - APP_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
       - APP_SEED=${APP_SEED}
       - LM_ENABLE_WRITE=true
       - LND_WRITE_MACAROON_PATH=/lnd/data/chain/bitcoin/${APP_BITCOIN_NETWORK}/admin.macaroon

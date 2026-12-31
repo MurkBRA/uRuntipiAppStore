@@ -20,8 +20,8 @@ services:
       - DB_PREFIX=asd_
       - COMPANY_NAME=My Company
       - COMPANY_EMAIL=my@company.com
-      - ADMIN_EMAIL=${ADMIN_EMAIL}
-      - ADMIN_PASSWORD=${APP_PASSWORD}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-tipi@tipi.local}
+      - ADMIN_PASSWORD=${APP_PASSWORD:-${APP_PASSWORD_AUTO}}
     depends_on:
       akaunting-db:
         condition: service_healthy

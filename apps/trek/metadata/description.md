@@ -22,8 +22,8 @@ TREK has its own login page, which is not behind your Runtipi login. Anyone who 
 Place search, address search and route calculation are answered by online services run by the TREK project, so what you search for and the locations involved are sent to their servers. On Runtipi 2 you can use public OpenStreetMap services instead: open TREK's app settings in Runtipi → Advanced → Environment variables, then set TREK_SERVICES to off and TREK_PLACES_ENABLED to false.
 
 ## Default Credentials
-- **Username (Email)**: Configured via `ADMIN_EMAIL` in your Runtipi app settings (default: `admin@tipi.local`).
-- **Password**: Defined during installation via the `APP_PASSWORD` field in your Runtipi app settings.
+- **Username (Email)**: Optional during installation via `ADMIN_EMAIL`. If left blank, defaults to `tipi@tipi.local`.
+- **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 - *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links
