@@ -387,6 +387,17 @@ export function buildRuntipiConfigAndDescription(params: {
     );
   }
 
+  if (resolvedId === "neko") {
+    mdSections.push(
+      [
+        "## WebRTC Networking",
+        "- **LAN access**: Out of the box, Neko configures `NEKO_WEBRTC_UDPMUX=52000` (matching the single exposed `52000/udp` port) and `NEKO_WEBRTC_NAT1TO1=${INTERNAL_IP}` so WebRTC works directly on your local network.",
+        "- **Multiple clients**: No extra host ports are needed when multiple people connect simultaneously — `NEKO_WEBRTC_UDPMUX=52000` multiplexes all WebRTC clients over the same UDP port.",
+        "- **External access (WAN / domain)**: When exposing Neko over the internet, override `NEKO_WEBRTC_NAT1TO1` with your public IP address (for example, via Runtipi's user compose override) and forward UDP port `52000` to your server.",
+      ].join("\n"),
+    );
+  }
+
   mdSections.push(
     [
       "## Links",

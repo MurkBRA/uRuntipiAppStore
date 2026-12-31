@@ -3867,4 +3867,76 @@ export AFTER_IF="top_level_keyword if then fi"
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it("replaces neko NEKO_WEBRTC_EPR with UDPMUX=52000, adds NAT1TO1=${INTERNAL_IP}, and documents WebRTC networking", () => {
+    const nekoRes = transpileCompose({
+      appId: "neko",
+      appName: "Neko",
+      manifestPort: 3880,
+      allocatedPort: 3880,
+      umbrelCompose: {
+        services: {
+          app_proxy: { environment: { APP_HOST: "neko_neko_1", APP_PORT: 8080 } },
+          neko: {
+            image: "ghcr.io/m1k1o/neko/firefox:3.2.0",
+            shm_size: "2gb",
+            ports: ["52000:52000/udp"],
+            environment: [
+              "PUID=1000",
+              "PGID=1000",
+              "NEKO_DESKTOP_SCREEN=1920x1080@30",
+              "NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD=${APP_PASSWORD}",
+              "NEKO_WEBRTC_EPR=52000-52100",
+              "NEKO_WEBRTC_ICELITE=0",
+            ],
+          },
+        },
+      },
+      staticExports: {},
+      initialFormFields: [],
+      hasDependencies: false,
+    });
+
+    const nekoSvc = nekoRes.composeJson.services.find((s: any) => s.name === "neko");
+    expect(nekoSvc?.environment).toEqual([
+      { key: "PUID", value: "1000" },
+      { key: "PGID", value: "1000" },
+      { key: "NEKO_DESKTOP_SCREEN", value: "1920x1080@30" },
+      { key: "NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD", value: "${APP_PASSWORD}" },
+      { key: "NEKO_WEBRTC_UDPMUX", value: "52000" },
+      { key: "NEKO_WEBRTC_NAT1TO1", value: "${INTERNAL_IP}" },
+      { key: "NEKO_WEBRTC_ICELITE", value: "0" },
+    ]);
+    expect(nekoSvc?.addPorts).toEqual([{ hostPort: 52000, containerPort: 52000, udp: true, tcp: false }]);
+    expect(nekoRes.composeYamlObj.services.neko.environment).toEqual([
+      "PUID=1000",
+      "PGID=1000",
+      "NEKO_DESKTOP_SCREEN=1920x1080@30",
+      "NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD=${APP_PASSWORD}",
+      "NEKO_WEBRTC_UDPMUX=52000",
+      "NEKO_WEBRTC_NAT1TO1=${INTERNAL_IP}",
+      "NEKO_WEBRTC_ICELITE=0",
+    ]);
+    expect(nekoRes.composeYamlObj.services.neko.ports).toEqual(["52000:52000/udp"]);
+
+    const { descriptionMd } = buildRuntipiConfigAndDescription({
+      appId: "neko",
+      umbrelManifest: {
+        id: "neko",
+        name: "Neko",
+        tagline: "A web browser you share with friends",
+        description: "Neko is a web browser that several people can use at once.",
+        version: "3.2.0-patch.1",
+        port: 3880,
+        category: "networking",
+      },
+      allocatedPort: 3880,
+      mainImageTag: "3.2.0",
+      formFields: nekoRes.formFields,
+      tipiVersion: 4,
+    });
+    expect(descriptionMd).toContain("## WebRTC Networking");
+    expect(descriptionMd).toContain("NEKO_WEBRTC_UDPMUX=52000");
+    expect(descriptionMd).toContain("NEKO_WEBRTC_NAT1TO1=${INTERNAL_IP}");
+  });
 });
