@@ -30,8 +30,12 @@
           "value": "${APP_PASSWORD}"
         },
         {
-          "key": "NEKO_WEBRTC_EPR",
-          "value": "52000-52100"
+          "key": "NEKO_WEBRTC_UDPMUX",
+          "value": "52000"
+        },
+        {
+          "key": "NEKO_WEBRTC_NAT1TO1",
+          "value": "${INTERNAL_IP}"
         },
         {
           "key": "NEKO_WEBRTC_ICELITE",

@@ -1010,11 +1010,11 @@
       "upstream_hash": "251aa94e469f17ffb9e6a7a9d7297f0a41b9054077d28eab50b653ba241d6e9a"
     },
     "neko": {
-      "tipi_version": 3,
+      "tipi_version": 4,
       "version": "3.2.0",
       "port": 3880,
       "created_at": 1792501502737,
-      "updated_at": 1798643871202,
+      "updated_at": 1798726634565,
       "upstream_hash": "f2d4f0d4232622a887e0b8022a1b86bb99b15bdc9d19f22d31abb8018e62589a"
     },
     "netbird": {

@@ -1136,4 +1136,27 @@ export const APP_OVERRIDES: Record<string, AppOverride> = {
           : f,
       ),
   },
+  neko: {
+    modifyService: (serviceName, service) => {
+      if (serviceName !== "neko") return;
+      const env = Array.isArray(service.environment) ? [...service.environment] : [];
+      const filtered = env.filter((entry: any) => entry?.key !== "NEKO_WEBRTC_EPR");
+      const setEnv = (key: string, value: string, beforeKey?: string) => {
+        const existing = filtered.find((entry: any) => entry?.key === key);
+        if (existing) {
+          existing.value = value;
+          return;
+        }
+        const beforeIdx = beforeKey ? filtered.findIndex((entry: any) => entry?.key === beforeKey) : -1;
+        if (beforeIdx >= 0) {
+          filtered.splice(beforeIdx, 0, { key, value });
+        } else {
+          filtered.push({ key, value });
+        }
+      };
+      setEnv("NEKO_WEBRTC_UDPMUX", "52000", "NEKO_WEBRTC_ICELITE");
+      setEnv("NEKO_WEBRTC_NAT1TO1", "${INTERNAL_IP}", "NEKO_WEBRTC_ICELITE");
+      service.environment = filtered;
+    },
+  },
 };
