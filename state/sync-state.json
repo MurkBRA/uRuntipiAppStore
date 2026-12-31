@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026-12-30T19:11:29.709Z",
+  "last_synced_at": "2026-12-31T14:45:18.851Z",
   "apps": {
     "adventurelog": {
       "tipi_version": 6,
@@ -986,12 +986,12 @@
       "upstream_hash": "28e1f96dcfd27e78ec51a8da4042a90d6cb39ee13e2b95f706e0775b201ce836"
     },
     "murmur": {
-      "tipi_version": 14,
-      "version": "0.26.1",
+      "tipi_version": 15,
+      "version": "0.26.2",
       "port": 18793,
       "created_at": 1792501502335,
-      "updated_at": 1798642778952,
-      "upstream_hash": "c127c5fa1c3d5f7b4de19b3545080959732bb1065e57528fe764c1a68dab5471"
+      "updated_at": 1798728308672,
+      "upstream_hash": "3f566dbe5e93c6b3c65d4f603e4927453757fb57900847e8ff9e78a58bb15d22"
     },
     "music-assistant": {
       "tipi_version": 9,
