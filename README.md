@@ -170,7 +170,7 @@ Automated, tested port of **298** non-duplicate apps from [`getumbrel/umbrel-app
 | 153 | `monetr` | **Monetr** | `1.23.0` | `8379` | `finance` |
 | 154 | `monize` | **Monize** | `1.24.3` | `3663` | `finance` |
 | 155 | `morphos` | **Morphos server** | `0.6.0` | `3778` | `photography, utilities, data` |
-| 156 | `murmur` | **Murmur** | `0.26.1` | `18793` | `ai` |
+| 156 | `murmur` | **Murmur** | `0.26.2` | `18793` | `ai` |
 | 157 | `music-assistant` | **Music Assistant** | `2.11.2` | `8896` | `media, music` |
 | 158 | `myspeed` | **MySpeed** | `1.0.9` | `5216` | `network` |
 | 159 | `mytube` | **MyTube** | `1.11.33` | `5551` | `media` |

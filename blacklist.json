@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Blacklist oficial da uRuntipiAppStore para impedir duplicação com a runtipi/runtipi-appstore e filtrar pacotes desativados no getumbrel/umbrel-apps.",
-  "generated_at": "2026-12-30T15:17:33.505Z",
+  "generated_at": "2027-01-01T15:09:41.616Z",
   "stats": {
     "runtipi_official_total": 267,
     "umbrel_total_packages": 396,
@@ -1660,7 +1660,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/bakito/adguardhome-sync:v0.10.3"
+        "ghcr.io/bakito/adguardhome-sync:v0.10.4"
       ]
     },
     {
@@ -1723,7 +1723,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/atuinsh/atuin:18.29.0",
+        "ghcr.io/atuinsh/atuin:18.30.0",
         "postgres:14"
       ]
     },
@@ -1834,7 +1834,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "henrygd/beszel:0.21.2"
+        "henrygd/beszel:0.22.0"
       ]
     },
     {
@@ -1849,7 +1849,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "henrygd/beszel-agent:0.21.2"
+        "henrygd/beszel-agent:0.22.0"
       ]
     },
     {
@@ -2130,7 +2130,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/cross-seed/cross-seed:6.13.10"
+        "ghcr.io/cross-seed/cross-seed:6.13.11"
       ]
     },
     {
@@ -2211,7 +2211,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "phitux/dailytxt:2.7.3"
+        "phitux/dailytxt:2.7.4"
       ]
     },
     {
@@ -2241,7 +2241,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/lissy93/dashy:4.10.10"
+        "ghcr.io/lissy93/dashy:4.10.17"
       ]
     },
     {
@@ -2365,7 +2365,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "amir20/dozzle:v11.6.6"
+        "amir20/dozzle:v11.6.7"
       ]
     },
     {
@@ -2490,8 +2490,8 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "emqx/emqx:6.3.3",
-        "emqx/emqx:6.3.3"
+        "emqx/emqx:6.3.4",
+        "emqx/emqx:6.3.4"
       ]
     },
     {
@@ -2521,7 +2521,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/esphome/esphome:2026.12.2"
+        "ghcr.io/esphome/esphome:2026.12.3"
       ]
     },
     {
@@ -2615,7 +2615,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "shaneisrael/fireshare:2.0.1"
+        "shaneisrael/fireshare:2.0.2"
       ]
     },
     {
@@ -2663,7 +2663,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "perdian/flightlog:v2.1.15"
+        "perdian/flightlog:v2.1.16"
       ]
     },
     {
@@ -2710,7 +2710,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "lscr.io/linuxserver/freshrss:1.31.0"
+        "lscr.io/linuxserver/freshrss:1.31.1"
       ]
     },
     {
@@ -2773,7 +2773,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghostfolio/ghostfolio:3.108.0",
+        "ghostfolio/ghostfolio:3.111.0",
         "postgres:15.4-alpine",
         "redis:7-alpine"
       ]
@@ -2821,7 +2821,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "glanceapp/glance:v0.8.8"
+        "glanceapp/glance:v0.8.9"
       ]
     },
     {
@@ -2945,7 +2945,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "gristlabs/grist:1.7.23"
+        "gristlabs/grist:1.7.24"
       ]
     },
     {
@@ -2994,7 +2994,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "halohub/halo:2.28.1",
+        "halohub/halo:2.28.2",
         "postgres:15.4"
       ]
     },
@@ -3057,7 +3057,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "lscr.io/linuxserver/heimdall:2.8.8"
+        "lscr.io/linuxserver/heimdall:2.8.9"
       ]
     },
     {
@@ -3120,7 +3120,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/home-assistant/home-assistant:2026.12.3"
+        "ghcr.io/home-assistant/home-assistant:2026.12.4"
       ]
     },
     {
@@ -3180,7 +3180,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "b4bz/homer:v26.12.3"
+        "b4bz/homer:v26.12.4"
       ]
     },
     {
@@ -3640,7 +3640,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/hargata/lubelogger:v1.7.5",
+        "ghcr.io/hargata/lubelogger:v1.7.7",
         "postgres:16.4-alpine"
       ]
     },
@@ -3657,7 +3657,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/maintainerr/maintainerr:3.34.0"
+        "ghcr.io/maintainerr/maintainerr:3.36.0"
       ]
     },
     {
@@ -3782,7 +3782,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "metabase/metabase:v0.66.3"
+        "metabase/metabase:v0.66.4"
       ]
     },
     {
@@ -4049,7 +4049,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "n8nio/n8n:2.50.20",
+        "n8nio/n8n:2.50.22",
         "postgres:18",
         "bash:5.3.20"
       ]
@@ -4097,7 +4097,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "netdata/netdata:v2.13.1"
+        "netdata/netdata:v2.13.2"
       ]
     },
     {
@@ -4192,7 +4192,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "nocodb/nocodb:2026.12.0",
+        "nocodb/nocodb:2026.12.2",
         "postgres:16",
         "redis:alpine"
       ]
@@ -4241,7 +4241,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "binwiederhier/ntfy:v2.39.0"
+        "binwiederhier/ntfy:v2.41.0"
       ]
     },
     {
@@ -4644,7 +4644,7 @@
       "images": [
         "ghcr.io/plausible/community-edition:v2.1.5",
         "postgres:16-alpine",
-        "clickhouse/clickhouse-server:26.12.7.8"
+        "clickhouse/clickhouse-server:26.12.12.6"
       ]
     },
     {
@@ -4750,7 +4750,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "lscr.io/linuxserver/qbittorrent:5.3.1"
+        "lscr.io/linuxserver/qbittorrent:5.3.2"
       ]
     },
     {
@@ -4911,7 +4911,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "lscr.io/linuxserver/sabnzbd:5.2.0"
+        "lscr.io/linuxserver/sabnzbd:5.2.1"
       ]
     },
     {
@@ -5081,7 +5081,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "simplexchat/smp-server:v7.2.0"
+        "simplexchat/smp-server:v7.2.2"
       ]
     },
     {
@@ -5096,7 +5096,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "b3log/siyuan:v3.9.0"
+        "b3log/siyuan:v3.9.1"
       ]
     },
     {
@@ -5172,7 +5172,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "lscr.io/linuxserver/speedtest-tracker:1.15.3",
+        "lscr.io/linuxserver/speedtest-tracker:1.18.0",
         "postgres:15"
       ]
     },
@@ -5237,7 +5237,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "stirlingtools/stirling-pdf:3.6.2"
+        "stirlingtools/stirling-pdf:3.6.3"
       ]
     },
     {
@@ -5411,7 +5411,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "haugene/transmission-openvpn:5.5.2"
+        "haugene/transmission-openvpn:5.5.3"
       ]
     },
     {
@@ -5426,7 +5426,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/triliumnext/trilium:v0.108.1"
+        "ghcr.io/triliumnext/trilium:v0.109.0"
       ]
     },
     {
@@ -5554,7 +5554,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "bellamy/wallos:6.2.0"
+        "bellamy/wallos:6.2.1"
       ]
     },
     {
@@ -5585,7 +5585,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/wekan/wekan:v13.90",
+        "ghcr.io/wekan/wekan:v13.99",
         "mongo:6"
       ]
     },
@@ -5647,7 +5647,7 @@
       "available": true,
       "deprecated": false,
       "images": [
-        "ghcr.io/requarks/wiki:3.12.0",
+        "ghcr.io/requarks/wiki:3.14.0",
         "postgres:18-alpine"
       ]
     },
@@ -5663,7 +5663,7 @@
       "available": true,
       "deprecated": true,
       "images": [
-        "ghcr.io/requarks/wiki:3.12.0",
+        "ghcr.io/requarks/wiki:3.14.0",
         "postgres:11-alpine"
       ]
     },
