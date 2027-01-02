@@ -11,7 +11,7 @@ Toolkits group just the tools a job needs behind their own link, so an agent onl
 Your credentials are stored encrypted on your Runtipi, and agents use the tools without ever seeing your keys. Executor can only reach services on the internet, not other apps or devices on your local network.
 
 ## Links
-- **Upstream Version**: `1.6.12`
+- **Upstream Version**: `1.6.14`
 - **Website**: https://executor.sh
 - **Source Repository**: https://github.com/UsefulSoftwareCo/executor
 - **Support**: https://github.com/UsefulSoftwareCo/executor/issues

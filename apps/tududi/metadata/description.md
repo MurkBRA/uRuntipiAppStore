@@ -18,7 +18,7 @@ Tasks sync both ways with Apple Reminders, tasks.org, Thunderbird and other CalD
 - *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links
-- **Upstream Version**: `2.1.10`
+- **Upstream Version**: `2.2.1`
 - **Website**: https://tududi.com/
 - **Source Repository**: https://github.com/chrisvel/tududi
 - **Support**: https://github.com/chrisvel/tududi/issues

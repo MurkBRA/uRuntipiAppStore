@@ -1,6 +1,6 @@
 services:
   calibre-web-automated:
-    image: crocodilestick/calibre-web-automated:v4.0.8
+    image: crocodilestick/calibre-web-automated:v5.0.0
     volumes:
       - ${APP_DATA_DIR}/data/config:/config
       - ${APP_DATA_DIR}/data/book-ingest:/cwa-book-ingest
@@ -8,6 +8,7 @@ services:
     environment:
       - PUID=1000
       - PGID=1000
+      - CWA_WEB_WORKERS=2
     stop_grace_period: 1m
     x-runtipi:
       internal_port: 8083

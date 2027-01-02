@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "donetick",
   "description": "Donetick is a task manager for the chores and recurring jobs that keep a home running. It keeps track of what needs doing, who has it and when it comes round again.",
-  "tipi_version": 8,
-  "version": "v0.1.91",
+  "tipi_version": 9,
+  "version": "1.1.92",
   "categories": [
     "utilities",
     "data"
@@ -42,7 +42,7 @@
     "amd64"
   ],
   "created_at": 1792501494308,
-  "updated_at": 1798643868441,
+  "updated_at": 1798898117444,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

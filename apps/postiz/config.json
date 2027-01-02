@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "postiz",
   "description": "Plan posts for more than 30 social networks, including Bluesky, Mastodon, LinkedIn, Instagram and YouTube, in one calendar. Write a post once, tailor the text for each network, attach images or video, preview how it will look, and choose when it goes out. Color-coded tags and a media library keep a busy month organized.",
-  "tipi_version": 3,
-  "version": "2.31.0",
+  "tipi_version": 4,
+  "version": "2.33.0",
   "categories": [
     "social"
   ],
@@ -45,7 +45,7 @@
     "amd64"
   ],
   "created_at": 1798642692714,
-  "updated_at": 1798657879520,
+  "updated_at": 1798898118255,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

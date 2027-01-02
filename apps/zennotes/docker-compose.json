@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "zennotes",
-      "image": "adibhanna/zennotes:2.102.1",
+      "image": "adibhanna/zennotes:2.105.0",
       "isMain": true,
       "internalPort": 7878,
       "user": "${APP_CONTAINER_USER:-1000:1000}",

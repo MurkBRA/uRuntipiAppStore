@@ -15,7 +15,7 @@ Monize sends no telemetry. To do its job it fetches exchange rates and prices fr
 Please note that Monize's developer states the app is written entirely with AI coding tools. Keep backups of anything important.
 
 ## Links
-- **Upstream Version**: `1.24.3`
+- **Upstream Version**: `1.24.4`
 - **Website**: https://www.monize.net
 - **Source Repository**: https://github.com/kenlasko/monize
 - **Support**: https://github.com/kenlasko/monize/issues

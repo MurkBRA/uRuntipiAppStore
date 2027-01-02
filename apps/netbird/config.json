@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "netbird",
   "description": "NetBird puts your Runtipi, phone, laptop and other devices on one private network, so you can open Runtipi and your apps from anywhere as if you were at home. There are no ports to open on your router, and nothing is put on the public internet.",
-  "tipi_version": 12,
+  "tipi_version": 13,
   "version": "1.30.7-alpine",
   "categories": [
     "network",
@@ -35,7 +35,7 @@
     "amd64"
   ],
   "created_at": 1792501502864,
-  "updated_at": 1798643871234,
+  "updated_at": 1798898118110,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

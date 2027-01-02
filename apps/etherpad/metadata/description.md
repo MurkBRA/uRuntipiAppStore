@@ -25,7 +25,7 @@ The admin panel is at http://<IP-DO-SERVIDOR>:9002/admin/. To see its login, rig
 - **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
-- **Upstream Version**: `3.4.0`
+- **Upstream Version**: `3.6.0`
 - **Website**: https://etherpad.org/
 - **Source Repository**: https://github.com/ether/etherpad
 - **Support**: https://github.com/ether/etherpad/issues

@@ -20,7 +20,7 @@ Local weather and identifying plants from a photo are optional. They need your o
 - *Note: Initial admin credentials are applied on first launch only; changing them later does not modify an existing account.*
 
 ## Links
-- **Upstream Version**: `6.5`
+- **Upstream Version**: `6.6`
 - **Website**: https://www.hortusfox.com/
 - **Source Repository**: https://github.com/danielbrendel/hortusfox-web
 - **Support**: https://github.com/danielbrendel/hortusfox-web/issues

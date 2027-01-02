@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "docuseal",
   "description": "DocuSeal lets you prepare, sign and collect signatures on documents, with no fee per signature. Turn a contract, lease or consent form into a template once, then use it again for everyone who needs to sign.",
-  "tipi_version": 11,
-  "version": "3.4.4",
+  "tipi_version": 12,
+  "version": "3.4.5",
   "categories": [
     "photography",
     "utilities",
@@ -36,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1792501494122,
-  "updated_at": 1798642784718,
+  "updated_at": 1798898117412,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

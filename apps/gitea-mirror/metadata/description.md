@@ -18,7 +18,7 @@ Your Gitea or Forgejo access token needs:
 For GitHub, use a classic token with the repo and read:org scopes.
 
 ## Links
-- **Upstream Version**: `3.99.4`
+- **Upstream Version**: `3.102.2`
 - **Website**: https://github.com/raylabshq/gitea-mirror
 - **Source Repository**: https://github.com/raylabshq/gitea-mirror
 - **Support**: https://github.com/raylabshq/gitea-mirror/issues

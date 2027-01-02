@@ -15,7 +15,7 @@ Family and friends can have their own accounts, and one flight can include sever
 AirTrail looks up flight numbers with a free online service. You can add an AeroDataBox API key in the settings for more complete results.
 
 ## Links
-- **Upstream Version**: `3.16.0`
+- **Upstream Version**: `3.17.0`
 - **Website**: https://airtrail.johan.ohly.dk
 - **Source Repository**: https://github.com/johanohly/AirTrail
 - **Support**: https://github.com/johanohly/AirTrail/issues

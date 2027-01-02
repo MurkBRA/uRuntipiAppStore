@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "gitea-mirror",
   "description": "Gitea Mirror copies your GitHub repositories to Gitea or Forgejo on your Runtipi and keeps them in sync, so you still have them if a project disappears or you lose access to your account. It can also mirror from GitLab, Gitea, Forgejo and Codeberg.",
-  "tipi_version": 15,
-  "version": "3.99.4",
+  "tipi_version": 16,
+  "version": "3.102.2",
   "categories": [
     "development"
   ],
@@ -41,7 +41,7 @@
     "amd64"
   ],
   "created_at": 1792501496571,
-  "updated_at": 1798643869127,
+  "updated_at": 1798898117770,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

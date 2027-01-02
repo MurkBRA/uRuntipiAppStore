@@ -23,7 +23,7 @@ To use Poznote from an external MCP client, sign in as an administrator and open
 - **Password**: `admin`
 
 ## Links
-- **Upstream Version**: `7.8.4`
+- **Upstream Version**: `7.9.0`
 - **Website**: https://poznote.com/
 - **Source Repository**: https://github.com/timothepoznanski/poznote
 - **Support**: https://github.com/timothepoznanski/poznote/issues

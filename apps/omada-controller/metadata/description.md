@@ -21,7 +21,7 @@ You can use a local account, or sign in with a TP-Link ID if you want remote acc
 Omada Controller needs at least 2 GB of free memory.
 
 ## Links
-- **Upstream Version**: `6.4.0.53`
+- **Upstream Version**: `6.4.0.57`
 - **Website**: https://www.omadanetworks.com
 - **Source Repository**: https://github.com/mbentley/docker-omada-controller
 - **Support**: https://community.tp-link.com/en/business/forum/582

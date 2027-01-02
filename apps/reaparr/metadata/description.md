@@ -21,7 +21,7 @@ If you use Sonarr or Radarr, they can search for and download media through Reap
 - **Password**: `R€Aℙℙ@rr69`
 
 ## Links
-- **Upstream Version**: `1.0.0`
+- **Upstream Version**: `1.1.1`
 - **Website**: https://www.reaparr.rocks/
 - **Source Repository**: https://github.com/Reaparr/Reaparr
 - **Support**: https://discord.com/invite/Qa3BtxN77g

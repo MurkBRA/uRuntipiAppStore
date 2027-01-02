@@ -20,7 +20,7 @@ Bring your history with you from Trakt, Simkl, MyAnimeList, AniList, Kitsu, IMDb
 Automatic tracking with Plex needs a Plex Pass, and with Jellyfin it needs the Webhook plugin.
 
 ## Links
-- **Upstream Version**: `0.26.3-patch.1`
+- **Upstream Version**: `0.27.0`
 - **Website**: https://github.com/FuzzyGrim/Yamtrack
 - **Source Repository**: https://github.com/FuzzyGrim/Yamtrack
 - **Support**: https://github.com/FuzzyGrim/Yamtrack/issues

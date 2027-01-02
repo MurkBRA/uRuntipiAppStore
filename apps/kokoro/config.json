@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "kokoro",
   "description": "Kokoro is a text-to-speech (TTS) app. Type or paste your text, or upload a .txt file, pick a voice and press Generate Speech. The speech is made on your Runtipi, so there is no subscription, no charge per character and no need for a graphics card.",
-  "tipi_version": 4,
-  "version": "0.11.0",
+  "tipi_version": 5,
+  "version": "0.12.0",
   "categories": [
     "ai"
   ],
@@ -35,7 +35,7 @@
     "amd64"
   ],
   "created_at": 1792501499196,
-  "updated_at": 1798643870167,
+  "updated_at": 1798898117895,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

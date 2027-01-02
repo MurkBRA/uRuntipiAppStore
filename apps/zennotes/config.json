@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "zennotes",
   "description": "ZenNotes is a Markdown notes app you can drive entirely from the keyboard. Every note is a plain .md file in its vault, so your notes stay readable by any other Markdown tool, and existing Obsidian vaults open as they are, with their folders and wikilinks intact.",
-  "tipi_version": 5,
-  "version": "2.102.1",
+  "tipi_version": 6,
+  "version": "2.105.0",
   "categories": [
     "utilities",
     "data"
@@ -48,7 +48,7 @@
     "amd64"
   ],
   "created_at": 1796728945207,
-  "updated_at": 1798727430807,
+  "updated_at": 1798898118719,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "ekko-studio",
   "description": "Ekko Studio is a workspace for AI agents. Give a job to a Bot and it splits the work between several agents, runs them side by side, and brings each result back to the same chat.",
-  "tipi_version": 17,
-  "version": "0.8.48",
+  "tipi_version": 18,
+  "version": "0.8.52",
   "categories": [
     "ai"
   ],
@@ -34,7 +34,7 @@
     "amd64"
   ],
   "created_at": 1792501494907,
-  "updated_at": 1798643868530,
+  "updated_at": 1798898117477,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

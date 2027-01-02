@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "music-assistant",
   "description": "Music Assistant brings your streaming services, your own music files, radio, podcasts and audiobooks into one library, and plays it all on the speakers around your home.",
-  "tipi_version": 9,
-  "version": "2.11.2",
+  "tipi_version": 10,
+  "version": "2.11.3",
   "categories": [
     "media",
     "music"
@@ -35,7 +35,7 @@
     "amd64"
   ],
   "created_at": 1792501502574,
-  "updated_at": 1798643871022,
+  "updated_at": 1798898118078,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -22,7 +22,7 @@ Time is only tracked while the app is open in your browser. Jira needs the Super
 To use the same tasks on several devices, set up sync in the app's settings. If you sync with Nextcloud or another WebDAV server, it has to allow requests from this app's address (CORS).
 
 ## Links
-- **Upstream Version**: `20.4.0`
+- **Upstream Version**: `21.0.0`
 - **Website**: https://super-productivity.com/
 - **Source Repository**: https://github.com/super-productivity/super-productivity
 - **Support**: https://github.com/super-productivity/super-productivity/issues

@@ -1,6 +1,6 @@
 services:
   libredb-studio:
-    image: libredb/libredb-studio:2.7.0
+    image: libredb/libredb-studio:2.9.0
     user: ${APP_CONTAINER_USER:-1000:1000}
     volumes:
       - ${APP_DATA_DIR}/data:/app/data

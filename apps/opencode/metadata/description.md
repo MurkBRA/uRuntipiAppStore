@@ -17,7 +17,7 @@ Work on several things at once in separate tabs, or let the agent split a big jo
 - **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
-- **Upstream Version**: `2.6.7`
+- **Upstream Version**: `2.7.0`
 - **Website**: https://opencode.ai/
 - **Source Repository**: https://github.com/anomalyco/opencode
 - **Support**: https://github.com/anomalyco/opencode/issues

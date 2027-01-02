@@ -11,7 +11,7 @@ Rocket.Chat needs to reach Rocket.Chat's servers. During setup you register the 
 Open Rocket.Chat at <IP-DO-SERVIDOR>:3112. To use it from another address, such as your Runtipi's IP address or Tailscale, first change the Site URL under Administration > Settings > General, otherwise the app stays offline.
 
 ## Links
-- **Upstream Version**: `9.1.2`
+- **Upstream Version**: `9.1.3`
 - **Website**: https://www.rocket.chat
 - **Source Repository**: https://github.com/RocketChat/Rocket.Chat
 - **Support**: https://github.com/RocketChat/Rocket.Chat/issues

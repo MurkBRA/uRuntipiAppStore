@@ -26,7 +26,7 @@ This connection has no password, so it is not exposed to your network: other dev
 - Z-Wave JS UI checks online for firmware updates for your devices, which sends their model and firmware version to the Z-Wave JS project. You can turn this off under Settings > Z-Wave.
 
 ## Links
-- **Upstream Version**: `11.28.1`
+- **Upstream Version**: `11.29.0`
 - **Website**: https://zwave-js.github.io/zwave-js-ui
 - **Source Repository**: https://github.com/zwave-js/zwave-js-ui
 - **Support**: https://github.com/zwave-js/zwave-js-ui/discussions

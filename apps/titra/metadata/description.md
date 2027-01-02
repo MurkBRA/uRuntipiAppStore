@@ -13,7 +13,7 @@ Add team members to a project so everyone logs time in one place, and see each p
 Your clients, rates and hours stay on your Runtipi instead of on someone else's servers.
 
 ## Links
-- **Upstream Version**: `1.3.1`
+- **Upstream Version**: `1.3.3`
 - **Website**: https://titra.io/
 - **Source Repository**: https://github.com/titraio/titra
 - **Support**: https://github.com/titraio/titra/issues

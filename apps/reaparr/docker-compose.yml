@@ -1,6 +1,6 @@
 services:
   reaparr:
-    image: reaparr/reaparr:1.0.0
+    image: reaparr/reaparr:1.1.1
     volumes:
       - ${APP_DATA_DIR}/data/config:/Config
       - ${APP_DATA_DIR}/data/downloads:/downloads

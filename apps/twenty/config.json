@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "twenty",
   "description": "Twenty is an open-source CRM. It keeps your customers, deals, notes and tasks together, so nothing and nobody gets forgotten.",
-  "tipi_version": 15,
-  "version": "2.75.3",
+  "tipi_version": 16,
+  "version": "2.77.3",
   "categories": [
     "utilities",
     "data"
@@ -49,7 +49,7 @@
     "amd64"
   ],
   "created_at": 1792501511931,
-  "updated_at": 1798643874428,
+  "updated_at": 1798898118615,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "openreader",
   "description": "OpenReader reads your books and documents aloud in a natural voice, and lights up each word as it's spoken. Follow along on the page, or press play and just listen.",
-  "tipi_version": 13,
+  "tipi_version": 14,
   "version": "1.30.7-alpine",
   "categories": [
     "ai"
@@ -48,7 +48,7 @@
     "amd64"
   ],
   "created_at": 1792501504196,
-  "updated_at": 1798643871688,
+  "updated_at": 1798898118199,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "reitti",
   "description": "Reitti is a GPS location tracker that turns raw location data into a timeline of your life. It works out where you stopped, gives each place a name, and tells whether you walked, cycled, drove or took public transport in between.",
-  "tipi_version": 11,
-  "version": "5.14.4",
+  "tipi_version": 12,
+  "version": "5.14.5",
   "categories": [
     "utilities",
     "data"
@@ -21,7 +21,7 @@
     "amd64"
   ],
   "created_at": 1792501506577,
-  "updated_at": 1798643872855,
+  "updated_at": 1798898118376,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

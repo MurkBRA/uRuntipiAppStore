@@ -22,7 +22,7 @@ ROMarr includes no games or BIOS files, and it is not affiliated with RomM, Gase
 This package integrates with **prowlarr** on the Runtipi shared network (`tipi_main_network`). You can customize the target hostnames, ports, and RPC credentials in the install form fields.
 
 ## Links
-- **Upstream Version**: `1.32.0`
+- **Upstream Version**: `1.32.7`
 - **Website**: https://romarr.app
 - **Source Repository**: https://github.com/BlizzHacker/romarr
 - **Support**: https://github.com/BlizzHacker/romarr/issues

@@ -15,7 +15,7 @@ For bigger jobs, create a project with its own board and move tasks from one col
 Donetick also connects to the rest of your setup. Use the API and webhooks to link it to other systems, or create a Thing, such as a counter or an on/off state, that triggers a task when it changes. Telegram and Pushover notifications and single sign-on (OpenID Connect) can be set up in Donetick's configuration file.
 
 ## Links
-- **Upstream Version**: `0.1.91-patch.1`
+- **Upstream Version**: `1.1.92`
 - **Website**: https://donetick.com/
 - **Source Repository**: https://github.com/donetick/donetick
 - **Support**: https://github.com/donetick/donetick/issues

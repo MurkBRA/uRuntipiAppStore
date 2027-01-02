@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "reaparr",
-      "image": "reaparr/reaparr:1.0.0",
+      "image": "reaparr/reaparr:1.1.1",
       "isMain": true,
       "internalPort": 7000,
       "environment": [

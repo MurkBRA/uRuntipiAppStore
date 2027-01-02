@@ -28,7 +28,7 @@ Everything else
 The names of your family members, the colors and the tools on show are all set in one file, config.yml, in HomeHub's data folder. HomeHub also follows your device's light or dark mode.
 
 ## Links
-- **Upstream Version**: `0.7.1`
+- **Upstream Version**: `0.8.0`
 - **Website**: https://github.com/surajverma/homehub
 - **Source Repository**: https://github.com/surajverma/homehub
 - **Support**: https://github.com/surajverma/homehub/issues

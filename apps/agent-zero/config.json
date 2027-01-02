@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "agent-zero",
   "description": "Agent Zero is an open-source AI agent that does the work instead of explaining how. It has its own Linux computer, with a terminal, a web browser, a desktop and LibreOffice, and you watch it work beside the chat.",
-  "tipi_version": 5,
-  "version": "v2.16",
+  "tipi_version": 6,
+  "version": "v3.0",
   "categories": [
     "ai"
   ],
@@ -20,7 +20,7 @@
     "amd64"
   ],
   "created_at": 1792501487758,
-  "updated_at": 1798643866561,
+  "updated_at": 1798898117238,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

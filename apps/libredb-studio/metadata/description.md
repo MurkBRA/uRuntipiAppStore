@@ -15,7 +15,7 @@ AI features are optional and work with Gemini, OpenAI, the Ollama app on your Ru
 - **Password**: Optional during installation via `APP_PASSWORD`. If left blank, a random password is automatically generated in `APP_PASSWORD_AUTO` (stored in `app.env` and the container environment).
 
 ## Links
-- **Upstream Version**: `2.7.0`
+- **Upstream Version**: `2.9.0`
 - **Website**: https://libredb.org
 - **Source Repository**: https://github.com/libredb/libredb-studio
 - **Support**: https://github.com/libredb/libredb-studio/issues

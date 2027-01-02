@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "opencode",
   "description": "OpenCode is an open source coding agent. Describe what you want to build, change or fix, and it writes and edits the files for you. It can also explain code you didn't write.",
-  "tipi_version": 11,
-  "version": "2.6.7",
+  "tipi_version": 12,
+  "version": "2.7.0",
   "categories": [
     "ai"
   ],
@@ -47,7 +47,7 @@
     "amd64"
   ],
   "created_at": 1792501503951,
-  "updated_at": 1798727430807,
+  "updated_at": 1798898118178,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -23,7 +23,7 @@ Username: wavelog
 Password: wavelog
 
 ## Links
-- **Upstream Version**: `3.2.7`
+- **Upstream Version**: `3.2.8`
 - **Website**: https://www.wavelog.org
 - **Source Repository**: https://github.com/wavelog/wavelog
 - **Support**: https://github.com/wavelog/wavelog/issues

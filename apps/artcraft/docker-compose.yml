@@ -1,6 +1,6 @@
 services:
   artcraft:
-    image: ghcr.io/linuxserver/craft-apps:v0.24.6-ls28
+    image: ghcr.io/linuxserver/craft-apps:v0.25.0-ls31
     volumes:
       - ${APP_DATA_DIR}/data/config:/config
     environment:

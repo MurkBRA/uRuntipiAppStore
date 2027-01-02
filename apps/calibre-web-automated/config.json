@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "calibre-web-automated",
   "description": "Drop in an ebook and it lands on your shelf converted, tidied and ready to read. Calibre-Web Automated builds on Calibre-Web and takes care of the sorting for you.",
-  "tipi_version": 2,
-  "version": "v4.0.8",
+  "tipi_version": 3,
+  "version": "v5.0.0",
   "categories": [
     "books",
     "utilities",
@@ -22,7 +22,7 @@
     "amd64"
   ],
   "created_at": 1794674737684,
-  "updated_at": 1798643867697,
+  "updated_at": 1798898117363,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

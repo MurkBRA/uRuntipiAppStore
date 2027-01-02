@@ -1,6 +1,6 @@
 services:
   reitti:
-    image: dedicatedcode/reitti:5.14.4
+    image: dedicatedcode/reitti:5.14.5
     volumes:
       - ${APP_DATA_DIR}/data/app:/data
     environment:
@@ -43,7 +43,7 @@ services:
       timeout: 5s
       retries: 5
   reitti-tile-cache:
-    image: dedicatedcode/reitti-tile-cache:5.14.4
+    image: dedicatedcode/reitti-tile-cache:5.14.5
     volumes:
       - ${APP_DATA_DIR}/data/title-cache:/var/cache/nginx
     healthcheck:

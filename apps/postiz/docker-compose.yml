@@ -1,6 +1,6 @@
 services:
   postiz:
-    image: ghcr.io/gitroomhq/postiz-app:v2.31.0
+    image: ghcr.io/gitroomhq/postiz-app:v2.33.0
     command:
       - sh
       - '-ec'

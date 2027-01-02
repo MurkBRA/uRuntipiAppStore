@@ -24,7 +24,7 @@ Reitti fetches map tiles and looks up place names online. You can switch to your
 - **Username**: `admin`
 
 ## Links
-- **Upstream Version**: `5.14.4`
+- **Upstream Version**: `5.14.5`
 - **Website**: https://www.dedicatedcode.com/projects/reitti/
 - **Source Repository**: https://github.com/dedicatedcode/reitti
 - **Support**: https://github.com/dedicatedcode/reitti/issues

@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "monize",
   "description": "Monize is a personal finance manager built as a replacement for Microsoft Money and Quicken. It keeps your full financial picture on your own Runtipi: checking and savings accounts, credit cards, loans, mortgages, brokerage accounts, crypto wallets and assets, in any mix of currencies.",
-  "tipi_version": 2,
-  "version": "1.24.3",
+  "tipi_version": 3,
+  "version": "1.24.4",
   "categories": [
     "finance"
   ],
@@ -55,7 +55,7 @@
     "amd64"
   ],
   "created_at": 1798642701214,
-  "updated_at": 1798642859946,
+  "updated_at": 1798898118048,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

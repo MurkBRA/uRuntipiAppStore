@@ -16,7 +16,7 @@ Other apps on your Runtipi can use Kokoro too. OpenReader connects to it automat
 In Chromium-based browsers such as Chrome, Edge and Brave, speech starts playing while the rest is still being made. In Firefox, you can play or download it once it is finished.
 
 ## Links
-- **Upstream Version**: `0.11.0`
+- **Upstream Version**: `0.12.0`
 - **Website**: https://huggingface.co/hexgrad/Kokoro-82M
 - **Source Repository**: https://github.com/remsky/Kokoro-FastAPI
 - **Support**: https://github.com/remsky/Kokoro-FastAPI/issues

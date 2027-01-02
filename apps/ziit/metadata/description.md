@@ -14,7 +14,7 @@ Ziit (pronounced 'tseet') shows you where your coding time goes. An extension in
 To start tracking, create an account in Ziit, install the Ziit extension in your editor, then give it the address of Ziit on your Runtipi and the API key from Ziit's settings.
 
 ## Links
-- **Upstream Version**: `1.3.5`
+- **Upstream Version**: `1.3.6`
 - **Website**: https://ziit.app
 - **Source Repository**: https://github.com/0PandaDEV/Ziit
 - **Support**: https://github.com/0PandaDEV/Ziit/issues

@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "executor",
   "description": "Executor gives your AI agents one shared set of tools. Add MCP servers, OpenAPI specs, GraphQL APIs and Google APIs once, connect your accounts, and any MCP client, such as Claude Code or Cursor, can use all of them through a single link.",
-  "tipi_version": 4,
-  "version": "1.6.12",
+  "tipi_version": 5,
+  "version": "1.6.14",
   "categories": [
     "ai"
   ],
@@ -42,7 +42,7 @@
     "amd64"
   ],
   "created_at": 1796725488360,
-  "updated_at": 1798643868861,
+  "updated_at": 1798898117737,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -25,7 +25,7 @@ First-time setup: open Twenty through <IP-DO-SERVIDOR> and create your workspace
 Email and calendar are optional. You can connect an account that supports IMAP and CalDAV in Twenty's settings. Signing in with Google or Microsoft needs your own OAuth credentials, added under Settings, Other, Admin Panel, Config. Guide: https://docs.twenty.com/developers/self-host/capabilities/setup
 
 ## Links
-- **Upstream Version**: `2.75.3`
+- **Upstream Version**: `2.77.3`
 - **Website**: https://twenty.com/
 - **Source Repository**: https://github.com/twentyhq/twenty
 - **Support**: https://github.com/twentyhq/twenty/issues

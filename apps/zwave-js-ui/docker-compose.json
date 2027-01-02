@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "zwave-js-ui",
-      "image": "zwavejs/zwave-js-ui:11.28.1",
+      "image": "zwavejs/zwave-js-ui:11.29.0",
       "isMain": true,
       "internalPort": 8091,
       "stopGracePeriod": "30s",

@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "etherpad",
   "description": "Etherpad is a collaborative text editor that everyone can type in at the same time.",
-  "tipi_version": 11,
-  "version": "3.4.0",
+  "tipi_version": 12,
+  "version": "3.6.0",
   "categories": [
     "utilities",
     "data"
@@ -36,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1792501495648,
-  "updated_at": 1798727430807,
+  "updated_at": 1798898117707,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

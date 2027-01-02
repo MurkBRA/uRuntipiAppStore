@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "tududi",
   "description": "Tududi is a task and project manager that keeps work, home and family in one place. Type a task the way you'd say it, such as \"Pick up the dry cleaning next fri #errands @Sam\", and Tududi picks out the date, tags, project and person for you.",
-  "tipi_version": 4,
-  "version": "2.1.10",
+  "tipi_version": 5,
+  "version": "2.2.1",
   "categories": [
     "utilities",
     "data"
@@ -58,7 +58,7 @@
     "amd64"
   ],
   "created_at": 1796728945041,
-  "updated_at": 1798727430807,
+  "updated_at": 1798898118587,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

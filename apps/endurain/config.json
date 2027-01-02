@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "endurain",
   "description": "Endurain keeps your training history on your own server. Upload activity files or sync them from Garmin Connect and Strava, then see every run, ride, swim and workout in one place, with no ads and no subscription.",
-  "tipi_version": 10,
-  "version": "0.22.4",
+  "tipi_version": 11,
+  "version": "0.22.5",
   "categories": [
     "social"
   ],
@@ -36,7 +36,7 @@
     "amd64"
   ],
   "created_at": 1792501495476,
-  "updated_at": 1798643868779,
+  "updated_at": 1798898117640,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

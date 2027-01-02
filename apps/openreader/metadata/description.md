@@ -17,7 +17,7 @@ Your library keeps everything in one place, with folders, bookmarks, saved highl
 This package integrates with **kokoro** on the Runtipi shared network (`tipi_main_network`). You can customize the target hostnames, ports, and RPC credentials in the install form fields.
 
 ## Links
-- **Upstream Version**: `5.8.1`
+- **Upstream Version**: `5.8.2`
 - **Website**: https://openreader.richardr.dev/
 - **Source Repository**: https://github.com/richardr1126/openreader
 - **Support**: https://github.com/richardr1126/openreader/issues

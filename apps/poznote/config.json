@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "poznote",
   "description": "Poznote is a note-taking app for everything you write down. Notes, to-do lists, project boards, a diary and drawings live in one app, with no plugins to install.",
-  "tipi_version": 17,
-  "version": "7.8.4",
+  "tipi_version": 18,
+  "version": "7.9.0",
   "categories": [
     "utilities",
     "data"
@@ -38,7 +38,7 @@
     "amd64"
   ],
   "created_at": 1792501505846,
-  "updated_at": 1798643872442,
+  "updated_at": 1798898118292,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

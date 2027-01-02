@@ -15,7 +15,7 @@ Add transactions by hand or upload an OFX or QFX file from your bank. Monetr can
 You can also protect your login with two-factor authentication and use the API to connect your own tools.
 
 ## Links
-- **Upstream Version**: `1.23.0`
+- **Upstream Version**: `1.24.0`
 - **Website**: https://monetr.app/
 - **Source Repository**: https://github.com/monetr/monetr
 - **Support**: https://github.com/monetr/monetr/issues

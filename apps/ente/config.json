@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "ente",
   "description": "Ente Photos automatically backs up the photos and videos on your phone and computer, and lets you browse them, organize them into albums and share them with your household. Everything is encrypted on your device before it is stored, and search and face recognition run in Ente's apps on your own devices. There is no storage limit other than the free space on your Runtipi.",
-  "tipi_version": 3,
-  "version": "b8e87d0",
+  "tipi_version": 4,
+  "version": "57ff855",
   "categories": [
     "utilities",
     "data"
@@ -70,7 +70,7 @@
     "amd64"
   ],
   "created_at": 1798642707040,
-  "updated_at": 1798642930430,
+  "updated_at": 1798898117668,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

@@ -11,7 +11,7 @@ Save projects in the desktop home folder to keep them across restarts. To work o
 The editors are young and still in active development, so expect some rough edges.
 
 ## Links
-- **Upstream Version**: `0.24.6`
+- **Upstream Version**: `0.25.0`
 - **Website**: https://getartcraft.com/apps
 - **Source Repository**: https://github.com/orgs/storytold/repositories
 - **Support**: https://github.com/linuxserver/docker-craft-apps/issues

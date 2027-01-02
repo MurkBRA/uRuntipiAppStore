@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "super-productivity",
   "description": "⚠️ Your tasks are saved in the browser you use, not on your Runtipi. Another browser or device starts empty, and clearing your browser data deletes them. Export a backup regularly under Settings > Sync & Backup.",
-  "tipi_version": 8,
-  "version": "20.4.0",
+  "tipi_version": 9,
+  "version": "21.0.0",
   "categories": [
     "utilities",
     "data"
@@ -21,7 +21,7 @@
     "amd64"
   ],
   "created_at": 1792501510233,
-  "updated_at": 1798643873776,
+  "updated_at": 1798898118493,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

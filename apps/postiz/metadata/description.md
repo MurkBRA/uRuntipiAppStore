@@ -9,7 +9,7 @@ Only the first account can sign up. To let others join, set DISABLE_REGISTRATION
 Connect Bluesky with your handle and an app password. Networks such as X, LinkedIn or Instagram need a developer app of your own. In the app's settings on Runtipi, set POSTIZ_PUBLIC_URL to a public HTTPS address, then add that network's credentials as custom variables for the postiz service, for example LINKEDIN_CLIENT_ID and LINKEDIN_CLIENT_SECRET. The Postiz docs at docs.postiz.com list the variables and setup steps for each network. AI features are optional and use your own provider keys.
 
 ## Links
-- **Upstream Version**: `2.31.0`
+- **Upstream Version**: `2.33.0`
 - **Website**: https://postiz.com
 - **Source Repository**: https://github.com/gitroomhq/postiz-app
 - **Support**: https://github.com/gitroomhq/postiz-app/issues

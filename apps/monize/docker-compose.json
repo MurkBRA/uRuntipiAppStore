@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "monize",
-      "image": "ghcr.io/kenlasko/monize-frontend:1.24.3",
+      "image": "ghcr.io/kenlasko/monize-frontend:1.24.4",
       "isMain": true,
       "internalPort": 3000,
       "environment": [
@@ -30,7 +30,7 @@
     },
     {
       "name": "monize-backend",
-      "image": "ghcr.io/kenlasko/monize-backend:1.24.3",
+      "image": "ghcr.io/kenlasko/monize-backend:1.24.4",
       "user": "${APP_CONTAINER_USER:-1000:1000}",
       "environment": [
         {

@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "tududi",
-      "image": "chrisvel/tududi:2.1.10",
+      "image": "chrisvel/tududi:2.2.1",
       "isMain": true,
       "internalPort": 3002,
       "environment": [

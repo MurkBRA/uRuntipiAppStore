@@ -18,7 +18,7 @@ You choose the AI behind it. Connect a ChatGPT, GitHub Copilot, Gemini or Grok a
 Agent Zero acts on its own inside its container, so check its work and take care with the accounts and keys you give it.
 
 ## Links
-- **Upstream Version**: `v2.16`
+- **Upstream Version**: `v3.0`
 - **Website**: https://github.com/agent0ai/agent-zero
 - **Source Repository**: https://github.com/agent0ai/agent-zero
 - **Support**: https://github.com/agent0ai/agent-zero/issues

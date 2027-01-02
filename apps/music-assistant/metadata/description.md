@@ -19,7 +19,7 @@ Also included:
 Home Assistant is optional. Connect it to use your music in automations and control it by voice.
 
 ## Links
-- **Upstream Version**: `2.11.2`
+- **Upstream Version**: `2.11.3`
 - **Website**: https://www.music-assistant.io
 - **Source Repository**: https://github.com/music-assistant/server
 - **Support**: https://www.music-assistant.io/support/

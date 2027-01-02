@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "ente",
-      "image": "ghcr.io/ente/web:b8e87d0b705a6c0ca19d0719e94adc4424da4c03",
+      "image": "ghcr.io/ente/web:57ff85529dafac5aafb5b7053a63bd4aff08eda5",
       "isMain": true,
       "internalPort": 3100,
       "entrypoint": "sh -c 'ENTE_API_ORIGIN=\"http://$$SERVER_ADDRESS:4281\" exec /docker-entrypoint.sh nginx -g \"daemon off;\"'",

@@ -26,7 +26,7 @@ Until you do, anyone on your network can create an account. Once everyone in you
 - To sign up with real email addresses, fill in the settings that start with `ENTE_SMTP` with your email provider's details.
 
 ## Links
-- **Upstream Version**: `b8e87d0`
+- **Upstream Version**: `57ff855`
 - **Website**: https://ente.com
 - **Source Repository**: https://github.com/ente/ente
 - **Support**: https://github.com/ente/ente/discussions

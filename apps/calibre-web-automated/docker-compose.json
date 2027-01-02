@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "calibre-web-automated",
-      "image": "crocodilestick/calibre-web-automated:v4.0.8",
+      "image": "crocodilestick/calibre-web-automated:v5.0.0",
       "isMain": true,
       "internalPort": 8083,
       "stopGracePeriod": "1m",
@@ -15,6 +15,10 @@
         {
           "key": "PGID",
           "value": "1000"
+        },
+        {
+          "key": "CWA_WEB_WORKERS",
+          "value": "2"
         }
       ],
       "volumes": [

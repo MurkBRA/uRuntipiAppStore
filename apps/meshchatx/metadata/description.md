@@ -20,7 +20,7 @@ You can message people who use other Reticulum apps, such as Sideband and NomadN
 MeshChatX started as a fork of Reticulum MeshChat and isn't affiliated with it.
 
 ## Links
-- **Upstream Version**: `4.13.0-1`
+- **Upstream Version**: `5.0.0`
 - **Website**: https://quad4.io
 - **Source Repository**: https://github.com/Quad4-Software/MeshChatX
 - **Support**: https://github.com/Quad4-Software/MeshChatX/issues

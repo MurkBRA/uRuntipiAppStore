@@ -18,7 +18,7 @@ To let people sign without your Runtipi password, create your DocuSeal account f
 Signed documents are stored on your Runtipi by default, or in S3, Google Cloud or Azure storage if you prefer. The interface comes in 7 languages, and the signing form in 14.
 
 ## Links
-- **Upstream Version**: `3.4.4`
+- **Upstream Version**: `3.4.5`
 - **Website**: https://www.docuseal.com/
 - **Source Repository**: https://github.com/docusealco/docuseal
 - **Support**: https://github.com/docusealco/docuseal/issues

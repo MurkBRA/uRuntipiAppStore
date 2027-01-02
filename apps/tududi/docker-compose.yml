@@ -1,6 +1,6 @@
 services:
   tududi:
-    image: chrisvel/tududi:2.1.10
+    image: chrisvel/tududi:2.2.1
     volumes:
       - ${APP_DATA_DIR}/data/uploads:/app/uploads
       - ${APP_DATA_DIR}/data/backups:/app/backups

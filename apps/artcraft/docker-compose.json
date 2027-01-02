@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "artcraft",
-      "image": "ghcr.io/linuxserver/craft-apps:v0.24.6-ls28",
+      "image": "ghcr.io/linuxserver/craft-apps:v0.25.0-ls31",
       "isMain": true,
       "internalPort": 3000,
       "shmSize": "1gb",

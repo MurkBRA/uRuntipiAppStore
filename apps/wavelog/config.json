@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "wavelog",
   "description": "Wavelog is a QSO logger and amateur radio logbook that you use in your browser. Log contacts as you make them, add them afterwards, or import your existing log as an ADIF file.",
-  "tipi_version": 6,
-  "version": "3.2.7",
+  "tipi_version": 7,
+  "version": "3.2.8",
   "categories": [
     "social"
   ],
@@ -20,7 +20,7 @@
     "amd64"
   ],
   "created_at": 1792501512533,
-  "updated_at": 1798643874555,
+  "updated_at": 1798898118655,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0"
 }

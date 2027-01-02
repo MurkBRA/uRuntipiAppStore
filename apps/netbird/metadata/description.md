@@ -21,7 +21,7 @@ NetBird signs devices out after 24 hours by default. To keep your Runtipi connec
 A new NetBird network lets all of your devices reach each other. If you invite other people, replace the default rule first so they only reach what you choose.
 
 ## Links
-- **Upstream Version**: `0.86.0`
+- **Upstream Version**: `0.86.1`
 - **Website**: https://netbird.io/
 - **Source Repository**: https://github.com/netbirdio/netbird
 - **Support**: https://github.com/netbirdio/netbird/issues

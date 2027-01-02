@@ -19,7 +19,7 @@ Already have a Calibre library? Connect its folder in the app's settings. You ca
 - **Password**: `admin123`
 
 ## Links
-- **Upstream Version**: `v4.0.8`
+- **Upstream Version**: `v5.0.0`
 - **Website**: https://github.com/crocodilestick/Calibre-Web-Automated
 - **Source Repository**: https://github.com/crocodilestick/Calibre-Web-Automated
 - **Support**: https://github.com/crocodilestick/Calibre-Web-Automated/issues
